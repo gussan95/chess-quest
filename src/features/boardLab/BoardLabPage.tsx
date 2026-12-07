@@ -386,70 +386,72 @@ export const BoardLabPage: React.FC = () => {
     restrictToCenterPawns && demoMode === 'move' ? ['d2', 'e2', 'd7', 'e7'] : undefined;
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-            ボードラボ（共通基盤検証）
+    <div className="h-full flex flex-col gap-2">
+      <div className="shrink-0 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-baseline gap-2.5 min-w-0">
+          <h1 className="text-base sm:text-lg font-bold tracking-tight shrink-0">
+            ボードラボ
           </h1>
-          <p className="text-xs sm:text-sm text-text-muted">
-            正式ルール対局、FEN/PGN 再現、引き分け申請、非破壊の検討ブランチを確認できます。
+          <p className="text-xs text-text-muted truncate hidden sm:block">
+            正式ルール対局・FEN/PGN 再現・引き分け申請・非破壊検討
           </p>
+        </div>
+        <div className="text-[11px] text-text-muted font-mono">
+          50手: {gameStatus.halfmoveClock}/100 ・ 反復: {gameStatus.repetitionCount}回
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,560px)_1fr] gap-5 items-start">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-3 items-stretch">
         {/* 左カラム: チェス盤 + ステータスバー */}
-        <div className="space-y-3 w-full max-w-[560px] mx-auto lg:mx-0">
-          {/* 対局ステータスバー */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border-subtle bg-bg-secondary px-3.5 py-2.5 text-sm">
-            <div className="flex items-center gap-2 font-medium">
-              <span
-                className={`inline-block h-3 w-3 rounded-full border border-slate-400 ${
-                  currentTurn === 'w' ? 'bg-white' : 'bg-slate-900'
-                }`}
-              />
-              {gameStatus.isGameOver ? (
-                <span className="font-bold text-amber-400">
-                  {formatTerminationText(gameStatus)}
-                </span>
-              ) : (
-                <span>
-                  {currentTurn === 'w' ? '白の手番' : '黒の手番'}
-                  {gameStatus.inCheck && (
-                    <span className="ml-2 rounded bg-rose-500/20 px-2 py-0.5 text-xs font-bold text-rose-400">
-                      チェック
-                    </span>
-                  )}
-                </span>
-              )}
+        <div className="flex flex-col items-center lg:items-start justify-start min-h-0 gap-1.5 shrink-0">
+          <div className="w-[min(100%,calc(100dvh-300px))] min-w-[230px] max-w-[420px] lg:w-[min(560px,calc(100dvh-115px))] lg:max-w-none space-y-1.5">
+            {/* 対局ステータスバー */}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border-subtle bg-bg-secondary px-2.5 py-1 text-xs">
+              <div className="flex items-center gap-2 font-medium">
+                <span
+                  className={`inline-block h-2.5 w-2.5 rounded-full border border-slate-400 ${
+                    currentTurn === 'w' ? 'bg-white' : 'bg-slate-900'
+                  }`}
+                />
+                {gameStatus.isGameOver ? (
+                  <span className="font-bold text-amber-400">
+                    {formatTerminationText(gameStatus)}
+                  </span>
+                ) : (
+                  <span>
+                    {currentTurn === 'w' ? '白の手番' : '黒の手番'}
+                    {gameStatus.inCheck && (
+                      <span className="ml-2 rounded bg-rose-500/20 px-1.5 py-0.5 text-[11px] font-bold text-rose-400">
+                        チェック
+                      </span>
+                    )}
+                  </span>
+                )}
+              </div>
             </div>
-            <div className="text-xs text-text-muted font-mono">
-              50手カウンタ: {gameStatus.halfmoveClock}/100 ・ 反復: {gameStatus.repetitionCount}回
-            </div>
-          </div>
 
-          {/* 共通チェス盤 */}
-          <ChessBoard
-            fen={currentFen}
-            orientation={orientation}
-            interactionMode={demoMode}
-            disabled={demoMode === 'move' && gameStatus.isGameOver}
-            allowedFromSquares={allowedFromSquares}
-            lastMove={lastMove}
-            checkSquare={gameStatus.checkSquare}
-            arrows={demoArrows}
-            highlights={demoHighlights}
-            selectedSquares={selectedSquares}
-            multiSelect={demoMultiSelect}
-            boardTheme={settings.boardTheme}
-            pieceSet={settings.pieceSet}
-            showCoordinates={settings.showCoordinates}
-            animationDurationMs={settings.animationEnabled ? 150 : 0}
-            onMove={handleMove}
-            onSquareSelect={(_sq, next) => setSelectedSquares(next)}
-            onPieceSelect={(_sq, next) => setSelectedSquares(next)}
-          />
+            {/* 共通チェス盤 */}
+            <ChessBoard
+              fen={currentFen}
+              orientation={orientation}
+              interactionMode={demoMode}
+              disabled={demoMode === 'move' && gameStatus.isGameOver}
+              allowedFromSquares={allowedFromSquares}
+              lastMove={lastMove}
+              checkSquare={gameStatus.checkSquare}
+              arrows={demoArrows}
+              highlights={demoHighlights}
+              selectedSquares={selectedSquares}
+              multiSelect={demoMultiSelect}
+              boardTheme={settings.boardTheme}
+              pieceSet={settings.pieceSet}
+              showCoordinates={settings.showCoordinates}
+              animationDurationMs={settings.animationEnabled ? 150 : 0}
+              onMove={handleMove}
+              onSquareSelect={(_sq, next) => setSelectedSquares(next)}
+              onPieceSelect={(_sq, next) => setSelectedSquares(next)}
+            />
+          </div>
 
           {/* 引き分け申請パネル（成立時のみ自動表示） */}
           {!gameStatus.isGameOver &&
@@ -457,14 +459,14 @@ export const BoardLabPage: React.FC = () => {
               gameStatus.claimableNow.fiftyMoveRule ||
               gameStatus.claimableByMove.threefoldRepetitionMoves.length > 0 ||
               gameStatus.claimableByMove.fiftyMoveRuleMoves.length > 0) && (
-              <div className="rounded-lg border border-sky-500/40 bg-sky-500/10 p-3 text-xs space-y-2">
+              <div className="w-full max-w-[560px] rounded-lg border border-sky-500/40 bg-sky-500/10 p-2 text-xs space-y-1.5">
                 {gameStatus.claimableNow.threefoldRepetition && (
                   <div className="flex items-center justify-between gap-2">
                     <span>3回同形反復が成立しています（自動引き分けではありません）。</span>
                     <button
                       type="button"
                       onClick={() => handleClaimDrawNow('threefold-repetition')}
-                      className="inline-flex items-center gap-1 rounded bg-sky-500 hover:bg-sky-400 px-3 py-1 font-bold text-slate-950 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded bg-sky-500 hover:bg-sky-400 px-2.5 py-1 font-bold text-slate-950 cursor-pointer shrink-0"
                     >
                       <Flag className="w-3.5 h-3.5" />
                       引き分けを申請
@@ -477,7 +479,7 @@ export const BoardLabPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleClaimDrawNow('fifty-move-rule')}
-                      className="inline-flex items-center gap-1 rounded bg-sky-500 hover:bg-sky-400 px-3 py-1 font-bold text-slate-950 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded bg-sky-500 hover:bg-sky-400 px-2.5 py-1 font-bold text-slate-950 cursor-pointer shrink-0"
                     >
                       <Flag className="w-3.5 h-3.5" />
                       引き分けを申請
@@ -497,7 +499,7 @@ export const BoardLabPage: React.FC = () => {
                           v === 'threefold-repetition' ? null : 'threefold-repetition',
                         )
                       }
-                      className={`rounded px-2.5 py-1 font-medium cursor-pointer ${
+                      className={`rounded px-2 py-1 font-medium cursor-pointer shrink-0 ${
                         claimWithNextMove === 'threefold-repetition'
                           ? 'bg-sky-500 text-slate-950 font-bold'
                           : 'bg-bg-elevated text-text-primary'
@@ -521,7 +523,7 @@ export const BoardLabPage: React.FC = () => {
                           v === 'fifty-move-rule' ? null : 'fifty-move-rule',
                         )
                       }
-                      className={`rounded px-2.5 py-1 font-medium cursor-pointer ${
+                      className={`rounded px-2 py-1 font-medium cursor-pointer shrink-0 ${
                         claimWithNextMove === 'fifty-move-rule'
                           ? 'bg-sky-500 text-slate-950 font-bold'
                           : 'bg-bg-elevated text-text-primary'
@@ -539,7 +541,7 @@ export const BoardLabPage: React.FC = () => {
           {feedbackMsg && (
             <div
               role="status"
-              className={`rounded-lg border px-3.5 py-2.5 text-xs flex items-start gap-2 ${
+              className={`w-full max-w-[560px] rounded-lg border px-3 py-1.5 text-xs flex items-start gap-2 ${
                 feedbackMsg.type === 'error'
                   ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
                   : feedbackMsg.type === 'warning'
@@ -547,15 +549,15 @@ export const BoardLabPage: React.FC = () => {
                     : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
               }`}
             >
-              <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
               <span>{feedbackMsg.text}</span>
             </div>
           )}
         </div>
 
         {/* 右カラム: タブ付き操作パネル */}
-        <div className="rounded-xl border border-border-subtle bg-bg-secondary p-4 space-y-4">
-          <div className="grid grid-cols-4 gap-1 rounded-lg bg-bg-primary p-1">
+        <div className="rounded-xl border border-border-subtle bg-bg-secondary p-3 flex flex-col min-h-0 overflow-y-auto gap-3">
+          <div className="shrink-0 grid grid-cols-4 gap-1 rounded-lg bg-bg-primary p-1">
             {[
               { id: 'moves' as const, label: '棋譜・操作' },
               { id: 'fen-pgn' as const, label: 'FEN / PGN' },
@@ -578,7 +580,7 @@ export const BoardLabPage: React.FC = () => {
           </div>
 
           {activeTab === 'moves' && (
-            <div className="space-y-4">
+            <div className="flex-1 min-h-0 flex flex-col gap-3">
               <MoveList
                 timeline={timeline}
                 onGoToPly={(ply) => setTimeline((prev) => goToPly(prev, ply))}

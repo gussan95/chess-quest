@@ -84,7 +84,7 @@ export const MoveList: React.FC<MoveListProps> = ({
     : timeline.currentPly < timeline.mainline.length;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col flex-1 min-h-0 gap-2.5">
       {/* 検討ブランチ中の通知バナー（元の棋譜は保持されていることを明示） */}
       {timeline.exploration && (
         <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs space-y-2">
@@ -135,7 +135,7 @@ export const MoveList: React.FC<MoveListProps> = ({
       )}
 
       {/* 棋譜リスト本体 */}
-      <div className="max-h-56 lg:max-h-72 overflow-y-auto rounded-lg border border-border-subtle bg-bg-primary/60 p-2">
+      <div className="flex-1 min-h-[110px] max-h-[210px] lg:max-h-none overflow-y-auto rounded-lg border border-border-subtle bg-bg-primary/60 p-2">
         {pairs.length === 0 ? (
           <p className="py-6 text-center text-xs text-text-muted">
             まだ着手がありません。盤上の駒を動かしてください。

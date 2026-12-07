@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   BookOpen,
   CheckCircle2,
   Clock,
@@ -75,19 +74,23 @@ export const AcademyPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1.5">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-          <BookOpen className="w-3.5 h-3.5" />
-          Phase 2：インタラクティブ学習エンジン検証教材
+    <div className="h-full flex flex-col gap-3">
+      <div className="shrink-0 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 className="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2">
+            <BookOpen className="w-4 h-4 text-accent" />
+            チェスアカデミー
+          </h1>
+          <p className="text-xs text-text-muted">
+            解説・手順再現・問題演習 (Type A〜H) を体験できるサンプル教材（途中再開対応）。
+          </p>
         </div>
-        <h1 className="text-2xl font-bold tracking-tight">チェスアカデミー</h1>
-        <p className="text-sm text-text-secondary">
-          解説・手順再現・多様な問題形式（Type A〜H）を体験できるサンプル教材です。どのレッスンからでも自由に学習でき、途中離脱しても直前の盤面・試行回数から再開できます。
-        </p>
+        <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold text-accent">
+          {lessons.length} レッスン収録
+        </span>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="flex-1 min-h-0 overflow-y-auto grid gap-3 sm:grid-cols-2 lg:grid-cols-3 content-start">
         {lessons.map((lesson) => {
           const progress = progressMap.get(lesson.lessonId);
           const activeSession = sessionMap.get(lesson.lessonId);
@@ -98,50 +101,46 @@ export const AcademyPage: React.FC = () => {
           return (
             <article
               key={lesson.lessonId}
-              className="rounded-xl border border-border-subtle bg-bg-secondary p-5 flex flex-col justify-between gap-4"
+              className="rounded-xl border border-border-subtle bg-bg-secondary p-3.5 flex flex-col justify-between gap-2.5"
             >
-              <div className="space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded bg-bg-elevated px-2 py-0.5 text-[11px] font-medium text-text-secondary">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded bg-bg-elevated px-2 py-0.5 text-[10px] font-medium text-text-secondary">
                     {DIFFICULTY_LABELS[lesson.difficulty]}
                   </span>
 
                   {activeSession ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
                       <Clock className="w-3 h-3" />
                       学習中 ({activeSession.currentIndex + 1}/{playlistLen})
                     </span>
                   ) : isCompleted ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                       <CheckCircle2 className="w-3 h-3" />
                       {progress?.completionMethod === 'manual-skip'
-                        ? '学習済み（手動設定）'
-                        : `学習済み（習熟度 ${progress?.mastery ?? 100}%）`}
+                        ? '学習済み'
+                        : `完了 (${progress?.mastery ?? 100}%)`}
                     </span>
                   ) : (
-                    <span className="rounded-full bg-bg-elevated px-2.5 py-0.5 text-[11px] text-text-muted">
+                    <span className="rounded-full bg-bg-elevated px-2 py-0.5 text-[10px] text-text-muted">
                       未学習
                     </span>
                   )}
                 </div>
 
-                <div>
-                  <h2 className="text-lg font-bold">{lesson.title}</h2>
-                  <p className="text-xs text-text-muted">{lesson.titleEn}</p>
-                </div>
-
-                <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                <h2 className="text-sm sm:text-base font-bold leading-snug">{lesson.title}</h2>
+                <p className="text-xs text-text-secondary line-clamp-2 leading-relaxed">
                   {lesson.description}
                 </p>
 
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  <span className="rounded bg-bg-primary px-2 py-0.5 text-[10px] text-text-muted">
-                    全 {playlistLen} ステップ/問題
+                <div className="flex flex-wrap gap-1">
+                  <span className="rounded bg-bg-primary px-1.5 py-0.5 text-[10px] text-text-muted">
+                    {playlistLen}項目
                   </span>
                   {Array.from(new Set(lesson.questions.map((q) => q.type))).map((t) => (
                     <span
                       key={t}
-                      className="rounded bg-bg-primary px-2 py-0.5 text-[10px] font-mono text-text-secondary"
+                      className="rounded bg-bg-primary px-1.5 py-0.5 text-[10px] font-mono text-text-secondary"
                     >
                       {t}
                     </span>
@@ -149,14 +148,13 @@ export const AcademyPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border-subtle">
+              <div className="flex items-center gap-1.5 pt-2 border-t border-border-subtle">
                 <Link
                   to={`/academy/lesson/${encodeURIComponent(lesson.lessonId)}`}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent hover:bg-accent-hover px-4 py-2 text-xs font-bold text-slate-950"
+                  className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-accent hover:bg-accent-hover px-3 py-1.5 text-xs font-bold text-slate-950"
                 >
-                  <Play className="w-3.5 h-3.5" />
-                  {activeSession ? '続きから再開' : isCompleted ? 'もう一度学習' : '学習を始める'}
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <Play className="w-3 h-3" />
+                  {activeSession ? '続きから再開' : isCompleted ? '復習する' : '学習を始める'}
                 </Link>
 
                 {!isCompleted && !activeSession && (
@@ -164,9 +162,9 @@ export const AcademyPage: React.FC = () => {
                     type="button"
                     onClick={() => void handleManualSkip(lesson)}
                     title="既に理解している場合は学習済みに設定"
-                    className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-3 py-2 text-xs text-text-secondary cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1.5 text-[11px] text-text-secondary cursor-pointer"
                   >
-                    <SkipForward className="w-3.5 h-3.5" />
+                    <SkipForward className="w-3 h-3" />
                     スキップ
                   </button>
                 )}

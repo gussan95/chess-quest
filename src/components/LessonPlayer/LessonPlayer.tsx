@@ -342,43 +342,43 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   }
 
   return (
-    <div className="space-y-4">
-      {/* レッスンヘッダー & 進捗バー */}
-      <div className="rounded-xl border border-border-subtle bg-bg-secondary p-3.5 sm:p-4 space-y-3">
+    <div className="h-full flex flex-col gap-2">
+      {/* レッスンヘッダー & 進捗バー（コンパクト1行） */}
+      <div className="shrink-0 rounded-xl border border-border-subtle bg-bg-secondary px-3 py-2 space-y-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <Link
               to="/academy"
-              className="rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle p-1.5 text-text-secondary shrink-0"
+              className="rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle p-1 text-text-secondary shrink-0"
               title="一覧へ戻る"
               aria-label="一覧へ戻る"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
-            <div className="min-w-0">
-              <h1 className="text-sm sm:text-base font-bold truncate">{lesson.title}</h1>
-              <div className="text-[11px] text-text-muted">
+            <div className="flex items-baseline gap-2 min-w-0">
+              <h1 className="text-xs sm:text-sm font-bold truncate">{lesson.title}</h1>
+              <span className="text-[11px] text-text-muted shrink-0">
                 進捗: {session.currentIndex + 1} / {session.playlist.length}
-              </div>
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => void handleRestartFromScratch()}
-              className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1.5 text-xs text-text-secondary cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2 py-1 text-[11px] text-text-secondary cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3 h-3" />
               最初から
             </button>
             {onManualSkipLesson && (
               <button
                 type="button"
                 onClick={() => void onManualSkipLesson()}
-                className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1.5 text-xs text-text-secondary cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2 py-1 text-[11px] text-text-secondary cursor-pointer"
               >
-                <CheckCheck className="w-3.5 h-3.5" />
+                <CheckCheck className="w-3 h-3" />
                 学習済みにする
               </button>
             )}
@@ -386,14 +386,17 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         </div>
 
         {/* セグメント進捗バー */}
-        <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${session.playlist.length}, minmax(0, 1fr))` }}>
+        <div
+          className="grid gap-1"
+          style={{ gridTemplateColumns: `repeat(${session.playlist.length}, minmax(0, 1fr))` }}
+        >
           {session.playlist.map((item, idx) => {
             const isCurrent = idx === session.currentIndex;
             const isDone = session.completedItemIds.includes(item.id);
             return (
               <div
                 key={item.id}
-                className={`h-1.5 rounded-full transition-colors ${
+                className={`h-1 rounded-full transition-colors ${
                   isCurrent
                     ? 'bg-accent'
                     : isDone
@@ -406,74 +409,76 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         </div>
 
         {restoreNotice !== 'fresh' && (
-          <div className="rounded-md border border-sky-500/35 bg-sky-500/10 px-3 py-1.5 text-xs text-sky-300 flex flex-wrap items-center justify-between gap-2">
-            <span>
-              {restoreNotice === 'exact'
-                ? '前回の途中状態（盤面・試行回数・ヒント状態）から再開しました。'
-                : '教材の更新に伴い、安全な開始位置へ調整して再開しました。'}
-            </span>
+          <div className="rounded border border-sky-500/35 bg-sky-500/10 px-2.5 py-1 text-[11px] text-sky-300">
+            {restoreNotice === 'exact'
+              ? '前回の途中状態（盤面・試行回数・ヒント状態）から再開しました。'
+              : '教材の更新に伴い、安全な開始位置へ調整して再開しました。'}
           </div>
         )}
       </div>
 
-      {/* メイン2カラム（PC: 左盤面 / 右パネル、スマホ: 上盤面 / 下パネル） */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,540px)_1fr] gap-5 items-start">
-        <div className="space-y-2.5 w-full max-w-[540px] mx-auto lg:mx-0">
-          <div className="flex items-center justify-between rounded-lg border border-border-subtle bg-bg-secondary px-3 py-2 text-xs">
-            <div className="flex items-center gap-2 font-medium">
-              <span
-                className={`inline-block h-2.5 w-2.5 rounded-full border border-slate-400 ${
-                  turnInDisplay === 'w' ? 'bg-white' : 'bg-slate-900'
-                }`}
-              />
-              <span>{turnInDisplay === 'w' ? '白の手番' : '黒の手番'}</span>
-              {isFreeExploreActive && currentItem.kind === 'step' && (
-                <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[11px] text-amber-300 font-semibold">
-                  自由探索中
-                </span>
-              )}
+      {/* メイン2カラム（1画面フィット） */}
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-3 items-stretch">
+        <div className="flex flex-col items-center lg:items-start justify-start min-h-0 gap-1.5 shrink-0">
+          <div className="w-[min(100%,calc(100dvh-310px))] min-w-[230px] max-w-[420px] lg:w-[min(560px,calc(100dvh-135px))] lg:max-w-none space-y-1.5">
+            <div className="flex items-center justify-between rounded-lg border border-border-subtle bg-bg-secondary px-2.5 py-1 text-xs">
+              <div className="flex items-center gap-1.5 font-medium">
+                <span
+                  className={`inline-block h-2.5 w-2.5 rounded-full border border-slate-400 ${
+                    turnInDisplay === 'w' ? 'bg-white' : 'bg-slate-900'
+                  }`}
+                />
+                <span>{turnInDisplay === 'w' ? '白の手番' : '黒の手番'}</span>
+                {isFreeExploreActive && currentItem.kind === 'step' && (
+                  <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] text-amber-300 font-semibold">
+                    自由探索中
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setOrientationOverride((o) => ((o ?? baseOrientation) === 'w' ? 'b' : 'w'))
+                }
+                className="inline-flex items-center gap-1 rounded bg-bg-elevated hover:bg-border-subtle px-2 py-0.5 text-[11px] text-text-secondary cursor-pointer"
+              >
+                <FlipVertical2 className="w-3 h-3" />
+                反転
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setOrientationOverride((o) => ((o ?? baseOrientation) === 'w' ? 'b' : 'w'))}
-              className="inline-flex items-center gap-1 rounded bg-bg-elevated hover:bg-border-subtle px-2 py-1 text-text-secondary cursor-pointer"
-            >
-              <FlipVertical2 className="w-3.5 h-3.5" />
-              反転
-            </button>
-          </div>
 
-          <ChessBoard
-            fen={displayFen}
-            orientation={boardOrientation}
-            interactionMode={interactionMode}
-            allowedFromSquares={allowedFromSquares}
-            lastMove={displayLastMove}
-            checkSquare={checkSquare}
-            arrows={boardArrows}
-            highlights={boardHighlights}
-            selectedSquares={session.selectedSquares}
-            multiSelect={multiSelect}
-            boardTheme={settings.boardTheme}
-            pieceSet={settings.pieceSet}
-            showCoordinates={settings.showCoordinates}
-            animationDurationMs={settings.animationEnabled ? 150 : 0}
-            onMove={handleBoardMove}
-            onSquareSelect={(_sq, next) => {
-              const nextState = updateDraftSelection(session, { selectedSquares: next });
-              setSession(nextState);
-              persistSessionUpdate(nextState);
-            }}
-            onPieceSelect={(_sq, next) => {
-              const nextState = updateDraftSelection(session, { selectedSquares: next });
-              setSession(nextState);
-              persistSessionUpdate(nextState);
-            }}
-          />
+            <ChessBoard
+              fen={displayFen}
+              orientation={boardOrientation}
+              interactionMode={interactionMode}
+              allowedFromSquares={allowedFromSquares}
+              lastMove={displayLastMove}
+              checkSquare={checkSquare}
+              arrows={boardArrows}
+              highlights={boardHighlights}
+              selectedSquares={session.selectedSquares}
+              multiSelect={multiSelect}
+              boardTheme={settings.boardTheme}
+              pieceSet={settings.pieceSet}
+              showCoordinates={settings.showCoordinates}
+              animationDurationMs={settings.animationEnabled ? 150 : 0}
+              onMove={handleBoardMove}
+              onSquareSelect={(_sq, next) => {
+                const nextState = updateDraftSelection(session, { selectedSquares: next });
+                setSession(nextState);
+                persistSessionUpdate(nextState);
+              }}
+              onPieceSelect={(_sq, next) => {
+                const nextState = updateDraftSelection(session, { selectedSquares: next });
+                setSession(nextState);
+                persistSessionUpdate(nextState);
+              }}
+            />
+          </div>
         </div>
 
-        {/* 右 / 下パネル */}
-        <div className="rounded-xl border border-border-subtle bg-bg-secondary p-4 sm:p-5">
+        {/* 右 / 下パネル（内部スクロール可能・下部ボタン固定しやすい） */}
+        <div className="rounded-xl border border-border-subtle bg-bg-secondary p-3 sm:p-4 min-h-0 overflow-y-auto flex flex-col">
           {currentItem.kind === 'step' ? (
             <StepPanel
               step={currentItem.step}

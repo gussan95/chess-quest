@@ -41,8 +41,8 @@ const PRIMARY_NAV: NavItem[] = [
 
 const MOBILE_BOTTOM_NAV: NavItem[] = [
   { to: '/', label: 'ホーム', icon: Home },
-  { to: '/board-lab', label: 'ボードラボ', icon: FlaskConical },
   { to: '/academy', label: '学習', icon: BookOpen },
+  { to: '/board-lab', label: 'ボードラボ', icon: FlaskConical },
   { to: '/progress', label: '設定・記録', icon: BarChart3 },
 ];
 
@@ -56,17 +56,17 @@ export const AppLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-bg-primary text-text-primary flex flex-col lg:flex-row">
+    <div className="h-[100dvh] overflow-hidden bg-bg-primary text-text-primary flex flex-col lg:flex-row">
       {/* PC 左サイドバー */}
-      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col border-r border-border-subtle bg-bg-secondary">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-border-subtle">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-slate-950">
-              <Crown className="h-5 w-5" />
+      <aside className="hidden lg:flex lg:w-56 lg:shrink-0 lg:flex-col border-r border-border-subtle bg-bg-secondary">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border-subtle">
+          <div className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-slate-950">
+              <Crown className="h-4 w-4" />
             </div>
             <div>
-              <div className="font-bold tracking-tight text-base">Chess Quest</div>
-              <div className="text-[11px] text-text-muted">Phase 2 学習エンジン</div>
+              <div className="font-bold tracking-tight text-sm leading-tight">Chess Quest</div>
+              <div className="text-[10px] text-text-muted">Phase 2 学習エンジン</div>
             </div>
           </div>
           <button
@@ -74,13 +74,13 @@ export const AppLayout: React.FC = () => {
             onClick={toggleTheme}
             title={settings.theme === 'dark' ? 'ライトモードへ切替' : 'ダークモードへ切替'}
             aria-label="テーマ切替"
-            className="rounded-lg p-2 text-text-secondary hover:bg-bg-elevated cursor-pointer"
+            className="rounded-lg p-1.5 text-text-secondary hover:bg-bg-elevated cursor-pointer"
           >
             {settings.theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1" aria-label="メインメニュー">
+        <nav className="flex-1 overflow-y-auto px-2.5 py-2.5 space-y-0.5" aria-label="メインメニュー">
           {PRIMARY_NAV.map((item) => {
             const Icon = item.icon;
             return (
@@ -89,21 +89,21 @@ export const AppLayout: React.FC = () => {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                  `flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
                     isActive
                       ? 'bg-accent/15 text-accent border border-accent/30'
                       : 'text-text-secondary hover:bg-bg-elevated hover:text-text-primary'
                   }`
                 }
               >
-                <span className="flex items-center gap-2.5">
+                <span className="flex items-center gap-2">
                   <Icon className="h-4 w-4 shrink-0" />
                   <span>{item.label}</span>
                 </span>
                 {item.badge && (
                   <span
                     className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                      item.badge === 'P1'
+                      item.badge === 'P1' || item.badge === 'P2'
                         ? 'bg-accent/20 text-accent'
                         : 'bg-bg-elevated text-text-muted'
                     }`}
@@ -116,8 +116,10 @@ export const AppLayout: React.FC = () => {
           })}
         </nav>
 
-        <div className="border-t border-border-subtle px-4 py-3 text-[11px] text-text-muted flex items-center justify-between gap-2">
-          <span>v{currentBuild.version} ({currentBuild.buildId})</span>
+        <div className="border-t border-border-subtle px-3.5 py-2.5 text-[11px] text-text-muted flex items-center justify-between gap-2">
+          <span>
+            v{currentBuild.version} ({currentBuild.buildId})
+          </span>
           {updateAvailable && (
             <NavLink
               to="/progress"
@@ -129,37 +131,37 @@ export const AppLayout: React.FC = () => {
         </div>
       </aside>
 
-      {/* モバイル上部ヘッダー */}
-      <header className="flex lg:hidden items-center justify-between px-4 py-3 border-b border-border-subtle bg-bg-secondary sticky top-0 z-30">
+      {/* モバイル上部ヘッダー (44px) */}
+      <header className="flex lg:hidden h-11 shrink-0 items-center justify-between px-3 border-b border-border-subtle bg-bg-secondary z-30">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-slate-950">
+          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent text-slate-950">
             <Crown className="h-4 w-4" />
           </div>
-          <span className="font-bold text-base">Chess Quest</span>
+          <span className="font-bold text-sm">Chess Quest</span>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label="テーマ切替"
-            className="rounded-lg p-2 text-text-secondary hover:bg-bg-elevated"
+            className="rounded-lg p-1.5 text-text-secondary hover:bg-bg-elevated"
           >
-            {settings.theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            {settings.theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="メニューを開く"
-            className="rounded-lg p-2 text-text-secondary hover:bg-bg-elevated"
+            className="rounded-lg p-1.5 text-text-secondary hover:bg-bg-elevated"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </header>
 
       {/* モバイルドロワーメニュー */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[57px] bottom-16 z-40 overflow-y-auto bg-bg-secondary/95 backdrop-blur p-4 border-b border-border-subtle">
+        <div className="lg:hidden fixed inset-x-0 top-11 bottom-[52px] z-40 overflow-y-auto bg-bg-secondary/95 backdrop-blur p-3 border-b border-border-subtle">
           <div className="space-y-1">
             {PRIMARY_NAV.map((item) => {
               const Icon = item.icon;
@@ -170,14 +172,14 @@ export const AppLayout: React.FC = () => {
                   end={item.to === '/'}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center justify-between rounded-lg px-3.5 py-3 text-sm font-medium ${
+                    `flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium ${
                       isActive
                         ? 'bg-accent/15 text-accent'
                         : 'text-text-secondary hover:bg-bg-elevated'
                     }`
                   }
                 >
-                  <span className="flex items-center gap-3">
+                  <span className="flex items-center gap-2.5">
                     <Icon className="h-4 w-4" />
                     <span>{item.label}</span>
                   </span>
@@ -193,18 +195,20 @@ export const AppLayout: React.FC = () => {
         </div>
       )}
 
-      {/* メインコンテンツ */}
-      <main className="flex-1 min-w-0 pb-20 lg:pb-8">
+      {/* メインコンテンツ（内部スクロール・1画面フィット） */}
+      <main className="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden">
         <UpdateBanner />
-        <div className="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-6">
-          <Outlet />
+        <div className="flex-1 min-h-0 overflow-y-auto px-2.5 py-2 sm:px-5 sm:py-3">
+          <div className="mx-auto w-full max-w-6xl h-full">
+            <Outlet />
+          </div>
         </div>
       </main>
 
-      {/* モバイル下部タブバー */}
+      {/* モバイル下部タブバー (52px) */}
       <nav
         aria-label="モバイル下部メニュー"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-4 border-t border-border-subtle bg-bg-secondary/95 backdrop-blur"
+        className="lg:hidden h-[52px] shrink-0 z-30 grid grid-cols-4 border-t border-border-subtle bg-bg-secondary"
       >
         {MOBILE_BOTTOM_NAV.map((item) => {
           const Icon = item.icon;
@@ -214,12 +218,12 @@ export const AppLayout: React.FC = () => {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `flex flex-col items-center justify-center py-2 text-[11px] font-medium ${
+                `flex flex-col items-center justify-center py-1 text-[10px] font-medium ${
                   isActive ? 'text-accent' : 'text-text-muted'
                 }`
               }
             >
-              <Icon className="h-5 w-5 mb-0.5" />
+              <Icon className="h-4 w-4 mb-0.5" />
               <span>{item.label}</span>
             </NavLink>
           );
