@@ -1,0 +1,180 @@
+{
+  "lessonId": "tac-fork-basics",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "chapterId": "ch-tactics",
+  "title": "フォークの基本解説",
+  "titleEn": "Fork Basics",
+  "description": "1つの駒で相手の2つ以上の駒を同時に攻撃する基本戦術「フォーク（両取り）」を解説と実技で学びます。",
+  "objectives": [
+    "フォークの成立条件（同時に2つ以上を攻撃）を理解する",
+    "フォークされている駒を見抜ける",
+    "ナイトによるロイヤルフォークを実際に指せる"
+  ],
+  "difficulty": "beginner",
+  "prerequisites": [],
+  "tags": ["tactics", "fork", "knight"],
+  "steps": [
+    {
+      "stepId": "step-fork-intro",
+      "title": "フォーク（両取り）とは",
+      "body": "フォークとは、1つの駒を動かして相手の2つ以上の駒（またはキングと駒）を同時に攻撃する戦術です。相手は1手につき1つしか逃げられないため、駒得につながります。「次の手」ボタンでナイトの動きを確認してみましょう。",
+      "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+      "orientation": "w",
+      "arrows": [
+        { "from": "d5", "to": "c7", "color": "green" }
+      ],
+      "highlights": [
+        { "square": "e8", "type": "attack" },
+        { "square": "a8", "type": "attack" }
+      ],
+      "demoMoves": ["d5c7", "e8d7", "c7a8"],
+      "demoMoveComments": {
+        "1": "1. Nc7+! e8のキングとa8のルークを同時に攻撃しました。",
+        "2": "1... Kd7 黒はキングへのチェックを逃げるしかありません。",
+        "3": "2. Nxa8 無防備になったルークを獲得できました。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-fork-try",
+      "title": "実際にフォークを指してみよう",
+      "body": "先ほどの形を自分の手で指してみましょう。d5のナイトを動かして、黒のキングとルークを同時に攻撃してください。",
+      "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [
+        { "square": "d5", "type": "info" }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "requiredMove": "d5c7",
+      "allowedFromSquares": ["d5"],
+      "autoOpponentMove": "e8d7",
+      "requiredMoveFeedback": {
+        "correct": "正解！Nc7+ でキングとルークを同時に攻撃できました。",
+        "incorrect": "e8 のキングと a8 のルークの両方に届くマスを探してみましょう。"
+      },
+      "hints": {
+        "level1": "ナイトが c 列 7 段目に移動するとどこに利くか数えてみましょう。"
+      },
+      "allowFreeExplore": true
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-fork-detect-targets",
+      "role": "check",
+      "type": "select-piece",
+      "fen": "r3k3/2N5/8/8/8/8/8/4K3 b - - 0 1",
+      "orientation": "w",
+      "instruction": "現在、白の c7 ナイトによって同時にフォーク（攻撃）されている黒の駒を2つすべて選択してください。",
+      "explanation": "c7 のナイトは a8 のルークと e8 のキングに同時に利いています。",
+      "acceptedPieces": ["a8", "e8"],
+      "multiSelect": true,
+      "hints": {
+        "level1": "ナイトは「2マス進んで横に1マス」の L 字型に動きます。",
+        "level2": "まず8段目の端にある黒の駒を確認してみましょう。",
+        "level3": "a8 のルークと e8 のキングの2つを選択してください。"
+      },
+      "feedback": {
+        "correct": "その通り！a8 のルークと e8 のキングが同時に狙われています。",
+        "incorrect": "c7 からナイトの移動先をすべて数え直してみましょう。",
+        "mistakeTags": {
+          "c7": ["selected-attacker-instead-of-target"]
+        }
+      },
+      "arrows": [],
+      "highlights": [{ "square": "c7", "type": "info" }],
+      "explanationArrows": [
+        { "from": "c7", "to": "a8", "color": "red" },
+        { "from": "c7", "to": "e8", "color": "red" }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["tactics", "fork"]
+    },
+    {
+      "questionId": "q-fork-apply-royal",
+      "role": "application",
+      "type": "single-move",
+      "fen": "4k3/8/q7/3N4/8/8/8/4K3 w - - 0 1",
+      "orientation": "w",
+      "instruction": "応用問題：白番です。キングとクイーンを同時に狙うロイヤルフォークを決めてください。",
+      "explanation": "1. Nc7+ により e8 のキングと a6 のクイーンを同時に攻撃でき、次の手でクイーンを獲得できます。",
+      "acceptedMoves": ["d5c7"],
+      "moveComments": {
+        "d5c7": "素晴らしい！Nc7+ のロイヤルフォークでクイーンの獲得が決定的です。"
+      },
+      "hints": {
+        "level1": "黒のキング(e8)とクイーン(a6)の両方に届く1マスがあります。",
+        "level2": "d5 のナイトを動かしましょう。",
+        "level3": "Nc7+ (d5 → c7) を指してください。"
+      },
+      "feedback": {
+        "correct": "完璧なロイヤルフォークです！",
+        "incorrect": "キングにチェックをかけつつ、a6 のクイーンも同時に狙えるマスを探しましょう。",
+        "mistakeTags": {
+          "d5f6": ["check-without-fork"],
+          "d5e7": ["check-to-unsafe-square"]
+        }
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        { "from": "c7", "to": "e8", "color": "green" },
+        { "from": "c7", "to": "a6", "color": "green" }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["tactics", "fork", "royal-fork"]
+    },
+    {
+      "questionId": "q-fork-concept-quiz",
+      "role": "check",
+      "type": "multiple-choice",
+      "fen": "4k3/8/q7/8/8/8/8/4K3 w - - 0 1",
+      "orientation": "w",
+      "instruction": "実戦でナイトによるフォークが決まりやすい最大の理由として最も適切なものはどれですか？",
+      "explanation": "ナイトは他の駒を飛び越えられ、クイーンやルークと異なる独特の軌道で動くため、相手が見落としやすくチェックを伴うフォークを仕掛けやすい駒です。",
+      "options": [
+        {
+          "id": "opt-jump",
+          "label": "他の駒を飛び越えられ、直線的な駒と違う軌道で2方向以上を同時に狙えるため",
+          "explanation": "正解です！"
+        },
+        {
+          "id": "opt-range",
+          "label": "盤の端から端まで1手で移動できるため",
+          "explanation": "端から端まで1手で動けるのはルーク・ビショップ・クイーンです。"
+        },
+        {
+          "id": "opt-promote",
+          "label": "敵陣の最終段に到達するとクイーンに昇格するため",
+          "explanation": "昇格するのはポーンだけです。"
+        }
+      ],
+      "correctOptionIds": ["opt-jump"],
+      "hints": {
+        "level1": "ナイトだけに許された特別な動き方を思い出してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["tactics", "fork", "concept"]
+    }
+  ],
+  "flow": [
+    { "kind": "step", "id": "step-fork-intro" },
+    { "kind": "step", "id": "step-fork-try" },
+    { "kind": "question", "id": "q-fork-detect-targets" },
+    { "kind": "question", "id": "q-fork-apply-royal" },
+    { "kind": "question", "id": "q-fork-concept-quiz" }
+  ],
+  "relatedLessons": ["tac-pin-basics"],
+  "sources": ["Chess Quest Sample Curriculum"]
+}

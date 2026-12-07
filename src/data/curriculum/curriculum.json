@@ -1,0 +1,55 @@
+{
+  "manifestVersion": 1,
+  "categories": [
+    {
+      "categoryId": "cat-tactics",
+      "title": "戦術・タクティクス",
+      "description": "実戦で頻出する戦術パターンと連続手筋を学びます。",
+      "chapters": [
+        {
+          "chapterId": "ch-tactics",
+          "title": "Chapter 2：戦術・タクティクス（Phase 2 サンプル）",
+          "titleEn": "Tactics",
+          "description": "学習エンジンの動作確認用サンプル教材です。",
+          "lessonIds": [
+            "tac-fork-basics",
+            "tac-pin-basics",
+            "tac-multi-move-combo"
+          ]
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-openings",
+      "title": "オープニング",
+      "description": "オープニングの原則と代表的な手順を学びます。",
+      "chapters": [
+        {
+          "chapterId": "ch-openings",
+          "title": "Chapter 3：オープニングの基本（Phase 2 サンプル）",
+          "titleEn": "Openings",
+          "description": "定跡手順再現と予測・自由研究のサンプル教材です。",
+          "lessonIds": [
+            "opn-italian-intro"
+          ]
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-strategy",
+      "title": "戦略・思考法",
+      "description": "複数の正解手・戦略判断を伴う局面を学びます。",
+      "chapters": [
+        {
+          "chapterId": "ch-opening-principles",
+          "title": "複数正解と判断力（Phase 2 サンプル）",
+          "titleEn": "Strategic Choices",
+          "description": "複数正解手・複数正解手順・複数選択問題のサンプル教材です。",
+          "lessonIds": [
+            "str-multi-solution-choices"
+          ]
+        }
+      ]
+    }
+  ]
+}

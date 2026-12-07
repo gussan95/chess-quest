@@ -1,0 +1,188 @@
+import { z } from 'zod';
+import {
+  BoardArrowSchema,
+  ColorSchema,
+  FenStringSchema,
+  HintsSchema,
+  SquareHighlightSchema,
+  SquareSchema,
+  StableIdSchema,
+  UciMoveSchema,
+} from './common.schema';
+
+export interface OpponentReplyBranch {
+  move: string;
+  comment?: string;
+  arrows?: z.infer<typeof BoardArrowSchema>[];
+  highlights?: z.infer<typeof SquareHighlightSchema>[];
+  next: PlayerMoveNode[];
+}
+
+export interface PlayerMoveNode {
+  move: string;
+  comment?: string;
+  isAlternative?: boolean;
+  replies?: OpponentReplyBranch[];
+}
+
+export const OpponentReplyBranchSchema: z.ZodType<OpponentReplyBranch> = z.lazy(() =>
+  z.object({
+    move: UciMoveSchema,
+    comment: z.string().optional(),
+    arrows: z.array(BoardArrowSchema).optional(),
+    highlights: z.array(SquareHighlightSchema).optional(),
+    next: z.array(PlayerMoveNodeSchema),
+  }),
+);
+
+export const PlayerMoveNodeSchema: z.ZodType<PlayerMoveNode> = z.lazy(() =>
+  z.object({
+    move: UciMoveSchema,
+    comment: z.string().optional(),
+    isAlternative: z.boolean().optional(),
+    replies: z.array(OpponentReplyBranchSchema).optional(),
+  }),
+);
+
+export const PracticeScriptEntrySchema = z.object({
+  moves: z.array(UciMoveSchema).min(1),
+  selection: z.enum(['first', 'random']).default('first'),
+  comment: z.string().optional(),
+});
+
+export const PracticeScriptConfigSchema = z.object({
+  byMoveHistory: z.record(z.string(), PracticeScriptEntrySchema).optional(),
+  byPositionKey: z.record(z.string(), PracticeScriptEntrySchema).optional(),
+});
+
+export type PracticeScriptEntry = z.infer<typeof PracticeScriptEntrySchema>;
+export type PracticeScriptConfig = z.infer<typeof PracticeScriptConfigSchema>;
+
+const BaseQuestionFields = {
+  questionId: StableIdSchema,
+  role: z.enum(['check', 'application', 'practice', 'standalone']).default('check'),
+  fen: FenStringSchema,
+  orientation: ColorSchema.default('w'),
+  /** Lichess問題形式のように、初期FENから1手自動再生してから回答を開始する場合に指定 */
+  initialOpponentMove: UciMoveSchema.optional(),
+  instruction: z.string().min(1),
+  explanation: z.string().min(1),
+  hints: HintsSchema.default({}),
+  feedback: z
+    .object({
+      correct: z.string().min(1),
+      incorrect: z.string().min(1),
+      specificIncorrect: z.record(z.string(), z.string()).optional(),
+      mistakeTags: z.record(z.string(), z.array(z.string())).optional(),
+    })
+    .optional(),
+  arrows: z.array(BoardArrowSchema).default([]),
+  highlights: z.array(SquareHighlightSchema).default([]),
+  explanationArrows: z.array(BoardArrowSchema).default([]),
+  explanationHighlights: z.array(SquareHighlightSchema).default([]),
+  allowSkip: z.boolean().default(true),
+  tags: z.array(z.string()).default([]),
+  source: z.string().optional(),
+};
+
+/** Type A: 単一着手問題（複数正解手許容） */
+export const SingleMoveQuestionSchema = z.object({
+  ...BaseQuestionFields,
+  type: z.literal('single-move'),
+  acceptedMoves: z.array(UciMoveSchema).min(1),
+  allowedFromSquares: z.array(SquareSchema).optional(),
+  moveComments: z.record(z.string(), z.string()).optional(),
+});
+
+/** Type B: 連続着手問題（統一再帰ツリー：複数正解・複数応手・途中分岐対応） */
+export const SequenceQuestionSchema = z.object({
+  ...BaseQuestionFields,
+  type: z.literal('sequence'),
+  solutionLines: z.array(PlayerMoveNodeSchema).min(1),
+  replySelection: z.enum(['first', 'random']).default('first'),
+});
+
+/** Type C: マス選択問題 */
+export const SelectSquareQuestionSchema = z.object({
+  ...BaseQuestionFields,
+  type: z.literal('select-square'),
+  acceptedSquares: z.array(SquareSchema).min(1),
+  multiSelect: z.boolean().default(false),
+});
+
+/** Type D: 駒選択問題 */
+export const SelectPieceQuestionSchema = z.object({
+  ...BaseQuestionFields,
+  type: z.literal('select-piece'),
+  acceptedPieces: z.array(SquareSchema).min(1),
+  multiSelect: z.boolean().default(false),
+});
+
+/** Type E: 選択式問題 */
+export const MultipleChoiceQuestionSchema = z.object({
+  ...BaseQuestionFields,
+  type: z.literal('multiple-choice'),
+  options: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        label: z.string().min(1),
+        explanation: z.string().optional(),
+      }),
+    )
+    .min(2),
+  correctOptionIds: z.array(z.string().min(1)).min(1),
+});
+
+/** Type F: 予測問題（相手の次手または狙いの予測） */
+export const PredictQuestionSchema = z.object({
+  ...BaseQuestionFields,
+  type: z.literal('predict'),
+  answerMode: z.enum(['move', 'choice']),
+  acceptedMoves: z.array(UciMoveSchema).optional(),
+  options: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        label: z.string().min(1),
+        explanation: z.string().optional(),
+      }),
+    )
+    .optional(),
+  correctOptionIds: z.array(z.string().min(1)).optional(),
+});
+
+/** Type G: 実践型問題（スクリプト応手または将来のStockfish対戦で目標達成） */
+export const PracticeQuestionSchema = z.object({
+  ...BaseQuestionFields,
+  type: z.literal('practice'),
+  successConditions: z.object({
+    goal: z.enum(['checkmate', 'promote', 'draw', 'win-material', 'maintain-eval']),
+    minEvalCp: z.number().optional(),
+    maxMoves: z.number().int().positive().optional(),
+    targetPieceCountGain: z.number().int().optional(),
+  }),
+  comSkillLevel: z.number().int().min(0).max(20).optional(),
+  scriptConfig: PracticeScriptConfigSchema.optional(),
+});
+
+/** Type H: 自由研究 */
+export const FreeStudyQuestionSchema = z.object({
+  ...BaseQuestionFields,
+  type: z.literal('free-study'),
+  suggestedLines: z.array(z.array(UciMoveSchema)).default([]),
+});
+
+export const QuestionSchema = z.discriminatedUnion('type', [
+  SingleMoveQuestionSchema,
+  SequenceQuestionSchema,
+  SelectSquareQuestionSchema,
+  SelectPieceQuestionSchema,
+  MultipleChoiceQuestionSchema,
+  PredictQuestionSchema,
+  PracticeQuestionSchema,
+  FreeStudyQuestionSchema,
+]);
+
+export type Question = z.infer<typeof QuestionSchema>;
+export type QuestionType = Question['type'];

@@ -1,0 +1,206 @@
+import { z } from 'zod';
+
+const IsoDateTimeSchema = z.string().min(10);
+
+export const LessonProgressBackupSchema = z.object({
+  lessonId: z.string().min(1),
+  status: z.enum(['unstarted', 'in_progress', 'completed', 'review_due', 'mastered']),
+  studyCount: z.number().int().min(0),
+  correctCount: z.number().int().min(0),
+  incorrectCount: z.number().int().min(0),
+  hintUsedCount: z.number().int().min(0),
+  firstAttemptAccuracy: z.number().min(0).max(100).nullable(),
+  completionMethod: z.enum(['completed', 'test-skip', 'manual-skip']).nullable(),
+  lastContentVersion: z.number().int().min(1),
+  lastStepIndex: z.number().int().min(0),
+  lastItemId: z.string().optional(),
+  mastery: z.number().min(0).max(100),
+  lastStudiedAt: IsoDateTimeSchema.nullable(),
+  nextReviewAt: IsoDateTimeSchema.nullable(),
+  updatedAt: IsoDateTimeSchema,
+});
+
+export const QuestionHistoryBackupSchema = z.object({
+  id: z.number().int().optional(),
+  historyKey: z.string().optional(),
+  sessionId: z.string().optional(),
+  questionId: z.string().min(1),
+  lessonId: z.string().nullable(),
+  questionType: z
+    .enum([
+      'single-move',
+      'sequence',
+      'select-square',
+      'select-piece',
+      'multiple-choice',
+      'predict',
+      'practice',
+      'free-study',
+    ])
+    .optional(),
+  tags: z.array(z.string()).optional(),
+  isFirstAttempt: z.boolean().optional(),
+  attemptCount: z.number().int().min(0).optional(),
+  hintUsedCount: z.number().int().min(0).optional(),
+  hintLevelUsed: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+  isFirstAttemptCorrect: z.boolean().optional(),
+  isCorrect: z.boolean(),
+  skipped: z.boolean().optional(),
+  durationMs: z.number().min(0),
+  answeredAt: IsoDateTimeSchema,
+});
+
+export const QuestionAttemptBackupSchema = z.object({
+  id: z.number().int().optional(),
+  attemptKey: z.string().min(1),
+  sessionId: z.string().min(1),
+  questionId: z.string().min(1),
+  lessonId: z.string().nullable(),
+  attemptIndex: z.number().int().min(1),
+  submittedMoveUci: z.string().optional(),
+  submittedValues: z.array(z.string()).optional(),
+  isCorrect: z.boolean(),
+  hintLevelAtAttempt: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+  mistakeTags: z.array(z.string()),
+  fenAtAttempt: z.string().min(10),
+  attemptedAt: IsoDateTimeSchema,
+});
+
+const SessionItemResultBackupSchema = z.object({
+  itemId: z.string().min(1),
+  kind: z.enum(['step', 'question']),
+  completed: z.boolean(),
+  isCorrect: z.boolean().nullable(),
+  isFirstAttemptCorrect: z.boolean().nullable(),
+  attemptCount: z.number().int().min(0),
+  hintUsedCount: z.number().int().min(0),
+  maxHintLevelUsed: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+  skipped: z.boolean(),
+  durationMs: z.number().min(0),
+});
+
+export const LessonSessionBackupSchema = z.object({
+  lessonId: z.string().min(1),
+  sessionId: z.string().min(1),
+  revision: z.number().int().min(1),
+  closed: z.boolean(),
+  contentVersion: z.number().int().min(1),
+  currentIndex: z.number().int().min(0),
+  currentItemId: z.string(),
+  currentItemKind: z.enum(['step', 'question']),
+  currentFen: z.string().min(10),
+  moveHistory: z.array(z.string()),
+  stepDemoIndex: z.number().int().min(0),
+  stepRequiredCompleted: z.boolean(),
+  answerState: z.enum([
+    'idle',
+    'in_progress',
+    'incorrect',
+    'solved',
+    'revealed',
+    'skipped',
+    'unsupported',
+  ]),
+  attemptCount: z.number().int().min(0),
+  maxHintLevelUsed: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+  hintUsedCountInItem: z.number().int().min(0),
+  selectedSquares: z.array(z.string()),
+  selectedOptionIds: z.array(z.string()),
+  sequencePath: z.array(z.string()),
+  resolvedPracticeReplies: z.record(z.string(), z.string()),
+  initialAutoMovePlayed: z.boolean(),
+  completedItemIds: z.array(z.string()),
+  itemResults: z.record(z.string(), SessionItemResultBackupSchema),
+  startedAt: IsoDateTimeSchema,
+  updatedAt: IsoDateTimeSchema,
+});
+
+export const ReviewQueueBackupSchema = z.object({
+  reviewId: z.string().min(1),
+  itemType: z.enum(['lesson', 'question', 'opening', 'bookmark']),
+  targetId: z.string().min(1),
+  intervalDays: z.number().min(0),
+  easeFactor: z.number().min(1),
+  repetition: z.number().int().min(0),
+  nextReviewAt: IsoDateTimeSchema,
+  lastReviewedAt: IsoDateTimeSchema.nullable(),
+  updatedAt: IsoDateTimeSchema,
+});
+
+export const GameBackupSchema = z.object({
+  gameId: z.string().min(1),
+  source: z.enum(['local', 'com', 'pgn-import', 'chesscom']),
+  externalGameId: z.string().nullable(),
+  title: z.string(),
+  pgn: z.string(),
+  initialFen: z.string().min(10),
+  whiteName: z.string(),
+  blackName: z.string(),
+  result: z.string(),
+  playedAt: IsoDateTimeSchema,
+  createdAt: IsoDateTimeSchema,
+  updatedAt: IsoDateTimeSchema,
+});
+
+export const AnalysisBackupSchema = z.object({
+  gameId: z.string().min(1),
+  engineName: z.string().min(1),
+  depth: z.number().int().min(0),
+  summaryJson: z.string(),
+  analyzedAt: IsoDateTimeSchema,
+});
+
+export const BookmarkBackupSchema = z.object({
+  bookmarkId: z.string().min(1),
+  fen: z.string().min(10),
+  title: z.string(),
+  note: z.string(),
+  tags: z.array(z.string()),
+  createdAt: IsoDateTimeSchema,
+  updatedAt: IsoDateTimeSchema,
+});
+
+export const RepertoireBackupSchema = z.object({
+  entryId: z.string().min(1),
+  color: z.enum(['w', 'b']),
+  positionKey: z.string().min(1),
+  fen: z.string().min(10),
+  recommendedMoves: z.array(z.string()),
+  note: z.string(),
+  isFavorite: z.boolean(),
+  updatedAt: IsoDateTimeSchema,
+});
+
+export const AppSettingsBackupSchema = z.object({
+  key: z.literal('app_settings'),
+  value: z.object({
+    theme: z.enum(['dark', 'light']),
+    boardTheme: z.enum(['classic-green', 'slate-blue', 'walnut-wood']),
+    pieceSet: z.enum(['staunton-classic', 'staunton-modern']),
+    showCoordinates: z.boolean(),
+    soundEnabled: z.boolean(),
+    animationEnabled: z.boolean(),
+  }),
+  updatedAt: IsoDateTimeSchema,
+});
+
+export const BackupEnvelopeSchema = z.object({
+  app: z.literal('chess-quest'),
+  backupFormatVersion: z.union([z.literal(1), z.literal(2)]),
+  dbSchemaVersion: z.number().int().min(1),
+  exportedAt: IsoDateTimeSchema,
+  tables: z.object({
+    lessonProgress: z.array(LessonProgressBackupSchema),
+    questionHistory: z.array(QuestionHistoryBackupSchema),
+    questionAttempts: z.array(QuestionAttemptBackupSchema).optional().default([]),
+    lessonSessions: z.array(LessonSessionBackupSchema).optional().default([]),
+    reviewQueue: z.array(ReviewQueueBackupSchema),
+    games: z.array(GameBackupSchema),
+    analyses: z.array(AnalysisBackupSchema),
+    bookmarks: z.array(BookmarkBackupSchema),
+    repertoire: z.array(RepertoireBackupSchema),
+    settings: z.array(AppSettingsBackupSchema),
+  }),
+});
+
+export type BackupEnvelope = z.infer<typeof BackupEnvelopeSchema>;

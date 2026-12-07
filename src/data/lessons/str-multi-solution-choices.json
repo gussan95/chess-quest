@@ -1,0 +1,181 @@
+{
+  "lessonId": "str-multi-solution-choices",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-strategy",
+  "chapterId": "ch-opening-principles",
+  "title": "正解が複数存在する局面問題",
+  "titleEn": "Multiple Valid Solutions",
+  "description": "チェスでは常に唯一の最善手だけが存在するわけではありません。同じ戦略目標を満たす複数の正解手・複数の正解手順・複数の選択肢を扱う教材例です。",
+  "objectives": [
+    "複数の好手から自分のスタイルに合う手を選べる",
+    "手順前後（トランスポジション）でも同じ目標局面を作れる",
+    "複数の妥当な戦略方針を見分けられる"
+  ],
+  "difficulty": "beginner",
+  "prerequisites": [],
+  "tags": ["strategy", "opening-principles", "multi-solution"],
+  "steps": [
+    {
+      "stepId": "step-multi-intro",
+      "title": "目的が同じなら複数の正解がある",
+      "body": "初手や中盤の戦略判断では、「絶対にこの1手しかダメ」ではなく、目的（中央支配・駒の展開・キングの安全確保）を満たす合理的な手が複数存在します。以下の問題では、どの正解を選んでも理由を解説付きで確認できます。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "arrows": [
+        { "from": "e2", "to": "e4", "color": "green" },
+        { "from": "d2", "to": "d4", "color": "blue" },
+        { "from": "c2", "to": "c4", "color": "amber" },
+        { "from": "g1", "to": "f3", "color": "cyan" }
+      ],
+      "highlights": [
+        { "square": "d4", "type": "info" },
+        { "square": "e4", "type": "info" }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-multi-first-move",
+      "role": "check",
+      "type": "single-move",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "instruction": "白の初手として、中央の支配とスムーズな駒の展開につながる代表的な4つの好手（1. e4 / 1. d4 / 1. c4 / 1. Nf3）のいずれかを指してください。",
+      "explanation": "1. e4, 1. d4, 1. c4, 1. Nf3 はいずれも中央マス（d4・e4・d5・e5）に影響力を持ち、現代チェスの4大初手として広く使われています。",
+      "acceptedMoves": ["e2e4", "d2d4", "c2c4", "g1f3"],
+      "moveComments": {
+        "e2e4": "1. e4：オープンゲームへと導く最も積極的な初手です。",
+        "d2d4": "1. d4：中央をしっかり固める堅実な初手です。",
+        "c2c4": "1. c4：イングリッシュオープニング。側方から d5 マスを支配します。",
+        "g1f3": "1. Nf3：レティオープニング。ポーンの形を決めずに柔軟に展開します。"
+      },
+      "hints": {
+        "level1": "盤面中央の4マス（d4, e4, d5, e5）に関与できるポーンまたはナイトを動かしましょう。",
+        "level2": "c・d・e 列のポーンを2マス進めるか、g1 のナイトを f3 へ展開してください。"
+      },
+      "feedback": {
+        "correct": "素晴らしい初手です！",
+        "incorrect": "端のポーンや目的の薄い手ではなく、中央に影響を与える代表的な初手を選びましょう。",
+        "mistakeTags": {
+          "a2a3": ["passive-edge-move"],
+          "h2h3": ["passive-edge-move"],
+          "f2f3": ["weakened-king-diagonal"]
+        }
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["opening-principles", "multi-solution"]
+    },
+    {
+      "questionId": "q-multi-transposition",
+      "role": "application",
+      "type": "sequence",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "instruction": "黒が 1... d5 と指す想定で、白のポーンを d4 と c4 の両方に進める手順（1. d4 → 2. c4 または 1. c4 → 2. d4 のどちらの順序でも可）を再現してください。",
+      "explanation": "1. d4 d5 2. c4（クイーンズギャンビット）と 1. c4 d5 2. d4 は着手の順序が違っても同じ局面へ合流（トランスポジション）します。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "d2d4",
+          "comment": "まず d4 から始めました。",
+          "replies": [
+            {
+              "move": "d7d5",
+              "comment": "黒が 1... d5 と応じました。次は c4 で中央へ圧力をかけます。",
+              "next": [
+                {
+                  "move": "c2c4",
+                  "comment": "2. c4！クイーンズギャンビットの形に合流しました。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "move": "c2c4",
+          "isAlternative": true,
+          "comment": "まず c4（イングリッシュオープニング）から始めました。",
+          "replies": [
+            {
+              "move": "d7d5",
+              "comment": "黒が 1... d5 と応じました。次は d4 を突いて中央を確保しましょう。",
+              "next": [
+                {
+                  "move": "d2d4",
+                  "comment": "2. d4！手順前後（トランスポジション）で同じ主要局面に合流しました。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "d2 ポーンと c2 ポーンの両方を2マスずつ進めます。どちらから先でも正解です。",
+        "level2": "1手目に d4 または c4 を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！異なる着手順から同一の有利な構造へ到達できることを体験できました。",
+        "incorrect": "d4 と c4 の組み合わせを作る手順を指してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["strategy", "transposition", "multi-solution"]
+    },
+    {
+      "questionId": "q-multi-choice-principles",
+      "role": "check",
+      "type": "multiple-choice",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "instruction": "オープニングの基本原則として正しいものを【すべて（2つ）】選択してください。",
+      "explanation": "オープニングでは「中央の支配」「マイナーピース（ナイト・ビショップ）の迅速な展開」「早めのキャスリングによるキングの安全確保」が3大原則です。",
+      "options": [
+        {
+          "id": "opt-center",
+          "label": "中央の4マス（d4・e4・d5・e5）の支配を目指す",
+          "explanation": "正しい原則です。"
+        },
+        {
+          "id": "opt-early-queen",
+          "label": "序盤からクイーンを最前線に出して孤立した攻撃を続ける",
+          "explanation": "相手のマイナーピースに追い回され、テンポを失う原因になります。"
+        },
+        {
+          "id": "opt-castle",
+          "label": "ナイトとビショップを展開し、早めにキャスリングでキングを安全にする",
+          "explanation": "正しい原則です。"
+        },
+        {
+          "id": "opt-edge-pawns",
+          "label": "a・h 列の端ポーンを最初にすべて進める",
+          "explanation": "中央支配や駒の展開に遅れてしまいます。"
+        }
+      ],
+      "correctOptionIds": ["opt-center", "opt-castle"],
+      "hints": {
+        "level1": "「中央」「マイナーピースの展開」「キングの安全」がキーワードです。",
+        "level2": "1番目と3番目の選択肢に注目してみましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["opening-principles", "multi-choice"]
+    }
+  ],
+  "relatedLessons": ["opn-italian-intro"],
+  "sources": ["Chess Quest Sample Curriculum"]
+}

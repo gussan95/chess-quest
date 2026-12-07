@@ -1,0 +1,138 @@
+{
+  "lessonId": "tac-pin-basics",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "chapterId": "ch-tactics",
+  "title": "ピンの基本解説",
+  "titleEn": "Pin Basics",
+  "description": "相手の駒を動けなくする「ピン（釘付け）」の仕組みと、ピンされた駒をさらに攻撃する基本テクニックを学びます。",
+  "objectives": [
+    "絶対ピン（キングへのピン）の仕組みを理解する",
+    "ピンされている駒やピンを作るマスを見抜ける",
+    "ピンされた駒に対して圧力を増やせる"
+  ],
+  "difficulty": "beginner",
+  "prerequisites": [],
+  "tags": ["tactics", "pin"],
+  "steps": [
+    {
+      "stepId": "step-pin-intro",
+      "title": "ピン（釘付け）の仕組み",
+      "body": "ピンとは、遠距離の駒（ビショップ・ルーク・クイーン）で相手の駒を攻撃し、その駒が動くと後ろにある価値の高い駒（キングやクイーンなど）が取られてしまう状態を指します。特に後ろにキングがある場合はルール上動くこと自体ができず「絶対ピン」と呼ばれます。",
+      "fen": "4k3/8/2n5/1B6/8/8/8/4K3 w - - 0 1",
+      "orientation": "w",
+      "arrows": [
+        { "from": "b5", "to": "e8", "color": "red" }
+      ],
+      "highlights": [
+        { "square": "b5", "type": "attack" },
+        { "square": "c6", "type": "info" },
+        { "square": "e8", "type": "defense" }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-pin-find-pinned-piece",
+      "role": "check",
+      "type": "select-piece",
+      "fen": "3rk3/3n4/8/1B6/8/8/8/4K3 b - - 0 1",
+      "orientation": "w",
+      "instruction": "現在、白のビショップによって絶対ピンされており、ルール上動かせなくなっている黒の駒を選択してください。",
+      "explanation": "d7 の黒ナイトは b5 の白ビショップと e8 の黒キングの斜線上にいるため、動くとキングにチェックがかかり違法になります。",
+      "acceptedPieces": ["d7"],
+      "multiSelect": false,
+      "hints": {
+        "level1": "b5 の白ビショップから e8 の黒キングまでの斜線を辿りましょう。",
+        "level2": "b5-c6-d7-e8 のライン上にある黒駒を確認してください。",
+        "level3": "d7 のナイトを選択してください。"
+      },
+      "feedback": {
+        "correct": "正解！d7 のナイトが絶対ピンされています。",
+        "incorrect": "b5 のビショップと e8 のキングの間にある駒を探しましょう。",
+        "mistakeTags": {
+          "d8": ["confused-pinned-piece-with-rook"]
+        }
+      },
+      "arrows": [{ "from": "b5", "to": "e8", "color": "amber" }],
+      "highlights": [],
+      "explanationArrows": [{ "from": "b5", "to": "e8", "color": "green" }],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["tactics", "pin"]
+    },
+    {
+      "questionId": "q-pin-choose-square",
+      "role": "check",
+      "type": "select-square",
+      "fen": "4k3/4q3/8/8/8/8/1R6/4K3 w - - 0 1",
+      "orientation": "w",
+      "instruction": "白の b2 ルークをどのマスへ移動させれば、黒の e7 クイーンを e8 キングに絶対ピンできますか？移動先のマスを1つ選択してください。",
+      "explanation": "e2 にルークを移動させると、e7 のクイーンが e8 のキングに絶対ピンされ、黒はクイーンを失うことが避けられません（1... Qxe2+ には 2. Kxe2）。",
+      "acceptedSquares": ["e2"],
+      "multiSelect": false,
+      "hints": {
+        "level1": "黒のキングとクイーンが同じ縦の列（eファイル）に並んでいます。",
+        "level2": "b2 のルークが横に移動して e 列に入るマスを探しましょう。",
+        "level3": "e2 を選択してください。"
+      },
+      "feedback": {
+        "correct": "正解！Re2 でクイーンをキングにピンできます。",
+        "incorrect": "e7 のクイーンと e8 のキングを結ぶ縦列にルークを置けるマスを選びましょう。",
+        "mistakeTags": {
+          "b7": ["horizontal-pin-confused"]
+        }
+      },
+      "arrows": [],
+      "highlights": [
+        { "square": "e7", "type": "info" },
+        { "square": "e8", "type": "info" }
+      ],
+      "explanationArrows": [{ "from": "b2", "to": "e2", "color": "green" }],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["tactics", "pin"]
+    },
+    {
+      "questionId": "q-pin-pressure-apply",
+      "role": "application",
+      "type": "single-move",
+      "fen": "4k3/8/2n5/1B6/3P4/8/8/4K3 w - - 0 1",
+      "orientation": "w",
+      "instruction": "応用問題：c6 の黒ナイトは絶対ピンされて動けません。さらに攻撃を加えてナイトを獲得する手を指してください。",
+      "explanation": "ピンされている駒は逃げられないため、価値の低いポーン (1. d5) で攻撃を加えるだけで確実に駒得できます（PP on the PP：ピンされた駒に圧力をかけよ）。",
+      "acceptedMoves": ["d4d5"],
+      "moveComments": {
+        "d4d5": "好手！d5 でピンされたナイトをポーンで攻撃し、逃げ場を完全に奪いました。"
+      },
+      "hints": {
+        "level1": "b5 のビショップで c6 を取る必要はありません。もっと安い駒で攻撃できます。",
+        "level2": "d4 にあるポーンを活用しましょう。",
+        "level3": "d5 (d4 → d5) を指してください。"
+      },
+      "feedback": {
+        "correct": "完璧です！ピンされた駒には安い駒で圧力を加えるのが定石です。",
+        "incorrect": "c6 のナイトをさらに安い駒で攻撃できないか考えてみましょう。",
+        "mistakeTags": {
+          "b5c6": ["premature-capture-on-pin"]
+        }
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        { "from": "d4", "to": "d5", "color": "green" },
+        { "from": "d5", "to": "c6", "color": "red" }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["tactics", "pin", "application"]
+    }
+  ],
+  "relatedLessons": ["tac-fork-basics"],
+  "sources": ["Chess Quest Sample Curriculum"]
+}

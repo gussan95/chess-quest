@@ -1,0 +1,160 @@
+{
+  "lessonId": "opn-italian-intro",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-openings",
+  "chapterId": "ch-openings",
+  "title": "オープニングの手順再現（イタリアンゲーム入門）",
+  "titleEn": "Italian Game Introduction",
+  "description": "代表的なオープニング「イタリアンゲーム」の基本手順の再現、相手の狙いの予測、および自由研究を通じて学習エンジンの動きを確認します。",
+  "objectives": [
+    "イタリアンゲームの基本3手を順番に再現できる",
+    "f7 マスを狙う仕掛けへの相手の防御手を予測できる",
+    "基本局面から変化を自由に研究できる"
+  ],
+  "difficulty": "beginner",
+  "prerequisites": [],
+  "tags": ["opening", "italian-game"],
+  "steps": [
+    {
+      "stepId": "step-italian-overview",
+      "title": "イタリアンゲームの狙い",
+      "body": "イタリアンゲーム (1. e4 e5 2. Nf3 Nc6 3. Bc4) は、中央を支配しながら自然に駒を展開し、黒の弱点である f7 マスにビショップを向ける歴史あるオープニングです。「次の手」で基本手順を確認しましょう。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "arrows": [
+        { "from": "f1", "to": "c4", "color": "green" },
+        { "from": "c4", "to": "f7", "color": "amber" }
+      ],
+      "highlights": [
+        { "square": "f7", "type": "attack" }
+      ],
+      "demoMoves": ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"],
+      "demoMoveComments": {
+        "1": "1. e4：中央を支配し、ビショップとクイーンの道を開けます。",
+        "2": "1... e5：黒も中央に対抗します。",
+        "3": "2. Nf3：e5 ポーンを攻撃しながらナイトを中央へ展開します。",
+        "4": "2... Nc6：e5 を守りつつ黒もナイトを展開します。",
+        "5": "3. Bc4：f7 の弱点を睨むイタリアンゲームの完成です。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-italian-sequence",
+      "role": "check",
+      "type": "sequence",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "instruction": "白番としてイタリアンゲームの基本手順（1. e4 → 2. Nf3 → 3. Bc4）を指してください。黒の応手は自動で進みます。",
+      "explanation": "1. e4 e5 2. Nf3 Nc6 3. Bc4 がイタリアンゲームの基本形です。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "e2e4",
+          "comment": "中央支配の第一歩です。",
+          "replies": [
+            {
+              "move": "e7e5",
+              "comment": "黒が 1... e5 と応じました。次は e5 を攻撃しながら駒を展開します。",
+              "next": [
+                {
+                  "move": "g1f3",
+                  "comment": "ナイトで e5 を攻撃しました。",
+                  "replies": [
+                    {
+                      "move": "b8c6",
+                      "comment": "黒が Nc6 で守りました。最後にビショップを c4 へ展開します。",
+                      "next": [
+                        {
+                          "move": "f1c4",
+                          "comment": "イタリアンゲームの基本形が完成しました！"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "「キングの前のポーン → キング側ナイト → キング側ビショップ」の順で進めます。",
+        "level2": "1手目は e4、2手目は Nf3、3手目は Bc4 を目指します。"
+      },
+      "feedback": {
+        "correct": "見事です！イタリアンゲームの基本手順を正しく再現できました。",
+        "incorrect": "基本手順（1. e4 / 2. Nf3 / 3. Bc4）に沿う手を指してください。",
+        "specificIncorrect": {
+          "f1b5": "Bb5 はルイ・ロペスです！このレッスンでは c4 へ展開するイタリアンゲームを指しましょう。"
+        },
+        "mistakeTags": {
+          "f1b5": ["confused-italian-with-ruy-lopez"]
+        }
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [{ "from": "c4", "to": "f7", "color": "green" }],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["opening", "italian-game", "sequence"]
+    },
+    {
+      "questionId": "q-italian-predict-defense",
+      "role": "application",
+      "type": "predict",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+      "orientation": "w",
+      "instruction": "予測問題：白が 4. Ng5 と仕掛けて f7 を2つの駒で狙いました。黒が f7 への斜線を遮断して反撃する定跡の防御手（黒番）を盤上で予測してください。",
+      "explanation": "4. Ng5 に対して黒は 4... d5! と突くことで、c4 ビショップの f7 への効きを遮断するのが正しい防御手順です。",
+      "answerMode": "move",
+      "acceptedMoves": ["d7d5"],
+      "hints": {
+        "level1": "c4 のビショップが f7 を見ている斜線をポーンで遮断します。",
+        "level2": "d7 のポーンに注目してください。",
+        "level3": "黒の d5 (d7 → d5) を動かしてください。"
+      },
+      "feedback": {
+        "correct": "正解！4... d5 が c4 ビショップの効きを遮る重要な防御手です。",
+        "incorrect": "そのままでは Nxf7 でフォークされてしまいます。ビショップの斜線を遮る手を探しましょう。",
+        "mistakeTags": {
+          "f8c5": ["missed-f7-fork-threat"]
+        }
+      },
+      "arrows": [
+        { "from": "c4", "to": "f7", "color": "red" },
+        { "from": "g5", "to": "f7", "color": "red" }
+      ],
+      "highlights": [{ "square": "f7", "type": "attack" }],
+      "explanationArrows": [{ "from": "d7", "to": "d5", "color": "green" }],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["opening", "italian-game", "predict"]
+    },
+    {
+      "questionId": "q-italian-free-study",
+      "role": "standalone",
+      "type": "free-study",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "orientation": "w",
+      "instruction": "自由研究：ジオコ・ピアノ局面 (3... Bc5) から、白の代表的な指し方を自由に動かして比較してみましょう（例：4. c3 から d4 を目指す手、4. O-O など）。",
+      "explanation": "ジオコ・ピアノでは 4. c3 から d4 を突いて強い中央を作る手や、4. d3 の堅実な展開など複数の選択肢があります。",
+      "suggestedLines": [
+        ["c2c3", "g8f6", "d2d4"],
+        ["e1g1", "g8f6", "d2d3"]
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["opening", "italian-game", "free-study"]
+    }
+  ],
+  "relatedLessons": ["str-multi-solution-choices"],
+  "sources": ["Chess Quest Sample Curriculum"]
+}

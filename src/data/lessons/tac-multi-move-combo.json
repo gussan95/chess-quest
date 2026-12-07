@@ -1,0 +1,183 @@
+{
+  "lessonId": "tac-multi-move-combo",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "chapterId": "ch-tactics",
+  "title": "複数手の戦術問題",
+  "titleEn": "Multi-Move Tactical Combination",
+  "description": "相手の守備駒の性質を見抜き、複数手の連続手順でチェックメイトや決定的な優位を導くコンビネーションを学びます。",
+  "objectives": [
+    "バックランク（最終段）の弱点を見抜ける",
+    "相手の複数の応手に応じて2手目の勝ち方を切り替えられる",
+    "スクリプト定義された実践問題で2手メイトを決められる"
+  ],
+  "difficulty": "intermediate",
+  "prerequisites": ["tac-fork-basics", "tac-pin-basics"],
+  "tags": ["tactics", "combination", "back-rank"],
+  "steps": [
+    {
+      "stepId": "step-combo-intro",
+      "title": "最終段（バックランク）の弱点と連続手",
+      "body": "キャスリングしたキングの前に並んだポーンが1マスも動いていないと、キングは8段目から逃げられず「バックランクメイト」の危険にさらされます。相手の守備駒が1つしかない場合は、犠牲を伴う連続手で守りを崩せます。",
+      "fen": "6k1/3q1ppp/Q7/8/8/8/5PPP/2R3K1 w - - 0 1",
+      "orientation": "w",
+      "arrows": [
+        { "from": "c1", "to": "c8", "color": "green" },
+        { "from": "a6", "to": "c8", "color": "blue" }
+      ],
+      "highlights": [
+        { "square": "g8", "type": "attack" },
+        { "square": "d7", "type": "defense" }
+      ],
+      "demoMoves": ["c1c8", "d7c8", "a6c8"],
+      "demoMoveComments": {
+        "1": "1. Rc8+! c8 マスを2つの駒で狙っているため、ルークを飛び込ませます。",
+        "2": "1... Qxc8 守備役のクイーンで取らざるを得ません。",
+        "3": "2. Qxc8# 取り返してチェックメイトです。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-combo-backrank-tree",
+      "role": "application",
+      "type": "sequence",
+      "fen": "6k1/3q1ppp/Q7/8/8/8/5PPP/2R3K1 w - - 0 1",
+      "orientation": "w",
+      "instruction": "2手チェックメイトを決めてください（1. Rc8+ と 1. Qa8+ のどちらからでもメイトにでき、相手の応手に応じて2手目を指します）。",
+      "explanation": "白は c8 マスと a8 マスをクイーンとルークで二重に攻めているため、1. Rc8+ でも 1. Qa8+ でも黒の守りは崩壊し、2手目でチェックメイトになります。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "c1c8",
+          "comment": "1. Rc8+! ルークの突入でバックランクを破ります。",
+          "replies": [
+            {
+              "move": "d7c8",
+              "comment": "黒は 1... Qxc8 と取りました。次の手でメイトを決めてください。",
+              "next": [
+                {
+                  "move": "a6c8",
+                  "comment": "2. Qxc8# チェックメイト！"
+                }
+              ]
+            },
+            {
+              "move": "d7e8",
+              "comment": "黒は 1... Qe8 と合駒しました。e8 のクイーンを取ってメイトです。",
+              "next": [
+                {
+                  "move": "c8e8",
+                  "comment": "2. Rxe8# チェックメイト！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "move": "a6a8",
+          "isAlternative": true,
+          "comment": "1. Qa8+! クイーンからのチェックでも同様に詰みます。",
+          "replies": [
+            {
+              "move": "d7e8",
+              "comment": "黒は 1... Qe8 と合駒しました。",
+              "next": [
+                {
+                  "move": "a8e8",
+                  "comment": "2. Qxe8# チェックメイト！"
+                }
+              ]
+            },
+            {
+              "move": "d7c8",
+              "comment": "黒は 1... Qc8 と合駒しました。",
+              "next": [
+                {
+                  "move": "a8c8",
+                  "comment": "2. Qxc8# チェックメイト！"
+                },
+                {
+                  "move": "c1c8",
+                  "isAlternative": true,
+                  "comment": "2. Rxc8# でもチェックメイト！"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "黒の 8 段目に直接チェックをかけられる駒が2つあります。",
+        "level2": "c1 のルークを c8 へ、または a6 のクイーンを a8 へ進めてみましょう。",
+        "level3": "まず 1. Rc8+ (c1 → c8) から始め、続いて 2. Qxc8# を指してください。"
+      },
+      "feedback": {
+        "correct": "素晴らしいコンビネーションです！2手メイトを完璧に読み切りました。",
+        "incorrect": "8段目に強制手（チェック）をかけ続けて、黒の守備駒を処理しましょう。",
+        "mistakeTags": {
+          "a6c6": ["missed-back-rank-mate"]
+        }
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        { "from": "c1", "to": "c8", "color": "green" },
+        { "from": "a6", "to": "c8", "color": "green" }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["tactics", "combination", "mate-in-2"]
+    },
+    {
+      "questionId": "q-combo-practice-mate",
+      "role": "practice",
+      "type": "practice",
+      "fen": "7k/8/5Q2/6K1/8/8/8/8 w - - 0 1",
+      "orientation": "w",
+      "instruction": "実践型問題（Type G）：3手以内に黒キングをチェックメイトしてください。まず白キングを動かして黒キングの退路を制限するのがポイントです（例：1. Kg6 → 2. Qg7#）。",
+      "explanation": "1. Kg6! により黒は 1... Kg8 しか指せなくなり、続く 2. Qg7# でチェックメイトになります（1. Kf5 でも同様に 1... Kg8 2. Qg7# が成立）。",
+      "successConditions": {
+        "goal": "checkmate",
+        "maxMoves": 3
+      },
+      "scriptConfig": {
+        "byMoveHistory": {
+          "g5g6": {
+            "moves": ["h8g8"],
+            "selection": "first",
+            "comment": "黒は唯一の合法手 1... Kg8 を指しました。次でチェックメイトできます！"
+          },
+          "g5f5": {
+            "moves": ["h8g8"],
+            "selection": "first",
+            "comment": "黒は 1... Kg8 と逃げました。次手でチェックメイトしましょう！"
+          }
+        }
+      },
+      "hints": {
+        "level1": "いきなりクイーンでチェックし続けるのではなく、白キングを近づけて黒キングの逃げ場を奪います。",
+        "level2": "g5 の白キングを g6（または f5）へ進めてみてください。",
+        "level3": "1. Kg6 (g5 → g6) を指し、黒が Kg8 と動いたら 2. Qg7# (f6 → g7) でメイトです。"
+      },
+      "feedback": {
+        "correct": "チェックメイト達成！キングとクイーンの連携で確実に仕留めました。",
+        "incorrect": "手数制限内にチェックメイトできませんでした。白キングを近づけてからやり直しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        { "from": "g5", "to": "g6", "color": "green" },
+        { "from": "f6", "to": "g7", "color": "green" }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["endgame", "practice", "checkmate"]
+    }
+  ],
+  "relatedLessons": ["tac-fork-basics"],
+  "sources": ["Chess Quest Sample Curriculum"]
+}
