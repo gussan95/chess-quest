@@ -1,7 +1,7 @@
 {
   "lessonId": "tac-fork-basics",
   "schemaVersion": 1,
-  "contentVersion": 2,
+  "contentVersion": 3,
   "categoryId": "cat-tactics",
   "chapterId": "ch-tactics",
   "title": "フォークの基本解説",
@@ -117,37 +117,54 @@
     {
       "questionId": "q-fork-ex3-queen",
       "role": "application",
-      "type": "single-move",
-      "fen": "rnbqkb1r/ppp1pppp/8/3P4/4n3/8/PP1P1PPP/RNBQKBNR w KQkq - 0 4",
+      "type": "sequence",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
       "orientation": "w",
-      "shortInstruction": "Lv.3 実戦応用：クイーンでキングと無防備なナイトをフォーク",
-      "instruction": "例題3（Lv.3 実戦応用・全駒）：黒がナイトを中央の e4 へ飛び出させ、守りのない状態です。クイーンで黒キング(e8)へのチェックと同時に e4 ナイトを狙うフォークを指してください。",
-      "explanation": "4. Qa4+! で斜めに e8 キングへチェックをかけつつ、横の4段目で無防備な e4 ナイトを同時に攻撃できます。黒はどうチェックを防いでもナイトを守れず、駒得が確定します。",
-      "acceptedMoves": ["d1a4"],
-      "moveComments": {
-        "d1a4": "好手！4. Qa4+ でチェックしながら無防備な e4 ナイトを両取りしました。"
-      },
+      "shortInstruction": "Lv.3 実戦応用（2手）：誘い出しからフォークを決める手順",
+      "instruction": "例題3（Lv.3 実戦応用・全駒2手）：まだすぐにはフォークできない局面です。まず相手を特定のマスへ誘い出す 1 手目を指し、相手の応手後に決定的なフォークを決めてください（全2手）。",
+      "explanation": "実戦で知られる「センター・フォーク・トリック」です。1手目に 4. Nxe5! と中央のポーンを取りつつナイトを差し出すと、黒は 4... Nxe5 と取り返してきます。そこで 5. d4! と突けば、c5 ビショップと e5 ナイトを同時に狙う強力なポーンフォークが成立し、次の手で駒を取り返せます。",
+      "solutionLines": [
+        {
+          "move": "f3e5",
+          "comment": "好手！4. Nxe5! で相手ナイトを e5 へ誘い出します。続けて決定的なフォークを決めましょう。",
+          "replies": [
+            {
+              "move": "c6e5",
+              "comment": "黒は 4... Nxe5 とナイトを取り返しました。ここで c5 ビショップと e5 ナイトを同時に狙う一手は？",
+              "next": [
+                {
+                  "move": "d2d4",
+                  "comment": "完璧！5. d4! で c5 ビショップと e5 ナイトを両取りするセンター・フォークが決まりました。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
       "hints": {
-        "level1": "黒キングへの斜めチェックと、4段目の無防備な黒ナイトを同時に狙える駒があります。",
-        "level2": "d1 のクイーンを左端の 4 段目へ動かしてみましょう。",
-        "level3": "Qa4+ (d1 → a4) を指してください。"
+        "level1": "まずは相手をフォークしやすい位置へ誘い出すため、中央の無防備に見える e5 ポーンに目を向けましょう。",
+        "level2": "1手目は f3 のナイトで e5 ポーンを取ります。黒がナイトで取り返したら、ポーンで両取りをかけましょう。",
+        "level3": "1手目は Nxe5 (f3 → e5)、黒が Nxe5 と応じたら 2手目は d4 (d2 → d4) を指してください。"
       },
       "feedback": {
-        "correct": "正解！実戦の盤面から鮮やかなクイーンフォークを見抜きました。",
-        "incorrect": "e8 のキングへチェックをかけながら、4段目の e4 ナイトにも横から利くマスを探しましょう。",
+        "correct": "正解！フォークを決めるための誘い出しから両取りまで、2手の読みを完璧に決めました。",
+        "incorrect": "1手目は相手を e5 へ誘い出す Nxe5 (f3 → e5)、その後の 2手目で c5 と e5 を同時に狙う手を考えましょう。",
         "mistakeTags": {
-          "f1b5": ["check-without-winning-piece"]
+          "f1c4": ["missed-center-fork-trick"]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "a4", "to": "e8", "color": "green" },
-        { "from": "a4", "to": "e4", "color": "green" }
+        { "from": "f3", "to": "e5", "color": "blue" },
+        { "from": "d2", "to": "d4", "color": "green" },
+        { "from": "d4", "to": "c5", "color": "red" },
+        { "from": "d4", "to": "e5", "color": "red" }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "fork", "queen", "practical"]
+      "tags": ["tactics", "fork", "sequence", "practical"]
     }
   ],
   "flow": [

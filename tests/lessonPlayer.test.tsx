@@ -102,19 +102,20 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     playTapMove('d5', 'c7', 5);
     expect(screen.getByText(/実戦で決定的な駒得になります/)).toBeInTheDocument();
 
-    // 例題3へ進む: 全駒実戦応用のクイーンフォーク (d1 -> a4)
+    // 例題3へ進む: 全駒実戦応用の2手フォーク (f3 -> e5 -> 相手 c6 -> e5 -> d2 -> d4)
     fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
-    expect(screen.getByText(/黒がナイトを中央の e4 へ飛び出させ/)).toBeInTheDocument();
+    expect(screen.getByText(/まだすぐにはフォークできない局面です/)).toBeInTheDocument();
 
     // 問題中に「詳細」ボタンで最終スライドを開いて閉じても盤面と例題は維持される
     fireEvent.click(screen.getByRole('button', { name: '問題の詳細を表示' }));
     expect(screen.getByRole('dialog', { name: '例題の詳細・条件' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByText(/黒がナイトを中央の e4 へ飛び出させ/)).toBeInTheDocument();
+    expect(screen.getByText(/まだすぐにはフォークできない局面です/)).toBeInTheDocument();
 
-    playTapMove('d1', 'a4', 7);
-    expect(screen.getByRole('status')).toHaveTextContent(/両取りしました/);
+    playTapMove('f3', 'e5', 7);
+    playTapMove('d2', 'd4', 9);
+    expect(screen.getByRole('status')).toHaveTextContent(/両取り/);
 
     // レッスン完了へ
     fireEvent.click(screen.getByRole('button', { name: /レッスンを完了する/ }));

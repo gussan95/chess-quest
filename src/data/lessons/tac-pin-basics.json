@@ -1,7 +1,7 @@
 {
   "lessonId": "tac-pin-basics",
   "schemaVersion": 1,
-  "contentVersion": 2,
+  "contentVersion": 3,
   "categoryId": "cat-tactics",
   "chapterId": "ch-tactics",
   "title": "ピンの基本解説",
@@ -113,37 +113,53 @@
     {
       "questionId": "q-pin-ex3-bishop",
       "role": "application",
-      "type": "single-move",
-      "fen": "r1b2rk1/ppp1b1pp/2npqn2/5p2/8/1PN2N2/P1PPBPPP/R1BQ1RK1 w - - 0 10",
+      "type": "sequence",
+      "fen": "rnb1k2r/pppp1ppp/5q2/2b1n3/2B5/2NP1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
       "orientation": "w",
-      "shortInstruction": "Lv.3 実戦応用：ビショップで黒クイーンを絶対ピンしよう",
-      "instruction": "例題3（Lv.3 実戦応用・全駒）：黒が f5 と突いたことで g8 キングへの斜線が開きました。味方の b3 ポーンに守られたマスへビショップを動かし、e6 の黒クイーンをキングに絶対ピンしてください。",
-      "explanation": "10. Bc4! と b3 ポーンに守られたマスへ出ると、e6 の黒クイーンが g8 キングに絶対ピンされます。黒はクイーンを逃げられず、決定的な駒得になります。",
-      "acceptedMoves": ["e2c4"],
-      "moveComments": {
-        "e2c4": "鮮やか！Bc4 で黒クイーンを g8 キングに絶対ピンしました。"
-      },
+      "shortInstruction": "Lv.3 実戦応用（2手）：誘い出しから絶対ピンを決める手順",
+      "instruction": "例題3（Lv.3 実戦応用・全駒2手）：e 筋を挟んで黒キングが e8 にいますが、まだピンは決まりません。まず 1 手目で黒クイーンを危険な e5 マスへ誘い出し、2 手目でルークの絶対ピンを決めてください（全2手）。",
+      "explanation": "1手目に 7. Nxe5! で中央のナイトを取り、黒クイーンが 7... Qxe5 と取り返したところを見計らって 8. Re1! と指します。これで e5 の黒クイーンが e8 の黒キングに絶対ピンされ、クイーンを仕留められます。",
+      "solutionLines": [
+        {
+          "move": "f3e5",
+          "comment": "好手！7. Nxe5! で黒クイーンを e 筋の e5 へ誘い出します。続けて絶対ピンを決めましょう。",
+          "replies": [
+            {
+              "move": "f6e5",
+              "comment": "黒は 7... Qxe5 と取り返しました。この瞬間に e8 キングへの絶対ピンを決める一手は？",
+              "next": [
+                {
+                  "move": "f1e1",
+                  "comment": "鮮やか！8. Re1! で e5 の黒クイーンを e8 キングに絶対ピンしました。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
       "hints": {
-        "level1": "g8 の黒キングと e6 の黒クイーンが斜めのライン上に並んでいます。",
-        "level2": "e2 のビショップを b3 ポーンで守られるマスへ展開しましょう。",
-        "level3": "Bc4 (e2 → c4) を指してください。"
+        "level1": "e 筋に黒キング(e8)がいます。中央の e5 へ黒クイーンをおびき出せば、ルークで串刺しにできます。",
+        "level2": "1手目は f3 のナイトで e5 ナイトを取ります。黒クイーンが取り返したら、ルークを e 筋へ回しましょう。",
+        "level3": "1手目は Nxe5 (f3 → e5)、黒が Qxe5 と応じたら 2手目は Re1 (f1 → e1) を指してください。"
       },
       "feedback": {
-        "correct": "完璧です！開いた斜線を突いてクイーンを仕留める実戦ピンです。",
-        "incorrect": "e6 クイーンと g8 キングを結ぶ斜線にビショップを安全に配置しましょう。",
+        "correct": "完璧です！相手クイーンをライン上へ誘い出してから仕留める実戦的な2手ピンです。",
+        "incorrect": "1手目で e5 ナイトを取って黒クイーンを誘い出し、2手目で Re1 (f1 → e1) による絶対ピンを狙いましょう。",
         "mistakeTags": {
-          "f3g5": ["queen-can-escape"]
+          "f1e1": ["pin-before-luring-queen"]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "e2", "to": "c4", "color": "green" },
-        { "from": "c4", "to": "g8", "color": "red" }
+        { "from": "f3", "to": "e5", "color": "blue" },
+        { "from": "f1", "to": "e1", "color": "green" },
+        { "from": "e1", "to": "e8", "color": "red" }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "pin", "bishop", "practical"]
+      "tags": ["tactics", "pin", "rook", "sequence", "practical"]
     }
   ],
   "relatedLessons": ["tac-fork-basics"],
