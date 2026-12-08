@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useMatch } from 'react-router-dom';
 import {
   BarChart3,
   BookOpen,
@@ -50,6 +50,7 @@ export const AppLayout: React.FC = () => {
   const { settings, updateAppSettings } = useSettings();
   const { currentBuild, updateAvailable } = useAppUpdate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isLessonFocusMode = Boolean(useMatch('/academy/lesson/:lessonId'));
 
   const toggleTheme = () => {
     void updateAppSettings({ theme: settings.theme === 'dark' ? 'light' : 'dark' });
@@ -131,36 +132,38 @@ export const AppLayout: React.FC = () => {
         </div>
       </aside>
 
-      {/* モバイル上部ヘッダー (44px) */}
-      <header className="flex lg:hidden h-11 shrink-0 items-center justify-between px-3 border-b border-border-subtle bg-bg-secondary z-30">
-        <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent text-slate-950">
-            <Crown className="h-4 w-4" />
+      {/* モバイル上部ヘッダー (44px) — 学習集中モードでは非表示 */}
+      {!isLessonFocusMode && (
+        <header className="flex lg:hidden h-11 shrink-0 items-center justify-between px-3 border-b border-border-subtle bg-bg-secondary z-30">
+          <div className="flex items-center gap-2">
+            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent text-slate-950">
+              <Crown className="h-4 w-4" />
+            </div>
+            <span className="font-bold text-sm">Chess Quest</span>
           </div>
-          <span className="font-bold text-sm">Chess Quest</span>
-        </div>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="テーマ切替"
-            className="rounded-lg p-1.5 text-text-secondary hover:bg-bg-elevated"
-          >
-            {settings.theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            aria-label="メニューを開く"
-            className="rounded-lg p-1.5 text-text-secondary hover:bg-bg-elevated"
-          >
-            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
-        </div>
-      </header>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="テーマ切替"
+              className="rounded-lg p-1.5 text-text-secondary hover:bg-bg-elevated"
+            >
+              {settings.theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="メニューを開く"
+              className="rounded-lg p-1.5 text-text-secondary hover:bg-bg-elevated"
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
+        </header>
+      )}
 
       {/* モバイルドロワーメニュー */}
-      {mobileMenuOpen && (
+      {!isLessonFocusMode && mobileMenuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-11 bottom-[52px] z-40 overflow-y-auto bg-bg-secondary/95 backdrop-blur p-3 border-b border-border-subtle">
           <div className="space-y-1">
             {PRIMARY_NAV.map((item) => {
@@ -195,40 +198,54 @@ export const AppLayout: React.FC = () => {
         </div>
       )}
 
-      {/* メインコンテンツ（内部スクロール・1画面フィット） */}
+      {/* メインコンテンツ（集中モード時はモバイル左右6px余白＆縦スクロール許容） */}
       <main className="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden">
         <UpdateBanner />
-        <div className="flex-1 min-h-0 overflow-y-auto px-2.5 py-2 sm:px-5 sm:py-3">
-          <div className="mx-auto w-full max-w-6xl h-full">
+        <div
+          className={
+            isLessonFocusMode
+              ? 'flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-1.5 py-1 lg:px-5 lg:py-3'
+              : 'flex-1 min-h-0 overflow-y-auto px-2.5 py-2 sm:px-5 sm:py-3'
+          }
+        >
+          <div
+            className={
+              isLessonFocusMode
+                ? 'mx-auto w-full max-w-6xl min-h-full lg:h-full'
+                : 'mx-auto w-full max-w-6xl h-full'
+            }
+          >
             <Outlet />
           </div>
         </div>
       </main>
 
-      {/* モバイル下部タブバー (52px) */}
-      <nav
-        aria-label="モバイル下部メニュー"
-        className="lg:hidden h-[52px] shrink-0 z-30 grid grid-cols-4 border-t border-border-subtle bg-bg-secondary"
-      >
-        {MOBILE_BOTTOM_NAV.map((item) => {
-          const Icon = item.icon;
-          return (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                `flex flex-col items-center justify-center py-1 text-[10px] font-medium ${
-                  isActive ? 'text-accent' : 'text-text-muted'
-                }`
-              }
-            >
-              <Icon className="h-4 w-4 mb-0.5" />
-              <span>{item.label}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
+      {/* モバイル下部タブバー (52px) — 学習集中モードでは非表示 */}
+      {!isLessonFocusMode && (
+        <nav
+          aria-label="モバイル下部メニュー"
+          className="lg:hidden h-[52px] shrink-0 z-30 grid grid-cols-4 border-t border-border-subtle bg-bg-secondary"
+        >
+          {MOBILE_BOTTOM_NAV.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `flex flex-col items-center justify-center py-1 text-[10px] font-medium ${
+                    isActive ? 'text-accent' : 'text-text-muted'
+                  }`
+                }
+              >
+                <Icon className="h-4 w-4 mb-0.5" />
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
+      )}
     </div>
   );
 };

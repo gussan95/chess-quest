@@ -6,16 +6,21 @@ import {
   BookOpen,
   Check,
   CheckCheck,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Compass,
   Eye,
   FlipVertical2,
+  Info,
   Lightbulb,
+  MoreVertical,
   Play,
   RotateCcw,
   SkipForward,
   Undo2,
+  X,
 } from 'lucide-react';
 import { ChessBoard } from '@/components/ChessBoard/ChessBoard';
 import type {
@@ -52,7 +57,6 @@ import {
   undoLastUserMoveInItem,
   updateDraftSelection,
 } from '@/engine/lesson/lessonSession';
-import { useFitSquareSize } from '@/hooks/useFitSquareSize';
 import { useSettings } from '@/hooks/useSettings';
 import { db } from '@/storage/database/db';
 import type { LessonSessionSnapshot } from '@/storage/database/types';
@@ -73,6 +77,10 @@ interface LessonPlayerProps {
   onManualSkipLesson?: () => Promise<void>;
 }
 
+type OverlaySlide =
+  | { kind: 'step'; step: LessonStep }
+  | { kind: 'question-detail'; question: Question; isPreview: boolean };
+
 const HINT_LEVEL_LABELS: Record<1 | 2 | 3, string> = {
   1: 'Level 1（考え方）',
   2: 'Level 2（対象の駒・マス）',
@@ -80,7 +88,7 @@ const HINT_LEVEL_LABELS: Record<1 | 2 | 3, string> = {
 };
 
 const FEEDBACK_TONE_CLASS: Record<'neutral' | 'success' | 'error' | 'warning', string> = {
-  neutral: 'border-border-subtle bg-bg-primary/60 text-text-secondary',
+  neutral: 'border-border-subtle bg-bg-secondary text-text-secondary',
   success: 'border-emerald-500/40 bg-emerald-500/12 text-emerald-300',
   error: 'border-rose-500/40 bg-rose-500/12 text-rose-300',
   warning: 'border-amber-500/40 bg-amber-500/12 text-amber-300',
@@ -91,6 +99,25 @@ function countAvailableHints(q: Question): number {
   return [h.level1, h.level2, h.level3].filter(Boolean).length;
 }
 
+function getGoalSummaryText(q: Question): string | null {
+  if (q.type === 'practice') {
+    const goalLabel: Record<string, string> = {
+      checkmate: 'チェックメイト',
+      promote: 'プロモーション',
+      draw: '引き分け',
+      'win-material': '駒得',
+      'maintain-eval': '有利維持',
+    };
+    const label = goalLabel[q.successConditions.goal] ?? q.successConditions.goal;
+    return q.successConditions.maxMoves
+      ? `目標: ${label}（${q.successConditions.maxMoves}手以内）`
+      : `目標: ${label}`;
+  }
+  if (q.type === 'sequence') return '連続手順';
+  if (q.type === 'free-study') return '自由研究';
+  return null;
+}
+
 export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   lesson,
   initialSnapshot,
@@ -99,12 +126,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 }) => {
   const { settings } = useSettings();
   const persistenceQueueRef = useRef<SessionPersistenceQueue>(new SessionPersistenceQueue(db));
-  const boardAreaRef = useRef<HTMLDivElement>(null);
-  const boardSize = useFitSquareSize(boardAreaRef, {
-    minSize: 220,
-    maxSize: 580,
-    padding: 4,
-  });
+  const moreMenuRef = useRef<HTMLDivElement>(null);
 
   const initialRestored = useMemo(
     () => restoreLessonSession(lesson, initialSnapshot),
@@ -115,20 +137,26 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   const [restoreNotice, setRestoreNotice] = useState<SessionRestoreStatus>(
     initialRestored.restoreStatus,
   );
+  const [showRestoreToast, setShowRestoreToast] = useState(
+    initialRestored.restoreStatus !== 'fresh',
+  );
   const [orientationOverride, setOrientationOverride] = useState<Color | null>(null);
   const [freeTimeline, setFreeTimeline] = useState<GameTimelineState | null>(null);
   const [nextReviewAt, setNextReviewAt] = useState<string | null>(null);
 
-  // 解説ポップアップ & デモ鑑賞状態の管理
+  // ポップアップ解説・デモ鑑賞・展開状態・メニュー開閉
   const [stepOverlayDismissed, setStepOverlayDismissed] = useState(false);
   const [isInspectingDemo, setIsInspectingDemo] = useState(
     initialRestored.state.stepDemoIndex > 0,
   );
-  const [manualStepOverlayOpen, setManualStepOverlayOpen] = useState(false);
+  const [manualOverlayOpen, setManualOverlayOpen] = useState(false);
+  const [overlaySlideIndex, setOverlaySlideIndex] = useState(0);
+  const [explanationExpanded, setExplanationExpanded] = useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
 
   const lastInitPropsRef = useRef({ lesson, initialSnapshot });
 
-  // lesson prop 変更時にセッション再初期化
+  // lesson / initialSnapshot prop 変更時にセッション再初期化
   useEffect(() => {
     if (
       lastInitPropsRef.current.lesson === lesson &&
@@ -140,26 +168,54 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     const res = restoreLessonSession(lesson, initialSnapshot);
     setSession(res.state);
     setRestoreNotice(res.restoreStatus);
+    setShowRestoreToast(res.restoreStatus !== 'fresh');
     setOrientationOverride(null);
     setFreeTimeline(null);
     setNextReviewAt(null);
     setStepOverlayDismissed(false);
     setIsInspectingDemo(res.state.stepDemoIndex > 0);
-    setManualStepOverlayOpen(false);
+    setManualOverlayOpen(false);
+    setOverlaySlideIndex(0);
+    setExplanationExpanded(false);
+    setMoreMenuOpen(false);
   }, [lesson, initialSnapshot]);
+
+  // 途中再開トーストを一定時間後に自動非表示
+  useEffect(() => {
+    if (!showRestoreToast) return;
+    const timer = window.setTimeout(() => {
+      setShowRestoreToast(false);
+    }, 4000);
+    return () => window.clearTimeout(timer);
+  }, [showRestoreToast]);
+
+  // その他メニューの外側クリックで閉じる
+  useEffect(() => {
+    if (!moreMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(e.target as Node)) {
+        setMoreMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    return () => document.removeEventListener('mousedown', onPointerDown);
+  }, [moreMenuOpen]);
 
   const currentItem = session.playlist[session.currentIndex];
   const isLastItem = session.currentIndex >= session.playlist.length - 1;
 
-  // 表示アイテム切替時にポップアップ表示状態を再初期化
+  // 表示アイテム切替時にローカル UI 状態を再初期化
   useEffect(() => {
     setStepOverlayDismissed(false);
-    setManualStepOverlayOpen(false);
+    setManualOverlayOpen(false);
+    setOverlaySlideIndex(0);
+    setExplanationExpanded(false);
+    setMoreMenuOpen(false);
     setIsInspectingDemo(session.stepDemoIndex > 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentItem?.id]);
 
-  // 解説ボタン押下時に表示する対象ステップ（現在が step なら自身、question なら直前の step または先頭 step）
+  // 対象となる解説ステップ（現在が step なら自身、question なら直前の step または先頭 step）
   const referenceStep: LessonStep | null = useMemo(() => {
     if (currentItem?.kind === 'step') return currentItem.step;
     for (let i = session.currentIndex - 1; i >= 0; i--) {
@@ -168,6 +224,25 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     }
     return lesson.steps[0] ?? null;
   }, [currentItem, session.currentIndex, session.playlist, lesson.steps]);
+
+  const question = currentItem.kind === 'question' ? currentItem.question : null;
+  const detailQuestion = question ?? lesson.questions[0] ?? null;
+
+  // ポップアップ内で切り替えられるスライド（スライド0: 解説、最終スライド: 例題の詳細・条件）
+  const overlaySlides: OverlaySlide[] = useMemo(() => {
+    const slides: OverlaySlide[] = [];
+    if (referenceStep) {
+      slides.push({ kind: 'step', step: referenceStep });
+    }
+    if (detailQuestion) {
+      slides.push({
+        kind: 'question-detail',
+        question: detailQuestion,
+        isPreview: !question,
+      });
+    }
+    return slides;
+  }, [referenceStep, detailQuestion, question]);
 
   const persistSessionUpdate = useCallback((nextState: LessonSessionState) => {
     const item = nextState.playlist[nextState.currentIndex];
@@ -236,6 +311,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   }, []);
 
   const handleRestartFromScratch = async () => {
+    setMoreMenuOpen(false);
     await persistenceQueueRef.current.closeAndCancel(
       session.lesson.lessonId,
       session.sessionId,
@@ -244,11 +320,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     const fresh = createFreshLessonSession(lesson);
     setSession(fresh);
     setRestoreNotice('fresh');
+    setShowRestoreToast(false);
     setFreeTimeline(null);
     setNextReviewAt(null);
     setStepOverlayDismissed(false);
     setIsInspectingDemo(false);
-    setManualStepOverlayOpen(false);
+    setManualOverlayOpen(false);
+    setOverlaySlideIndex(0);
+    setExplanationExpanded(false);
     persistSessionUpdate(fresh);
   };
 
@@ -305,7 +384,10 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     setFreeTimeline(null);
     setStepOverlayDismissed(false);
     setIsInspectingDemo(false);
-    setManualStepOverlayOpen(false);
+    setManualOverlayOpen(false);
+    setOverlaySlideIndex(0);
+    setExplanationExpanded(false);
+    setMoreMenuOpen(false);
     const nextState = moveToItemAtIndex(session, session.currentIndex + 1);
     setSession(nextState);
     if (nextState.isLessonCompleted) {
@@ -365,10 +447,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           currentItem.step.acceptedRequiredMoves.length > 0),
     );
 
-  // ポップアップ表示中かどうか
+  // ポップアップ表示判定
   const showStepOverlay =
-    manualStepOverlayOpen ||
-    (currentItem.kind === 'step' && !stepOverlayDismissed && !isInspectingDemo && !freeTimeline);
+    overlaySlides.length > 0 &&
+    (manualOverlayOpen ||
+      (currentItem.kind === 'step' && !stepOverlayDismissed && !isInspectingDemo && !freeTimeline));
+
+  const safeSlideIndex = Math.min(overlaySlideIndex, Math.max(0, overlaySlides.length - 1));
+  const activeSlide = overlaySlides[safeSlideIndex] ?? null;
 
   let interactionMode: BoardInteractionMode = 'view-only';
   let allowedFromSquares: Square[] | undefined;
@@ -427,7 +513,6 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   }
 
   // 選択肢UI（Type E / Type F choice 互換用）
-  const question = currentItem.kind === 'question' ? currentItem.question : null;
   const isQuestionFinished =
     question !== null &&
     (session.answerState === 'solved' ||
@@ -453,10 +538,23 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         ? (question.options ?? [])
         : [];
 
-  // 解説ポップアップボタン「理解した」押下時の挙動
+  const openOverlayAtSlide = (idx: number) => {
+    setOverlaySlideIndex(Math.max(0, Math.min(idx, overlaySlides.length - 1)));
+    setManualOverlayOpen(true);
+  };
+
+  const closeOverlayOnly = () => {
+    if (manualOverlayOpen) {
+      setManualOverlayOpen(false);
+    } else if (currentItem.kind === 'step') {
+      setStepOverlayDismissed(true);
+    }
+  };
+
+  // ポップアップ「理解した」押下時の挙動
   const handleAcknowledgeOverlay = () => {
-    if (manualStepOverlayOpen) {
-      setManualStepOverlayOpen(false);
+    if (manualOverlayOpen) {
+      setManualOverlayOpen(false);
       return;
     }
     if (currentItem.kind === 'step') {
@@ -468,7 +566,6 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     }
   };
 
-  // 表示用のステップ番号ラベル
   const questionOrderLabel = (() => {
     if (currentItem.kind === 'step') return '解説';
     const qIdx = session.playlist
@@ -484,62 +581,112 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       ? currentItem.step.demoMoveComments[String(session.stepDemoIndex)]
       : null;
 
+  const hasLongExplanation =
+    Boolean(isQuestionFinished && question?.explanation && question.explanation !== session.feedbackText);
+
+  const toggleOrientation = () =>
+    setOrientationOverride((o) => ((o ?? baseOrientation) === 'w' ? 'b' : 'w'));
+
   return (
-    <div className="h-full flex flex-col gap-2 overflow-hidden">
-      {/* 1. 最上段ヘッダー & セグメント進捗バー */}
-      <div className="shrink-0 rounded-xl border border-border-subtle bg-bg-secondary px-3 py-1.5 space-y-1">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <Link
-              to="/academy"
-              className="rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle p-1 text-text-secondary shrink-0"
-              title="一覧へ戻る"
-              aria-label="一覧へ戻る"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
-            <div className="flex items-baseline gap-2 min-w-0">
-              <h1 className="text-xs sm:text-sm font-bold truncate">{lesson.title}</h1>
-              <span className="text-[11px] text-text-muted shrink-0">
-                進捗: {session.currentIndex + 1} / {session.playlist.length}
-              </span>
-            </div>
+    <div className="relative flex flex-col gap-1.5 lg:gap-2 lg:h-full">
+      {/* 1. 最上段・集中ヘッダー（フラット1行＋細い進捗バー＋その他メニュー） */}
+      <header className="shrink-0 border-b border-border-subtle/70 pb-1.5 space-y-1">
+        <div className="flex items-center justify-between gap-1.5">
+          <Link
+            to="/academy"
+            className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg hover:bg-bg-elevated text-text-secondary shrink-0"
+            title="一覧へ戻る"
+            aria-label="一覧へ戻る"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </Link>
+
+          <div className="flex items-baseline gap-2 min-w-0 flex-1">
+            <h1 className="text-xs sm:text-sm font-bold truncate">{lesson.title}</h1>
+            <span className="text-[11px] font-mono text-text-muted shrink-0">
+              {session.currentIndex + 1}/{session.playlist.length}
+            </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            {referenceStep && (
-              <button
-                type="button"
-                onClick={() => setManualStepOverlayOpen(true)}
-                aria-label="解説を表示"
-                className="inline-flex items-center gap-1 rounded-md border border-sky-500/40 bg-sky-500/12 hover:bg-sky-500/20 px-2 py-1 text-[11px] font-medium text-sky-300 cursor-pointer"
-              >
-                <BookOpen className="w-3 h-3" />
-                解説
-              </button>
-            )}
+          <div ref={moreMenuRef} className="relative shrink-0">
             <button
               type="button"
-              onClick={() => void handleRestartFromScratch()}
-              className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2 py-1 text-[11px] text-text-secondary cursor-pointer"
+              onClick={() => setMoreMenuOpen((v) => !v)}
+              aria-label="その他メニュー"
+              aria-expanded={moreMenuOpen}
+              className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg hover:bg-bg-elevated text-text-secondary cursor-pointer"
             >
-              <RotateCcw className="w-3 h-3" />
-              最初から
+              <MoreVertical className="w-4 h-4" />
             </button>
-            {onManualSkipLesson && (
-              <button
-                type="button"
-                onClick={() => void onManualSkipLesson()}
-                className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2 py-1 text-[11px] text-text-secondary cursor-pointer"
+
+            {moreMenuOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 top-full mt-1 z-30 w-44 rounded-xl border border-border-subtle bg-bg-secondary shadow-xl p-1 space-y-0.5"
               >
-                <CheckCheck className="w-3 h-3" />
-                学習済みにする
-              </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => void handleRestartFromScratch()}
+                  className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-text-primary hover:bg-bg-elevated cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 text-text-muted" />
+                  最初から
+                </button>
+
+                {onManualSkipLesson && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setMoreMenuOpen(false);
+                      void onManualSkipLesson();
+                    }}
+                    className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-text-primary hover:bg-bg-elevated cursor-pointer"
+                  >
+                    <CheckCheck className="w-3.5 h-3.5 text-text-muted" />
+                    学習済みにする
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    toggleOrientation();
+                  }}
+                  className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-text-primary hover:bg-bg-elevated cursor-pointer"
+                >
+                  <FlipVertical2 className="w-3.5 h-3.5 text-text-muted" />
+                  盤面を反転
+                </button>
+
+                {question && !isQuestionFinished && question.allowSkip && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setMoreMenuOpen(false);
+                      const effects = skipCurrentItem(session);
+                      setSession(effects.state);
+                      persistSessionUpdate(effects.state);
+                      if (effects.historyToRecord) {
+                        void recordQuestionHistory(effects.historyToRecord, db);
+                      }
+                    }}
+                    className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-text-muted hover:bg-bg-elevated cursor-pointer"
+                  >
+                    <SkipForward className="w-3.5 h-3.5" />
+                    スキップ
+                  </button>
+                )}
+              </div>
             )}
           </div>
         </div>
 
-        {/* セグメント進捗バー */}
+        {/* 細いセグメント進捗バー */}
         <div
           className="grid gap-1"
           style={{ gridTemplateColumns: `repeat(${session.playlist.length}, minmax(0, 1fr))` }}
@@ -550,7 +697,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             return (
               <div
                 key={item.id}
-                className={`h-1 rounded-full transition-colors ${
+                className={`h-0.5 rounded-full transition-colors ${
                   isCurrent
                     ? 'bg-accent'
                     : isDone
@@ -561,203 +708,743 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             );
           })}
         </div>
+      </header>
 
-        {restoreNotice !== 'fresh' && (
-          <div className="rounded border border-sky-500/35 bg-sky-500/10 px-2 py-0.5 text-[11px] text-sky-300">
-            {restoreNotice === 'exact'
-              ? '前回の途中状態（盤面・試行回数・ヒント状態）から再開しました。'
-              : '教材の更新に伴い、安全な開始位置へ調整して再開しました。'}
-          </div>
-        )}
-      </div>
-
-      {/* 2. 上部指示バー（盤面と物理的に分離・常に視認可能） */}
-      <div className="shrink-0 rounded-xl border border-border-subtle bg-bg-secondary px-3 py-1.5 space-y-1">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <div className="flex items-center gap-2">
-            <span className="inline-block rounded bg-accent/15 px-2 py-0.5 font-semibold text-accent">
-              {questionOrderLabel}
+      {/* 途中再開トースト通知（盤面を圧迫しないフローティング表示） */}
+      {showRestoreToast && restoreNotice !== 'fresh' && (
+        <div className="pointer-events-none absolute top-12 inset-x-2 z-30 flex justify-center">
+          <div
+            data-testid="restore-toast"
+            role="status"
+            className="pointer-events-auto flex items-center gap-2 rounded-full border border-sky-500/40 bg-bg-secondary/95 backdrop-blur px-3 py-1.5 text-[11px] text-sky-300 shadow-lg"
+          >
+            <span>
+              {restoreNotice === 'exact'
+                ? '前回の途中状態（盤面・試行・ヒント）から再開しました'
+                : '教材の更新に伴い、安全な位置から再開しました'}
             </span>
-            <div className="flex items-center gap-1.5 font-medium text-text-secondary">
-              <span
-                className={`inline-block h-2.5 w-2.5 rounded-full border border-slate-400 ${
-                  turnInDisplay === 'w' ? 'bg-white' : 'bg-slate-900'
-                }`}
-              />
-              <span>{turnInDisplay === 'w' ? '白の手番' : '黒の手番'}</span>
-            </div>
-            {isFreeExploreActive && (
-              <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] text-amber-300 font-semibold">
-                自由探索中
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2">
-            {question && (
-              <span className="text-text-muted">試行回数: {session.attemptCount}回</span>
-            )}
             <button
               type="button"
-              onClick={() =>
-                setOrientationOverride((o) => ((o ?? baseOrientation) === 'w' ? 'b' : 'w'))
-              }
-              className="inline-flex items-center gap-1 rounded bg-bg-elevated hover:bg-border-subtle px-2 py-0.5 text-[11px] text-text-secondary cursor-pointer"
+              onClick={() => setShowRestoreToast(false)}
+              aria-label="通知を閉じる"
+              className="rounded-full p-0.5 hover:bg-sky-500/20 text-sky-300 cursor-pointer"
             >
-              <FlipVertical2 className="w-3 h-3" />
-              反転
+              <X className="w-3 h-3" />
             </button>
           </div>
         </div>
+      )}
 
-        <div className="h-[4.5rem] overflow-y-auto">
-          {currentItem.kind === 'step' ? (
-            <p className="text-xs sm:text-sm font-semibold text-text-primary leading-snug">
-              {currentItem.step.title}
-            </p>
-          ) : (
-            <p className="text-xs sm:text-sm font-semibold text-text-primary leading-snug">
-              {currentItem.question.instruction}
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* 3. 中央・正方形チェス盤エリア（自動リサイズ＋解説ポップアップ重ね表示） */}
-      <div
-        ref={boardAreaRef}
-        className="flex-1 min-h-0 relative flex items-center justify-center overflow-hidden"
-      >
-        <div
-          style={boardSize ? { width: `${boardSize}px`, height: `${boardSize}px` } : undefined}
-          className={boardSize ? 'shrink-0' : 'w-[min(100%,380px)] aspect-square shrink-0'}
-        >
-          <ChessBoard
-            fen={displayFen}
-            orientation={boardOrientation}
-            interactionMode={interactionMode}
-            allowedFromSquares={allowedFromSquares}
-            lastMove={displayLastMove}
-            checkSquare={checkSquare}
-            arrows={boardArrows}
-            highlights={boardHighlights}
-            selectedSquares={session.selectedSquares}
-            multiSelect={multiSelect}
-            boardTheme={settings.boardTheme}
-            pieceSet={settings.pieceSet}
-            showCoordinates={settings.showCoordinates}
-            animationDurationMs={settings.animationEnabled ? 150 : 0}
-            onMove={handleBoardMove}
-            onSquareSelect={(_sq, next) => {
-              const nextState = updateDraftSelection(session, { selectedSquares: next });
-              setSession(nextState);
-              persistSessionUpdate(nextState);
-            }}
-            onPieceSelect={(_sq, next) => {
-              const nextState = updateDraftSelection(session, { selectedSquares: next });
-              setSession(nextState);
-              persistSessionUpdate(nextState);
-            }}
-          />
-        </div>
-
-        {/* Type E / Type F (choice) 用フローティング選択カード */}
-        {isChoiceQuestion && !showStepOverlay && (
-          <div className="absolute inset-x-2 bottom-2 z-10 max-h-[68%] overflow-y-auto rounded-xl border border-border-subtle bg-bg-secondary/95 backdrop-blur-sm p-3 shadow-xl space-y-2 max-w-md mx-auto">
-            {choiceOptions.map((opt) => {
-              const checked = session.selectedOptionIds.includes(opt.id);
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  disabled={isQuestionFinished}
-                  onClick={() => {
-                    const exists = session.selectedOptionIds.includes(opt.id);
-                    const next = isMultiChoice
-                      ? exists
-                        ? session.selectedOptionIds.filter((id) => id !== opt.id)
-                        : [...session.selectedOptionIds, opt.id]
-                      : [opt.id];
-                    const nextState = updateDraftSelection(session, { selectedOptionIds: next });
-                    setSession(nextState);
-                    persistSessionUpdate(nextState);
-                  }}
-                  className={`w-full text-left rounded-lg border px-3 py-2 text-xs transition-colors cursor-pointer disabled:cursor-default ${
-                    checked
-                      ? 'border-accent bg-accent/15 text-text-primary font-medium'
-                      : 'border-border-subtle bg-bg-primary/70 text-text-secondary hover:bg-bg-elevated'
+      {/* 2. メインエリア（モバイル: 1カラム盤面最大化 / PC: 左右2カラム） */}
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[auto_minmax(320px,1fr)] gap-1.5 lg:gap-x-5 lg:gap-y-2 items-start content-start">
+        {/* ブロック A: 盤面上部の省スペース指示バー */}
+        <div className="lg:col-start-1 lg:row-start-1 w-full lg:w-[min(540px,calc(100dvh-165px))] space-y-0.5">
+          <div className="flex items-center justify-between gap-1.5 px-0.5 text-[11px]">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="inline-block rounded bg-accent/15 px-1.5 py-0.5 font-semibold text-accent shrink-0">
+                {questionOrderLabel}
+              </span>
+              <span className="inline-flex items-center gap-1 font-medium text-text-secondary shrink-0">
+                <span
+                  className={`inline-block h-2.5 w-2.5 rounded-full border border-slate-400 ${
+                    turnInDisplay === 'w' ? 'bg-white' : 'bg-slate-900'
                   }`}
+                />
+                <span>{turnInDisplay === 'w' ? '白の手番' : '黒の手番'}</span>
+              </span>
+              {question && (
+                <span className="text-text-muted shrink-0">試行 {session.attemptCount}</span>
+              )}
+              {isFreeExploreActive && (
+                <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] text-amber-300 font-semibold shrink-0">
+                  自由探索
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1 shrink-0">
+              {question && detailQuestion && (
+                <button
+                  type="button"
+                  onClick={() => openOverlayAtSlide(overlaySlides.length - 1)}
+                  aria-label="問題の詳細を表示"
+                  className="min-h-[30px] inline-flex items-center gap-1 rounded-md hover:bg-bg-elevated px-2 text-[11px] text-sky-300 cursor-pointer"
                 >
-                  <div className="flex items-start gap-2">
-                    <span
-                      className={`mt-0.5 inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border text-[9px] ${
-                        checked
-                          ? 'border-accent bg-accent text-white'
-                          : 'border-slate-500 text-transparent'
-                      }`}
-                    >
-                      ✓
-                    </span>
-                    <span className="leading-snug">{opt.label}</span>
-                  </div>
+                  <Info className="w-3.5 h-3.5" />
+                  <span>詳細</span>
                 </button>
-              );
-            })}
-            {!isQuestionFinished && (
+              )}
               <button
                 type="button"
-                disabled={session.selectedOptionIds.length === 0}
-                onClick={() => {
-                  const effects = submitQuestionAnswer(session, {
-                    kind: 'options',
-                    optionIds: session.selectedOptionIds,
-                  });
-                  setSession(effects.state);
-                  if (effects.soundEffect) {
-                    playChessSound(effects.soundEffect, settings.soundEnabled);
-                  }
-                  persistSessionUpdate(effects.state);
-                  if (effects.attemptToRecord) void recordQuestionAttempt(effects.attemptToRecord, db);
-                  if (effects.historyToRecord) void recordQuestionHistory(effects.historyToRecord, db);
-                }}
-                className="w-full rounded-lg bg-accent hover:bg-accent-hover disabled:opacity-40 py-2 text-xs font-semibold text-white cursor-pointer"
+                onClick={toggleOrientation}
+                aria-label="盤面を反転"
+                className="min-h-[30px] inline-flex items-center gap-1 rounded-md hover:bg-bg-elevated px-2 text-[11px] text-text-secondary cursor-pointer"
               >
-                この選択で回答する
+                <FlipVertical2 className="w-3.5 h-3.5" />
+                <span>反転</span>
               </button>
+            </div>
+          </div>
+
+          {/* モバイル専用の短い指示文（カードなし・1〜2行） */}
+          <p className="lg:hidden px-0.5 text-xs font-semibold text-text-primary leading-snug line-clamp-2">
+            {currentItem.kind === 'step'
+              ? currentItem.step.title
+              : (currentItem.question.shortInstruction ?? currentItem.question.instruction)}
+          </p>
+        </div>
+
+        {/* ブロック B: 正方形チェス盤本体（モバイルは幅いっぱい・テキストで縮小しない） */}
+        <div className="lg:col-start-1 lg:row-start-2 relative w-full lg:w-[min(540px,calc(100dvh-165px))]">
+          <div className="w-full aspect-square">
+            <ChessBoard
+              fen={displayFen}
+              orientation={boardOrientation}
+              interactionMode={interactionMode}
+              allowedFromSquares={allowedFromSquares}
+              lastMove={displayLastMove}
+              checkSquare={checkSquare}
+              arrows={boardArrows}
+              highlights={boardHighlights}
+              selectedSquares={session.selectedSquares}
+              multiSelect={multiSelect}
+              boardTheme={settings.boardTheme}
+              pieceSet={settings.pieceSet}
+              showCoordinates={settings.showCoordinates}
+              animationDurationMs={settings.animationEnabled ? 150 : 0}
+              onMove={handleBoardMove}
+              onSquareSelect={(_sq, next) => {
+                const nextState = updateDraftSelection(session, { selectedSquares: next });
+                setSession(nextState);
+                persistSessionUpdate(nextState);
+              }}
+              onPieceSelect={(_sq, next) => {
+                const nextState = updateDraftSelection(session, { selectedSquares: next });
+                setSession(nextState);
+                persistSessionUpdate(nextState);
+              }}
+            />
+          </div>
+
+          {/* Type E / Type F (choice) 用フローティング選択カード */}
+          {isChoiceQuestion && !showStepOverlay && (
+            <div className="absolute inset-x-2 bottom-2 z-10 max-h-[68%] overflow-y-auto rounded-xl border border-border-subtle bg-bg-secondary/95 backdrop-blur-sm p-3 shadow-xl space-y-2 max-w-md mx-auto">
+              {choiceOptions.map((opt) => {
+                const checked = session.selectedOptionIds.includes(opt.id);
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    disabled={isQuestionFinished}
+                    onClick={() => {
+                      const exists = session.selectedOptionIds.includes(opt.id);
+                      const next = isMultiChoice
+                        ? exists
+                          ? session.selectedOptionIds.filter((id) => id !== opt.id)
+                          : [...session.selectedOptionIds, opt.id]
+                        : [opt.id];
+                      const nextState = updateDraftSelection(session, { selectedOptionIds: next });
+                      setSession(nextState);
+                      persistSessionUpdate(nextState);
+                    }}
+                    className={`w-full text-left rounded-lg border px-3 py-2 text-xs transition-colors cursor-pointer disabled:cursor-default ${
+                      checked
+                        ? 'border-accent bg-accent/15 text-text-primary font-medium'
+                        : 'border-border-subtle bg-bg-primary/70 text-text-secondary hover:bg-bg-elevated'
+                    }`}
+                  >
+                    <div className="flex items-start gap-2">
+                      <span
+                        className={`mt-0.5 inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border text-[9px] ${
+                          checked
+                            ? 'border-accent bg-accent text-white'
+                            : 'border-slate-500 text-transparent'
+                        }`}
+                      >
+                        ✓
+                      </span>
+                      <span className="leading-snug">{opt.label}</span>
+                    </div>
+                  </button>
+                );
+              })}
+              {!isQuestionFinished && (
+                <button
+                  type="button"
+                  disabled={session.selectedOptionIds.length === 0}
+                  onClick={() => {
+                    const effects = submitQuestionAnswer(session, {
+                      kind: 'options',
+                      optionIds: session.selectedOptionIds,
+                    });
+                    setSession(effects.state);
+                    if (effects.soundEffect) {
+                      playChessSound(effects.soundEffect, settings.soundEnabled);
+                    }
+                    persistSessionUpdate(effects.state);
+                    if (effects.attemptToRecord) {
+                      void recordQuestionAttempt(effects.attemptToRecord, db);
+                    }
+                    if (effects.historyToRecord) {
+                      void recordQuestionHistory(effects.historyToRecord, db);
+                    }
+                  }}
+                  className="w-full rounded-lg bg-accent hover:bg-accent-hover disabled:opacity-40 py-2 text-xs font-semibold text-white cursor-pointer"
+                >
+                  この選択で回答する
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* ブロック C: モバイルでは盤面直下、PCでは右カラムの操作＆解説パネル */}
+        <section className="lg:col-start-2 lg:row-start-1 lg:row-span-2 w-full flex flex-col gap-2 lg:rounded-xl lg:border lg:border-border-subtle lg:bg-bg-secondary lg:p-4 lg:max-h-[calc(100dvh-110px)] lg:overflow-y-auto">
+          {/* PC 用・問題詳細テキスト（2カラム時） */}
+          <div className="hidden lg:block space-y-1.5 border-b border-border-subtle/70 pb-3">
+            <h2 className="text-sm font-bold text-text-primary leading-snug">
+              {currentItem.kind === 'step'
+                ? currentItem.step.title
+                : (currentItem.question.detailInstruction ?? currentItem.question.instruction)}
+            </h2>
+            {currentItem.kind === 'step' && (
+              <p className="text-xs text-text-secondary leading-relaxed">
+                {currentItem.step.body}
+              </p>
             )}
           </div>
-        )}
 
-        {/* 解説ポップアップオーバーレイ */}
-        {showStepOverlay && referenceStep && (
-          <div
-            role="dialog"
-            aria-label={referenceStep.title}
-            className="absolute inset-0 z-20 flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-3"
-          >
-            <div className="w-full max-w-md max-h-full overflow-y-auto rounded-2xl border border-border-subtle bg-bg-secondary p-4 sm:p-5 shadow-2xl space-y-3">
-              <div className="flex items-center gap-2 text-accent">
-                <BookOpen className="w-4 h-4 shrink-0" />
-                <h2 className="text-sm sm:text-base font-bold text-text-primary">
-                  {referenceStep.title}
-                </h2>
+          {/* フィードバック / ヒント / デモ進行（盤面直下・発生時のみ省スペース表示） */}
+          {(session.activeHint ||
+            session.feedbackText ||
+            (isQuestionFinished && question?.explanation) ||
+            (currentItem.kind === 'step' && isInspectingDemo)) && (
+            <div className="space-y-1.5">
+              {session.activeHint && (
+                <div className="rounded-lg bg-amber-500/12 border border-amber-500/30 px-2.5 py-1.5 text-xs text-text-primary leading-snug">
+                  <span className="font-bold text-amber-300 mr-1.5">
+                    {HINT_LEVEL_LABELS[session.activeHint.level]}:
+                  </span>
+                  <span>{session.activeHint.text}</span>
+                </div>
+              )}
+
+              {session.feedbackText && (
+                <div
+                  role="status"
+                  className={`rounded-lg border px-2.5 py-1.5 text-xs leading-snug ${
+                    FEEDBACK_TONE_CLASS[session.feedbackTone]
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="font-medium flex-1">{session.feedbackText}</p>
+                    {hasLongExplanation && (
+                      <button
+                        type="button"
+                        onClick={() => setExplanationExpanded((v) => !v)}
+                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold underline underline-offset-2 shrink-0 cursor-pointer"
+                      >
+                        {explanationExpanded ? (
+                          <>
+                            <span>閉じる</span>
+                            <ChevronUp className="w-3 h-3" />
+                          </>
+                        ) : (
+                          <>
+                            <span>詳しく</span>
+                            <ChevronDown className="w-3 h-3" />
+                          </>
+                        )}
+                      </button>
+                    )}
+                  </div>
+                  {hasLongExplanation && explanationExpanded && (
+                    <p className="mt-1.5 pt-1.5 border-t border-current/20 text-[11px] opacity-95 leading-relaxed">
+                      {question?.explanation}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {!session.feedbackText && isQuestionFinished && question?.explanation && (
+                <div
+                  role="status"
+                  className="rounded-lg border border-border-subtle bg-bg-secondary px-2.5 py-1.5 text-xs text-text-secondary leading-snug"
+                >
+                  {question.explanation}
+                </div>
+              )}
+
+              {currentItem.kind === 'step' && isInspectingDemo && !session.feedbackText && (
+                <div className="rounded-lg border border-border-subtle bg-bg-secondary px-2.5 py-1.5 text-xs text-text-secondary leading-snug">
+                  {demoComment ??
+                    (session.stepDemoIndex === 0
+                      ? '初期局面です。「次の手」で動きを確認できます。'
+                      : `デモ ${session.stepDemoIndex} / ${demoTotal} 手目`)}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* 操作ボタン群（タップ領域 min-h-[38px]・横スクロールなし） */}
+          {currentItem.kind === 'step' ? (
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <div className="flex items-center gap-1.5">
+                  {isInspectingDemo && demoTotal > 0 && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label="デモを1手戻す"
+                        disabled={session.stepDemoIndex <= 0}
+                        onClick={() => {
+                          const nextState = stepDemoTo(session, session.stepDemoIndex - 1);
+                          setSession(nextState);
+                          persistSessionUpdate(nextState);
+                        }}
+                        className="min-h-[38px] inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-secondary hover:bg-bg-elevated disabled:opacity-40 px-2.5 text-xs cursor-pointer"
+                      >
+                        <ChevronLeft className="w-3.5 h-3.5" />
+                        前の手
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="デモを1手進める"
+                        disabled={session.stepDemoIndex >= demoTotal}
+                        onClick={() => {
+                          const nextState = stepDemoTo(session, session.stepDemoIndex + 1);
+                          setSession(nextState);
+                          persistSessionUpdate(nextState);
+                        }}
+                        className="min-h-[38px] inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-secondary hover:bg-bg-elevated disabled:opacity-40 px-2.5 text-xs cursor-pointer"
+                      >
+                        次の手
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </button>
+                      <span className="text-[11px] text-text-muted px-1">
+                        {session.stepDemoIndex}/{demoTotal}
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  {currentItem.step.allowFreeExplore && !showStepOverlay && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (freeTimeline) {
+                          setFreeTimeline(null);
+                        } else {
+                          const tl = createTimeline(session.currentFen);
+                          if (tl.ok) setFreeTimeline(tl.state);
+                        }
+                      }}
+                      className={`min-h-[38px] inline-flex items-center gap-1 rounded-lg border px-2.5 text-xs cursor-pointer ${
+                        isFreeExploreActive
+                          ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                          : 'border-border-subtle bg-bg-secondary hover:bg-bg-elevated text-text-secondary'
+                      }`}
+                    >
+                      <Compass className="w-3.5 h-3.5" />
+                      {isFreeExploreActive ? '探索を終了' : '自由探索'}
+                    </button>
+                  )}
+
+                  {stepRequiresMove && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const nextState = retryCurrentItem(session);
+                        setSession(nextState);
+                        persistSessionUpdate(nextState);
+                      }}
+                      className="min-h-[38px] inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-secondary hover:bg-bg-elevated px-2.5 text-xs text-text-secondary cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      やり直す
+                    </button>
+                  )}
+                </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed whitespace-pre-line">
-                {referenceStep.body}
-              </p>
+              <div className="flex items-center justify-between gap-2">
+                {isInspectingDemo || stepOverlayDismissed ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsInspectingDemo(false);
+                      setStepOverlayDismissed(false);
+                      setOverlaySlideIndex(0);
+                    }}
+                    className="min-h-[38px] inline-flex items-center gap-1 rounded-lg border border-sky-500/35 bg-sky-500/10 hover:bg-sky-500/20 px-3 text-xs text-sky-300 cursor-pointer"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" />
+                    解説に戻る
+                  </button>
+                ) : (
+                  <div />
+                )}
 
-              <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
-                {currentItem.kind === 'step' &&
-                  !manualStepOverlayOpen &&
-                  referenceStep.demoMoves.length > 0 && (
+                <button
+                  type="button"
+                  disabled={stepRequiresMove && !session.stepRequiredCompleted}
+                  onClick={handleNextItem}
+                  className="min-h-[38px] inline-flex items-center gap-1.5 rounded-lg bg-accent hover:bg-accent-hover disabled:opacity-40 px-4 text-xs font-semibold text-white cursor-pointer"
+                >
+                  {isLastItem ? 'レッスンを完了する' : '次へ進む'}
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          ) : (
+            question && (
+              <div className="space-y-1.5">
+                {/* 特殊問題タイプ用の補助アクション */}
+                {((question.type === 'select-square' || question.type === 'select-piece') &&
+                  !isQuestionFinished) ||
+                (question.type === 'practice' &&
+                  session.moveHistory.length > 0 &&
+                  !isQuestionFinished) ||
+                question.type === 'free-study' ? (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {(question.type === 'select-square' || question.type === 'select-piece') &&
+                      !isQuestionFinished && (
+                        <button
+                          type="button"
+                          disabled={session.selectedSquares.length === 0}
+                          onClick={() => {
+                            const effects = submitQuestionAnswer(session, {
+                              kind: 'squares',
+                              squares: session.selectedSquares,
+                            });
+                            setSession(effects.state);
+                            if (effects.soundEffect) {
+                              playChessSound(effects.soundEffect, settings.soundEnabled);
+                            }
+                            persistSessionUpdate(effects.state);
+                            if (effects.attemptToRecord) {
+                              void recordQuestionAttempt(effects.attemptToRecord, db);
+                            }
+                            if (effects.historyToRecord) {
+                              void recordQuestionHistory(effects.historyToRecord, db);
+                            }
+                          }}
+                          className="min-h-[38px] flex-1 rounded-lg bg-accent hover:bg-accent-hover disabled:opacity-40 px-3 text-xs font-semibold text-white cursor-pointer"
+                        >
+                          回答を確定する ({session.selectedSquares.length})
+                        </button>
+                      )}
+
+                    {question.type === 'practice' &&
+                      session.moveHistory.length > 0 &&
+                      !isQuestionFinished && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextState = undoLastUserMoveInItem(session);
+                            setSession(nextState);
+                            persistSessionUpdate(nextState);
+                          }}
+                          className="min-h-[38px] inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-secondary hover:bg-bg-elevated px-3 text-xs text-text-secondary cursor-pointer"
+                        >
+                          <Undo2 className="w-3.5 h-3.5" />
+                          1手戻す
+                        </button>
+                      )}
+
+                    {question.type === 'free-study' && (
+                      <>
+                        {question.suggestedLines.map((line, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => handlePlaySuggestedLine(line)}
+                            className="min-h-[38px] inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-secondary hover:bg-bg-elevated px-2.5 text-xs text-text-primary cursor-pointer"
+                          >
+                            <Play className="w-3 h-3 text-accent" />
+                            参考手順 {idx + 1}
+                          </button>
+                        ))}
+                        {!isQuestionFinished && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const effects = submitQuestionAnswer(session, {
+                                kind: 'complete-free-study',
+                              });
+                              setSession(effects.state);
+                              persistSessionUpdate(effects.state);
+                              if (effects.attemptToRecord) {
+                                void recordQuestionAttempt(effects.attemptToRecord, db);
+                              }
+                              if (effects.historyToRecord) {
+                                void recordQuestionHistory(effects.historyToRecord, db);
+                              }
+                            }}
+                            className="min-h-[38px] ml-auto rounded-lg bg-accent hover:bg-accent-hover px-3.5 text-xs font-semibold text-white cursor-pointer"
+                          >
+                            研究を完了
+                          </button>
+                        )}
+                      </>
+                    )}
+                  </div>
+                ) : null}
+
+                {/* メインアクション列 */}
+                {isQuestionFinished ? (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setExplanationExpanded(false);
+                        const nextState = retryCurrentItem(session);
+                        setSession(nextState);
+                        persistSessionUpdate(nextState);
+                        if (question.type === 'free-study') {
+                          const tl = createTimeline(nextState.initialItemFen);
+                          if (tl.ok) setFreeTimeline(tl.state);
+                        }
+                      }}
+                      className="min-h-[40px] inline-flex items-center justify-center gap-1 rounded-lg border border-border-subtle bg-bg-secondary hover:bg-bg-elevated px-3 text-xs text-text-secondary cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      やり直す
+                    </button>
+
+                    {overlaySlides.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => openOverlayAtSlide(0)}
+                        aria-label="解説を表示"
+                        className="min-h-[40px] inline-flex items-center justify-center gap-1 rounded-lg border border-sky-500/40 bg-sky-500/12 hover:bg-sky-500/20 px-3 text-xs font-medium text-sky-300 cursor-pointer"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        解説
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={handleNextItem}
+                      className="min-h-[40px] flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3.5 text-xs font-semibold text-white cursor-pointer"
+                    >
+                      {isLastItem ? 'レッスンを完了する' : '次の問題へ進む'}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {availableHintCount > 0 && (
+                      <button
+                        type="button"
+                        aria-label={`ヒントを見る (${session.maxHintLevelUsed}/3)`}
+                        disabled={session.maxHintLevelUsed >= 3}
+                        onClick={() => {
+                          const nextState = requestQuestionHint(session);
+                          setSession(nextState);
+                          persistSessionUpdate(nextState);
+                        }}
+                        className="min-h-[38px] flex-1 min-w-[78px] inline-flex items-center justify-center gap-1 rounded-lg border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 disabled:opacity-40 px-2 text-[11px] sm:text-xs font-medium text-amber-300 whitespace-nowrap cursor-pointer"
+                      >
+                        <Lightbulb className="w-3.5 h-3.5 shrink-0" />
+                        <span>ヒント {session.maxHintLevelUsed}/3</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setExplanationExpanded(false);
+                        const nextState = retryCurrentItem(session);
+                        setSession(nextState);
+                        persistSessionUpdate(nextState);
+                        if (question.type === 'free-study') {
+                          const tl = createTimeline(nextState.initialItemFen);
+                          if (tl.ok) setFreeTimeline(tl.state);
+                        }
+                      }}
+                      className="min-h-[38px] flex-1 min-w-[72px] inline-flex items-center justify-center gap-1 rounded-lg border border-border-subtle bg-bg-secondary hover:bg-bg-elevated px-2 text-[11px] sm:text-xs text-text-secondary whitespace-nowrap cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                      <span>やり直す</span>
+                    </button>
+
+                    {question.type !== 'free-study' && (
+                      <button
+                        type="button"
+                        aria-label="解答を見る"
+                        onClick={() => {
+                          const effects = revealQuestionSolution(session);
+                          setSession(effects.state);
+                          persistSessionUpdate(effects.state);
+                          if (effects.historyToRecord) {
+                            void recordQuestionHistory(effects.historyToRecord, db);
+                          }
+                        }}
+                        className="min-h-[38px] flex-1 min-w-[72px] inline-flex items-center justify-center gap-1 rounded-lg border border-border-subtle bg-bg-secondary hover:bg-bg-elevated px-2 text-[11px] sm:text-xs text-text-secondary whitespace-nowrap cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5 shrink-0" />
+                        <span>解答を見る</span>
+                      </button>
+                    )}
+
+                    {overlaySlides.length > 0 && (
+                      <button
+                        type="button"
+                        aria-label="解説を表示"
+                        onClick={() => openOverlayAtSlide(0)}
+                        className="min-h-[38px] flex-1 min-w-[66px] inline-flex items-center justify-center gap-1 rounded-lg border border-sky-500/40 bg-sky-500/12 hover:bg-sky-500/20 px-2 text-[11px] sm:text-xs font-medium text-sky-300 whitespace-nowrap cursor-pointer"
+                      >
+                        <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                        <span>解説</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            )
+          )}
+        </section>
+      </div>
+
+      {/* 3. スライド式ポップアップ（解説 ＋ 例題の詳細・条件） */}
+      {showStepOverlay && activeSlide && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={
+            activeSlide.kind === 'step'
+              ? activeSlide.step.title
+              : activeSlide.isPreview
+                ? '次の例題について'
+                : '例題の詳細・条件'
+          }
+          className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/70 backdrop-blur-[2px] p-3"
+        >
+          <div className="w-full max-w-md max-h-[86dvh] overflow-y-auto rounded-2xl border border-border-subtle bg-bg-secondary p-4 sm:p-5 shadow-2xl space-y-3">
+            {/* スライド切替タブ（複数スライド時） */}
+            <div className="flex items-center justify-between gap-2">
+              {overlaySlides.length > 1 ? (
+                <div className="flex items-center gap-1 rounded-lg bg-bg-primary p-0.5 border border-border-subtle">
+                  {overlaySlides.map((s, idx) => (
+                    <button
+                      key={s.kind}
+                      type="button"
+                      onClick={() => setOverlaySlideIndex(idx)}
+                      className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                        safeSlideIndex === idx
+                          ? 'bg-accent text-white'
+                          : 'text-text-secondary hover:text-text-primary'
+                      }`}
+                    >
+                      {s.kind === 'step' ? '解説' : '例題の詳細'}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-[11px] font-semibold text-accent">
+                  {activeSlide.kind === 'step' ? '解説' : '例題の詳細'}
+                </span>
+              )}
+
+              <div className="flex items-center gap-2">
+                {overlaySlides.length > 1 && (
+                  <span className="text-[11px] font-mono text-text-muted">
+                    {safeSlideIndex + 1}/{overlaySlides.length}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={closeOverlayOnly}
+                  aria-label="ポップアップを閉じる"
+                  className="rounded-lg p-1 text-text-muted hover:bg-bg-elevated hover:text-text-primary cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {activeSlide.kind === 'step' ? (
+              <>
+                <div className="flex items-center gap-2 text-accent">
+                  <BookOpen className="w-4 h-4 shrink-0" />
+                  <h2 className="text-sm sm:text-base font-bold text-text-primary">
+                    {activeSlide.step.title}
+                  </h2>
+                </div>
+                <p className="text-xs sm:text-sm text-text-secondary leading-relaxed whitespace-pre-line">
+                  {activeSlide.step.body}
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="flex items-center gap-2 text-sky-400">
+                  <Info className="w-4 h-4 shrink-0" />
+                  <h2 className="text-sm sm:text-base font-bold text-text-primary">
+                    {activeSlide.isPreview ? '次の例題について' : '例題の詳細・条件'}
+                  </h2>
+                </div>
+                <p className="text-xs sm:text-sm text-text-secondary leading-relaxed whitespace-pre-line">
+                  {activeSlide.question.detailInstruction ?? activeSlide.question.instruction}
+                </p>
+                <div className="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+                  <span className="rounded bg-bg-elevated px-2 py-0.5 text-text-secondary">
+                    {activeSlide.question.orientation === 'w' ? '白番視点' : '黒番視点'}
+                  </span>
+                  {getGoalSummaryText(activeSlide.question) && (
+                    <span className="rounded bg-bg-elevated px-2 py-0.5 text-text-secondary">
+                      {getGoalSummaryText(activeSlide.question)}
+                    </span>
+                  )}
+                  {!activeSlide.isPreview && (
+                    <span className="rounded bg-bg-elevated px-2 py-0.5 text-text-muted">
+                      試行回数: {session.attemptCount}回
+                    </span>
+                  )}
+                </div>
+              </>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-border-subtle/70">
+              <div className="flex items-center gap-1.5">
+                {overlaySlides.length > 1 && safeSlideIndex > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setOverlaySlideIndex((i) => Math.max(0, i - 1))}
+                    className="min-h-[36px] inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 text-xs text-text-secondary cursor-pointer"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                    解説へ
+                  </button>
+                )}
+                {overlaySlides.length > 1 && safeSlideIndex < overlaySlides.length - 1 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOverlaySlideIndex((i) => Math.min(overlaySlides.length - 1, i + 1))
+                    }
+                    className="min-h-[36px] inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 text-xs text-text-secondary cursor-pointer"
+                  >
+                    例題の詳細へ
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2 ml-auto">
+                {activeSlide.kind === 'step' &&
+                  currentItem.kind === 'step' &&
+                  !manualOverlayOpen &&
+                  activeSlide.step.demoMoves.length > 0 && (
                     <button
                       type="button"
                       onClick={() => {
                         setStepOverlayDismissed(true);
                         setIsInspectingDemo(true);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-3 py-2 text-xs font-medium text-text-primary cursor-pointer"
+                      className="min-h-[36px] inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-3 text-xs font-medium text-text-primary cursor-pointer"
                     >
                       <Play className="w-3.5 h-3.5" />
                       盤面で動きを見る
@@ -767,7 +1454,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                 <button
                   type="button"
                   onClick={handleAcknowledgeOverlay}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-accent hover:bg-accent-hover px-4 py-2 text-xs sm:text-sm font-semibold text-white cursor-pointer"
+                  className="min-h-[36px] inline-flex items-center gap-1.5 rounded-lg bg-accent hover:bg-accent-hover px-4 text-xs sm:text-sm font-semibold text-white cursor-pointer"
                 >
                   <Check className="w-4 h-4" />
                   理解した
@@ -775,348 +1462,8 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               </div>
             </div>
           </div>
-        )}
-      </div>
-
-      {/* 4. 下部アクション & フィードバックバー（合計4行分固定高さで盤面サイズを維持） */}
-      <div className="shrink-0 rounded-xl border border-border-subtle bg-bg-secondary px-3 py-1.5 space-y-1.5">
-        {/* フィードバック / デモ解説 / ヒント表示領域（2行分固定高さ） */}
-        <div className="h-[3.25rem] overflow-y-auto space-y-1 pr-0.5">
-          {session.activeHint && (
-            <div className="rounded-md bg-amber-500/12 border border-amber-500/30 px-2.5 py-1 text-xs text-text-primary leading-snug">
-              <span className="font-bold text-amber-300 mr-1.5">
-                {HINT_LEVEL_LABELS[session.activeHint.level]}:
-              </span>
-              <span>{session.activeHint.text}</span>
-            </div>
-          )}
-
-          {session.feedbackText && (
-            <div
-              role="status"
-              className={`rounded-md border px-2.5 py-1 text-xs leading-snug ${
-                FEEDBACK_TONE_CLASS[session.feedbackTone]
-              }`}
-            >
-              <p className="font-medium">{session.feedbackText}</p>
-              {isQuestionFinished &&
-                question?.explanation &&
-                question.explanation !== session.feedbackText && (
-                  <p className="mt-0.5 text-[11px] opacity-90">{question.explanation}</p>
-                )}
-            </div>
-          )}
-
-          {!session.feedbackText && isQuestionFinished && question?.explanation && (
-            <div
-              role="status"
-              className="rounded-md border border-border-subtle bg-bg-primary/60 px-2.5 py-1 text-xs leading-snug text-text-secondary"
-            >
-              {question.explanation}
-            </div>
-          )}
-
-          {currentItem.kind === 'step' && isInspectingDemo && !session.feedbackText && (
-            <div className="rounded-md border border-border-subtle bg-bg-primary/60 px-2.5 py-1 text-xs leading-snug text-text-secondary">
-              {demoComment ??
-                (session.stepDemoIndex === 0
-                  ? '初期局面です。「次の手」で動きを確認できます。'
-                  : `デモ ${session.stepDemoIndex} / ${demoTotal} 手目`)}
-            </div>
-          )}
-
-          {!session.activeHint &&
-            !session.feedbackText &&
-            !(isQuestionFinished && question?.explanation) &&
-            !(currentItem.kind === 'step' && isInspectingDemo) && (
-              <div className="rounded-md border border-border-subtle/50 bg-bg-primary/40 px-2.5 py-1 text-xs leading-snug text-text-muted">
-                {currentItem.kind === 'step'
-                  ? '盤面を確認したら「次へ進む」で問題へ進めます。'
-                  : '盤面の駒を動かして回答してください。'}
-              </div>
-            )}
         </div>
-
-        {/* 操作ボタン列（2行固定高さ） */}
-        {currentItem.kind === 'step' ? (
-          <div className="h-[4.375rem] flex flex-col justify-between">
-            <div className="h-8 flex items-center justify-between gap-1.5">
-              <div className="flex items-center gap-1.5 min-w-0">
-                {isInspectingDemo && demoTotal > 0 && (
-                  <>
-                    <button
-                      type="button"
-                      aria-label="デモを1手戻す"
-                      disabled={session.stepDemoIndex <= 0}
-                      onClick={() => {
-                        const nextState = stepDemoTo(session, session.stepDemoIndex - 1);
-                        setSession(nextState);
-                        persistSessionUpdate(nextState);
-                      }}
-                      className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle disabled:opacity-40 px-2.5 py-1 text-xs whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <ChevronLeft className="w-3.5 h-3.5" />
-                      前の手
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="デモを1手進める"
-                      disabled={session.stepDemoIndex >= demoTotal}
-                      onClick={() => {
-                        const nextState = stepDemoTo(session, session.stepDemoIndex + 1);
-                        setSession(nextState);
-                        persistSessionUpdate(nextState);
-                      }}
-                      className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle disabled:opacity-40 px-2.5 py-1 text-xs whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      次の手
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
-                    <span className="text-[11px] text-text-muted px-1 whitespace-nowrap shrink-0">
-                      {session.stepDemoIndex}/{demoTotal}
-                    </span>
-                  </>
-                )}
-              </div>
-
-              <div className="flex items-center gap-1.5 shrink-0">
-                {currentItem.step.allowFreeExplore && !showStepOverlay && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (freeTimeline) {
-                        setFreeTimeline(null);
-                      } else {
-                        const tl = createTimeline(session.currentFen);
-                        if (tl.ok) setFreeTimeline(tl.state);
-                      }
-                    }}
-                    className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs whitespace-nowrap cursor-pointer ${
-                      isFreeExploreActive
-                        ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-                        : 'border-border-subtle bg-bg-elevated hover:bg-border-subtle text-text-secondary'
-                    }`}
-                  >
-                    <Compass className="w-3.5 h-3.5" />
-                    {isFreeExploreActive ? '探索を終了' : '自由探索'}
-                  </button>
-                )}
-
-                {stepRequiresMove && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const nextState = retryCurrentItem(session);
-                      setSession(nextState);
-                      persistSessionUpdate(nextState);
-                    }}
-                    className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-secondary whitespace-nowrap cursor-pointer"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    やり直す
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <div className="h-8 flex items-center justify-between gap-2">
-              {isInspectingDemo || stepOverlayDismissed ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsInspectingDemo(false);
-                    setStepOverlayDismissed(false);
-                  }}
-                  className="inline-flex items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/10 hover:bg-sky-500/20 px-2.5 py-1 text-xs text-sky-300 whitespace-nowrap cursor-pointer"
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  解説に戻る
-                </button>
-              ) : (
-                <div />
-              )}
-
-              <button
-                type="button"
-                disabled={stepRequiresMove && !session.stepRequiredCompleted}
-                onClick={handleNextItem}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-accent hover:bg-accent-hover disabled:opacity-40 px-3.5 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
-              >
-                {isLastItem ? 'レッスンを完了する' : '次へ進む'}
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        ) : (
-          question && (
-            <div className="h-[4.375rem] flex flex-wrap content-start items-center justify-between gap-1.5 overflow-y-auto">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {availableHintCount > 0 && !isQuestionFinished && (
-                  <button
-                    type="button"
-                    disabled={session.maxHintLevelUsed >= 3}
-                    onClick={() => {
-                      const nextState = requestQuestionHint(session);
-                      setSession(nextState);
-                      persistSessionUpdate(nextState);
-                    }}
-                    className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 disabled:opacity-40 px-2.5 py-1 text-xs font-medium text-amber-300 whitespace-nowrap cursor-pointer"
-                  >
-                    <Lightbulb className="w-3.5 h-3.5" />
-                    {session.maxHintLevelUsed >= 3
-                      ? `ヒント (${session.maxHintLevelUsed}/3)`
-                      : `ヒントを見る (${session.maxHintLevelUsed}/3)`}
-                  </button>
-                )}
-
-                {(question.type === 'select-square' || question.type === 'select-piece') &&
-                  !isQuestionFinished && (
-                    <button
-                      type="button"
-                      disabled={session.selectedSquares.length === 0}
-                      onClick={() => {
-                        const effects = submitQuestionAnswer(session, {
-                          kind: 'squares',
-                          squares: session.selectedSquares,
-                        });
-                        setSession(effects.state);
-                        if (effects.soundEffect) {
-                          playChessSound(effects.soundEffect, settings.soundEnabled);
-                        }
-                        persistSessionUpdate(effects.state);
-                        if (effects.attemptToRecord) {
-                          void recordQuestionAttempt(effects.attemptToRecord, db);
-                        }
-                        if (effects.historyToRecord) {
-                          void recordQuestionHistory(effects.historyToRecord, db);
-                        }
-                      }}
-                      className="rounded-md bg-accent hover:bg-accent-hover disabled:opacity-40 px-2.5 py-1 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
-                    >
-                      回答を確定する ({session.selectedSquares.length})
-                    </button>
-                  )}
-
-                {question.type === 'practice' &&
-                  session.moveHistory.length > 0 &&
-                  !isQuestionFinished && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const nextState = undoLastUserMoveInItem(session);
-                        setSession(nextState);
-                        persistSessionUpdate(nextState);
-                      }}
-                      className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-secondary whitespace-nowrap cursor-pointer"
-                    >
-                      <Undo2 className="w-3.5 h-3.5" />
-                      1手戻す
-                    </button>
-                  )}
-
-                {question.type === 'free-study' &&
-                  question.suggestedLines.map((line, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => handlePlaySuggestedLine(line)}
-                      className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2 py-1 text-xs text-text-primary whitespace-nowrap cursor-pointer"
-                    >
-                      <Play className="w-3 h-3 text-accent" />
-                      参考手順 {idx + 1}
-                    </button>
-                  ))}
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    const nextState = retryCurrentItem(session);
-                    setSession(nextState);
-                    persistSessionUpdate(nextState);
-                    if (question.type === 'free-study') {
-                      const tl = createTimeline(nextState.initialItemFen);
-                      if (tl.ok) setFreeTimeline(tl.state);
-                    }
-                  }}
-                  className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-secondary whitespace-nowrap cursor-pointer"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  やり直す
-                </button>
-
-                {!isQuestionFinished && question.type !== 'free-study' && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const effects = revealQuestionSolution(session);
-                      setSession(effects.state);
-                      persistSessionUpdate(effects.state);
-                      if (effects.historyToRecord) {
-                        void recordQuestionHistory(effects.historyToRecord, db);
-                      }
-                    }}
-                    className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-secondary whitespace-nowrap cursor-pointer"
-                  >
-                    <Eye className="w-3 h-3" />
-                    解答を見る
-                  </button>
-                )}
-
-                {!isQuestionFinished && question.allowSkip && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const effects = skipCurrentItem(session);
-                      setSession(effects.state);
-                      persistSessionUpdate(effects.state);
-                      if (effects.historyToRecord) {
-                        void recordQuestionHistory(effects.historyToRecord, db);
-                      }
-                    }}
-                    className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-muted whitespace-nowrap cursor-pointer"
-                  >
-                    <SkipForward className="w-3 h-3" />
-                    スキップ
-                  </button>
-                )}
-              </div>
-
-              <div className="ml-auto flex items-center gap-1.5">
-                {question.type === 'free-study' && !isQuestionFinished && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const effects = submitQuestionAnswer(session, { kind: 'complete-free-study' });
-                      setSession(effects.state);
-                      persistSessionUpdate(effects.state);
-                      if (effects.attemptToRecord) {
-                        void recordQuestionAttempt(effects.attemptToRecord, db);
-                      }
-                      if (effects.historyToRecord) {
-                        void recordQuestionHistory(effects.historyToRecord, db);
-                      }
-                    }}
-                    className="rounded-lg bg-accent hover:bg-accent-hover px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
-                  >
-                    研究を完了
-                  </button>
-                )}
-
-                {isQuestionFinished && (
-                  <button
-                    type="button"
-                    onClick={handleNextItem}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
-                  >
-                    {isLastItem ? 'レッスンを完了する' : '次の問題へ進む'}
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-            </div>
-          )
-        )}
-      </div>
+      )}
     </div>
   );
 };

@@ -1,11 +1,13 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
+import { AppLayout } from '@/components/Layout/AppLayout';
 import { LessonPlayer } from '@/components/LessonPlayer/LessonPlayer';
 import { getLessonById } from '@/data/lessonRepository';
 import { AcademyPage } from '@/features/academy/AcademyPage';
 import { LessonPage } from '@/features/academy/LessonPage';
 import { HomePage } from '@/features/home/HomePage';
+import { AppUpdateProvider } from '@/hooks/useAppUpdate';
 import { SettingsProvider } from '@/hooks/useSettings';
 import { db } from '@/storage/database/db';
 import { ensureDatabaseInitialized } from '@/storage/migrations';
@@ -33,11 +35,15 @@ function playTapMove(from: string, to: string, pointerBase = 1) {
 }
 
 describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
-  it('フォーク教材を通し操作し、ポップアップ解説・デモ確認・実戦例題3問・解説再表示・完了サマリーまで実行できる', async () => {
+  it('フォーク教材を通し操作し、スライドポップアップ解説・デモ確認・実戦例題3問・解説展開・完了サマリーまで実行できる', async () => {
     await ensureDatabaseInitialized(db);
-    renderPlayer('tac-fork-basics');
+    const { unmount } = renderPlayer('tac-fork-basics');
 
-    // Step 1: 解説ポップアップが表示される
+    // Step 1: 解説ポップアップが表示され、スライドで次の例題プレビューへ切り替えられる
+    expect(screen.getByRole('dialog', { name: 'フォーク（両取り）とは' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /例題の詳細へ/ }));
+    expect(screen.getByRole('dialog', { name: '次の例題について' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /解説へ/ }));
     expect(screen.getByRole('dialog', { name: 'フォーク（両取り）とは' })).toBeInTheDocument();
 
     // 「盤面で動きを見る」で一時的に畳んでデモ確認できる
@@ -51,14 +57,17 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     expect(screen.getByRole('dialog', { name: 'フォーク（両取り）とは' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
 
-    // 例題1: ナイトロイヤル前段階のフォーク (d5 -> c7)
-    expect(screen.getByText(/例題1：d5のナイトを動かして/)).toBeInTheDocument();
+    // 例題1: 短縮指示文＆詳細指示文の両方が解決され、d5 -> c7 で正解する
+    expect(screen.getByText(/ナイトでキングとルークを同時に攻撃しよう/)).toBeInTheDocument();
     playTapMove('d5', 'c7', 1);
     expect(screen.getByText(/正解！Nc7\+/)).toBeInTheDocument();
+    // 折りたたみ式の詳しい解説を展開できる
+    fireEvent.click(screen.getByRole('button', { name: /詳しく/ }));
+    expect(screen.getByText(/1\. Nc7\+ により e8 のキングにチェック/)).toBeInTheDocument();
 
     // 例題2へ進む: ロイヤルフォーク
     fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
-    expect(screen.getByText(/例題2：キングとクイーンを同時に狙う/)).toBeInTheDocument();
+    expect(screen.getByText(/キングとクイーンのロイヤルフォークを決めよう/)).toBeInTheDocument();
 
     // ヒント Level 1 を表示
     fireEvent.click(screen.getByRole('button', { name: /ヒントを見る/ }));
@@ -66,7 +75,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
     // 誤答を1回試す (d5 -> f6)
     playTapMove('d5', 'f6', 3);
-    expect(screen.getByText(/試行回数: 1回/)).toBeInTheDocument();
+    expect(screen.getByText('試行 1')).toBeInTheDocument();
 
     // 正解 (d5 -> c7)
     playTapMove('d5', 'c7', 5);
@@ -74,14 +83,14 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
     // 例題3へ進む: クイーンフォーク (e2 -> e4)
     fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
-    expect(screen.getByText(/例題3：e2のクイーンを動かして/)).toBeInTheDocument();
+    expect(screen.getByText(/クイーンでキングとルークを両取りしよう/)).toBeInTheDocument();
 
-    // 問題中にヘッダーの「解説」ボタンから解説ポップアップを再表示して閉じられる
-    fireEvent.click(screen.getByRole('button', { name: '解説を表示' }));
-    expect(screen.getByRole('dialog', { name: 'フォーク（両取り）とは' })).toBeInTheDocument();
+    // 問題中に「詳細」ボタンで最終スライドを開いて閉じても盤面と例題は維持される
+    fireEvent.click(screen.getByRole('button', { name: '問題の詳細を表示' }));
+    expect(screen.getByRole('dialog', { name: '例題の詳細・条件' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByText(/例題3：e2のクイーンを動かして/)).toBeInTheDocument();
+    expect(screen.getByText(/クイーンでキングとルークを両取りしよう/)).toBeInTheDocument();
 
     playTapMove('e2', 'e4', 7);
     expect(screen.getByRole('status')).toHaveTextContent(/両取りしました/);
@@ -95,9 +104,10 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     // 完了後にセッションが closed 扱い（active でない）になっていること
     const activeAfterDone = await loadActiveLessonSession('tac-fork-basics', db);
     expect(activeAfterDone).toBeNull();
+    unmount();
   });
 
-  it('途中スナップショットから問題途中状態を復元し、「最初から」ボタンでリセットできる', async () => {
+  it('途中スナップショットからトースト付きで問題途中状態を復元し、その他メニューから「最初から」リセットできる', async () => {
     await ensureDatabaseInitialized(db);
     const lesson = getLessonById('tac-pin-basics')!;
 
@@ -140,12 +150,13 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
       </SettingsProvider>,
     );
 
-    expect(screen.getByText(/前回の途中状態/)).toBeInTheDocument();
-    expect(screen.getByText(/試行回数: 2回/)).toBeInTheDocument();
+    expect(screen.getByTestId('restore-toast')).toHaveTextContent(/前回の途中状態/);
+    expect(screen.getByText('試行 2')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /ヒントを見る \(1\/3\)/ })).toBeInTheDocument();
 
-    // 「最初から」リセットを押すと最初の解説ポップアップに戻る
-    fireEvent.click(screen.getByRole('button', { name: /最初から/ }));
+    // 「その他メニュー」→「最初から」リセットを押すと最初の解説ポップアップに戻る
+    fireEvent.click(screen.getByRole('button', { name: 'その他メニュー' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /最初から/ }));
     await waitFor(() => {
       expect(screen.getByRole('dialog', { name: 'ピン（釘付け）の仕組み' })).toBeInTheDocument();
     });
@@ -157,39 +168,46 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     void rerender;
   });
 
-  it('アカデミー一覧・レッスン途中離脱・ホーム画面の再開導線・リセットが結合動作する', async () => {
+  it('集中モードでモバイルナビが非表示になり、途中離脱・ホーム再開・リセットが結合動作する', async () => {
     await ensureDatabaseInitialized(db);
     await db.lessonSessions.clear();
     await db.lessonProgress.clear();
 
     const view = render(
-      <SettingsProvider>
-        <MemoryRouter initialEntries={['/academy']}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/academy" element={<AcademyPage />} />
-            <Route path="/academy/lesson/:lessonId" element={<LessonPage />} />
-          </Routes>
-        </MemoryRouter>
-      </SettingsProvider>,
+      <AppUpdateProvider>
+        <SettingsProvider>
+          <MemoryRouter initialEntries={['/academy']}>
+            <Routes>
+              <Route element={<AppLayout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/academy" element={<AcademyPage />} />
+                <Route path="/academy/lesson/:lessonId" element={<LessonPage />} />
+              </Route>
+            </Routes>
+          </MemoryRouter>
+        </SettingsProvider>
+      </AppUpdateProvider>,
     );
 
-    // アカデミー一覧にサンプル教材5本が表示される
-    expect(await screen.findByText('フォークの基本解説')).toBeInTheDocument();
-    expect(screen.getByText('ピンの基本解説')).toBeInTheDocument();
-    expect(screen.getByText('オープニングの手順再現（イタリアンゲーム入門）')).toBeInTheDocument();
-    expect(screen.getByText('複数手の戦術問題')).toBeInTheDocument();
-    expect(screen.getByText('正解が複数存在する局面問題')).toBeInTheDocument();
+    // アカデミー一覧ではモバイル用ナビが表示されている
+    expect(await screen.findByText('ピンの基本解説')).toBeInTheDocument();
+    expect(screen.getByLabelText('モバイル下部メニュー')).toBeInTheDocument();
+    expect(screen.getByLabelText('メニューを開く')).toBeInTheDocument();
 
-    // ピンの基本解説を開く
+    // ピンの基本解説を開く → 集中モードによりモバイルヘッダーと下部ナビは非表示になる
     const startLinks = screen.getAllByRole('link', { name: /学習を始める/ });
     fireEvent.click(startLinks[1]); // 2番目: tac-pin-basics
 
     expect(
       await screen.findByRole('dialog', { name: 'ピン（釘付け）の仕組み' }),
     ).toBeInTheDocument();
+    expect(screen.queryByLabelText('モバイル下部メニュー')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('メニューを開く')).not.toBeInTheDocument();
+
     fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
-    expect(await screen.findByText(/例題1：b2のルークを動かして/)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/ルークでクイーンをキングに絶対ピンしよう/),
+    ).toBeInTheDocument();
 
     // 1回誤答 (b2 -> b7) してヒント1を取得した状態でアンマウント
     playTapMove('b2', 'b7', 10);
@@ -206,25 +224,30 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
     // ホーム画面から再起動 → 「前回の続きから再開できます」カードが出る
     const resumedApp = render(
-      <SettingsProvider>
-        <MemoryRouter initialEntries={['/']}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/academy" element={<AcademyPage />} />
-            <Route path="/academy/lesson/:lessonId" element={<LessonPage />} />
-          </Routes>
-        </MemoryRouter>
-      </SettingsProvider>,
+      <AppUpdateProvider>
+        <SettingsProvider>
+          <MemoryRouter initialEntries={['/']}>
+            <Routes>
+              <Route element={<AppLayout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/academy" element={<AcademyPage />} />
+                <Route path="/academy/lesson/:lessonId" element={<LessonPage />} />
+              </Route>
+            </Routes>
+          </MemoryRouter>
+        </SettingsProvider>
+      </AppUpdateProvider>,
     );
 
     expect(await screen.findByText('前回の続きから再開できます')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: /途中から再開する/ }));
 
-    expect(await screen.findByText(/前回の途中状態/)).toBeInTheDocument();
+    expect(await screen.findByTestId('restore-toast')).toHaveTextContent(/前回の途中状態/);
     expect(screen.getByRole('button', { name: /ヒントを見る \(1\/3\)/ })).toBeInTheDocument();
 
-    // 「最初から」リセットすると最初の解説ポップアップに戻る
-    fireEvent.click(screen.getByRole('button', { name: /最初から/ }));
+    // その他メニュー → 「最初から」リセットで最初の解説ポップアップに戻る
+    fireEvent.click(screen.getByRole('button', { name: 'その他メニュー' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /最初から/ }));
     expect(
       await screen.findByRole('dialog', { name: 'ピン（釘付け）の仕組み' }),
     ).toBeInTheDocument();

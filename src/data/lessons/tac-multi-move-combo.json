@@ -47,6 +47,7 @@
       "type": "sequence",
       "fen": "6k1/3q1ppp/Q7/8/8/8/5PPP/2R3K1 w - - 0 1",
       "orientation": "w",
+      "shortInstruction": "バックランクを破る2手メイトを決めよう",
       "instruction": "例題1：2手チェックメイトを決めてください（1. Rc8+ または 1. Qa8+ から続けます）。",
       "explanation": "白は c8 マスと a8 マスをクイーンとルークで二重に攻めているため、1. Rc8+ でも 1. Qa8+ でも黒の守りは崩壊し、2手目でチェックメイトになります。",
       "replySelection": "first",
@@ -138,6 +139,7 @@
       "type": "sequence",
       "fen": "3rr1k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1",
       "orientation": "w",
+      "shortInstruction": "クイーン犠牲からの2手メイトを決めよう",
       "instruction": "例題2：クイーンの犠牲から始まる2手チェックメイトを決めてください。",
       "explanation": "1. Qxe8+! とクイーンを捨てて突入すると、黒は 1... Rxe8 の一択となり、2. Rxe8# でバックランクメイトが成立します。",
       "replySelection": "first",
@@ -187,6 +189,7 @@
       "type": "practice",
       "fen": "7k/8/5Q2/6K1/8/8/8/8 w - - 0 1",
       "orientation": "w",
+      "shortInstruction": "3手以内に黒キングをチェックメイトしよう",
       "instruction": "例題3（実践）：3手以内に黒キングをチェックメイトしてください。まず白キングを近づけて相手の退路を制限するのがポイントです。",
       "explanation": "1. Kg6! により黒は 1... Kg8 しか指せなくなり、続く 2. Qg7# でチェックメイトになります（1. Kf5 でも同様に 1... Kg8 2. Qg7# が成立）。",
       "successConditions": {

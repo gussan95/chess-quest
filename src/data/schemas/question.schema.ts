@@ -66,6 +66,10 @@ const BaseQuestionFields = {
   /** Lichess問題形式のように、初期FENから1手自動再生してから回答を開始する場合に指定 */
   initialOpponentMove: UciMoveSchema.optional(),
   instruction: z.string().min(1),
+  /** モバイル盤面上部に表示する短い指示文（任意・未指定時は instruction を使用） */
+  shortInstruction: z.string().min(1).optional(),
+  /** ポップアップや詳細表示に使う詳しい問題文・条件（任意・未指定時は instruction を使用） */
+  detailInstruction: z.string().min(1).optional(),
   explanation: z.string().min(1),
   hints: HintsSchema.default({}),
   feedback: z
