@@ -3,7 +3,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppLayout } from '@/components/Layout/AppLayout';
 import { LessonPlayer } from '@/components/LessonPlayer/LessonPlayer';
-import { getLessonById } from '@/data/lessonRepository';
+import { getAllLessons, getLessonById } from '@/data/lessonRepository';
 import { AcademyPage } from '@/features/academy/AcademyPage';
 import { LessonPage } from '@/features/academy/LessonPage';
 import { HomePage } from '@/features/home/HomePage';
@@ -13,6 +13,7 @@ import { db } from '@/storage/database/db';
 import { ensureDatabaseInitialized } from '@/storage/migrations';
 import { loadActiveLessonSession } from '@/storage/repositories/lessonSessionRepository';
 import { enqueueWeaknessReview } from '@/storage/repositories/reviewQueueRepository';
+import { upsertLessonProgress } from '@/storage/repositories/progressRepository';
 
 function renderPlayer(lessonId: string) {
   const lesson = getLessonById(lessonId)!;
@@ -73,8 +74,8 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     expect(screen.getByRole('dialog', { name: 'フォーク（両取り）とは' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
 
-    // 例題1: 問題文カード（前提条件を含む instruction）と常設ガイドが表示され、d5 -> c7 で正解する
-    expect(screen.getByText(/例題1：d5のナイトを動かして/)).toBeInTheDocument();
+    // 例題1 (Lv.1 基礎): 問題文カード（前提条件を含む instruction）と常設ガイドが表示され、d5 -> c7 で正解する
+    expect(screen.getByText(/d5のナイトを動かして/)).toBeInTheDocument();
     expect(screen.getByTestId('board-guidance')).toHaveTextContent(
       '白の駒を動かして回答してください。',
     );
@@ -85,9 +86,9 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     fireEvent.click(screen.getByRole('button', { name: /詳しく/ }));
     expect(screen.getByText(/1\. Nc7\+ により e8 のキングにチェック/)).toBeInTheDocument();
 
-    // 例題2へ進む: ロイヤルフォーク
+    // 例題2へ進む: 全駒実戦のナイトフォーク
     fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
-    expect(screen.getByText(/例題2：キングとクイーンを同時に狙う/)).toBeInTheDocument();
+    expect(screen.getByText(/黒がクイーンを g6 へ出して/)).toBeInTheDocument();
 
     // ヒント Level 1 を表示
     fireEvent.click(screen.getByRole('button', { name: /ヒントを見る/ }));
@@ -99,20 +100,20 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
     // 正解 (d5 -> c7)
     playTapMove('d5', 'c7', 5);
-    expect(screen.getByText(/クイーンの獲得が決定的/)).toBeInTheDocument();
+    expect(screen.getByText(/実戦で決定的な駒得になります/)).toBeInTheDocument();
 
-    // 例題3へ進む: クイーンフォーク (e2 -> e4)
+    // 例題3へ進む: 全駒実戦応用のクイーンフォーク (d1 -> a4)
     fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
-    expect(screen.getByText(/例題3：e2のクイーンを動かして/)).toBeInTheDocument();
+    expect(screen.getByText(/黒がナイトを中央の e4 へ飛び出させ/)).toBeInTheDocument();
 
     // 問題中に「詳細」ボタンで最終スライドを開いて閉じても盤面と例題は維持される
     fireEvent.click(screen.getByRole('button', { name: '問題の詳細を表示' }));
     expect(screen.getByRole('dialog', { name: '例題の詳細・条件' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByText(/例題3：e2のクイーンを動かして/)).toBeInTheDocument();
+    expect(screen.getByText(/黒がナイトを中央の e4 へ飛び出させ/)).toBeInTheDocument();
 
-    playTapMove('e2', 'e4', 7);
+    playTapMove('d1', 'a4', 7);
     expect(screen.getByRole('status')).toHaveTextContent(/両取りしました/);
 
     // レッスン完了へ
@@ -226,7 +227,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
     expect(
-      await screen.findByText(/例題1：b2のルークを動かして/),
+      await screen.findByText(/b2のルークを動かして/),
     ).toBeInTheDocument();
 
     // 1回誤答 (b2 -> b7) してヒント1を取得した状態でアンマウント
@@ -326,5 +327,81 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
       'step-italian-giuoco-piano',
       'q-italian-free-study',
     ]);
+  });
+
+  it('進行中に「学習済みにする」を実行してもホームのおすすめに再表示されず、全完了時もフォークに戻らない', async () => {
+    const view = render(
+      <SettingsProvider>
+        <MemoryRouter initialEntries={['/academy/lesson/tac-fork-basics']}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/academy" element={<AcademyPage />} />
+            <Route path="/academy/lesson/:lessonId" element={<LessonPage />} />
+          </Routes>
+        </MemoryRouter>
+      </SettingsProvider>,
+    );
+
+    expect(
+      await screen.findByRole('dialog', { name: 'フォーク（両取り）とは' }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
+    expect(await screen.findByText(/d5のナイトを動かして/)).toBeInTheDocument();
+
+    // 進行中セッションが作られた状態から「その他メニュー」→「学習済みにする」を実行
+    fireEvent.click(screen.getByRole('button', { name: 'その他メニュー' }));
+    const markDoneItem = await screen.findByRole('menuitem', { name: /学習済みにする/ });
+    fireEvent.click(markDoneItem);
+
+    expect(await screen.findByText('チェスアカデミー')).toBeInTheDocument();
+    expect(await loadActiveLessonSession('tac-fork-basics', db)).toBeNull();
+    view.unmount();
+
+    // ホーム画面を表示すると、フォークではなく次の未完了レッスン「ピンの基本解説」がおすすめに出る
+    const homeView = render(
+      <SettingsProvider>
+        <MemoryRouter initialEntries={['/']}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+          </Routes>
+        </MemoryRouter>
+      </SettingsProvider>,
+    );
+
+    expect(await screen.findByText('おすすめの次のレッスン')).toBeInTheDocument();
+    expect(screen.getByText('ピンの基本解説')).toBeInTheDocument();
+    expect(screen.queryByText('フォークの基本解説')).not.toBeInTheDocument();
+    homeView.unmount();
+
+    // 全5レッスンを完了済みにした状態では「すべてのレッスンを学習済みです！」となり、フォークに戻らない
+    for (const l of getAllLessons()) {
+      await upsertLessonProgress(
+        {
+          lessonId: l.lessonId,
+          status: 'completed',
+          completionMethod: 'manual-skip',
+          contentVersion: l.contentVersion,
+          mastery: 100,
+          lastStudiedAt: new Date().toISOString(),
+          nextReviewAt: null,
+        },
+        db,
+      );
+    }
+
+    const allDoneHome = render(
+      <SettingsProvider>
+        <MemoryRouter initialEntries={['/']}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+          </Routes>
+        </MemoryRouter>
+      </SettingsProvider>,
+    );
+
+    expect(await screen.findByText('すべてのレッスンを学習済みです！')).toBeInTheDocument();
+    expect(screen.queryByText('おすすめの次のレッスン')).not.toBeInTheDocument();
+    expect(screen.queryByText('フォークの基本解説')).not.toBeInTheDocument();
+    allDoneHome.unmount();
   });
 });

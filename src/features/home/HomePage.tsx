@@ -20,15 +20,19 @@ import type {
   GameRecord,
   LessonProgressRecord,
   LessonSessionSnapshot,
+  ReviewQueueRecord,
 } from '@/storage/database/types';
 import { listGames } from '@/storage/repositories/gamesRepository';
 import { listActiveLessonSessions } from '@/storage/repositories/lessonSessionRepository';
 import { listAllLessonProgress } from '@/storage/repositories/progressRepository';
+import { listReviewQueueItems } from '@/storage/repositories/reviewQueueRepository';
 
 export const HomePage: React.FC = () => {
   const [recentGames, setRecentGames] = useState<GameRecord[]>([]);
   const [activeSessions, setActiveSessions] = useState<LessonSessionSnapshot[]>([]);
   const [progressList, setProgressList] = useState<LessonProgressRecord[]>([]);
+  const [reviewItems, setReviewItems] = useState<ReviewQueueRecord[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
   const lessons = getAllLessons();
 
   useEffect(() => {
@@ -36,24 +40,37 @@ export const HomePage: React.FC = () => {
       listGames(db),
       listActiveLessonSessions(db),
       listAllLessonProgress(db),
-    ]).then(([games, sessions, progress]) => {
+      listReviewQueueItems(db),
+    ]).then(([games, sessions, progress, reviews]) => {
       setRecentGames(games.slice(0, 3));
       setActiveSessions(sessions);
       setProgressList(progress);
+      setReviewItems(reviews);
+      setIsLoaded(true);
     });
   }, []);
 
-  const completedCount = progressList.filter(
-    (p) => p.status === 'completed' || p.status === 'mastered',
-  ).length;
+  const completedLessonIds = new Set(
+    progressList
+      .filter((p) => p.status === 'completed' || p.status === 'mastered')
+      .map((p) => p.lessonId),
+  );
+  const completedCount = completedLessonIds.size;
 
-  const latestSession = activeSessions[0] ?? null;
+  const latestSession =
+    activeSessions.find((s) => !completedLessonIds.has(s.lessonId)) ?? null;
   const latestLesson = latestSession ? getLessonById(latestSession.lessonId) : undefined;
+
   const recommendedLesson =
-    lessons.find((l) => {
-      const p = progressList.find((pr) => pr.lessonId === l.lessonId);
-      return !p || (p.status !== 'completed' && p.status !== 'mastered');
-    }) ?? lessons[0];
+    lessons.find((l) => !completedLessonIds.has(l.lessonId)) ?? null;
+
+  const reviewLessonIds = new Set(
+    reviewItems.filter((r) => r.itemType === 'lesson').map((r) => r.targetId),
+  );
+  const reviewLesson =
+    !recommendedLesson
+      ? lessons.find((l) => reviewLessonIds.has(l.lessonId)) ?? null
+      : null;
 
   return (
     <div className="h-full flex flex-col justify-between gap-3">
@@ -99,7 +116,11 @@ export const HomePage: React.FC = () => {
 
       {/* 2. 中段 2カラム（前回の続き / おすすめ ＋ 最近の棋譜） */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 flex-1 min-h-0">
-        {latestSession && latestLesson ? (
+        {!isLoaded ? (
+          <section className="rounded-xl border border-border-subtle bg-bg-secondary p-3.5 sm:p-4 flex items-center justify-center">
+            <span className="text-xs text-text-muted">学習状況を読み込んでいます...</span>
+          </section>
+        ) : latestSession && latestLesson ? (
           <section className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 sm:p-4 flex flex-col justify-between gap-3">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300">
@@ -135,7 +156,53 @@ export const HomePage: React.FC = () => {
               このレッスンを開く
             </Link>
           </section>
-        ) : null}
+        ) : reviewLesson ? (
+          <section className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300">
+                <RefreshCw className="w-3.5 h-3.5" />
+                弱点の復習おすすめ
+              </div>
+              <h2 className="text-base font-bold">{reviewLesson.title}</h2>
+              <p className="text-xs text-text-muted line-clamp-2">{reviewLesson.description}</p>
+            </div>
+            <Link
+              to={`/academy/lesson/${encodeURIComponent(reviewLesson.lessonId)}`}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-400 hover:bg-amber-300 px-4 py-2 text-xs font-bold text-slate-950 w-full sm:w-fit"
+            >
+              <Play className="w-3.5 h-3.5" />
+              復習する
+            </Link>
+          </section>
+        ) : (
+          <section className="rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                すべてのレッスンを学習済みです！
+              </div>
+              <p className="text-xs text-text-secondary leading-relaxed">
+                収録中の全レッスンを完了しました。ボードラボで自由検討を行うか、アカデミーから内容を振り返れます。
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                to="/academy"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary hover:bg-bg-elevated px-3.5 py-2 text-xs font-semibold text-text-primary"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                アカデミー一覧
+              </Link>
+              <Link
+                to="/board-lab"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent hover:bg-accent-hover px-3.5 py-2 text-xs font-bold text-slate-950"
+              >
+                <FlaskConical className="w-3.5 h-3.5" />
+                ボードラボへ
+              </Link>
+            </div>
+          </section>
+        )}
 
         <section className="rounded-xl border border-border-subtle bg-bg-secondary p-3.5 sm:p-4 flex flex-col justify-between gap-2 min-h-0">
           <div className="flex items-center justify-between">

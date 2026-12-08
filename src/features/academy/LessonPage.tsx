@@ -5,7 +5,7 @@ import { getAllLessons, getLessonById } from '@/data/lessonRepository';
 import { db } from '@/storage/database/db';
 import type { LessonSessionSnapshot } from '@/storage/database/types';
 import {
-  closeLessonSession,
+  forceCloseActiveLessonSession,
   loadActiveLessonSession,
 } from '@/storage/repositories/lessonSessionRepository';
 import { upsertLessonProgress } from '@/storage/repositories/progressRepository';
@@ -65,14 +65,7 @@ export const LessonPage: React.FC = () => {
   }
 
   const handleManualSkipLesson = async () => {
-    if (loadedState.snapshot) {
-      await closeLessonSession(
-        lesson.lessonId,
-        loadedState.snapshot.sessionId,
-        loadedState.snapshot.startedAt,
-        db,
-      );
-    }
+    await forceCloseActiveLessonSession(lesson.lessonId, db);
 
     await clearLessonReview(lesson.lessonId, db);
 

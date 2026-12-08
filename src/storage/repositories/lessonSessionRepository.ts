@@ -121,6 +121,18 @@ export async function listActiveLessonSessions(
 }
 
 /**
+ * 指定レッスンの進行中セッションが存在すれば、即座に closed 済みへ閉じる。
+ */
+export async function forceCloseActiveLessonSession(
+  lessonId: string,
+  database: ChessQuestDB = defaultDb,
+): Promise<void> {
+  const active = await loadActiveLessonSession(lessonId, database);
+  if (!active) return;
+  await closeLessonSession(lessonId, active.sessionId, active.startedAt, database);
+}
+
+/**
  * 同一レッスンへの非同期保存を直列化し、古い保存による上書きや
  * 完了・リセット後の遅延保存によるセッション復活を防止するキュー。
  */

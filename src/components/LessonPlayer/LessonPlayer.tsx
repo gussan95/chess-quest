@@ -690,7 +690,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                     role="menuitem"
                     onClick={() => {
                       setMoreMenuOpen(false);
-                      void onManualSkipLesson();
+                      void (async () => {
+                        await persistenceQueueRef.current.closeAndCancel(
+                          session.lesson.lessonId,
+                          session.sessionId,
+                          session.startedAt,
+                        );
+                        await onManualSkipLesson();
+                      })();
                     }}
                     className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-text-primary hover:bg-bg-elevated cursor-pointer"
                   >

@@ -1,16 +1,16 @@
 {
   "lessonId": "tac-pin-basics",
   "schemaVersion": 1,
-  "contentVersion": 1,
+  "contentVersion": 2,
   "categoryId": "cat-tactics",
   "chapterId": "ch-tactics",
   "title": "ピンの基本解説",
   "titleEn": "Pin Basics",
-  "description": "相手の駒を動けなくする「ピン（釘付け）」の仕組みと、ピンを作って駒得につなげる実戦テクニックを3つの例題で学びます。",
+  "description": "相手の駒を動けなくする「ピン（釘付け）」の仕組みを、基礎（必要駒のみ）から全駒の実戦問題まで3段階で学びます。",
   "objectives": [
     "絶対ピン（キングへのピン）の仕組みを理解する",
-    "ルークやビショップで相手の駒をピンできる",
-    "ピンされた駒に対してさらに圧力をかけて獲得できる"
+    "必要な駒だけの基礎局面と、全駒の実戦局面の両方からピンを見抜ける",
+    "ルークやビショップで実戦のピンを決められる"
   ],
   "difficulty": "beginner",
   "prerequisites": [],
@@ -19,7 +19,7 @@
     {
       "stepId": "step-pin-intro",
       "title": "ピン（釘付け）の仕組み",
-      "body": "ピンとは、遠距離の駒（ビショップ・ルーク・クイーン）で相手の駒を攻撃し、その駒が動くと後ろにある価値の高い駒（キングやクイーンなど）が取られてしまう状態を指します。特に後ろにキングがある場合はルール上動くこと自体ができず「絶対ピン」と呼ばれます。「理解した」を押して実戦例題を解いてみましょう。",
+      "body": "ピンとは、遠距離の駒（ビショップ・ルーク・クイーン）で相手の駒を攻撃し、その駒が動くと後ろにある価値の高い駒（キングやクイーンなど）が取られてしまう状態を指します。特に後ろにキングがある場合はルール上動くこと自体ができず「絶対ピン」と呼ばれます。「理解した」を押して基礎から実戦までの例題3問に挑戦しましょう。",
       "fen": "4k3/8/2n5/1B6/8/8/8/4K3 w - - 0 1",
       "orientation": "w",
       "arrows": [
@@ -43,8 +43,8 @@
       "type": "single-move",
       "fen": "4k3/4q3/8/8/8/8/1R6/4K3 w - - 0 1",
       "orientation": "w",
-      "shortInstruction": "ルークでクイーンをキングに絶対ピンしよう",
-      "instruction": "例題1：b2のルークを動かして、黒のクイーン(e7)をキング(e8)に絶対ピンしてください。",
+      "shortInstruction": "Lv.1 基礎：ルークでクイーンをキングに絶対ピンしよう",
+      "instruction": "例題1（Lv.1 基礎・必要駒のみ）：b2のルークを動かして、黒のクイーン(e7)をキング(e8)に絶対ピンしてください。",
       "explanation": "1. Re2 と移動すると、e7 のクイーンが e8 のキングに絶対ピンされます。黒はクイーンを逃げられず、1... Qxe2+ には 2. Kxe2 で取り返せます。",
       "acceptedMoves": ["b2e2"],
       "moveComments": {
@@ -79,70 +79,71 @@
       "questionId": "q-pin-ex2-pressure",
       "role": "application",
       "type": "single-move",
-      "fen": "4k3/8/2n5/1B6/3P4/8/8/4K3 w - - 0 1",
+      "fen": "r1bqkb1r/pppp1ppp/2n5/8/2Bpn3/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
       "orientation": "w",
-      "shortInstruction": "ピンされたナイトに安い駒で圧力をかけよう",
-      "instruction": "例題2：c6の黒ナイトは絶対ピンで動けません。さらに安い駒で攻撃を加えてナイトを獲得する手を指してください。",
-      "explanation": "ピンされている駒は逃げられないため、価値の低いポーン (1. d5) で攻撃を加えるだけで確実に駒得できます（PP on the PP：ピンされた駒に圧力をかけよ）。",
-      "acceptedMoves": ["d4d5"],
+      "shortInstruction": "Lv.2 実戦：開いた縦列からルークで絶対ピンを決めよう",
+      "instruction": "例題2（Lv.2 実戦・全駒）：eファイルが開き、黒キング(e8)の前に e4 の黒ナイトが並んでいます。ルークを動かして e4 ナイトを絶対ピンし、主導権を握ってください。",
+      "explanation": "6. Re1! で e4 の黒ナイトを e8 のキングに絶対ピンできます。黒ナイトは逃げられず、黒は防戦を強いられて白が大きく有利になります。",
+      "acceptedMoves": ["f1e1"],
       "moveComments": {
-        "d4d5": "好手！d5 でピンされたナイトをポーンで攻撃し、逃げ場を完全に奪いました。"
+        "f1e1": "好手！6. Re1 で e4 ナイトをキングに釘付けにしました。"
       },
       "hints": {
-        "level1": "b5 のビショップで c6 を取る必要はありません。もっと安い駒で攻撃できます。",
-        "level2": "d4 にあるポーンを前に進めましょう。",
-        "level3": "d5 (d4 → d5) を指してください。"
+        "level1": "e4 の黒ナイトと e8 の黒キングが同じ縦列（eファイル）に並んでいます。",
+        "level2": "キャスリング済みの f1 ルークを中央の縦列へ回しましょう。",
+        "level3": "Re1 (f1 → e1) を指してください。"
       },
       "feedback": {
-        "correct": "完璧です！ピンされた駒には安い駒で圧力を加えるのが定石です。",
-        "incorrect": "c6 のナイトをさらに安い駒で攻撃できないか考えてみましょう。",
+        "correct": "見事な実戦ピンです！開いた縦列にルークを並べる基本手筋です。",
+        "incorrect": "e4 のナイトと e8 のキングを結ぶ e 列にルークを移動させましょう。",
         "mistakeTags": {
-          "b5c6": ["premature-capture-on-pin"]
+          "f3d4": ["missed-e-file-pin"]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "d4", "to": "d5", "color": "green" },
-        { "from": "d5", "to": "c6", "color": "red" }
+        { "from": "f1", "to": "e1", "color": "green" },
+        { "from": "e1", "to": "e8", "color": "red" }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "pin", "application"]
+      "tags": ["tactics", "pin", "practical"]
     },
     {
       "questionId": "q-pin-ex3-bishop",
       "role": "application",
       "type": "single-move",
-      "fen": "4k3/3r4/8/8/8/8/6B1/4K3 w - - 0 1",
+      "fen": "r1b2rk1/ppp1b1pp/2npqn2/5p2/8/1PN2N2/P1PPBPPP/R1BQ1RK1 w - - 0 10",
       "orientation": "w",
-      "shortInstruction": "ビショップでルークをキングに絶対ピンしよう",
-      "instruction": "例題3：g2のビショップを動かして、黒のルーク(d7)をキング(e8)に絶対ピンしてください。",
-      "explanation": "1. Bc6 と進めると d7 のルークを e8 のキングに斜めから絶対ピンできます。ルークは斜めに動けないため逃げられず、大きく駒得できます。",
-      "acceptedMoves": ["g2c6"],
+      "shortInstruction": "Lv.3 実戦応用：ビショップで黒クイーンを絶対ピンしよう",
+      "instruction": "例題3（Lv.3 実戦応用・全駒）：黒が f5 と突いたことで g8 キングへの斜線が開きました。味方の b3 ポーンに守られたマスへビショップを動かし、e6 の黒クイーンをキングに絶対ピンしてください。",
+      "explanation": "10. Bc4! と b3 ポーンに守られたマスへ出ると、e6 の黒クイーンが g8 キングに絶対ピンされます。黒はクイーンを逃げられず、決定的な駒得になります。",
+      "acceptedMoves": ["e2c4"],
       "moveComments": {
-        "g2c6": "見事！Bc6 でルークを絶対ピンし、相手の動きを封じました。"
+        "e2c4": "鮮やか！Bc4 で黒クイーンを g8 キングに絶対ピンしました。"
       },
       "hints": {
-        "level1": "e8 のキングと d7 のルークが斜めに並んでいます。",
-        "level2": "d7 と同じ斜線（c6-d7-e8）にビショップを移動させましょう。",
-        "level3": "Bc6 (g2 → c6) を指してください。"
+        "level1": "g8 の黒キングと e6 の黒クイーンが斜めのライン上に並んでいます。",
+        "level2": "e2 のビショップを b3 ポーンで守られるマスへ展開しましょう。",
+        "level3": "Bc4 (e2 → c4) を指してください。"
       },
       "feedback": {
-        "correct": "正解！ルークを斜めからピンする理想的な一手です。",
-        "incorrect": "e8 のキングと d7 のルークを結ぶ斜線にビショップを動かしましょう。",
+        "correct": "完璧です！開いた斜線を突いてクイーンを仕留める実戦ピンです。",
+        "incorrect": "e6 クイーンと g8 キングを結ぶ斜線にビショップを安全に配置しましょう。",
         "mistakeTags": {
-          "g2e4": ["not-pinning-d7"]
+          "f3g5": ["queen-can-escape"]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "c6", "to": "e8", "color": "green" }
+        { "from": "e2", "to": "c4", "color": "green" },
+        { "from": "c4", "to": "g8", "color": "red" }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "pin", "bishop"]
+      "tags": ["tactics", "pin", "bishop", "practical"]
     }
   ],
   "relatedLessons": ["tac-fork-basics"],

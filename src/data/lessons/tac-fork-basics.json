@@ -1,16 +1,16 @@
 {
   "lessonId": "tac-fork-basics",
   "schemaVersion": 1,
-  "contentVersion": 1,
+  "contentVersion": 2,
   "categoryId": "cat-tactics",
   "chapterId": "ch-tactics",
   "title": "フォークの基本解説",
   "titleEn": "Fork Basics",
-  "description": "1つの駒で相手の2つ以上の駒を同時に攻撃する基本戦術「フォーク（両取り）」を、解説と3つの実戦例題で身につけます。",
+  "description": "1つの駒で相手の2つ以上の駒を同時に攻撃する基本戦術「フォーク（両取り）」を、基礎（必要駒のみ）から全駒の実戦問題まで3段階で学びます。",
   "objectives": [
     "フォークの成立条件（同時に2つ以上を攻撃）を理解する",
-    "ナイトを使ったキングとルーク・クイーンへのフォークを指せる",
-    "クイーンによる同時攻撃（フォーク）を実戦で見抜ける"
+    "必要な駒だけの基礎局面と、全駒の実戦局面の両方からフォークを見抜ける",
+    "ナイトとクイーンを使ったフォークを実戦で決められる"
   ],
   "difficulty": "beginner",
   "prerequisites": [],
@@ -19,7 +19,7 @@
     {
       "stepId": "step-fork-intro",
       "title": "フォーク（両取り）とは",
-      "body": "フォークとは、1つの駒を動かして相手の2つ以上の駒（またはキングと駒）を同時に攻撃する戦術です。相手は1手に1つしか逃げられないため、確実に駒得できます。まずは動きの例を確認するか、「理解した」を押して実戦例題3問に挑戦しましょう。",
+      "body": "フォークとは、1つの駒を動かして相手の2つ以上の駒（またはキングと駒）を同時に攻撃する戦術です。相手は1手に1つしか逃げられないため、確実に駒得できます。まずは動きの例を確認するか、「理解した」を押して基礎から実戦までの例題3問に挑戦しましょう。",
       "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
       "orientation": "w",
       "arrows": [
@@ -46,8 +46,8 @@
       "type": "single-move",
       "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
       "orientation": "w",
-      "shortInstruction": "ナイトでキングとルークを同時に攻撃しよう",
-      "instruction": "例題1：d5のナイトを動かして、黒のキング(e8)とルーク(a8)を同時に攻撃するフォークを指してください。",
+      "shortInstruction": "Lv.1 基礎：ナイトでキングとルークをフォークしよう",
+      "instruction": "例題1（Lv.1 基礎・必要駒のみ）：d5のナイトを動かして、黒のキング(e8)とルーク(a8)を同時に攻撃するフォークを指してください。",
       "explanation": "1. Nc7+ により e8 のキングにチェックをかけながら、同時に a8 のルークも攻撃できます。",
       "acceptedMoves": ["d5c7"],
       "moveComments": {
@@ -82,73 +82,72 @@
       "questionId": "q-fork-ex2-royal",
       "role": "application",
       "type": "single-move",
-      "fen": "4k3/8/q7/3N4/8/8/8/4K3 w - - 0 1",
+      "fen": "r1b1k1nr/pppp1ppp/2n3q1/2bNp3/2B1P3/5N2/PPPP1PPP/R1BQK2R w KQkq - 4 6",
       "orientation": "w",
-      "shortInstruction": "キングとクイーンのロイヤルフォークを決めよう",
-      "instruction": "例題2：キングとクイーンを同時に狙う「ロイヤルフォーク」を決めてください。",
-      "explanation": "1. Nc7+ により e8 のキングと a6 のクイーンを同時に攻撃でき、次の手でクイーンを獲得できます。",
+      "shortInstruction": "Lv.2 実戦：全駒の中からナイトフォークを決めよう",
+      "instruction": "例題2（Lv.2 実戦・全駒）：黒がクイーンを g6 へ出して c7 の守りが薄くなりました。白番としてキングとルークを同時に狙うフォークを決めてください。",
+      "explanation": "6. Nxc7+! で e8 の黒キングにチェックをかけながら a8 のルークを同時に攻撃できます。黒クイーンが d8 から離れたことで c7 が無防備になっていました。",
       "acceptedMoves": ["d5c7"],
       "moveComments": {
-        "d5c7": "素晴らしい！Nc7+ のロイヤルフォークでクイーンの獲得が決定的です。"
+        "d5c7": "見事！Nxc7+ でキングとルークを両取りし、実戦で決定的な駒得になります。"
       },
       "hints": {
-        "level1": "黒のキング(e8)とクイーン(a6)の両方に届く1マスがあります。",
-        "level2": "d5 のナイトを c 列へ動かしましょう。",
-        "level3": "Nc7+ (d5 → c7) を指してください。"
+        "level1": "黒クイーンが d8 を離れたことで c7 マスの守りが消えています。",
+        "level2": "d5 のナイトで c7 ポーンを取るとどの2つの駒を同時に攻撃できるか見てみましょう。",
+        "level3": "Nxc7+ (d5 → c7) を指してください。"
       },
       "feedback": {
-        "correct": "完璧なロイヤルフォークです！",
-        "incorrect": "キングにチェックをかけつつ、a6 のクイーンも同時に狙えるマスを探しましょう。",
+        "correct": "完璧な実戦ナイトフォークです！",
+        "incorrect": "d5 のナイトで黒キングにチェックをかけつつルークも同時に狙えるマスを探しましょう。",
         "mistakeTags": {
           "d5f6": ["check-without-fork"],
-          "d5e7": ["check-to-unsafe-square"]
+          "d5b6": ["knight-captured-by-pawn"]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
         { "from": "c7", "to": "e8", "color": "green" },
-        { "from": "c7", "to": "a6", "color": "green" }
+        { "from": "c7", "to": "a8", "color": "green" }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "fork", "royal-fork"]
+      "tags": ["tactics", "fork", "knight", "practical"]
     },
     {
       "questionId": "q-fork-ex3-queen",
       "role": "application",
       "type": "single-move",
-      "fen": "8/1r5k/8/8/8/8/4Q3/6K1 w - - 0 1",
+      "fen": "rnbqkb1r/ppp1pppp/8/3P4/4n3/8/PP1P1PPP/RNBQKBNR w KQkq - 0 4",
       "orientation": "w",
-      "shortInstruction": "クイーンでキングとルークを両取りしよう",
-      "instruction": "例題3：e2のクイーンを動かして、黒のキング(h7)とルーク(b7)を同時に攻撃してください。",
-      "explanation": "1. Qe4+ と中央へ出ると、斜めのラインで h7 のキングにチェックをかけつつ、反対側の斜めで b7 のルークを同時に攻撃できます。",
-      "acceptedMoves": ["e2e4"],
+      "shortInstruction": "Lv.3 実戦応用：クイーンでキングと無防備なナイトをフォーク",
+      "instruction": "例題3（Lv.3 実戦応用・全駒）：黒がナイトを中央の e4 へ飛び出させ、守りのない状態です。クイーンで黒キング(e8)へのチェックと同時に e4 ナイトを狙うフォークを指してください。",
+      "explanation": "4. Qa4+! で斜めに e8 キングへチェックをかけつつ、横の4段目で無防備な e4 ナイトを同時に攻撃できます。黒はどうチェックを防いでもナイトを守れず、駒得が確定します。",
+      "acceptedMoves": ["d1a4"],
       "moveComments": {
-        "e2e4": "好手！1. Qe4+ でチェックしながら反対側の b7 ルークを両取りしました。"
+        "d1a4": "好手！4. Qa4+ でチェックしながら無防備な e4 ナイトを両取りしました。"
       },
       "hints": {
-        "level1": "クイーンは縦横だけでなく斜め2方向にも同時に攻撃できます。",
-        "level2": "h7 のキングと b7 のルークの両方を斜めに結べる e 列のマスを探しましょう。",
-        "level3": "Qe4+ (e2 → e4) を指してください。"
+        "level1": "黒キングへの斜めチェックと、4段目の無防備な黒ナイトを同時に狙える駒があります。",
+        "level2": "d1 のクイーンを左端の 4 段目へ動かしてみましょう。",
+        "level3": "Qa4+ (d1 → a4) を指してください。"
       },
       "feedback": {
-        "correct": "正解！クイーンによる鮮やかな斜めフォークです。",
-        "incorrect": "安全に h7 のキングへチェックをかけつつ、b7 のルークにも効くマスを探しましょう。",
+        "correct": "正解！実戦の盤面から鮮やかなクイーンフォークを見抜きました。",
+        "incorrect": "e8 のキングへチェックをかけながら、4段目の e4 ナイトにも横から利くマスを探しましょう。",
         "mistakeTags": {
-          "e2e7": ["queen-captured-by-rook"],
-          "e2h5": ["queen-captured-by-king"]
+          "f1b5": ["check-without-winning-piece"]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "e4", "to": "h7", "color": "green" },
-        { "from": "e4", "to": "b7", "color": "green" }
+        { "from": "a4", "to": "e8", "color": "green" },
+        { "from": "a4", "to": "e4", "color": "green" }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "fork", "queen"]
+      "tags": ["tactics", "fork", "queen", "practical"]
     }
   ],
   "flow": [
