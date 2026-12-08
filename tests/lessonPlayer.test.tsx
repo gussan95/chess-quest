@@ -22,92 +22,69 @@ function renderPlayer(lessonId: string) {
   );
 }
 
+function playTapMove(from: string, to: string, pointerBase = 1) {
+  const fromEl = screen.getByTestId(`square-${from}`);
+  fireEvent.pointerDown(fromEl, { pointerId: pointerBase, button: 0, pointerType: 'mouse' });
+  fireEvent.pointerUp(fromEl, { pointerId: pointerBase, pointerType: 'mouse' });
+
+  const toEl = screen.getByTestId(`square-${to}`);
+  fireEvent.pointerDown(toEl, { pointerId: pointerBase + 1, button: 0, pointerType: 'mouse' });
+  fireEvent.pointerUp(toEl, { pointerId: pointerBase + 1, pointerType: 'mouse' });
+}
+
 describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
-  it('フォーク教材を通し操作し、解説デモ・誘導着手・Type D/A/E・ヒント・完了サマリーまで実行できる', async () => {
+  it('フォーク教材を通し操作し、ポップアップ解説・デモ確認・実戦例題3問・解説再表示・完了サマリーまで実行できる', async () => {
     await ensureDatabaseInitialized(db);
     renderPlayer('tac-fork-basics');
 
-    // Step 1: 解説ステップのデモ送り
-    expect(screen.getByText('フォーク（両取り）とは')).toBeInTheDocument();
+    // Step 1: 解説ポップアップが表示される
+    expect(screen.getByRole('dialog', { name: 'フォーク（両取り）とは' })).toBeInTheDocument();
+
+    // 「盤面で動きを見る」で一時的に畳んでデモ確認できる
+    fireEvent.click(screen.getByRole('button', { name: /盤面で動きを見る/ }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     fireEvent.click(screen.getByLabelText('デモを1手進める'));
     expect(screen.getByText(/1\. Nc7\+!/)).toBeInTheDocument();
 
-    // 次へ進む -> Step 2: 誘導着手
-    fireEvent.click(screen.getByRole('button', { name: /次へ進む/ }));
-    expect(screen.getByText('実際にフォークを指してみよう')).toBeInTheDocument();
+    // 「解説に戻る」から「理解した」を押すと実戦例題1へ進む
+    fireEvent.click(screen.getByRole('button', { name: /解説に戻る/ }));
+    expect(screen.getByRole('dialog', { name: 'フォーク（両取り）とは' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
 
-    // d5 -> c7 をタップで指す
-    const d5 = screen.getByTestId('square-d5');
-    fireEvent.pointerDown(d5, { pointerId: 1, button: 0, pointerType: 'mouse' });
-    fireEvent.pointerUp(d5, { pointerId: 1, pointerType: 'mouse' });
-    const c7 = screen.getByTestId('square-c7');
-    fireEvent.pointerDown(c7, { pointerId: 2, button: 0, pointerType: 'mouse' });
-    fireEvent.pointerUp(c7, { pointerId: 2, pointerType: 'mouse' });
-
+    // 例題1: ナイトロイヤル前段階のフォーク (d5 -> c7)
+    expect(screen.getByText(/例題1：d5のナイトを動かして/)).toBeInTheDocument();
+    playTapMove('d5', 'c7', 1);
     expect(screen.getByText(/正解！Nc7\+/)).toBeInTheDocument();
 
-    // 次へ進む -> Q1: Type D (駒選択 a8, e8)
-    fireEvent.click(screen.getByRole('button', { name: /次へ進む/ }));
-    expect(screen.getByText(/駒選択問題 \(Type D\)/)).toBeInTheDocument();
+    // 例題2へ進む: ロイヤルフォーク
+    fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
+    expect(screen.getByText(/例題2：キングとクイーンを同時に狙う/)).toBeInTheDocument();
 
     // ヒント Level 1 を表示
     fireEvent.click(screen.getByRole('button', { name: /ヒントを見る/ }));
     expect(screen.getByText(/Level 1（考え方）:/)).toBeInTheDocument();
 
-    fireEvent.pointerDown(screen.getByTestId('square-a8'), {
-      pointerId: 3,
-      button: 0,
-      pointerType: 'touch',
-    });
-    fireEvent.pointerDown(screen.getByTestId('square-e8'), {
-      pointerId: 4,
-      button: 0,
-      pointerType: 'touch',
-    });
-    fireEvent.click(screen.getByRole('button', { name: /回答を確定する/ }));
-    expect(screen.getByText(/その通り！/)).toBeInTheDocument();
-
-    // 次へ -> Q2: Type A (ロイヤルフォーク d5 -> c7)
-    fireEvent.click(screen.getByRole('button', { name: /次の問題・ステップへ/ }));
-    expect(screen.getByText(/単一着手問題 \(Type A\)/)).toBeInTheDocument();
-
     // 誤答を1回試す (d5 -> f6)
-    fireEvent.pointerDown(screen.getByTestId('square-d5'), {
-      pointerId: 5,
-      button: 0,
-      pointerType: 'mouse',
-    });
-    fireEvent.pointerUp(screen.getByTestId('square-d5'), { pointerId: 5, pointerType: 'mouse' });
-    fireEvent.pointerDown(screen.getByTestId('square-f6'), {
-      pointerId: 6,
-      button: 0,
-      pointerType: 'mouse',
-    });
-    fireEvent.pointerUp(screen.getByTestId('square-f6'), { pointerId: 6, pointerType: 'mouse' });
+    playTapMove('d5', 'f6', 3);
     expect(screen.getByText(/試行回数: 1回/)).toBeInTheDocument();
 
     // 正解 (d5 -> c7)
-    fireEvent.pointerDown(screen.getByTestId('square-d5'), {
-      pointerId: 7,
-      button: 0,
-      pointerType: 'mouse',
-    });
-    fireEvent.pointerUp(screen.getByTestId('square-d5'), { pointerId: 7, pointerType: 'mouse' });
-    fireEvent.pointerDown(screen.getByTestId('square-c7'), {
-      pointerId: 8,
-      button: 0,
-      pointerType: 'mouse',
-    });
-    fireEvent.pointerUp(screen.getByTestId('square-c7'), { pointerId: 8, pointerType: 'mouse' });
+    playTapMove('d5', 'c7', 5);
     expect(screen.getByText(/クイーンの獲得が決定的/)).toBeInTheDocument();
 
-    // 次へ -> Q3: Type E (選択式)
-    fireEvent.click(screen.getByRole('button', { name: /次の問題・ステップへ/ }));
-    expect(screen.getByText(/選択式問題 \(Type E\)/)).toBeInTheDocument();
+    // 例題3へ進む: クイーンフォーク (e2 -> e4)
+    fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
+    expect(screen.getByText(/例題3：e2のクイーンを動かして/)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText(/他の駒を飛び越えられ/));
-    fireEvent.click(screen.getByRole('button', { name: /この選択で回答する/ }));
-    expect(screen.getByRole('status')).toHaveTextContent(/独特の軌道で動くため/);
+    // 問題中にヘッダーの「解説」ボタンから解説ポップアップを再表示して閉じられる
+    fireEvent.click(screen.getByRole('button', { name: '解説を表示' }));
+    expect(screen.getByRole('dialog', { name: 'フォーク（両取り）とは' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByText(/例題3：e2のクイーンを動かして/)).toBeInTheDocument();
+
+    playTapMove('e2', 'e4', 7);
+    expect(screen.getByRole('status')).toHaveTextContent(/両取りしました/);
 
     // レッスン完了へ
     fireEvent.click(screen.getByRole('button', { name: /レッスンを完了する/ }));
@@ -124,8 +101,8 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     await ensureDatabaseInitialized(db);
     const lesson = getLessonById('tac-pin-basics')!;
 
-    // 問題1 (index 1) で1回誤答＋ヒント1取得済みの状態を想定してレンダリング
-    const { rerender } = render(
+    // 例題1 (index 1) で2回誤答＋ヒント1取得済みの状態を想定してレンダリング
+    const { rerender, unmount } = render(
       <SettingsProvider>
         <MemoryRouter>
           <LessonPlayer
@@ -137,7 +114,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
               closed: false,
               contentVersion: lesson.contentVersion,
               currentIndex: 1,
-              currentItemId: 'q-pin-find-pinned-piece',
+              currentItemId: 'q-pin-ex1-rook',
               currentItemKind: 'question',
               currentFen: lesson.questions[0].fen,
               moveHistory: [],
@@ -165,13 +142,18 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
     expect(screen.getByText(/前回の途中状態/)).toBeInTheDocument();
     expect(screen.getByText(/試行回数: 2回/)).toBeInTheDocument();
-    expect(screen.getByText(/段階的ヒント \(1\/3\)/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /ヒントを見る \(1\/3\)/ })).toBeInTheDocument();
 
-    // 「最初から」リセットを押すと最初の解説ステップに戻る
+    // 「最初から」リセットを押すと最初の解説ポップアップに戻る
     fireEvent.click(screen.getByRole('button', { name: /最初から/ }));
     await waitFor(() => {
-      expect(screen.getByText('ピン（釘付け）の仕組み')).toBeInTheDocument();
+      expect(screen.getByRole('dialog', { name: 'ピン（釘付け）の仕組み' })).toBeInTheDocument();
     });
+    await waitFor(async () => {
+      const saved = await loadActiveLessonSession('tac-pin-basics', db);
+      expect(saved?.currentIndex).toBe(0);
+    });
+    unmount();
     void rerender;
   });
 
@@ -203,23 +185,21 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     const startLinks = screen.getAllByRole('link', { name: /学習を始める/ });
     fireEvent.click(startLinks[1]); // 2番目: tac-pin-basics
 
-    expect(await screen.findByText('ピン（釘付け）の仕組み')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /次へ進む/ }));
-    expect(await screen.findByText(/駒選択問題 \(Type D\)/)).toBeInTheDocument();
+    expect(
+      await screen.findByRole('dialog', { name: 'ピン（釘付け）の仕組み' }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
+    expect(await screen.findByText(/例題1：b2のルークを動かして/)).toBeInTheDocument();
 
-    // 1回誤答してヒント1を取得した状態でアンマウント（ブラウザタブ閉鎖・再訪問を想定）
-    fireEvent.pointerDown(screen.getByTestId('square-d8'), {
-      pointerId: 10,
-      button: 0,
-      pointerType: 'touch',
-    });
+    // 1回誤答 (b2 -> b7) してヒント1を取得した状態でアンマウント
+    playTapMove('b2', 'b7', 10);
     fireEvent.click(screen.getByRole('button', { name: /ヒントを見る/ }));
     expect(screen.getByText(/Level 1（考え方）:/)).toBeInTheDocument();
 
     // IndexedDB 保存の完了を待機
     await waitFor(async () => {
       const saved = await loadActiveLessonSession('tac-pin-basics', db);
-      expect(saved?.currentItemId).toBe('q-pin-find-pinned-piece');
+      expect(saved?.currentItemId).toBe('q-pin-ex1-rook');
       expect(saved?.maxHintLevelUsed).toBe(1);
     });
     view.unmount();
@@ -241,11 +221,13 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     fireEvent.click(screen.getByRole('link', { name: /途中から再開する/ }));
 
     expect(await screen.findByText(/前回の途中状態/)).toBeInTheDocument();
-    expect(screen.getByText(/段階的ヒント \(1\/3\)/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /ヒントを見る \(1\/3\)/ })).toBeInTheDocument();
 
-    // 「最初から」リセットすると最初の解説に戻り、IndexedDB でも復活しない
+    // 「最初から」リセットすると最初の解説ポップアップに戻る
     fireEvent.click(screen.getByRole('button', { name: /最初から/ }));
-    expect(await screen.findByText('ピン（釘付け）の仕組み')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('dialog', { name: 'ピン（釘付け）の仕組み' }),
+    ).toBeInTheDocument();
     resumedApp.unmount();
   });
 });

@@ -6,11 +6,11 @@
   "chapterId": "ch-tactics",
   "title": "ピンの基本解説",
   "titleEn": "Pin Basics",
-  "description": "相手の駒を動けなくする「ピン（釘付け）」の仕組みと、ピンされた駒をさらに攻撃する基本テクニックを学びます。",
+  "description": "相手の駒を動けなくする「ピン（釘付け）」の仕組みと、ピンを作って駒得につなげる実戦テクニックを3つの例題で学びます。",
   "objectives": [
     "絶対ピン（キングへのピン）の仕組みを理解する",
-    "ピンされている駒やピンを作るマスを見抜ける",
-    "ピンされた駒に対して圧力を増やせる"
+    "ルークやビショップで相手の駒をピンできる",
+    "ピンされた駒に対してさらに圧力をかけて獲得できる"
   ],
   "difficulty": "beginner",
   "prerequisites": [],
@@ -19,7 +19,7 @@
     {
       "stepId": "step-pin-intro",
       "title": "ピン（釘付け）の仕組み",
-      "body": "ピンとは、遠距離の駒（ビショップ・ルーク・クイーン）で相手の駒を攻撃し、その駒が動くと後ろにある価値の高い駒（キングやクイーンなど）が取られてしまう状態を指します。特に後ろにキングがある場合はルール上動くこと自体ができず「絶対ピン」と呼ばれます。",
+      "body": "ピンとは、遠距離の駒（ビショップ・ルーク・クイーン）で相手の駒を攻撃し、その駒が動くと後ろにある価値の高い駒（キングやクイーンなど）が取られてしまう状態を指します。特に後ろにキングがある場合はルール上動くこと自体ができず「絶対ピン」と呼ばれます。「理解した」を押して実戦例題を解いてみましょう。",
       "fen": "4k3/8/2n5/1B6/8/8/8/4K3 w - - 0 1",
       "orientation": "w",
       "arrows": [
@@ -38,54 +38,27 @@
   ],
   "questions": [
     {
-      "questionId": "q-pin-find-pinned-piece",
+      "questionId": "q-pin-ex1-rook",
       "role": "check",
-      "type": "select-piece",
-      "fen": "3rk3/3n4/8/1B6/8/8/8/4K3 b - - 0 1",
-      "orientation": "w",
-      "instruction": "現在、白のビショップによって絶対ピンされており、ルール上動かせなくなっている黒の駒を選択してください。",
-      "explanation": "d7 の黒ナイトは b5 の白ビショップと e8 の黒キングの斜線上にいるため、動くとキングにチェックがかかり違法になります。",
-      "acceptedPieces": ["d7"],
-      "multiSelect": false,
-      "hints": {
-        "level1": "b5 の白ビショップから e8 の黒キングまでの斜線を辿りましょう。",
-        "level2": "b5-c6-d7-e8 のライン上にある黒駒を確認してください。",
-        "level3": "d7 のナイトを選択してください。"
-      },
-      "feedback": {
-        "correct": "正解！d7 のナイトが絶対ピンされています。",
-        "incorrect": "b5 のビショップと e8 のキングの間にある駒を探しましょう。",
-        "mistakeTags": {
-          "d8": ["confused-pinned-piece-with-rook"]
-        }
-      },
-      "arrows": [{ "from": "b5", "to": "e8", "color": "amber" }],
-      "highlights": [],
-      "explanationArrows": [{ "from": "b5", "to": "e8", "color": "green" }],
-      "explanationHighlights": [],
-      "allowSkip": true,
-      "tags": ["tactics", "pin"]
-    },
-    {
-      "questionId": "q-pin-choose-square",
-      "role": "check",
-      "type": "select-square",
+      "type": "single-move",
       "fen": "4k3/4q3/8/8/8/8/1R6/4K3 w - - 0 1",
       "orientation": "w",
-      "instruction": "白の b2 ルークをどのマスへ移動させれば、黒の e7 クイーンを e8 キングに絶対ピンできますか？移動先のマスを1つ選択してください。",
-      "explanation": "e2 にルークを移動させると、e7 のクイーンが e8 のキングに絶対ピンされ、黒はクイーンを失うことが避けられません（1... Qxe2+ には 2. Kxe2）。",
-      "acceptedSquares": ["e2"],
-      "multiSelect": false,
+      "instruction": "例題1：b2のルークを動かして、黒のクイーン(e7)をキング(e8)に絶対ピンしてください。",
+      "explanation": "1. Re2 と移動すると、e7 のクイーンが e8 のキングに絶対ピンされます。黒はクイーンを逃げられず、1... Qxe2+ には 2. Kxe2 で取り返せます。",
+      "acceptedMoves": ["b2e2"],
+      "moveComments": {
+        "b2e2": "正解！1. Re2 で黒クイーンをキングに釘付けにしました。"
+      },
       "hints": {
-        "level1": "黒のキングとクイーンが同じ縦の列（eファイル）に並んでいます。",
-        "level2": "b2 のルークが横に移動して e 列に入るマスを探しましょう。",
-        "level3": "e2 を選択してください。"
+        "level1": "黒のキングとクイーンが同じ縦列（eファイル）に並んでいます。",
+        "level2": "b2 のルークを横へ動かして e 列に効かせましょう。",
+        "level3": "Re2 (b2 → e2) を指してください。"
       },
       "feedback": {
-        "correct": "正解！Re2 でクイーンをキングにピンできます。",
-        "incorrect": "e7 のクイーンと e8 のキングを結ぶ縦列にルークを置けるマスを選びましょう。",
+        "correct": "正解！Re2 でクイーンをキングにピンできました。",
+        "incorrect": "e7 のクイーンと e8 のキングを結ぶ縦列にルークを動かしましょう。",
         "mistakeTags": {
-          "b7": ["horizontal-pin-confused"]
+          "b2b7": ["horizontal-pin-confused"]
         }
       },
       "arrows": [],
@@ -93,18 +66,21 @@
         { "square": "e7", "type": "info" },
         { "square": "e8", "type": "info" }
       ],
-      "explanationArrows": [{ "from": "b2", "to": "e2", "color": "green" }],
+      "explanationArrows": [
+        { "from": "b2", "to": "e2", "color": "green" },
+        { "from": "e2", "to": "e8", "color": "red" }
+      ],
       "explanationHighlights": [],
       "allowSkip": true,
       "tags": ["tactics", "pin"]
     },
     {
-      "questionId": "q-pin-pressure-apply",
+      "questionId": "q-pin-ex2-pressure",
       "role": "application",
       "type": "single-move",
       "fen": "4k3/8/2n5/1B6/3P4/8/8/4K3 w - - 0 1",
       "orientation": "w",
-      "instruction": "応用問題：c6 の黒ナイトは絶対ピンされて動けません。さらに攻撃を加えてナイトを獲得する手を指してください。",
+      "instruction": "例題2：c6の黒ナイトは絶対ピンで動けません。さらに安い駒で攻撃を加えてナイトを獲得する手を指してください。",
       "explanation": "ピンされている駒は逃げられないため、価値の低いポーン (1. d5) で攻撃を加えるだけで確実に駒得できます（PP on the PP：ピンされた駒に圧力をかけよ）。",
       "acceptedMoves": ["d4d5"],
       "moveComments": {
@@ -112,7 +88,7 @@
       },
       "hints": {
         "level1": "b5 のビショップで c6 を取る必要はありません。もっと安い駒で攻撃できます。",
-        "level2": "d4 にあるポーンを活用しましょう。",
+        "level2": "d4 にあるポーンを前に進めましょう。",
         "level3": "d5 (d4 → d5) を指してください。"
       },
       "feedback": {
@@ -131,6 +107,39 @@
       "explanationHighlights": [],
       "allowSkip": true,
       "tags": ["tactics", "pin", "application"]
+    },
+    {
+      "questionId": "q-pin-ex3-bishop",
+      "role": "application",
+      "type": "single-move",
+      "fen": "4k3/3r4/8/8/8/8/6B1/4K3 w - - 0 1",
+      "orientation": "w",
+      "instruction": "例題3：g2のビショップを動かして、黒のルーク(d7)をキング(e8)に絶対ピンしてください。",
+      "explanation": "1. Bc6 と進めると d7 のルークを e8 のキングに斜めから絶対ピンできます。ルークは斜めに動けないため逃げられず、大きく駒得できます。",
+      "acceptedMoves": ["g2c6"],
+      "moveComments": {
+        "g2c6": "見事！Bc6 でルークを絶対ピンし、相手の動きを封じました。"
+      },
+      "hints": {
+        "level1": "e8 のキングと d7 のルークが斜めに並んでいます。",
+        "level2": "d7 と同じ斜線（c6-d7-e8）にビショップを移動させましょう。",
+        "level3": "Bc6 (g2 → c6) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！ルークを斜めからピンする理想的な一手です。",
+        "incorrect": "e8 のキングと d7 のルークを結ぶ斜線にビショップを動かしましょう。",
+        "mistakeTags": {
+          "g2e4": ["not-pinning-d7"]
+        }
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        { "from": "c6", "to": "e8", "color": "green" }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["tactics", "pin", "bishop"]
     }
   ],
   "relatedLessons": ["tac-fork-basics"],

@@ -6,11 +6,11 @@
   "chapterId": "ch-tactics",
   "title": "複数手の戦術問題",
   "titleEn": "Multi-Move Tactical Combination",
-  "description": "相手の守備駒の性質を見抜き、複数手の連続手順でチェックメイトや決定的な優位を導くコンビネーションを学びます。",
+  "description": "相手の守備駒の性質を見抜き、犠牲や連続チェックを交えた複数手のコンビネーションでチェックメイトを決める実戦問題を学びます。",
   "objectives": [
     "バックランク（最終段）の弱点を見抜ける",
-    "相手の複数の応手に応じて2手目の勝ち方を切り替えられる",
-    "スクリプト定義された実践問題で2手メイトを決められる"
+    "守備駒を誘い出して壊す2手メイトを指せる",
+    "実践形式でキングとクイーンの連携メイトを決められる"
   ],
   "difficulty": "intermediate",
   "prerequisites": ["tac-fork-basics", "tac-pin-basics"],
@@ -19,7 +19,7 @@
     {
       "stepId": "step-combo-intro",
       "title": "最終段（バックランク）の弱点と連続手",
-      "body": "キャスリングしたキングの前に並んだポーンが1マスも動いていないと、キングは8段目から逃げられず「バックランクメイト」の危険にさらされます。相手の守備駒が1つしかない場合は、犠牲を伴う連続手で守りを崩せます。",
+      "body": "キャスリングしたキングの前に並んだポーンが1マスも動いていないと、キングは8段目から逃げられず「バックランクメイト」の危険にさらされます。相手の守備駒が1つしかない場合は、犠牲を伴う連続手で守りを崩せます。「理解した」を押して実戦例題3問に挑戦しましょう。",
       "fen": "6k1/3q1ppp/Q7/8/8/8/5PPP/2R3K1 w - - 0 1",
       "orientation": "w",
       "arrows": [
@@ -47,7 +47,7 @@
       "type": "sequence",
       "fen": "6k1/3q1ppp/Q7/8/8/8/5PPP/2R3K1 w - - 0 1",
       "orientation": "w",
-      "instruction": "2手チェックメイトを決めてください（1. Rc8+ と 1. Qa8+ のどちらからでもメイトにでき、相手の応手に応じて2手目を指します）。",
+      "instruction": "例題1：2手チェックメイトを決めてください（1. Rc8+ または 1. Qa8+ から続けます）。",
       "explanation": "白は c8 マスと a8 マスをクイーンとルークで二重に攻めているため、1. Rc8+ でも 1. Qa8+ でも黒の守りは崩壊し、2手目でチェックメイトになります。",
       "replySelection": "first",
       "solutionLines": [
@@ -133,12 +133,61 @@
       "tags": ["tactics", "combination", "mate-in-2"]
     },
     {
+      "questionId": "q-combo-queen-sac-mate",
+      "role": "application",
+      "type": "sequence",
+      "fen": "3rr1k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1",
+      "orientation": "w",
+      "instruction": "例題2：クイーンの犠牲から始まる2手チェックメイトを決めてください。",
+      "explanation": "1. Qxe8+! とクイーンを捨てて突入すると、黒は 1... Rxe8 の一択となり、2. Rxe8# でバックランクメイトが成立します。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "e2e8",
+          "comment": "1. Qxe8+! クイーンを捨てる鋭い突入です。",
+          "replies": [
+            {
+              "move": "d8e8",
+              "comment": "黒は 1... Rxe8 と取るしかありません。ルークで取り返してメイトを決めましょう。",
+              "next": [
+                {
+                  "move": "e1e8",
+                  "comment": "2. Rxe8# チェックメイト！"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "白のクイーンとルークが同じ e 列に並んでおり、e8 を二重に狙っています。",
+        "level2": "まずは先頭のクイーンで e8 のルークを取ってみましょう。",
+        "level3": "1. Qxe8+ (e2 → e8)、続いて 2. Rxe8# (e1 → e8) を指してください。"
+      },
+      "feedback": {
+        "correct": "見事なクイーンサクリファイスからのメイトです！",
+        "incorrect": "e8 マスの数を数えて、強制的に守備駒を取り除けないか考えましょう。",
+        "mistakeTags": {
+          "e2c4": ["missed-back-rank-sac"]
+        }
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        { "from": "e2", "to": "e8", "color": "green" },
+        { "from": "e1", "to": "e8", "color": "blue" }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["tactics", "combination", "back-rank", "sacrifice"]
+    },
+    {
       "questionId": "q-combo-practice-mate",
       "role": "practice",
       "type": "practice",
       "fen": "7k/8/5Q2/6K1/8/8/8/8 w - - 0 1",
       "orientation": "w",
-      "instruction": "実践型問題（Type G）：3手以内に黒キングをチェックメイトしてください。まず白キングを動かして黒キングの退路を制限するのがポイントです（例：1. Kg6 → 2. Qg7#）。",
+      "instruction": "例題3（実践）：3手以内に黒キングをチェックメイトしてください。まず白キングを近づけて相手の退路を制限するのがポイントです。",
       "explanation": "1. Kg6! により黒は 1... Kg8 しか指せなくなり、続く 2. Qg7# でチェックメイトになります（1. Kf5 でも同様に 1... Kg8 2. Qg7# が成立）。",
       "successConditions": {
         "goal": "checkmate",

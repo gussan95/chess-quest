@@ -386,7 +386,7 @@ export const BoardLabPage: React.FC = () => {
     restrictToCenterPawns && demoMode === 'move' ? ['d2', 'e2', 'd7', 'e7'] : undefined;
 
   return (
-    <div className="h-full flex flex-col gap-2">
+    <div className="h-full flex flex-col gap-2 overflow-hidden">
       <div className="shrink-0 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-baseline gap-2.5 min-w-0">
           <h1 className="text-base sm:text-lg font-bold tracking-tight shrink-0">
@@ -401,10 +401,10 @@ export const BoardLabPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-3 items-stretch">
+      <div className="flex-1 min-h-0 grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] lg:grid-rows-1 lg:grid-cols-[auto_1fr] gap-3 items-stretch">
         {/* 左カラム: チェス盤 + ステータスバー */}
-        <div className="flex flex-col items-center lg:items-start justify-start min-h-0 gap-1.5 shrink-0">
-          <div className="w-[min(100%,calc(100dvh-300px))] min-w-[230px] max-w-[420px] lg:w-[min(560px,calc(100dvh-115px))] lg:max-w-none space-y-1.5">
+        <div className="flex flex-col items-center lg:items-start justify-start min-h-0 gap-1.5 lg:shrink-0">
+          <div className="w-[min(100%,calc(100dvh-350px))] min-w-[220px] max-w-[380px] lg:w-[min(560px,calc(100dvh-150px))] lg:max-w-none space-y-1.5">
             {/* 対局ステータスバー */}
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border-subtle bg-bg-secondary px-2.5 py-1 text-xs">
               <div className="flex items-center gap-2 font-medium">
@@ -541,7 +541,7 @@ export const BoardLabPage: React.FC = () => {
           {feedbackMsg && (
             <div
               role="status"
-              className={`w-full max-w-[560px] rounded-lg border px-3 py-1.5 text-xs flex items-start gap-2 ${
+              className={`w-full max-w-[560px] shrink-0 max-h-20 overflow-y-auto rounded-lg border px-3 py-1.5 text-xs flex items-start gap-2 ${
                 feedbackMsg.type === 'error'
                   ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
                   : feedbackMsg.type === 'warning'

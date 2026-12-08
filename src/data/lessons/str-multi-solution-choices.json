@@ -6,11 +6,11 @@
   "chapterId": "ch-opening-principles",
   "title": "正解が複数存在する局面問題",
   "titleEn": "Multiple Valid Solutions",
-  "description": "チェスでは常に唯一の最善手だけが存在するわけではありません。同じ戦略目標を満たす複数の正解手・複数の正解手順・複数の選択肢を扱う教材例です。",
+  "description": "チェスでは唯一の最善手だけでなく、同じ戦略目標を満たす複数の好手や手順前後が存在します。3つの実戦例題で柔軟な判断力を養います。",
   "objectives": [
-    "複数の好手から自分のスタイルに合う手を選べる",
+    "中央支配と駒展開につながる複数の初手から自分の手を選べる",
     "手順前後（トランスポジション）でも同じ目標局面を作れる",
-    "複数の妥当な戦略方針を見分けられる"
+    "1. e4 e5 の局面から複数の自然な展開手を選べる"
   ],
   "difficulty": "beginner",
   "prerequisites": [],
@@ -19,7 +19,7 @@
     {
       "stepId": "step-multi-intro",
       "title": "目的が同じなら複数の正解がある",
-      "body": "初手や中盤の戦略判断では、「絶対にこの1手しかダメ」ではなく、目的（中央支配・駒の展開・キングの安全確保）を満たす合理的な手が複数存在します。以下の問題では、どの正解を選んでも理由を解説付きで確認できます。",
+      "body": "初手や中盤の戦略判断では、「絶対にこの1手しかダメ」ではなく、目的（中央支配・駒の展開・キングの安全確保）を満たす合理的な手が複数存在します。「理解した」を押して、どの正解を選んでも解説が確認できる実戦例題3問に挑戦しましょう。",
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "orientation": "w",
       "arrows": [
@@ -45,7 +45,7 @@
       "type": "single-move",
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "orientation": "w",
-      "instruction": "白の初手として、中央の支配とスムーズな駒の展開につながる代表的な4つの好手（1. e4 / 1. d4 / 1. c4 / 1. Nf3）のいずれかを指してください。",
+      "instruction": "例題1：白の初手として、中央の支配とスムーズな駒の展開につながる代表的な4つの好手（1. e4 / 1. d4 / 1. c4 / 1. Nf3）のいずれかを指してください。",
       "explanation": "1. e4, 1. d4, 1. c4, 1. Nf3 はいずれも中央マス（d4・e4・d5・e5）に影響力を持ち、現代チェスの4大初手として広く使われています。",
       "acceptedMoves": ["e2e4", "d2d4", "c2c4", "g1f3"],
       "moveComments": {
@@ -80,7 +80,7 @@
       "type": "sequence",
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "orientation": "w",
-      "instruction": "黒が 1... d5 と指す想定で、白のポーンを d4 と c4 の両方に進める手順（1. d4 → 2. c4 または 1. c4 → 2. d4 のどちらの順序でも可）を再現してください。",
+      "instruction": "例題2：黒が 1... d5 と指す想定で、白のポーンを d4 と c4 の両方に進める手順（1. d4 → 2. c4 または 1. c4 → 2. d4 のどちらの順序でも可）を指してください。",
       "explanation": "1. d4 d5 2. c4（クイーンズギャンビット）と 1. c4 d5 2. d4 は着手の順序が違っても同じ局面へ合流（トランスポジション）します。",
       "replySelection": "first",
       "solutionLines": [
@@ -134,46 +134,39 @@
       "tags": ["strategy", "transposition", "multi-solution"]
     },
     {
-      "questionId": "q-multi-choice-principles",
-      "role": "check",
-      "type": "multiple-choice",
-      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "questionId": "q-multi-develop-move",
+      "role": "application",
+      "type": "single-move",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
       "orientation": "w",
-      "instruction": "オープニングの基本原則として正しいものを【すべて（2つ）】選択してください。",
-      "explanation": "オープニングでは「中央の支配」「マイナーピース（ナイト・ビショップ）の迅速な展開」「早めのキャスリングによるキングの安全確保」が3大原則です。",
-      "options": [
-        {
-          "id": "opt-center",
-          "label": "中央の4マス（d4・e4・d5・e5）の支配を目指す",
-          "explanation": "正しい原則です。"
-        },
-        {
-          "id": "opt-early-queen",
-          "label": "序盤からクイーンを最前線に出して孤立した攻撃を続ける",
-          "explanation": "相手のマイナーピースに追い回され、テンポを失う原因になります。"
-        },
-        {
-          "id": "opt-castle",
-          "label": "ナイトとビショップを展開し、早めにキャスリングでキングを安全にする",
-          "explanation": "正しい原則です。"
-        },
-        {
-          "id": "opt-edge-pawns",
-          "label": "a・h 列の端ポーンを最初にすべて進める",
-          "explanation": "中央支配や駒の展開に遅れてしまいます。"
-        }
-      ],
-      "correctOptionIds": ["opt-center", "opt-castle"],
+      "instruction": "例題3：1. e4 e5 の局面です。マイナーピースの展開や中央への働きかけとして自然な好手（2. Nf3 / 2. Nc3 / 2. Bc4 / 2. d4）のいずれかを指してください。",
+      "explanation": "序盤では中央の支配とマイナーピース（ナイト・ビショップ）の展開を優先します。2. Nf3（e5攻撃）、2. Bc4（f7狙い）、2. Nc3（中央補助）、2. d4（中央争い）はいずれも有力な実戦手です。",
+      "acceptedMoves": ["g1f3", "b1c3", "f1c4", "d2d4"],
+      "moveComments": {
+        "g1f3": "2. Nf3：最も標準的な手。e5 ポーンを攻撃しながらナイトを展開します。",
+        "b1c3": "2. Nc3：ウィーンゲーム。中央の d5 や e4 を堅実に支えます。",
+        "f1c4": "2. Bc4：ビショップスオープニング。相手の弱点 f7 へ照準を合わせます。",
+        "d2d4": "2. d4：センターゲーム。即座に中央を開きにいく積極策です。"
+      },
       "hints": {
-        "level1": "「中央」「マイナーピースの展開」「キングの安全」がキーワードです。",
-        "level2": "1番目と3番目の選択肢に注目してみましょう。"
+        "level1": "端のポーンではなく、ナイトやビショップを中央へ向けて展開するか d4 ポーンを突きましょう。",
+        "level2": "g1のナイト・b1のナイト・f1のビショップ・d2のポーンのいずれかが有力です。"
+      },
+      "feedback": {
+        "correct": "良い展開手です！盤面が伸び伸びと広がりました。",
+        "incorrect": "序盤の原則（中央支配・駒の展開）に沿う自然な手を指してみましょう。",
+        "mistakeTags": {
+          "a2a3": ["passive-edge-move"],
+          "h2h3": ["passive-edge-move"],
+          "d1h5": ["premature-queen-development"]
+        }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["opening-principles", "multi-choice"]
+      "tags": ["opening-principles", "multi-solution"]
     }
   ],
   "relatedLessons": ["opn-italian-intro"],

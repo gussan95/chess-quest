@@ -6,7 +6,7 @@
   "chapterId": "ch-openings",
   "title": "オープニングの手順再現（イタリアンゲーム入門）",
   "titleEn": "Italian Game Introduction",
-  "description": "代表的なオープニング「イタリアンゲーム」の基本手順の再現、相手の狙いの予測、および自由研究を通じて学習エンジンの動きを確認します。",
+  "description": "代表的なオープニング「イタリアンゲーム」の基本手順の再現、相手の仕掛けへの対処、および自由研究を盤面操作で学びます。",
   "objectives": [
     "イタリアンゲームの基本3手を順番に再現できる",
     "f7 マスを狙う仕掛けへの相手の防御手を予測できる",
@@ -19,7 +19,7 @@
     {
       "stepId": "step-italian-overview",
       "title": "イタリアンゲームの狙い",
-      "body": "イタリアンゲーム (1. e4 e5 2. Nf3 Nc6 3. Bc4) は、中央を支配しながら自然に駒を展開し、黒の弱点である f7 マスにビショップを向ける歴史あるオープニングです。「次の手」で基本手順を確認しましょう。",
+      "body": "イタリアンゲーム (1. e4 e5 2. Nf3 Nc6 3. Bc4) は、中央を支配しながら自然に駒を展開し、黒の弱点である f7 マスにビショップを向ける歴史あるオープニングです。「盤面で動きを見る」で手順を確認するか、「理解した」を押して実際に指してみましょう。",
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "orientation": "w",
       "arrows": [
@@ -48,7 +48,7 @@
       "type": "sequence",
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "orientation": "w",
-      "instruction": "白番としてイタリアンゲームの基本手順（1. e4 → 2. Nf3 → 3. Bc4）を指してください。黒の応手は自動で進みます。",
+      "instruction": "例題1：白番としてイタリアンゲームの基本手順（1. e4 → 2. Nf3 → 3. Bc4）を指してください。黒の応手は自動で進みます。",
       "explanation": "1. e4 e5 2. Nf3 Nc6 3. Bc4 がイタリアンゲームの基本形です。",
       "replySelection": "first",
       "solutionLines": [
@@ -108,7 +108,7 @@
       "type": "predict",
       "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
       "orientation": "w",
-      "instruction": "予測問題：白が 4. Ng5 と仕掛けて f7 を2つの駒で狙いました。黒が f7 への斜線を遮断して反撃する定跡の防御手（黒番）を盤上で予測してください。",
+      "instruction": "例題2：白が 4. Ng5 と仕掛けて f7 を2つの駒で狙いました。黒が f7 への斜線を遮断して反撃する定跡の防御手（黒番）を盤上で指してください。",
       "explanation": "4. Ng5 に対して黒は 4... d5! と突くことで、c4 ビショップの f7 への効きを遮断するのが正しい防御手順です。",
       "answerMode": "move",
       "acceptedMoves": ["d7d5"],
@@ -140,8 +140,8 @@
       "type": "free-study",
       "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
       "orientation": "w",
-      "instruction": "自由研究：ジオコ・ピアノ局面 (3... Bc5) から、白の代表的な指し方を自由に動かして比較してみましょう（例：4. c3 から d4 を目指す手、4. O-O など）。",
-      "explanation": "ジオコ・ピアノでは 4. c3 から d4 を突いて強い中央を作る手や、4. d3 の堅実な展開など複数の選択肢があります。",
+      "instruction": "例題3（自由研究）：ジオコ・ピアノ局面 (3... Bc5) から、白の代表的な指し方を自由に動かして試してみましょう（例：4. c3 から d4、4. O-O など）。",
+      "explanation": "ジオコ・ピアノでは 4. c3 から d4 を突いて強い中央を作る手や、4. O-O の堅実な展開など複数の選択肢があります。",
       "suggestedLines": [
         ["c2c3", "g8f6", "d2d4"],
         ["e1g1", "g8f6", "d2d3"]
