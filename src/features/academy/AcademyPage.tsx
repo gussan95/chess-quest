@@ -17,7 +17,10 @@ import {
   listAllLessonProgress,
   upsertLessonProgress,
 } from '@/storage/repositories/progressRepository';
-import { scheduleLessonReview } from '@/storage/repositories/reviewQueueRepository';
+import {
+  clearLessonReview,
+  listReviewQueueItems,
+} from '@/storage/repositories/reviewQueueRepository';
 
 const DIFFICULTY_LABELS: Record<Lesson['difficulty'], string> = {
   beginner: '初級',
@@ -30,14 +33,19 @@ export const AcademyPage: React.FC = () => {
   const lessons = getAllLessons();
   const [progressMap, setProgressMap] = useState<Map<string, LessonProgressRecord>>(new Map());
   const [sessionMap, setSessionMap] = useState<Map<string, LessonSessionSnapshot>>(new Map());
+  const [reviewTargetIds, setReviewTargetIds] = useState<Set<string>>(new Set());
 
   const loadData = useCallback(async () => {
-    const [progressList, sessions] = await Promise.all([
+    const [progressList, sessions, reviewItems] = await Promise.all([
       listAllLessonProgress(db),
       listActiveLessonSessions(db),
+      listReviewQueueItems(db),
     ]);
     setProgressMap(new Map(progressList.map((p) => [p.lessonId, p])));
     setSessionMap(new Map(sessions.map((s) => [s.lessonId, s])));
+    setReviewTargetIds(
+      new Set(reviewItems.filter((r) => r.itemType === 'lesson').map((r) => r.targetId)),
+    );
   }, []);
 
   useEffect(() => {
@@ -45,18 +53,7 @@ export const AcademyPage: React.FC = () => {
   }, [loadData]);
 
   const handleManualSkip = async (lesson: Lesson) => {
-    const review = await scheduleLessonReview(
-      {
-        lessonId: lesson.lessonId,
-        mastery: 100,
-        firstAttemptAccuracy: null,
-        hintUsedCount: 0,
-        skippedCount: 0,
-        completionMethod: 'manual-skip',
-      },
-      undefined,
-      db,
-    );
+    await clearLessonReview(lesson.lessonId, db);
 
     await upsertLessonProgress(
       {
@@ -66,7 +63,7 @@ export const AcademyPage: React.FC = () => {
         contentVersion: lesson.contentVersion,
         mastery: 100,
         lastStudiedAt: new Date().toISOString(),
-        nextReviewAt: review.nextReviewAt,
+        nextReviewAt: null,
       },
       db,
     );
@@ -97,6 +94,7 @@ export const AcademyPage: React.FC = () => {
           const playlistLen = buildLessonPlaylist(lesson).length;
           const isCompleted =
             progress?.status === 'completed' || progress?.status === 'mastered';
+          const needsReview = reviewTargetIds.has(lesson.lessonId);
 
           return (
             <article
@@ -114,12 +112,15 @@ export const AcademyPage: React.FC = () => {
                       <Clock className="w-3 h-3" />
                       学習中 ({activeSession.currentIndex + 1}/{playlistLen})
                     </span>
+                  ) : isCompleted && needsReview ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
+                      <Clock className="w-3 h-3" />
+                      要復習
+                    </span>
                   ) : isCompleted ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                       <CheckCircle2 className="w-3 h-3" />
-                      {progress?.completionMethod === 'manual-skip'
-                        ? '学習済み'
-                        : `完了 (${progress?.mastery ?? 100}%)`}
+                      学習済み
                     </span>
                   ) : (
                     <span className="rounded-full bg-bg-elevated px-2 py-0.5 text-[10px] text-text-muted">
@@ -151,10 +152,22 @@ export const AcademyPage: React.FC = () => {
               <div className="flex items-center gap-1.5 pt-2 border-t border-border-subtle">
                 <Link
                   to={`/academy/lesson/${encodeURIComponent(lesson.lessonId)}`}
-                  className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-accent hover:bg-accent-hover px-3 py-1.5 text-xs font-bold text-slate-950"
+                  className={`flex-1 inline-flex items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                    isCompleted && !activeSession && !needsReview
+                      ? 'border border-border-subtle bg-bg-elevated hover:bg-border-subtle text-text-secondary font-semibold'
+                      : isCompleted && needsReview && !activeSession
+                        ? 'bg-amber-400 hover:bg-amber-300 text-slate-950'
+                        : 'bg-accent hover:bg-accent-hover text-slate-950'
+                  }`}
                 >
                   <Play className="w-3 h-3" />
-                  {activeSession ? '続きから再開' : isCompleted ? '復習する' : '学習を始める'}
+                  {activeSession
+                    ? '続きから再開'
+                    : isCompleted && needsReview
+                      ? '復習する'
+                      : isCompleted
+                        ? '内容を見る'
+                        : '学習を始める'}
                 </Link>
 
                 {!isCompleted && !activeSession && (

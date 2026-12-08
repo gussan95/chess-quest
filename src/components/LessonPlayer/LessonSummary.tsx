@@ -52,14 +52,22 @@ export const LessonSummary: React.FC<LessonSummaryProps> = ({
         </div>
       </div>
 
-      {nextReviewAt && (
-        <div className="rounded-lg border border-border-subtle bg-bg-primary/50 px-4 py-3 text-xs text-text-secondary flex items-center gap-2">
-          <CalendarClock className="w-4 h-4 text-accent shrink-0" />
+      {nextReviewAt ? (
+        <div className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-xs text-amber-200 flex items-center gap-2">
+          <CalendarClock className="w-4 h-4 text-amber-400 shrink-0" />
           <span>
-            次回の復習予定（SRS 自動設定）:{' '}
+            誤答・見逃しがあったため復習対象に登録しました（目安:{' '}
             <strong className="text-text-primary">
               {new Date(nextReviewAt).toLocaleDateString('ja-JP')}
             </strong>
+            ）
+          </span>
+        </div>
+      ) : (
+        <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200 flex items-center gap-2">
+          <CalendarClock className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>
+            学習済みとして記録しました。今後の総合問題などで見逃しがあった際に自動で復習提案されます。
           </span>
         </div>
       )}

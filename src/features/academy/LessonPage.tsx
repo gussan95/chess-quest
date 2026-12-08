@@ -9,7 +9,7 @@ import {
   loadActiveLessonSession,
 } from '@/storage/repositories/lessonSessionRepository';
 import { upsertLessonProgress } from '@/storage/repositories/progressRepository';
-import { scheduleLessonReview } from '@/storage/repositories/reviewQueueRepository';
+import { clearLessonReview } from '@/storage/repositories/reviewQueueRepository';
 
 export const LessonPage: React.FC = () => {
   const { lessonId } = useParams<{ lessonId: string }>();
@@ -74,18 +74,7 @@ export const LessonPage: React.FC = () => {
       );
     }
 
-    const review = await scheduleLessonReview(
-      {
-        lessonId: lesson.lessonId,
-        mastery: 100,
-        firstAttemptAccuracy: null,
-        hintUsedCount: 0,
-        skippedCount: 0,
-        completionMethod: 'manual-skip',
-      },
-      undefined,
-      db,
-    );
+    await clearLessonReview(lesson.lessonId, db);
 
     await upsertLessonProgress(
       {
@@ -95,7 +84,7 @@ export const LessonPage: React.FC = () => {
         contentVersion: lesson.contentVersion,
         mastery: 100,
         lastStudiedAt: new Date().toISOString(),
-        nextReviewAt: review.nextReviewAt,
+        nextReviewAt: null,
       },
       db,
     );

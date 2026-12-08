@@ -12,6 +12,7 @@ import { SettingsProvider } from '@/hooks/useSettings';
 import { db } from '@/storage/database/db';
 import { ensureDatabaseInitialized } from '@/storage/migrations';
 import { loadActiveLessonSession } from '@/storage/repositories/lessonSessionRepository';
+import { enqueueWeaknessReview } from '@/storage/repositories/reviewQueueRepository';
 
 function renderPlayer(lessonId: string) {
   const lesson = getLessonById(lessonId)!;
@@ -272,5 +273,58 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
       await screen.findByRole('dialog', { name: 'ピン（釘付け）の仕組み' }),
     ).toBeInTheDocument();
     resumedApp.unmount();
+  });
+
+  it('学習済み項目は「内容を見る」となり、誤答・見逃し検出時のみ「要復習」「復習する」が表示される', async () => {
+    const view = render(
+      <SettingsProvider>
+        <MemoryRouter initialEntries={['/academy']}>
+          <Routes>
+            <Route path="/academy" element={<AcademyPage />} />
+          </Routes>
+        </MemoryRouter>
+      </SettingsProvider>,
+    );
+
+    expect(await screen.findByText('フォークの基本解説')).toBeInTheDocument();
+    // 初期状態では「復習する」ボタンは存在しない
+    expect(screen.queryByRole('link', { name: /復習する/ })).not.toBeInTheDocument();
+
+    // 1つ目のレッスンをスキップ（学習済み）に設定
+    const skipButtons = screen.getAllByRole('button', { name: /スキップ/ });
+    fireEvent.click(skipButtons[0]);
+
+    expect(await screen.findByText('学習済み')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /内容を見る/ })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /復習する/ })).not.toBeInTheDocument();
+    view.unmount();
+
+    // 総合問題などでフォーク見逃しが起きた想定で enqueueWeaknessReview を登録
+    await enqueueWeaknessReview('tac-fork-basics', db);
+
+    const viewWithWeakness = render(
+      <SettingsProvider>
+        <MemoryRouter initialEntries={['/academy']}>
+          <Routes>
+            <Route path="/academy" element={<AcademyPage />} />
+          </Routes>
+        </MemoryRouter>
+      </SettingsProvider>,
+    );
+
+    expect(await screen.findByText('要復習')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /復習する/ })).toBeInTheDocument();
+    viewWithWeakness.unmount();
+
+    // イタリアン・ゲーム入門が解説→実践の6ステップ構成でジオコ・ピアノ事前解説を含むこと
+    const italian = getLessonById('opn-italian-intro')!;
+    expect(italian.flow?.map((f) => f.id)).toEqual([
+      'step-italian-overview',
+      'q-italian-sequence',
+      'step-italian-f7-attack',
+      'q-italian-predict-defense',
+      'step-italian-giuoco-piano',
+      'q-italian-free-study',
+    ]);
   });
 });

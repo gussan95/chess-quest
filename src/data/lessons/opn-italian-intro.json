@@ -1,25 +1,25 @@
 {
   "lessonId": "opn-italian-intro",
   "schemaVersion": 1,
-  "contentVersion": 1,
+  "contentVersion": 2,
   "categoryId": "cat-openings",
   "chapterId": "ch-openings",
   "title": "オープニングの手順再現（イタリアンゲーム入門）",
   "titleEn": "Italian Game Introduction",
-  "description": "代表的なオープニング「イタリアンゲーム」の基本手順の再現、相手の仕掛けへの対処、および自由研究を盤面操作で学びます。",
+  "description": "代表的なオープニング「イタリアンゲーム」の基本手順から、黒の2通りの応手（f7攻防とジオコ・ピアノ）まで順を追って学びます。",
   "objectives": [
     "イタリアンゲームの基本3手を順番に再現できる",
-    "f7 マスを狙う仕掛けへの相手の防御手を予測できる",
-    "基本局面から変化を自由に研究できる"
+    "黒の3... Nf6に対する4. Ng5の狙いと防御手4... d5を理解する",
+    "ジオコ・ピアノ（3... Bc5）の形を理解し、展開方針を自由に試せる"
   ],
   "difficulty": "beginner",
   "prerequisites": [],
-  "tags": ["opening", "italian-game"],
+  "tags": ["opening", "italian-game", "giuoco-piano"],
   "steps": [
     {
       "stepId": "step-italian-overview",
       "title": "イタリアンゲームの狙い",
-      "body": "イタリアンゲーム (1. e4 e5 2. Nf3 Nc6 3. Bc4) は、中央を支配しながら自然に駒を展開し、黒の弱点である f7 マスにビショップを向ける歴史あるオープニングです。「盤面で動きを見る」で手順を確認するか、「理解した」を押して実際に指してみましょう。",
+      "body": "イタリアンゲーム (1. e4 e5 2. Nf3 Nc6 3. Bc4) は、中央を支配しながら自然に駒を展開し、黒の弱点である f7 マスにビショップを向ける歴史あるオープニングです。まずは動きを確認するか、「理解した」を押して基本3手を実際に指してみましょう。",
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "orientation": "w",
       "arrows": [
@@ -36,6 +36,49 @@
         "3": "2. Nf3：e5 ポーンを攻撃しながらナイトを中央へ展開します。",
         "4": "2... Nc6：e5 を守りつつ黒もナイトを展開します。",
         "5": "3. Bc4：f7 の弱点を睨むイタリアンゲームの完成です。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-italian-f7-attack",
+      "title": "黒の 3... Nf6 と f7 への仕掛け",
+      "body": "3. Bc4 に対して黒は主に「3... Nf6（ナイト展開）」か「3... Bc5（ビショップ展開）」で応じます。\nまず黒が 3... Nf6 と指した場合、白は 4. Ng5 で c4 ビショップと協力して弱点 f7 を二重に攻撃できます。黒はこの斜線をポーンで遮って防ぐのが定跡です。",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "orientation": "w",
+      "arrows": [
+        { "from": "f3", "to": "g5", "color": "green" },
+        { "from": "c4", "to": "f7", "color": "red" }
+      ],
+      "highlights": [
+        { "square": "f7", "type": "attack" }
+      ],
+      "demoMoves": ["f3g5"],
+      "demoMoveComments": {
+        "1": "4. Ng5! ナイトとビショップの2枚で f7 を狙います。次で黒の防御手を指してみましょう。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-italian-giuoco-piano",
+      "title": "もう1つの代表的応手「ジオコ・ピアノ」",
+      "body": "3. Bc4 に対して黒がビショップを 3... Bc5 と出して対抗する形は、イタリア語で「静かなゲーム」を意味する「ジオコ・ピアノ（Giuoco Piano）」と呼ばれます。\n白はここから 4. c3 から d4 を突いて中央を制圧する手や、4. O-O でキングを安全にする手など複数の自然な展開を選べます。",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "orientation": "w",
+      "arrows": [
+        { "from": "c2", "to": "c3", "color": "green" },
+        { "from": "e1", "to": "g1", "color": "blue" }
+      ],
+      "highlights": [
+        { "square": "c5", "type": "info" },
+        { "square": "d4", "type": "info" }
+      ],
+      "demoMoves": ["c2c3", "g8f6", "d2d4"],
+      "demoMoveComments": {
+        "1": "4. c3：次に d4 を突く準備を整えます。",
+        "2": "4... Nf6：黒もナイトを展開して e4 を狙います。",
+        "3": "5. d4：中央の主導権を握るジオコ・ピアノの代表的な進め方です。"
       },
       "allowFreeExplore": true,
       "hints": {}
@@ -90,7 +133,7 @@
         "correct": "見事です！イタリアンゲームの基本手順を正しく再現できました。",
         "incorrect": "基本手順（1. e4 / 2. Nf3 / 3. Bc4）に沿う手を指してください。",
         "specificIncorrect": {
-          "f1b5": "Bb5 はルイ・ロペスです！このレッスンでは c4 へ展開するイタリアンゲームを指しましょう。"
+          "f1b5": "3. Bb5 は「ルイ・ロペス」と呼ばれる別の定跡です。ここでは c4 へ展開するイタリアンゲームを指しましょう。"
         },
         "mistakeTags": {
           "f1b5": ["confused-italian-with-ruy-lopez"]
@@ -143,7 +186,7 @@
       "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
       "orientation": "w",
       "shortInstruction": "ジオコ・ピアノ局面から変化を自由に試そう",
-      "instruction": "例題3（自由研究）：ジオコ・ピアノ局面 (3... Bc5) から、白の代表的な指し方を自由に動かして試してみましょう（例：4. c3 から d4、4. O-O など）。",
+      "instruction": "例題3（自由研究）：学んだジオコ・ピアノ局面 (3... Bc5) から、白の代表的な指し方を自由に動かして試してみましょう（例：4. c3 から d4、4. O-O など）。",
       "explanation": "ジオコ・ピアノでは 4. c3 から d4 を突いて強い中央を作る手や、4. O-O の堅実な展開など複数の選択肢があります。",
       "suggestedLines": [
         ["c2c3", "g8f6", "d2d4"],
@@ -157,6 +200,14 @@
       "allowSkip": true,
       "tags": ["opening", "italian-game", "free-study"]
     }
+  ],
+  "flow": [
+    { "kind": "step", "id": "step-italian-overview" },
+    { "kind": "question", "id": "q-italian-sequence" },
+    { "kind": "step", "id": "step-italian-f7-attack" },
+    { "kind": "question", "id": "q-italian-predict-defense" },
+    { "kind": "step", "id": "step-italian-giuoco-piano" },
+    { "kind": "question", "id": "q-italian-free-study" }
   ],
   "relatedLessons": ["str-multi-solution-choices"],
   "sources": ["Chess Quest Sample Curriculum"]

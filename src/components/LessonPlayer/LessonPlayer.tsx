@@ -66,7 +66,10 @@ import {
   recordQuestionAttempt,
   recordQuestionHistory,
 } from '@/storage/repositories/questionHistoryRepository';
-import { scheduleLessonReview } from '@/storage/repositories/reviewQueueRepository';
+import {
+  clearLessonReview,
+  scheduleLessonReview,
+} from '@/storage/repositories/reviewQueueRepository';
 import { playChessSound } from '@/utils/sound';
 import { LessonSummary } from './LessonSummary';
 
@@ -279,18 +282,30 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       return acc + wrong;
     }, 0);
 
-    const reviewRecord = await scheduleLessonReview(
-      {
-        lessonId: finalState.lesson.lessonId,
-        mastery: summary.mastery,
-        firstAttemptAccuracy: summary.firstAttemptAccuracy,
-        hintUsedCount: summary.totalHintsUsed,
-        skippedCount: summary.skippedCount,
-        completionMethod: 'completed',
-      },
-      undefined,
-      db,
-    );
+    const hasWeakness =
+      totalIncorrectAttempts > 0 ||
+      summary.skippedCount > 0 ||
+      summary.totalHintsUsed > 0 ||
+      summary.correctCount < summary.totalQuestions;
+
+    let scheduledNextReviewAt: string | null = null;
+    if (hasWeakness) {
+      const reviewRecord = await scheduleLessonReview(
+        {
+          lessonId: finalState.lesson.lessonId,
+          mastery: summary.mastery,
+          firstAttemptAccuracy: summary.firstAttemptAccuracy,
+          hintUsedCount: summary.totalHintsUsed,
+          skippedCount: summary.skippedCount,
+          completionMethod: 'completed',
+        },
+        undefined,
+        db,
+      );
+      scheduledNextReviewAt = reviewRecord.nextReviewAt;
+    } else {
+      await clearLessonReview(finalState.lesson.lessonId, db);
+    }
 
     await upsertLessonProgress(
       {
@@ -307,12 +322,12 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         lastItemId: finalState.playlist[finalState.playlist.length - 1]?.id,
         mastery: summary.mastery,
         lastStudiedAt: new Date().toISOString(),
-        nextReviewAt: reviewRecord.nextReviewAt,
+        nextReviewAt: scheduledNextReviewAt,
       },
       db,
     );
 
-    setNextReviewAt(reviewRecord.nextReviewAt);
+    setNextReviewAt(scheduledNextReviewAt);
   }, []);
 
   const handleRestartFromScratch = async () => {
