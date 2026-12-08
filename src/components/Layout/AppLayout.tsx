@@ -204,14 +204,14 @@ export const AppLayout: React.FC = () => {
         <div
           className={
             isLessonFocusMode
-              ? 'flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-1.5 py-1 lg:px-5 lg:py-3'
+              ? 'flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-1.5 py-1.5 lg:px-5 lg:py-3'
               : 'flex-1 min-h-0 overflow-y-auto px-2.5 py-2 sm:px-5 sm:py-3'
           }
         >
           <div
             className={
               isLessonFocusMode
-                ? 'mx-auto w-full max-w-6xl min-h-full lg:h-full'
+                ? 'mx-auto w-full max-w-6xl min-h-full flex flex-col lg:h-full'
                 : 'mx-auto w-full max-w-6xl h-full'
             }
           >

@@ -203,9 +203,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
   const currentItem = session.playlist[session.currentIndex];
   const isLastItem = session.currentIndex >= session.playlist.length - 1;
+  const prevItemIdRef = useRef(currentItem?.id);
 
-  // 表示アイテム切替時にローカル UI 状態を再初期化
+  // 表示アイテム切替時にローカル UI 状態を再初期化（初回マウント時はスキップ）
   useEffect(() => {
+    if (prevItemIdRef.current === currentItem?.id) {
+      return;
+    }
+    prevItemIdRef.current = currentItem?.id;
     setStepOverlayDismissed(false);
     setManualOverlayOpen(false);
     setOverlaySlideIndex(0);
@@ -587,8 +592,38 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   const toggleOrientation = () =>
     setOrientationOverride((o) => ((o ?? baseOrientation) === 'w' ? 'b' : 'w'));
 
+  const goalSummary = question ? getGoalSummaryText(question) : null;
+
+  const boardGuidanceText = (() => {
+    if (currentItem.kind === 'step') {
+      return stepRequiresMove
+        ? '指示に合わせて盤面の駒を動かしてください。'
+        : '盤面を確認したら「次へ進む」で例題に進めます。';
+    }
+    switch (currentItem.question.type) {
+      case 'select-square':
+        return '該当するマスをタップして選択してください。';
+      case 'select-piece':
+        return '該当する駒をタップして選択してください。';
+      case 'multiple-choice':
+        return '当てはまる選択肢を選んで回答してください。';
+      case 'predict':
+        return currentItem.question.answerMode === 'choice'
+          ? '当てはまる選択肢を選んで回答してください。'
+          : turnInDisplay === 'w'
+            ? '白の駒を動かして次の手を予測してください。'
+            : '黒の駒を動かして次の手を予測してください。';
+      case 'free-study':
+        return '盤面の駒を自由に動かして変化を試してみましょう。';
+      default:
+        return turnInDisplay === 'w'
+          ? '白の駒を動かして回答してください。'
+          : '黒の駒を動かして回答してください。';
+    }
+  })();
+
   return (
-    <div className="relative flex flex-col gap-1.5 lg:gap-2 lg:h-full">
+    <div className="relative flex-1 flex flex-col gap-2 lg:h-full">
       {/* 1. 最上段・集中ヘッダー（フラット1行＋細い進捗バー＋その他メニュー） */}
       <header className="shrink-0 border-b border-border-subtle/70 pb-1.5 space-y-1">
         <div className="flex items-center justify-between gap-1.5">
@@ -661,26 +696,6 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                   <FlipVertical2 className="w-3.5 h-3.5 text-text-muted" />
                   盤面を反転
                 </button>
-
-                {question && !isQuestionFinished && question.allowSkip && (
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setMoreMenuOpen(false);
-                      const effects = skipCurrentItem(session);
-                      setSession(effects.state);
-                      persistSessionUpdate(effects.state);
-                      if (effects.historyToRecord) {
-                        void recordQuestionHistory(effects.historyToRecord, db);
-                      }
-                    }}
-                    className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-text-muted hover:bg-bg-elevated cursor-pointer"
-                  >
-                    <SkipForward className="w-3.5 h-3.5" />
-                    スキップ
-                  </button>
-                )}
               </div>
             )}
           </div>
@@ -735,67 +750,84 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         </div>
       )}
 
-      {/* 2. メインエリア（モバイル: 1カラム盤面最大化 / PC: 左右2カラム） */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[auto_minmax(320px,1fr)] gap-1.5 lg:gap-x-5 lg:gap-y-2 items-start content-start">
-        {/* ブロック A: 盤面上部の省スペース指示バー */}
-        <div className="lg:col-start-1 lg:row-start-1 w-full lg:w-[min(540px,calc(100dvh-165px))] space-y-0.5">
-          <div className="flex items-center justify-between gap-1.5 px-0.5 text-[11px]">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="inline-block rounded bg-accent/15 px-1.5 py-0.5 font-semibold text-accent shrink-0">
-                {questionOrderLabel}
-              </span>
-              <span className="inline-flex items-center gap-1 font-medium text-text-secondary shrink-0">
-                <span
-                  className={`inline-block h-2.5 w-2.5 rounded-full border border-slate-400 ${
-                    turnInDisplay === 'w' ? 'bg-white' : 'bg-slate-900'
-                  }`}
-                />
-                <span>{turnInDisplay === 'w' ? '白の手番' : '黒の手番'}</span>
-              </span>
-              {question && (
-                <span className="text-text-muted shrink-0">試行 {session.attemptCount}</span>
-              )}
-              {isFreeExploreActive && (
-                <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] text-amber-300 font-semibold shrink-0">
-                  自由探索
-                </span>
-              )}
-            </div>
+      {/* 2. メインエリア（モバイル: 縦バランス最適化 / PC: 左右2カラム） */}
+      <div className="flex-1 flex flex-col lg:block lg:min-h-0">
+        {/* モバイル縦長画面向けの柔軟な上側余白（小型端末では自動縮小） */}
+        <div className="lg:hidden flex-[1] max-h-7 shrink-0" aria-hidden="true" />
 
-            <div className="flex items-center gap-1 shrink-0">
-              {question && detailQuestion && (
+        <div className="w-full grid grid-cols-1 lg:grid-cols-[auto_minmax(320px,1fr)] lg:grid-rows-[auto_1fr] gap-2.5 sm:gap-3 lg:gap-x-5 lg:gap-y-3 items-start">
+          {/* ブロック 1: コンパクトな問題文カード（DOM重複なし） */}
+          <div className="lg:col-start-2 lg:row-start-1 w-full rounded-xl border border-border-subtle/80 bg-bg-secondary px-3 py-2.5 space-y-1.5">
+            <div className="flex items-center justify-between gap-1.5 text-[11px]">
+              <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                <span className="inline-block rounded bg-accent/15 px-1.5 py-0.5 font-semibold text-accent shrink-0">
+                  {questionOrderLabel}
+                </span>
+                <span className="inline-flex items-center gap-1 font-medium text-text-secondary shrink-0">
+                  <span
+                    className={`inline-block h-2.5 w-2.5 rounded-full border border-slate-400 ${
+                      turnInDisplay === 'w' ? 'bg-white' : 'bg-slate-900'
+                    }`}
+                  />
+                  <span>{turnInDisplay === 'w' ? '白の手番' : '黒の手番'}</span>
+                </span>
+                {question && (
+                  <span className="text-text-muted shrink-0">試行 {session.attemptCount}</span>
+                )}
+                {goalSummary && (
+                  <span className="rounded bg-bg-elevated px-1.5 py-0.5 text-[10px] text-text-secondary shrink-0">
+                    {goalSummary}
+                  </span>
+                )}
+                {isFreeExploreActive && (
+                  <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] text-amber-300 font-semibold shrink-0">
+                    自由探索
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center gap-1 shrink-0">
+                {question && detailQuestion && (
+                  <button
+                    type="button"
+                    onClick={() => openOverlayAtSlide(overlaySlides.length - 1)}
+                    aria-label="問題の詳細を表示"
+                    className="min-h-[30px] inline-flex items-center gap-1 rounded-md hover:bg-bg-elevated px-2 text-[11px] text-sky-300 cursor-pointer"
+                  >
+                    <Info className="w-3.5 h-3.5" />
+                    <span>詳細</span>
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => openOverlayAtSlide(overlaySlides.length - 1)}
-                  aria-label="問題の詳細を表示"
-                  className="min-h-[30px] inline-flex items-center gap-1 rounded-md hover:bg-bg-elevated px-2 text-[11px] text-sky-300 cursor-pointer"
+                  onClick={toggleOrientation}
+                  aria-label="盤面を反転"
+                  className="min-h-[30px] inline-flex items-center gap-1 rounded-md hover:bg-bg-elevated px-2 text-[11px] text-text-secondary cursor-pointer"
                 >
-                  <Info className="w-3.5 h-3.5" />
-                  <span>詳細</span>
+                  <FlipVertical2 className="w-3.5 h-3.5" />
+                  <span>反転</span>
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={toggleOrientation}
-                aria-label="盤面を反転"
-                className="min-h-[30px] inline-flex items-center gap-1 rounded-md hover:bg-bg-elevated px-2 text-[11px] text-text-secondary cursor-pointer"
-              >
-                <FlipVertical2 className="w-3.5 h-3.5" />
-                <span>反転</span>
-              </button>
+              </div>
             </div>
+
+            {currentItem.kind === 'step' ? (
+              <div className="space-y-1">
+                <p className="text-xs sm:text-sm font-bold text-text-primary leading-snug">
+                  {currentItem.step.title}
+                </p>
+                <p className="hidden lg:block text-xs text-text-secondary leading-relaxed">
+                  {currentItem.step.body}
+                </p>
+              </div>
+            ) : (
+              <p className="text-xs sm:text-sm font-medium text-text-primary leading-relaxed">
+                {currentItem.question.instruction}
+              </p>
+            )}
           </div>
 
-          {/* モバイル専用の短い指示文（カードなし・1〜2行） */}
-          <p className="lg:hidden px-0.5 text-xs font-semibold text-text-primary leading-snug line-clamp-2">
-            {currentItem.kind === 'step'
-              ? currentItem.step.title
-              : (currentItem.question.shortInstruction ?? currentItem.question.instruction)}
-          </p>
-        </div>
-
-        {/* ブロック B: 正方形チェス盤本体（モバイルは幅いっぱい・テキストで縮小しない） */}
-        <div className="lg:col-start-1 lg:row-start-2 relative w-full lg:w-[min(540px,calc(100dvh-165px))]">
+          {/* ブロック 2: 正方形チェス盤本体（現行サイズ維持・フィードバックで縮小しない） */}
+          <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2 relative w-full lg:w-[min(540px,calc(100dvh-135px))]">
           <div className="w-full aspect-square">
             <ChessBoard
               fen={displayFen}
@@ -898,93 +930,77 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           )}
         </div>
 
-        {/* ブロック C: モバイルでは盤面直下、PCでは右カラムの操作＆解説パネル */}
-        <section className="lg:col-start-2 lg:row-start-1 lg:row-span-2 w-full flex flex-col gap-2 lg:rounded-xl lg:border lg:border-border-subtle lg:bg-bg-secondary lg:p-4 lg:max-h-[calc(100dvh-110px)] lg:overflow-y-auto">
-          {/* PC 用・問題詳細テキスト（2カラム時） */}
-          <div className="hidden lg:block space-y-1.5 border-b border-border-subtle/70 pb-3">
-            <h2 className="text-sm font-bold text-text-primary leading-snug">
-              {currentItem.kind === 'step'
-                ? currentItem.step.title
-                : (currentItem.question.detailInstruction ?? currentItem.question.instruction)}
-            </h2>
-            {currentItem.kind === 'step' && (
-              <p className="text-xs text-text-secondary leading-relaxed">
-                {currentItem.step.body}
-              </p>
-            )}
-          </div>
-
-          {/* フィードバック / ヒント / デモ進行（盤面直下・発生時のみ省スペース表示） */}
-          {(session.activeHint ||
-            session.feedbackText ||
-            (isQuestionFinished && question?.explanation) ||
-            (currentItem.kind === 'step' && isInspectingDemo)) && (
-            <div className="space-y-1.5">
-              {session.activeHint && (
-                <div className="rounded-lg bg-amber-500/12 border border-amber-500/30 px-2.5 py-1.5 text-xs text-text-primary leading-snug">
-                  <span className="font-bold text-amber-300 mr-1.5">
-                    {HINT_LEVEL_LABELS[session.activeHint.level]}:
-                  </span>
-                  <span>{session.activeHint.text}</span>
-                </div>
-              )}
-
-              {session.feedbackText && (
-                <div
-                  role="status"
-                  className={`rounded-lg border px-2.5 py-1.5 text-xs leading-snug ${
-                    FEEDBACK_TONE_CLASS[session.feedbackTone]
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="font-medium flex-1">{session.feedbackText}</p>
-                    {hasLongExplanation && (
-                      <button
-                        type="button"
-                        onClick={() => setExplanationExpanded((v) => !v)}
-                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold underline underline-offset-2 shrink-0 cursor-pointer"
-                      >
-                        {explanationExpanded ? (
-                          <>
-                            <span>閉じる</span>
-                            <ChevronUp className="w-3 h-3" />
-                          </>
-                        ) : (
-                          <>
-                            <span>詳しく</span>
-                            <ChevronDown className="w-3 h-3" />
-                          </>
-                        )}
-                      </button>
-                    )}
-                  </div>
-                  {hasLongExplanation && explanationExpanded && (
-                    <p className="mt-1.5 pt-1.5 border-t border-current/20 text-[11px] opacity-95 leading-relaxed">
-                      {question?.explanation}
-                    </p>
+        {/* ブロック 3: 常設フィードバック領域 ＋ 操作ボタン群（モバイル: 盤面直下 / PC: 右カラム下段） */}
+        <section className="lg:col-start-2 lg:row-start-2 w-full flex flex-col gap-2.5 lg:rounded-xl lg:border lg:border-border-subtle lg:bg-bg-secondary lg:p-4 lg:max-h-[calc(100dvh-210px)] lg:overflow-y-auto">
+          {/* 常設フィードバック / 操作案内 / ヒント領域 */}
+          <div className="space-y-1.5">
+            {session.feedbackText ? (
+              <div
+                role="status"
+                className={`min-h-[48px] rounded-xl border px-3 py-2 flex flex-col justify-center gap-1 text-xs leading-snug ${
+                  FEEDBACK_TONE_CLASS[session.feedbackTone]
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <p className="font-medium flex-1">{session.feedbackText}</p>
+                  {hasLongExplanation && (
+                    <button
+                      type="button"
+                      onClick={() => setExplanationExpanded((v) => !v)}
+                      className="inline-flex items-center gap-0.5 text-[11px] font-semibold underline underline-offset-2 shrink-0 cursor-pointer"
+                    >
+                      {explanationExpanded ? (
+                        <>
+                          <span>閉じる</span>
+                          <ChevronUp className="w-3 h-3" />
+                        </>
+                      ) : (
+                        <>
+                          <span>詳しく</span>
+                          <ChevronDown className="w-3 h-3" />
+                        </>
+                      )}
+                    </button>
                   )}
                 </div>
-              )}
+                {hasLongExplanation && explanationExpanded && (
+                  <p className="mt-1 pt-1.5 border-t border-current/20 text-[11px] opacity-95 leading-relaxed">
+                    {question?.explanation}
+                  </p>
+                )}
+              </div>
+            ) : isQuestionFinished && question?.explanation ? (
+              <div
+                role="status"
+                className="min-h-[48px] rounded-xl border border-border-subtle bg-bg-secondary px-3 py-2 flex items-center text-xs text-text-secondary leading-snug"
+              >
+                {question.explanation}
+              </div>
+            ) : currentItem.kind === 'step' && isInspectingDemo ? (
+              <div className="min-h-[48px] rounded-xl border border-border-subtle bg-bg-secondary px-3 py-2 flex items-center text-xs text-text-secondary leading-snug">
+                {demoComment ??
+                  (session.stepDemoIndex === 0
+                    ? '初期局面です。「次の手」で動きを確認できます。'
+                    : `デモ ${session.stepDemoIndex} / ${demoTotal} 手目`)}
+              </div>
+            ) : (
+              <div
+                data-testid="board-guidance"
+                className="min-h-[48px] rounded-xl border border-border-subtle/80 bg-bg-secondary/80 px-3 py-2 flex items-center text-xs text-text-secondary leading-snug"
+              >
+                {boardGuidanceText}
+              </div>
+            )}
 
-              {!session.feedbackText && isQuestionFinished && question?.explanation && (
-                <div
-                  role="status"
-                  className="rounded-lg border border-border-subtle bg-bg-secondary px-2.5 py-1.5 text-xs text-text-secondary leading-snug"
-                >
-                  {question.explanation}
-                </div>
-              )}
-
-              {currentItem.kind === 'step' && isInspectingDemo && !session.feedbackText && (
-                <div className="rounded-lg border border-border-subtle bg-bg-secondary px-2.5 py-1.5 text-xs text-text-secondary leading-snug">
-                  {demoComment ??
-                    (session.stepDemoIndex === 0
-                      ? '初期局面です。「次の手」で動きを確認できます。'
-                      : `デモ ${session.stepDemoIndex} / ${demoTotal} 手目`)}
-                </div>
-              )}
-            </div>
-          )}
+            {session.activeHint && (
+              <div className="rounded-xl bg-amber-500/12 border border-amber-500/30 px-3 py-2 text-xs text-text-primary leading-snug">
+                <span className="font-bold text-amber-300 mr-1.5">
+                  {HINT_LEVEL_LABELS[session.activeHint.level]}:
+                </span>
+                <span>{session.activeHint.text}</span>
+              </div>
+            )}
+          </div>
 
           {/* 操作ボタン群（タップ領域 min-h-[38px]・横スクロールなし） */}
           {currentItem.kind === 'step' ? (
@@ -1303,10 +1319,34 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                     )}
                   </div>
                 )}
+
+                {!isQuestionFinished && question.allowSkip && (
+                  <div className="flex justify-center pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const effects = skipCurrentItem(session);
+                        setSession(effects.state);
+                        persistSessionUpdate(effects.state);
+                        if (effects.historyToRecord) {
+                          void recordQuestionHistory(effects.historyToRecord, db);
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs text-text-muted hover:text-text-secondary cursor-pointer"
+                    >
+                      <SkipForward className="w-3.5 h-3.5" />
+                      スキップ
+                    </button>
+                  </div>
+                )}
               </div>
             )
           )}
         </section>
+        </div>
+
+        {/* モバイル縦長画面向けの柔軟な下側余白（小型端末では自動縮小） */}
+        <div className="lg:hidden flex-[2] max-h-12 shrink-0" aria-hidden="true" />
       </div>
 
       {/* 3. スライド式ポップアップ（解説 ＋ 例題の詳細・条件） */}

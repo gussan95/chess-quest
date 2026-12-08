@@ -1,6 +1,6 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppLayout } from '@/components/Layout/AppLayout';
 import { LessonPlayer } from '@/components/LessonPlayer/LessonPlayer';
 import { getLessonById } from '@/data/lessonRepository';
@@ -35,6 +35,21 @@ function playTapMove(from: string, to: string, pointerBase = 1) {
 }
 
 describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
+  beforeEach(async () => {
+    await ensureDatabaseInitialized(db);
+    await Promise.all([
+      db.lessonSessions.clear(),
+      db.lessonProgress.clear(),
+      db.questionAttempts.clear(),
+      db.questionHistory.clear(),
+      db.reviewQueue.clear(),
+    ]);
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
   it('フォーク教材を通し操作し、スライドポップアップ解説・デモ確認・実戦例題3問・解説展開・完了サマリーまで実行できる', async () => {
     await ensureDatabaseInitialized(db);
     const { unmount } = renderPlayer('tac-fork-basics');
@@ -57,8 +72,12 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     expect(screen.getByRole('dialog', { name: 'フォーク（両取り）とは' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
 
-    // 例題1: 短縮指示文＆詳細指示文の両方が解決され、d5 -> c7 で正解する
-    expect(screen.getByText(/ナイトでキングとルークを同時に攻撃しよう/)).toBeInTheDocument();
+    // 例題1: 問題文カード（前提条件を含む instruction）と常設ガイドが表示され、d5 -> c7 で正解する
+    expect(screen.getByText(/例題1：d5のナイトを動かして/)).toBeInTheDocument();
+    expect(screen.getByTestId('board-guidance')).toHaveTextContent(
+      '白の駒を動かして回答してください。',
+    );
+    expect(screen.getByRole('button', { name: /スキップ/ })).toBeInTheDocument();
     playTapMove('d5', 'c7', 1);
     expect(screen.getByText(/正解！Nc7\+/)).toBeInTheDocument();
     // 折りたたみ式の詳しい解説を展開できる
@@ -67,7 +86,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
     // 例題2へ進む: ロイヤルフォーク
     fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
-    expect(screen.getByText(/キングとクイーンのロイヤルフォークを決めよう/)).toBeInTheDocument();
+    expect(screen.getByText(/例題2：キングとクイーンを同時に狙う/)).toBeInTheDocument();
 
     // ヒント Level 1 を表示
     fireEvent.click(screen.getByRole('button', { name: /ヒントを見る/ }));
@@ -83,14 +102,14 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
     // 例題3へ進む: クイーンフォーク (e2 -> e4)
     fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
-    expect(screen.getByText(/クイーンでキングとルークを両取りしよう/)).toBeInTheDocument();
+    expect(screen.getByText(/例題3：e2のクイーンを動かして/)).toBeInTheDocument();
 
     // 問題中に「詳細」ボタンで最終スライドを開いて閉じても盤面と例題は維持される
     fireEvent.click(screen.getByRole('button', { name: '問題の詳細を表示' }));
     expect(screen.getByRole('dialog', { name: '例題の詳細・条件' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByText(/クイーンでキングとルークを両取りしよう/)).toBeInTheDocument();
+    expect(screen.getByText(/例題3：e2のクイーンを動かして/)).toBeInTheDocument();
 
     playTapMove('e2', 'e4', 7);
     expect(screen.getByRole('status')).toHaveTextContent(/両取りしました/);
@@ -206,7 +225,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
     expect(
-      await screen.findByText(/ルークでクイーンをキングに絶対ピンしよう/),
+      await screen.findByText(/例題1：b2のルークを動かして/),
     ).toBeInTheDocument();
 
     // 1回誤答 (b2 -> b7) してヒント1を取得した状態でアンマウント
@@ -247,7 +266,8 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
     // その他メニュー → 「最初から」リセットで最初の解説ポップアップに戻る
     fireEvent.click(screen.getByRole('button', { name: 'その他メニュー' }));
-    fireEvent.click(screen.getByRole('menuitem', { name: /最初から/ }));
+    const resetItem = await screen.findByRole('menuitem', { name: /最初から/ });
+    fireEvent.click(resetItem);
     expect(
       await screen.findByRole('dialog', { name: 'ピン（釘付け）の仕組み' }),
     ).toBeInTheDocument();
