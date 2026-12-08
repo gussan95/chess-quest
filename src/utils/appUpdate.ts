@@ -4,12 +4,14 @@ export interface AppBuildInfo {
   builtAt: string;
 }
 
+const CURRENT_BUILD_INFO: AppBuildInfo = Object.freeze({
+  version: typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.2.2',
+  buildId: typeof __APP_BUILD_ID__ !== 'undefined' ? __APP_BUILD_ID__ : 'dev',
+  builtAt: typeof __APP_BUILT_AT__ !== 'undefined' ? __APP_BUILT_AT__ : '',
+});
+
 export function getCurrentBuildInfo(): AppBuildInfo {
-  return {
-    version: typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.2.0',
-    buildId: typeof __APP_BUILD_ID__ !== 'undefined' ? __APP_BUILD_ID__ : 'dev',
-    builtAt: typeof __APP_BUILT_AT__ !== 'undefined' ? __APP_BUILT_AT__ : '',
-  };
+  return CURRENT_BUILD_INFO;
 }
 
 export function isRemoteNewer(current: AppBuildInfo, remote: AppBuildInfo): boolean {

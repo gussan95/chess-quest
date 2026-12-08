@@ -52,6 +52,12 @@ function detectStandalone(): boolean {
   );
 }
 
+function buildCacheBustedUrl(tag: string): string {
+  const url = new URL(window.location.href);
+  url.searchParams.set('v', tag);
+  return url.toString();
+}
+
 export const AppUpdateProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const currentBuild = getCurrentBuildInfo();
   const [remoteBuild, setRemoteBuild] = useState<AppBuildInfo | null>(null);
@@ -65,51 +71,79 @@ export const AppUpdateProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const swRegRef = useRef<ServiceWorkerRegistration | null>(null);
   const lastCheckAtRef = useRef<number>(0);
+  const isCheckingRef = useRef<boolean>(false);
+  const userRequestedUpdateRef = useRef<boolean>(false);
+  const remoteBuildRef = useRef<AppBuildInfo | null>(null);
 
   const checkForUpdates = useCallback(async () => {
+    if (isCheckingRef.current) return;
+    isCheckingRef.current = true;
     lastCheckAtRef.current = Date.now();
     setCheckStatus('checking');
-    setCheckMessage(null);
 
     try {
-      await swRegRef.current?.update();
-      if (swRegRef.current?.waiting) {
+      try {
+        await swRegRef.current?.update();
+        if (swRegRef.current?.waiting) {
+          setUpdateAvailable(true);
+          setBannerDismissed(false);
+          setCheckStatus('update-available');
+          setCheckMessage('新しいバージョンがダウンロード済みです。今すぐ更新できます。');
+          return;
+        }
+      } catch {
+        // SW update チェック失敗時は version.json の確認へ進む
+      }
+
+      if (!import.meta.env.PROD) {
+        setCheckStatus('up-to-date');
+        setCheckMessage('開発モードで実行中です。');
+        return;
+      }
+
+      const res = await fetchRemoteVersionInfo();
+      if (!res.ok) {
+        setCheckStatus('error');
+        setCheckMessage(res.error);
+        return;
+      }
+
+      remoteBuildRef.current = res.info;
+      setRemoteBuild(res.info);
+
+      if (isRemoteNewer(currentBuild, res.info)) {
         setUpdateAvailable(true);
         setBannerDismissed(false);
         setCheckStatus('update-available');
-        setCheckMessage('新しいバージョンがダウンロード済みです。今すぐ更新できます。');
-        return;
+        setCheckMessage(
+          `新しいバージョン v${res.info.version} (${res.info.buildId}) が公開されています。`,
+        );
+      } else {
+        setUpdateAvailable(false);
+        setCheckStatus('up-to-date');
+        setCheckMessage('お使いのアプリは最新バージョンです。');
       }
-    } catch {
-      // SW update チェック失敗時は version.json の確認へ進む
-    }
-
-    if (!import.meta.env.PROD) {
-      setCheckStatus('up-to-date');
-      setCheckMessage('開発モードで実行中です。');
-      return;
-    }
-
-    const res = await fetchRemoteVersionInfo();
-    if (!res.ok) {
-      setCheckStatus('error');
-      setCheckMessage(res.error);
-      return;
-    }
-
-    setRemoteBuild(res.info);
-    if (isRemoteNewer(currentBuild, res.info)) {
-      setUpdateAvailable(true);
-      setBannerDismissed(false);
-      setCheckStatus('update-available');
-      setCheckMessage(
-        `新しいバージョン v${res.info.version} (${res.info.buildId}) が公開されています。`,
-      );
-    } else {
-      setCheckStatus('up-to-date');
-      setCheckMessage('お使いのアプリは最新バージョンです。');
+    } finally {
+      isCheckingRef.current = false;
     }
   }, [currentBuild]);
+
+  const checkForUpdatesRef = useRef(checkForUpdates);
+  checkForUpdatesRef.current = checkForUpdates;
+
+  // 一時的な ?v=... クエリパラメータを URL からクリーンアップ
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('v')) {
+        url.searchParams.delete('v');
+        window.history.replaceState(null, '', url.toString());
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -131,23 +165,31 @@ export const AppUpdateProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     };
   }, []);
 
+  // Service Worker 登録はマウント時 1 回のみ実行
   useEffect(() => {
     if (typeof window === 'undefined' || !import.meta.env.PROD || !('serviceWorker' in navigator)) {
       return;
     }
 
     let cancelled = false;
-    let refreshing = false;
+    let reloaded = false;
+
+    const navigateToLatest = () => {
+      if (reloaded) return;
+      reloaded = true;
+      const tag = remoteBuildRef.current?.buildId ?? String(Date.now());
+      window.location.replace(buildCacheBustedUrl(tag));
+    };
 
     const onControllerChange = () => {
-      if (refreshing) return;
-      refreshing = true;
-      window.location.reload();
+      // ユーザーが明示的に「今すぐ更新」を押した場合のみページ切り替えを実行
+      if (!userRequestedUpdateRef.current) return;
+      navigateToLatest();
     };
     navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
 
     void navigator.serviceWorker
-      .register('./sw.js')
+      .register('./sw.js', { updateViaCache: 'none' })
       .then((reg) => {
         if (cancelled) return;
         swRegRef.current = reg;
@@ -170,19 +212,19 @@ export const AppUpdateProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           });
         });
 
-        void checkForUpdates();
+        void checkForUpdatesRef.current();
       })
       .catch(() => {
-        void checkForUpdates();
+        void checkForUpdatesRef.current();
       });
 
     const onVisibility = () => {
       if (document.visibilityState === 'visible' && Date.now() - lastCheckAtRef.current > 60_000) {
-        void checkForUpdates();
+        void checkForUpdatesRef.current();
       }
     };
     const onOnline = () => {
-      void checkForUpdates();
+      void checkForUpdatesRef.current();
     };
 
     document.addEventListener('visibilitychange', onVisibility);
@@ -194,25 +236,17 @@ export const AppUpdateProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('online', onOnline);
     };
-  }, [checkForUpdates]);
+  }, []);
 
   const applyUpdate = useCallback(async () => {
+    if (isApplyingUpdate) return;
+    userRequestedUpdateRef.current = true;
     setIsApplyingUpdate(true);
-    try {
-      const reg = swRegRef.current;
-      if (reg) {
-        await reg.update().catch(() => {});
-        if (reg.waiting) {
-          reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-          // controllerchange が発火しない場合の安全タイムアウト
-          setTimeout(() => {
-            window.location.reload();
-          }, 2000);
-          return;
-        }
-      }
 
-      // 待機中 SW がまだ無い場合、アプリのキャッシュのみ削除して再読み込み（IndexedDB は絶対に触れない）
+    const tag = remoteBuildRef.current?.buildId ?? String(Date.now());
+
+    try {
+      // 古いアプリシェルキャッシュのみ削除（IndexedDB は一切変更しない）
       if (typeof caches !== 'undefined') {
         const keys = await caches.keys();
         await Promise.all(
@@ -221,11 +255,24 @@ export const AppUpdateProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             .map((k) => caches.delete(k)),
         );
       }
-      window.location.reload();
+
+      const reg = swRegRef.current;
+      if (reg) {
+        await reg.update().catch(() => {});
+        if (reg.waiting) {
+          reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          setTimeout(() => {
+            window.location.replace(buildCacheBustedUrl(tag));
+          }, 1200);
+          return;
+        }
+      }
+
+      window.location.replace(buildCacheBustedUrl(tag));
     } catch {
-      window.location.reload();
+      window.location.replace(buildCacheBustedUrl(tag));
     }
-  }, []);
+  }, [isApplyingUpdate]);
 
   const promptInstallPwa = useCallback(async (): Promise<
     'accepted' | 'dismissed' | 'unavailable'

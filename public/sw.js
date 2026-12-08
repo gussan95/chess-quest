@@ -57,10 +57,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML ナビゲーションは Network First（オフライン時のみキャッシュにフォールバック）
+  // HTML ナビゲーションは Network First（HTTPキャッシュを使わず最新を取得、オフライン時のみキャッシュにフォールバック）
   if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();

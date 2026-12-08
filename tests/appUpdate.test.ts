@@ -1,14 +1,24 @@
+import React from 'react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { AppUpdateProvider, useAppUpdate } from '@/hooks/useAppUpdate';
 import {
   fetchRemoteVersionInfo,
+  getCurrentBuildInfo,
   isRemoteNewer,
   type AppBuildInfo,
 } from '@/utils/appUpdate';
 
 describe('アプリ内更新ユーティリティ (appUpdate)', () => {
+  it('getCurrentBuildInfo() は毎回同一の安定した参照を返す（無限ループ防止）', () => {
+    const a = getCurrentBuildInfo();
+    const b = getCurrentBuildInfo();
+    expect(a).toBe(b);
+  });
+
   it('buildId または version の差分によって更新有無を正しく判定できる', () => {
     const current: AppBuildInfo = {
-      version: '0.2.0',
+      version: '0.2.2',
       buildId: 'abc12345',
       builtAt: '2026-12-08T00:00:00.000Z',
     };
@@ -18,7 +28,7 @@ describe('アプリ内更新ユーティリティ (appUpdate)', () => {
     expect(isRemoteNewer(current, { ...current, version: '0.3.0' })).toBe(true);
     expect(
       isRemoteNewer(
-        { version: '0.2.0', buildId: 'dev', builtAt: '' },
+        { version: '0.2.2', buildId: 'dev', builtAt: '' },
         { ...current, buildId: 'def67890' },
       ),
     ).toBe(false);
@@ -28,7 +38,7 @@ describe('アプリ内更新ユーティリティ (appUpdate)', () => {
     const okFetch = vi.fn(async () =>
       new Response(
         JSON.stringify({
-          version: '0.2.1',
+          version: '0.2.3',
           buildId: '11223344',
           builtAt: '2026-12-08T01:00:00.000Z',
         }),
@@ -53,5 +63,30 @@ describe('アプリ内更新ユーティリティ (appUpdate)', () => {
     }) as unknown as typeof fetch;
     const errRes = await fetchRemoteVersionInfo(netErrFetch);
     expect(errRes.ok).toBe(false);
+  });
+
+  it('AppUpdateProvider がチェック呼び出し時に無限再レンダリングしない', async () => {
+    let renderCount = 0;
+    const Probe: React.FC = () => {
+      const { checkStatus, checkForUpdates } = useAppUpdate();
+      renderCount += 1;
+      React.useEffect(() => {
+        void checkForUpdates();
+      }, [checkForUpdates]);
+      return React.createElement('div', { 'data-testid': 'probe' }, checkStatus);
+    };
+
+    render(
+      React.createElement(
+        AppUpdateProvider,
+        null,
+        React.createElement(Probe),
+      ),
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId('probe').textContent).toBe('up-to-date');
+    });
+    expect(renderCount).toBeLessThan(10);
   });
 });
