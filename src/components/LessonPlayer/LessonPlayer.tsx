@@ -572,7 +572,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       </div>
 
       {/* 2. 上部指示バー（盤面と物理的に分離・常に視認可能） */}
-      <div className="shrink-0 rounded-xl border border-border-subtle bg-bg-secondary px-3 py-2 space-y-1">
+      <div className="shrink-0 rounded-xl border border-border-subtle bg-bg-secondary px-3 py-1.5 space-y-1">
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div className="flex items-center gap-2">
             <span className="inline-block rounded bg-accent/15 px-2 py-0.5 font-semibold text-accent">
@@ -610,7 +610,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           </div>
         </div>
 
-        <div className="h-[2.6rem] overflow-y-auto">
+        <div className="h-[4.5rem] overflow-y-auto">
           {currentItem.kind === 'step' ? (
             <p className="text-xs sm:text-sm font-semibold text-text-primary leading-snug">
               {currentItem.step.title}
@@ -778,12 +778,12 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         )}
       </div>
 
-      {/* 4. 下部アクション & フィードバックバー（高さ固定で盤面サイズを維持） */}
-      <div className="shrink-0 rounded-xl border border-border-subtle bg-bg-secondary px-3 py-2 space-y-1.5">
-        {/* フィードバック / デモ解説 / ヒント表示領域（常時固定高さ） */}
-        <div className="h-[4.25rem] overflow-y-auto space-y-1 pr-0.5">
+      {/* 4. 下部アクション & フィードバックバー（合計4行分固定高さで盤面サイズを維持） */}
+      <div className="shrink-0 rounded-xl border border-border-subtle bg-bg-secondary px-3 py-1.5 space-y-1.5">
+        {/* フィードバック / デモ解説 / ヒント表示領域（2行分固定高さ） */}
+        <div className="h-[3.25rem] overflow-y-auto space-y-1 pr-0.5">
           {session.activeHint && (
-            <div className="rounded-md bg-amber-500/12 border border-amber-500/30 px-2.5 py-1.5 text-xs text-text-primary leading-relaxed">
+            <div className="rounded-md bg-amber-500/12 border border-amber-500/30 px-2.5 py-1 text-xs text-text-primary leading-snug">
               <span className="font-bold text-amber-300 mr-1.5">
                 {HINT_LEVEL_LABELS[session.activeHint.level]}:
               </span>
@@ -794,7 +794,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           {session.feedbackText && (
             <div
               role="status"
-              className={`rounded-md border px-2.5 py-1.5 text-xs leading-relaxed ${
+              className={`rounded-md border px-2.5 py-1 text-xs leading-snug ${
                 FEEDBACK_TONE_CLASS[session.feedbackTone]
               }`}
             >
@@ -802,7 +802,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               {isQuestionFinished &&
                 question?.explanation &&
                 question.explanation !== session.feedbackText && (
-                  <p className="mt-1 text-[11px] opacity-90">{question.explanation}</p>
+                  <p className="mt-0.5 text-[11px] opacity-90">{question.explanation}</p>
                 )}
             </div>
           )}
@@ -810,14 +810,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           {!session.feedbackText && isQuestionFinished && question?.explanation && (
             <div
               role="status"
-              className="rounded-md border border-border-subtle bg-bg-primary/60 px-2.5 py-1.5 text-xs text-text-secondary"
+              className="rounded-md border border-border-subtle bg-bg-primary/60 px-2.5 py-1 text-xs leading-snug text-text-secondary"
             >
               {question.explanation}
             </div>
           )}
 
           {currentItem.kind === 'step' && isInspectingDemo && !session.feedbackText && (
-            <div className="rounded-md border border-border-subtle bg-bg-primary/60 px-2.5 py-1.5 text-xs text-text-secondary">
+            <div className="rounded-md border border-border-subtle bg-bg-primary/60 px-2.5 py-1 text-xs leading-snug text-text-secondary">
               {demoComment ??
                 (session.stepDemoIndex === 0
                   ? '初期局面です。「次の手」で動きを確認できます。'
@@ -829,7 +829,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             !session.feedbackText &&
             !(isQuestionFinished && question?.explanation) &&
             !(currentItem.kind === 'step' && isInspectingDemo) && (
-              <div className="rounded-md border border-border-subtle/50 bg-bg-primary/40 px-2.5 py-1.5 text-xs text-text-muted">
+              <div className="rounded-md border border-border-subtle/50 bg-bg-primary/40 px-2.5 py-1 text-xs leading-snug text-text-muted">
                 {currentItem.kind === 'step'
                   ? '盤面を確認したら「次へ進む」で問題へ進めます。'
                   : '盤面の駒を動かして回答してください。'}
@@ -839,7 +839,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
         {/* 操作ボタン列（2行固定高さ） */}
         {currentItem.kind === 'step' ? (
-          <div className="space-y-1.5">
+          <div className="h-[4.375rem] flex flex-col justify-between">
             <div className="h-8 flex items-center justify-between gap-1.5">
               <div className="flex items-center gap-1.5 min-w-0">
                 {isInspectingDemo && demoTotal > 0 && (
@@ -949,8 +949,8 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           </div>
         ) : (
           question && (
-            <div className="space-y-1.5">
-              <div className="h-8 flex items-center gap-1.5 overflow-x-auto">
+            <div className="h-[4.375rem] flex flex-wrap content-start items-center justify-between gap-1.5 overflow-y-auto">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {availableHintCount > 0 && !isQuestionFinished && (
                   <button
                     type="button"
@@ -960,7 +960,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                       setSession(nextState);
                       persistSessionUpdate(nextState);
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 disabled:opacity-40 px-2.5 py-1 text-xs font-medium text-amber-300 shrink-0 whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 disabled:opacity-40 px-2.5 py-1 text-xs font-medium text-amber-300 whitespace-nowrap cursor-pointer"
                   >
                     <Lightbulb className="w-3.5 h-3.5" />
                     {session.maxHintLevelUsed >= 3
@@ -991,7 +991,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                           void recordQuestionHistory(effects.historyToRecord, db);
                         }
                       }}
-                      className="rounded-md bg-accent hover:bg-accent-hover disabled:opacity-40 px-2.5 py-1 text-xs font-semibold text-white shrink-0 whitespace-nowrap cursor-pointer"
+                      className="rounded-md bg-accent hover:bg-accent-hover disabled:opacity-40 px-2.5 py-1 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
                     >
                       回答を確定する ({session.selectedSquares.length})
                     </button>
@@ -1007,7 +1007,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                         setSession(nextState);
                         persistSessionUpdate(nextState);
                       }}
-                      className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-secondary shrink-0 whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-secondary whitespace-nowrap cursor-pointer"
                     >
                       <Undo2 className="w-3.5 h-3.5" />
                       1手戻す
@@ -1020,7 +1020,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                       key={idx}
                       type="button"
                       onClick={() => handlePlaySuggestedLine(line)}
-                      className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2 py-1 text-xs text-text-primary shrink-0 whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2 py-1 text-xs text-text-primary whitespace-nowrap cursor-pointer"
                     >
                       <Play className="w-3 h-3 text-accent" />
                       参考手順 {idx + 1}
@@ -1038,7 +1038,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                       if (tl.ok) setFreeTimeline(tl.state);
                     }
                   }}
-                  className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-secondary shrink-0 whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-secondary whitespace-nowrap cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   やり直す
@@ -1055,7 +1055,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                         void recordQuestionHistory(effects.historyToRecord, db);
                       }
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-secondary shrink-0 whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-secondary whitespace-nowrap cursor-pointer"
                   >
                     <Eye className="w-3 h-3" />
                     解答を見る
@@ -1073,7 +1073,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                         void recordQuestionHistory(effects.historyToRecord, db);
                       }
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-muted shrink-0 whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-2.5 py-1 text-xs text-text-muted whitespace-nowrap cursor-pointer"
                   >
                     <SkipForward className="w-3 h-3" />
                     スキップ
@@ -1081,40 +1081,37 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                 )}
               </div>
 
-              <div className="h-8 flex items-center justify-between gap-2">
-                <div />
-                <div className="flex items-center gap-1.5">
-                  {question.type === 'free-study' && !isQuestionFinished && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const effects = submitQuestionAnswer(session, { kind: 'complete-free-study' });
-                        setSession(effects.state);
-                        persistSessionUpdate(effects.state);
-                        if (effects.attemptToRecord) {
-                          void recordQuestionAttempt(effects.attemptToRecord, db);
-                        }
-                        if (effects.historyToRecord) {
-                          void recordQuestionHistory(effects.historyToRecord, db);
-                        }
-                      }}
-                      className="rounded-lg bg-accent hover:bg-accent-hover px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
-                    >
-                      研究を完了
-                    </button>
-                  )}
+              <div className="ml-auto flex items-center gap-1.5">
+                {question.type === 'free-study' && !isQuestionFinished && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const effects = submitQuestionAnswer(session, { kind: 'complete-free-study' });
+                      setSession(effects.state);
+                      persistSessionUpdate(effects.state);
+                      if (effects.attemptToRecord) {
+                        void recordQuestionAttempt(effects.attemptToRecord, db);
+                      }
+                      if (effects.historyToRecord) {
+                        void recordQuestionHistory(effects.historyToRecord, db);
+                      }
+                    }}
+                    className="rounded-lg bg-accent hover:bg-accent-hover px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
+                  >
+                    研究を完了
+                  </button>
+                )}
 
-                  {isQuestionFinished && (
-                    <button
-                      type="button"
-                      onClick={handleNextItem}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
-                    >
-                      {isLastItem ? 'レッスンを完了する' : '次の問題へ進む'}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
+                {isQuestionFinished && (
+                  <button
+                    type="button"
+                    onClick={handleNextItem}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
+                  >
+                    {isLastItem ? 'レッスンを完了する' : '次の問題へ進む'}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
             </div>
           )
