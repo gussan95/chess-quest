@@ -1,7 +1,7 @@
 {
   "lessonId": "tac-fork-predict",
   "schemaVersion": 1,
-  "contentVersion": 1,
+  "contentVersion": 2,
   "categoryId": "cat-tactics",
   "courseId": "course-tactics-fork",
   "lessonKind": "standard",
@@ -42,8 +42,8 @@
     "engineVerified": true,
     "aiReviewed": true,
     "humanReviewed": false,
-    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
-    "reviewedAt": "2026-12-19"
+    "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-20"
   },
   "steps": [
     {
@@ -161,11 +161,11 @@
         "fork.defense.recognition",
         "fork.knight.attack"
       ],
-      "fen": "r1b1k1nr/pppp1ppp/2n3q1/2bNp3/2B1P3/5N2/PPPP1PPP/R1BQK2R w KQkq - 4 6",
+      "fen": "r1b1k1nr/pppp1ppp/2n5/2bNp2q/2B1P3/5N2/PPPP1PPP/R1BQK2R w KQkq - 4 6",
       "orientation": "b",
       "shortInstruction": "予測：黒クイーンが離れた隙に白が狙う手は？",
-      "instruction": "予測問題（黒視点・白の手番）：黒が ...Qg6 と出た直後です。白が次に指してくる最も危険なフォークを予測してください。",
-      "explanation": "黒クイーンが d8 を離れたことで c7 マスの守りが消え、白の 6. Nxc7+!（e8 キング＋a8 ルーク両取り）が成立します。自分の大駒を動かす前には「元のマスが何を守っていたか」を確認しましょう。",
+      "instruction": "予測問題（黒視点・白の手番）：黒が ...Qh5 と出た直後です。白が次に指してくる最も危険なフォークを予測してください。",
+      "explanation": "黒クイーンが d8 を離れたことで c7 マスの守りが消え、白の 6. Nxc7+!（e8 キング＋a8 ルーク両取り）が決定的な一撃として成立します。",
       "acceptedMoves": [
         "d5c7"
       ],
@@ -198,7 +198,10 @@
         "fork",
         "defense",
         "predict"
-      ]
+      ],
+      "invalidationNote": "旧版の ...Qg6 は Qxg2 反撃があり脅威が曖昧だったため、反撃のない ...Qh5 局面へ差し替え",
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2
     },
     {
       "questionId": "q-pred-3-pawn-e5",
@@ -329,17 +332,17 @@
         "fork.defense.recognition",
         "fork.rook.attack"
       ],
-      "fen": "4k3/8/8/1n3R2/8/8/8/4K3 w - - 0 20",
+      "fen": "3r4/pp4pp/8/8/2n4k/8/PP4PP/5RK1 w - - 0 28",
       "orientation": "b",
       "shortInstruction": "予測：黒番視点で避けたい白ルークのフォークは？",
-      "instruction": "予測問題（黒視点・白の手番）：黒ナイト(b5)と黒キング(e8)が危険な位置関係にあります。白から来るルークフォークを予測してください。",
-      "explanation": "1. Re5+! により e 筋チェックと 5 段目の b5 ナイト攻撃が同時に決まります。終盤ではキングと小駒を同じ段・筋の交差線に放置しないよう意識しましょう。",
+      "instruction": "予測問題（黒視点・白の手番）：黒ナイト(c4)と黒キング(h4)が同じ4段目に並んでいます。白から飛んでくる決定的なルークフォークを予測してください。",
+      "explanation": "28. Rf4+! により 4 段目の h4 キングへのチェックと c4 ナイトへの攻撃が同時に決まります。直接取りではなくチェック付き両取りを避ける配置意識が重要です。",
       "acceptedMoves": [
-        "f5e5"
+        "f1f4"
       ],
       "hints": {
-        "level1": "e8 と b5 が交わるマスへ白ルークを動かしてみましょう。",
-        "level3": "Re5+ (f5 → e5) を指してください。"
+        "level1": "h4 キングと c4 ナイトを結ぶ 4 段目に白ルークを上げましょう。",
+        "level3": "Rf4+ (f1 → f4) を指してください。"
       },
       "feedback": {
         "correct": "正解！終盤でのルークフォーク脅威も予測できました。",
@@ -349,13 +352,13 @@
       "highlights": [],
       "explanationArrows": [
         {
-          "from": "e5",
-          "to": "e8",
+          "from": "f4",
+          "to": "h4",
           "color": "red"
         },
         {
-          "from": "e5",
-          "to": "b5",
+          "from": "f4",
+          "to": "c4",
           "color": "red"
         }
       ],
@@ -367,7 +370,10 @@
         "defense",
         "predict",
         "rook"
-      ]
+      ],
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2,
+      "invalidationNote": "旧版は Rxb5 の直接獲得が可能だったため、フォークのみ成立する局面へ差し替え"
     }
   ],
   "flow": [

@@ -30,6 +30,10 @@ export const QuestionHistoryBackupSchema = z.object({
   sessionId: z.string().optional(),
   questionId: z.string().min(1),
   lessonId: z.string().nullable(),
+  lessonContentVersion: z.number().int().min(1).optional(),
+  questionVersion: z.number().int().min(1).optional(),
+  evaluationStatus: z.enum(['valid', 'invalidated']).optional(),
+  invalidationReason: z.string().optional(),
   questionType: z
     .enum([
       'single-move',
@@ -152,6 +156,9 @@ export const MasteryAssessmentBackupSchema = z.object({
   unseenQuestionIds: z.array(z.string()),
   weakSkillTags: z.array(z.string()),
   objectiveResults: z.array(MasteryObjectiveResultBackupSchema),
+  evaluationStatus: z.enum(['valid', 'invalidated']).optional(),
+  invalidatedQuestionIds: z.array(z.string()).optional(),
+  invalidationReason: z.string().optional(),
   completedAt: IsoDateTimeSchema,
 });
 

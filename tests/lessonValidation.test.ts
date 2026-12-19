@@ -197,6 +197,51 @@ describe('教材データ自動検証器 (lessonValidator)', () => {
     expect(codes).toContain('ASSESSMENT_GROUP_POOL_TOO_SMALL');
   });
 
+  it('確認テスト/実戦判断での execute-tactic 禁止・重複FEN禁止・無効化バージョン整合性を検出できる', () => {
+    const std = makeBaseLesson({
+      lessonId: 'std-l',
+      courseId: 'course-x',
+      questions: [
+        {
+          questionId: 'q-std-1',
+          type: 'single-move',
+          questionPurpose: 'execute-tactic',
+          stepPhase: 'practical',
+          questionVersion: 1,
+          invalidatedBeforeVersion: 2, // questionVersion < invalidatedBeforeVersion でエラー
+          fen: INITIAL_FEN,
+          instruction: 'e4',
+          explanation: 'e4',
+          acceptedMoves: ['e2e4'],
+        },
+      ],
+    });
+    const testLesson = makeBaseLesson({
+      lessonId: 'test-l',
+      courseId: 'course-x',
+      lessonKind: 'mastery_assessment',
+      questions: [
+        {
+          questionId: 'q-test-1',
+          type: 'single-move',
+          questionPurpose: 'execute-tactic',
+          stepPhase: 'mastery',
+          fen: INITIAL_FEN, // std-l と重複
+          instruction: 'e4',
+          explanation: 'e4',
+          acceptedMoves: ['e2e4'],
+        },
+      ],
+    });
+
+    const res = validateLessonCollection([std, testLesson]);
+    expect(res.ok).toBe(false);
+    const codes = res.issues.map((i) => i.code);
+    expect(codes).toContain('DISALLOWED_EXECUTE_TACTIC_IN_PRACTICAL');
+    expect(codes).toContain('INVALID_INVALIDATION_VERSION');
+    expect(codes).toContain('ASSESSMENT_DUPLICATE_COURSE_FEN');
+  });
+
   it('収録されている全15教材（フォーク正式11本＋既存4本）・カリキュラムv2・スキルタグがエラー0で検証を通過する', () => {
     const rawLessons = getRawLessonDataList();
     const rawCurriculum = getRawCurriculumData();

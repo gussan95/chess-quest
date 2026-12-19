@@ -225,12 +225,15 @@ export function resolveCourse(
     publishedLessonCount > 0 ? Math.round((masteredCount / publishedLessonCount) * 100) : 0;
 
   const courseAssessments = snap.assessmentsByTarget.get(course.courseId) ?? [];
-  const latestAssessment = courseAssessments[0] ?? null;
+  const validAssessments = courseAssessments.filter(
+    (a) => a.evaluationStatus !== 'invalidated',
+  );
+  const latestAssessment = validAssessments[0] ?? courseAssessments[0] ?? null;
   const bestAssessmentScore =
-    courseAssessments.length > 0
-      ? Math.max(...courseAssessments.map((a) => a.scorePercent))
+    validAssessments.length > 0
+      ? Math.max(...validAssessments.map((a) => a.scorePercent))
       : null;
-  const courseMastered = courseAssessments.some((a) => a.passed);
+  const courseMastered = validAssessments.some((a) => a.passed);
 
   return {
     course,

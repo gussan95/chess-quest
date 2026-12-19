@@ -1,6 +1,6 @@
 import type { QuestionType } from '@/data/schemas';
 import { type ChessQuestDB, db as defaultDb } from '../database/db';
-import type { QuestionAttemptRecord, QuestionHistoryRecord } from '../database/types';
+import type { EvaluationStatus, QuestionAttemptRecord, QuestionHistoryRecord } from '../database/types';
 
 export const MAX_ATTEMPTS_SAVED_PER_QUESTION_SESSION = 20;
 
@@ -79,6 +79,10 @@ export interface RecordQuestionHistoryInput {
   sessionId: string;
   questionId: string;
   lessonId: string | null;
+  lessonContentVersion?: number;
+  questionVersion?: number;
+  evaluationStatus?: EvaluationStatus;
+  invalidationReason?: string;
   questionType?: QuestionType;
   tags?: string[];
   skillTags?: string[];
@@ -116,6 +120,10 @@ export async function recordQuestionHistory(
     sessionId: input.sessionId,
     questionId: input.questionId,
     lessonId: input.lessonId,
+    lessonContentVersion: input.lessonContentVersion,
+    questionVersion: input.questionVersion,
+    evaluationStatus: input.evaluationStatus ?? 'valid',
+    invalidationReason: input.invalidationReason,
     questionType: input.questionType,
     tags: input.tags ? [...input.tags] : [],
     skillTags: input.skillTags ? [...input.skillTags] : [],

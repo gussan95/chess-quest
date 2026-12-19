@@ -162,6 +162,12 @@ export const CoursePage: React.FC = () => {
                       最高スコア: {stats.bestAssessmentScore}%
                     </span>
                   )}
+                  {stats.bestAssessmentScore === null &&
+                    stats.latestAssessment?.evaluationStatus === 'invalidated' && (
+                      <span className="ml-1 inline-flex items-center rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-300">
+                        旧受験は問題修正により評価対象外
+                      </span>
+                    )}
                 </p>
               </div>
               <Link

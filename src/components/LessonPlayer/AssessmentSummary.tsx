@@ -39,6 +39,11 @@ export const AssessmentSummary: React.FC<AssessmentSummaryProps> = ({
         <h1 className="text-xl sm:text-2xl font-bold">
           {record.passed ? '習得確認テスト 合格！' : '今回は合格基準に届きませんでした'}
         </h1>
+        {record.evaluationStatus === 'invalidated' && (
+          <div className="mx-auto inline-flex items-center gap-1 rounded-full border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-[11px] font-semibold text-sky-300">
+            旧版問題の修正により評価対象外（履歴は保持）
+          </div>
+        )}
         <p className="text-xs sm:text-sm text-text-secondary">
           {lesson.title}（合格基準: ヒント・解答表示なし 初回正答率 {passThreshold}% 以上＋必須目標クリア）
         </p>

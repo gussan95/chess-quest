@@ -62,8 +62,8 @@
     "engineVerified": true,
     "aiReviewed": true,
     "humanReviewed": false,
-    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
-    "reviewedAt": "2026-12-19"
+    "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-20"
   },
   "steps": [
     {
@@ -372,7 +372,7 @@
       "role": "application",
       "type": "single-move",
       "questionPurpose": "execute-tactic",
-      "stepPhase": "application",
+      "stepPhase": "guided",
       "skillTags": [
         "fork.knight.attack",
         "fork.principle.double_attack"

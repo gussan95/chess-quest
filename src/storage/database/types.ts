@@ -13,6 +13,9 @@ export type LessonStatus =
 
 export type CompletionMethod = 'completed' | 'test-skip' | 'manual-skip' | null;
 
+/** 回答・評価記録の有効性（旧版不備の修正後も履歴を削除せず区別するためのフラグ） */
+export type EvaluationStatus = 'valid' | 'invalidated';
+
 export interface AppMetaRecord {
   key: string;
   value: string | number;
@@ -75,6 +78,12 @@ export interface MasteryAssessmentRecord {
   unseenQuestionIds: string[];
   weakSkillTags: string[];
   objectiveResults: MasteryObjectiveResult[];
+  /** 旧版不備問題を含んでいた不合格受験を無効評価として区別するフラグ */
+  evaluationStatus?: EvaluationStatus;
+  /** この受験時点で後に無効化された旧版問題ID一覧 */
+  invalidatedQuestionIds?: string[];
+  /** 無効評価の理由 */
+  invalidationReason?: string;
   completedAt: string;
 }
 
@@ -85,6 +94,14 @@ export interface QuestionHistoryRecord {
   sessionId?: string;
   questionId: string;
   lessonId: string | null;
+  /** 回答時の教材コンテンツバージョン */
+  lessonContentVersion?: number;
+  /** 回答時の問題バージョン */
+  questionVersion?: number;
+  /** 評価有効性（旧版不備問題の誤答を履歴削除せず弱点根拠から除外する） */
+  evaluationStatus?: EvaluationStatus;
+  /** 無効評価の理由 */
+  invalidationReason?: string;
   questionType?: QuestionType;
   tags?: string[];
   skillTags?: string[];

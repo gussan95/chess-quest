@@ -110,6 +110,12 @@ const BaseQuestionFields = {
   poolGroup: z.string().min(1).optional(),
   /** 意図的な比較問題で同一FENを許可するフラグ */
   allowDuplicateFen: z.boolean().optional(),
+  /** 問題内容の版番号（未指定時は 1 相当。修正・差し替え時にインクリメント） */
+  questionVersion: z.number().int().min(1).optional(),
+  /** この版未満の過去回答を「旧版不備による無効評価」として区別するしきい値 */
+  invalidatedBeforeVersion: z.number().int().min(2).optional(),
+  /** 旧版履歴を無効評価として区別する理由 */
+  invalidationNote: z.string().min(1).optional(),
   source: z.string().optional(),
 };
 

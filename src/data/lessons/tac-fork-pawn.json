@@ -1,7 +1,7 @@
 {
   "lessonId": "tac-fork-pawn",
   "schemaVersion": 1,
-  "contentVersion": 1,
+  "contentVersion": 2,
   "categoryId": "cat-tactics",
   "courseId": "course-tactics-fork",
   "lessonKind": "standard",
@@ -40,8 +40,8 @@
     "engineVerified": true,
     "aiReviewed": true,
     "humanReviewed": false,
-    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
-    "reviewedAt": "2026-12-19"
+    "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-20"
   },
   "steps": [
     {
@@ -276,11 +276,11 @@
         "fork.pawn.attack",
         "fork.pawn.center"
       ],
-      "fen": "r2qk2r/ppp2ppp/2n1b3/8/3PP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 8",
+      "fen": "r2qk2r/ppp1bppp/2n1b3/8/3PP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 8",
       "orientation": "w",
       "shortInstruction": "クイーンの利きを活かして d5 フォークを決めよう",
       "instruction": "実戦応用：黒のナイト(c6)とビショップ(e6)が並んでいます。d1 のクイーンによる縦の支えも計算に入れて、決定的なポーンフォークを指してください。",
-      "explanation": "8. d5! で c6 ナイトと e6 ビショップを両取りできます。e4 ポーンと d1 クイーンが支えているため（e6 のビショップで取れば 9. dxe6 等ではなく、8... Bxd5 9. exd5 で黒ナイトをさらに攻撃しつつ駒得）、非常に強力です。",
+      "explanation": "8. d5! で c6 ナイトと e6 ビショップを両取りできます。e4 ポーンと d1 クイーンが支えているため（8... Bxd5 9. exd5 で黒ナイトをさらに攻撃しつつ駒得）、非常に強力です。",
       "acceptedMoves": [
         "d4d5"
       ],
@@ -319,7 +319,10 @@
         "fork",
         "pawn",
         "center"
-      ]
+      ],
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2,
+      "invalidationNote": "旧版は白が既に駒得で別手も勝勢だったため、均等局面へ修正"
     },
     {
       "questionId": "q-pf-4-wing-c5",

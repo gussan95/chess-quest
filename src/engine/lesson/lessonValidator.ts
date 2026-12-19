@@ -785,9 +785,74 @@ export function validateLessonCollection(
           seenFensInLesson.set(fenKey, q.questionId);
         }
       }
+
+      // 実戦判断・習得確認テストでの戦術強制禁止
+      if (
+        (lesson.lessonKind === 'mastery_assessment' ||
+          q.stepPhase === 'practical' ||
+          q.stepPhase === 'mastery') &&
+        q.questionPurpose === 'execute-tactic'
+      ) {
+        issues.push({
+          severity: 'error',
+          code: 'DISALLOWED_EXECUTE_TACTIC_IN_PRACTICAL',
+          lessonId: lesson.lessonId,
+          itemId: q.questionId,
+          path: `questions.${q.questionId}.questionPurpose`,
+          message: `習得確認テスト・実戦判断問題 (${q.questionId}) では questionPurpose: "execute-tactic" は禁止です。find-best-move / choose-reasonable / understand-threat / judge-validity を使用してください。`,
+        });
+      }
+
+      // invalidatedBeforeVersion と questionVersion の整合性チェック
+      if (
+        q.invalidatedBeforeVersion !== undefined &&
+        (q.questionVersion ?? 1) < q.invalidatedBeforeVersion
+      ) {
+        issues.push({
+          severity: 'error',
+          code: 'INVALID_INVALIDATION_VERSION',
+          lessonId: lesson.lessonId,
+          itemId: q.questionId,
+          path: `questions.${q.questionId}.invalidatedBeforeVersion`,
+          message: `invalidatedBeforeVersion (${q.invalidatedBeforeVersion}) は questionVersion (${q.questionVersion ?? 1}) 以下である必要があります。`,
+        });
+      }
     }
 
     validatedLessons.push(lesson);
+  }
+
+  // 同一コース内における確認テストと通常レッスンの重複 FEN 禁止（未見性担保）
+  const standardFensByCourse = new Map<string, Map<string, string>>();
+  for (const lesson of validatedLessons) {
+    if (!lesson.courseId || lesson.lessonKind === 'mastery_assessment') continue;
+    const fenMap = standardFensByCourse.get(lesson.courseId) ?? new Map<string, string>();
+    for (const q of lesson.questions) {
+      const fenKey = q.fen.trim().split(/\s+/).slice(0, 4).join(' ');
+      if (!fenMap.has(fenKey)) {
+        fenMap.set(fenKey, `${lesson.lessonId}:${q.questionId}`);
+      }
+    }
+    standardFensByCourse.set(lesson.courseId, fenMap);
+  }
+  for (const lesson of validatedLessons) {
+    if (!lesson.courseId || lesson.lessonKind !== 'mastery_assessment') continue;
+    const fenMap = standardFensByCourse.get(lesson.courseId);
+    if (!fenMap) continue;
+    for (const q of lesson.questions) {
+      const fenKey = q.fen.trim().split(/\s+/).slice(0, 4).join(' ');
+      const dupSource = fenMap.get(fenKey);
+      if (dupSource) {
+        issues.push({
+          severity: 'error',
+          code: 'ASSESSMENT_DUPLICATE_COURSE_FEN',
+          lessonId: lesson.lessonId,
+          itemId: q.questionId,
+          path: `questions.${q.questionId}.fen`,
+          message: `確認テスト問題 "${q.questionId}" の局面が通常レッスン "${dupSource}" と重複しています。完全未見の局面を使用してください。`,
+        });
+      }
+    }
   }
 
   // prerequisites / relatedLessons の参照先チェック + 循環参照チェック

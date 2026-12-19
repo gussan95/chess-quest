@@ -1,7 +1,7 @@
 {
   "lessonId": "tac-fork-knight",
   "schemaVersion": 1,
-  "contentVersion": 1,
+  "contentVersion": 2,
   "categoryId": "cat-tactics",
   "courseId": "course-tactics-fork",
   "lessonKind": "standard",
@@ -41,8 +41,8 @@
     "engineVerified": true,
     "aiReviewed": true,
     "humanReviewed": false,
-    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
-    "reviewedAt": "2026-12-19"
+    "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-20"
   },
   "steps": [
     {
@@ -95,7 +95,7 @@
       "stepId": "step-nf-nocheck-tip",
       "title": "チェックなしのナイトフォーク",
       "body": "キングが狙えなくても、クイーンとルークを同時に攻撃できれば相手は価値の高いクイーンを逃がすしかなく、ルーク（エクスチェンジ以上）を獲得できます。ただし、フォーク駒が取られないか必ず確認しましょう。",
-      "fen": "r5k1/pp3ppp/4q3/3N4/8/8/PPP2PPP/R5K1 w - - 0 20",
+      "fen": "r4bk1/pp3ppp/4q3/3N4/8/8/PPPQ1PPP/R5K1 w - - 0 20",
       "orientation": "w",
       "arrows": [
         {
@@ -345,11 +345,11 @@
         "fork.knight.no_check",
         "fork.knight.attack"
       ],
-      "fen": "r5k1/pp3ppp/4q3/3N4/8/8/PPP2PPP/R5K1 w - - 0 20",
+      "fen": "r4bk1/pp3ppp/4q3/3N4/8/8/PPPQ1PPP/R5K1 w - - 0 20",
       "orientation": "w",
       "shortInstruction": "チェックなしでクイーンとルークを両取りしよう",
       "instruction": "黒キングは g8 にいてチェックはかかりませんが、黒のルーク(a8)とクイーン(e6)に隙があります。大きな駒得につながる非チェックのフォークを指してください。",
-      "explanation": "20. Nc7! によりチェックなしでも a8 ルークと e6 クイーンの両方が攻撃されます。黒はクイーンを逃げても a8 ルークを失います（もし 20... Qe5 で a8 を守らず反撃しようとしても 21. Nxa8 で決定的な駒得です）。",
+      "explanation": "20. Nc7! によりチェックなしでも a8 ルークと e6 クイーンの両方が攻撃されます。黒はクイーンを逃げるしかなく a8 ルーク（エクスチェンジ以上）を獲得できます。",
       "acceptedMoves": [
         "d5c7"
       ],
@@ -383,7 +383,10 @@
         "fork",
         "knight",
         "no-check"
-      ]
+      ],
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2,
+      "invalidationNote": "旧版は白がクイーン損の偏った局面だったため均等局面へ差し替え"
     },
     {
       "questionId": "q-nf-5-f7-royal",
@@ -395,23 +398,22 @@
         "fork.knight.royal",
         "fork.knight.attack"
       ],
-      "fen": "3q1r1k/ppp3pp/8/4N3/8/8/PPP2PPP/3R2K1 w - - 0 15",
+      "fen": "3q2rk/ppp3p1/7p/4N3/8/8/PPP2PPP/2R3K1 w - - 0 15",
       "orientation": "w",
       "shortInstruction": "黒キング(h8)とクイーン(d8)をフォークしよう",
-      "instruction": "黒がキングを h8 に引き、f7 が少し弱くなっています。d1 のルークの支援や f7 マスに注目し、決定的なナイトフォークを指してください。",
-      "explanation": "15. Nf7+! で h8 キングへのチェックと d8 クイーンへの攻撃を同時に仕掛けます。もし黒が 15... Rxf7 と取れば 16. Rxd8+ Rf8 17. Rxf8# でバックランクメイトになるため、黒はルークで取れずクイーンを失います！（なお 15. Rxd8 による直接獲得も同等の有力手です）",
+      "instruction": "黒がキングを h8 に引き、f7 の守りが薄くなっています。e5 ナイトの跳躍でキングとクイーンを同時に狙う決定的なフォークを指してください。",
+      "explanation": "15. Nf7+! で h8 キングへのチェックと d8 クイーンへの攻撃を同時に仕掛けます。f7 を守る黒駒がなく、次の手でクイーンを獲得して決定的な優位に立ちます。",
       "acceptedMoves": [
-        "e5f7",
-        "d1d8"
+        "e5f7"
       ],
       "hints": {
-        "level1": "f7 へ跳ねると h8 と d8 に同時に届きます。",
-        "level2": "黒ルークが f7 を取り返したら、d8 で何が起きるか見てみましょう。",
+        "level1": "h8 キングと d8 クイーンの両方に届くマスへナイトを動かしましょう。",
+        "level2": "e5 のナイトを f7 へ跳ねさせてください。",
         "level3": "Nf7+ (e5 → f7) を指してください。"
       },
       "feedback": {
-        "correct": "素晴らしい！バックランクメイトの脅威で f7 ナイトが守られている高級なフォークです。",
-        "incorrect": "e5 ナイトの攻撃先と d1 ルークの縦の利きを組み合わせて考えましょう。"
+        "correct": "素晴らしい！鮮烈なロイヤルフォークです。",
+        "incorrect": "h8 と d8 に同時に L 字で届く f7 マスを確認しましょう。"
       },
       "arrows": [],
       "highlights": [],
@@ -425,11 +427,6 @@
           "from": "f7",
           "to": "d8",
           "color": "green"
-        },
-        {
-          "from": "d1",
-          "to": "d8",
-          "color": "blue"
         }
       ],
       "explanationHighlights": [],
@@ -439,7 +436,10 @@
         "fork",
         "knight",
         "combination"
-      ]
+      ],
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2,
+      "invalidationNote": "旧版は Rxd8 による直接クイーン獲得が存在したため、フォークが唯一解の局面へ差し替え"
     },
     {
       "questionId": "q-nf-6-black-royal",

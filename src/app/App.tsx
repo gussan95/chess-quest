@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AppLayout } from '@/components/Layout/AppLayout';
 import { AcademyPage } from '@/features/academy/AcademyPage';
@@ -11,8 +11,16 @@ import { UpcomingFeaturePage } from '@/features/placeholders/UpcomingFeaturePage
 import { ProgressAndSettingsPage } from '@/features/progress/ProgressAndSettingsPage';
 import { AppUpdateProvider } from '@/hooks/useAppUpdate';
 import { SettingsProvider } from '@/hooks/useSettings';
+import { db } from '@/storage/database/db';
+import { reconcileInvalidatedContentHistory } from '@/storage/repositories/historyInvalidation';
 
 export const App: React.FC = () => {
+  useEffect(() => {
+    void reconcileInvalidatedContentHistory(db).catch((err) => {
+      console.warn('旧版問題履歴のリコンサイル中に警告が発生しました:', err);
+    });
+  }, []);
+
   return (
     <AppUpdateProvider>
       <SettingsProvider>

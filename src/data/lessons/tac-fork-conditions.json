@@ -1,7 +1,7 @@
 {
   "lessonId": "tac-fork-conditions",
   "schemaVersion": 1,
-  "contentVersion": 1,
+  "contentVersion": 2,
   "categoryId": "cat-tactics",
   "courseId": "course-tactics-fork",
   "lessonKind": "standard",
@@ -43,8 +43,8 @@
     "engineVerified": true,
     "aiReviewed": true,
     "humanReviewed": false,
-    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
-    "reviewedAt": "2026-12-19"
+    "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-20"
   },
   "steps": [
     {
@@ -86,7 +86,7 @@
       "stepId": "step-cond-countercheck",
       "title": "逆チェック（中間手）への警戒",
       "body": "チェックを伴わないフォークは特に危険です。相手が「逃げずにまず自陣へチェックを返す」ことで、次の手に両方の標的を助けてしまう場合があります。",
-      "fen": "r5k1/pp3ppp/4q3/3N4/8/8/PPP2PPP/R5K1 w - - 0 20",
+      "fen": "r4bk1/pp3ppp/4q3/3N4/8/8/PPPQ1PPP/R5K1 w - - 0 20",
       "orientation": "w",
       "arrows": [
         {
@@ -211,7 +211,7 @@
         "fork.condition.counter_check",
         "fork.condition.false_positive"
       ],
-      "fen": "r5k1/pp3ppp/4q3/3N4/8/8/PPP2PPP/R5K1 w - - 0 20",
+      "fen": "r4bk1/pp3ppp/4q3/3N4/8/8/PPPQ1PPP/R5K1 w - - 0 20",
       "orientation": "w",
       "shortInstruction": "20. Nc7 に対する黒の反撃を考えよう",
       "instruction": "成立判定：白が 20. Nc7 で a8 ルークと e6 クイーンを両取りしました。黒が 20... Qe5 で逃げつつ a8 を狙った場合、あるいは 20... Qe1+ のような逆チェックがある場合を想像し、白にとって最も危険な「逆チェック」はどれか選んでください。",
@@ -268,7 +268,7 @@
         "fork.condition.false_positive",
         "fork.condition.validity"
       ],
-      "fen": "r3k2r/ppp2ppp/2n1b3/3N4/8/8/PPP2PPP/R3K2R w KQkq - 0 12",
+      "fen": "r3k2r/ppp2ppp/2n1b3/3N4/8/4B3/PPP2PPP/R3K2R w KQkq - 0 12",
       "orientation": "w",
       "shortInstruction": "12. Nxc7+ が有効か失敗か判断しよう",
       "instruction": "成立判定：白が 12. Nxc7+ と c7 ポーンを取れば、e8 キングと a8 ルークのフォークです。しかしこの局面には大きな落とし穴があるか確認してください。12. Nxc7+ は成立しますか？",
@@ -334,7 +334,7 @@
         "fork.condition.validity",
         "fork.knight.royal"
       ],
-      "fen": "r3k2r/ppp2ppp/2n1b3/3N4/8/8/PPP2PPP/R3K2R w KQkq - 0 12",
+      "fen": "r3k2r/ppp2ppp/2n1b3/3N4/8/4B3/PPP2PPP/R3K2R w KQkq - 0 12",
       "orientation": "w",
       "allowDuplicateFen": true,
       "shortInstruction": "安全確認済みのナイトフォークを実行しよう",
@@ -371,13 +371,16 @@
         "tactics",
         "fork",
         "knight"
-      ]
+      ],
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2,
+      "invalidationNote": "旧版は白ビショップ欠損の偏った局面だったため均等局面へ修正"
     },
     {
       "questionId": "q-cond-5-find-safe-target",
       "role": "application",
       "type": "single-move",
-      "questionPurpose": "find-best-move",
+      "questionPurpose": "choose-reasonable",
       "stepPhase": "application",
       "skillTags": [
         "fork.condition.validity",
@@ -387,10 +390,12 @@
       "orientation": "w",
       "shortInstruction": "偽フォークに注意して最善手を選ぼう",
       "instruction": "実戦応用：14. Nxc7+? は黒クイーン(d7)に取られる偽フォークです！黒キング・黒クイーン・d5 ナイトの安全をよく確認し、白が駒損せず有利を保つ一手（または中央への安全な退避／交換）を指してください。",
-      "explanation": "14. Nxc7+? は 14... Qxc7 でナイトを失う大悪手です。まずは偽フォークを冷静に見送ることが重要で、14. Ne3 または 14. Nf4 と中央の安全なマスへナイトを引けば均衡を保てます。",
+      "explanation": "14. Nxc7+? は 14... Qxc7 でナイトを失う大悪手です。偽フォークを冷静に見送り、14. Re1（e6 ポーンを絶対ピンして間接的にナイトを守る好手）や 14. Ne3 / Nf4 / Nc3 といった合理的な安全手を選べば均衡を保てます。",
       "acceptedMoves": [
         "d5e3",
-        "d5f4"
+        "d5f4",
+        "f1e1",
+        "d5c3"
       ],
       "hints": {
         "level1": "d7 の黒クイーンが c7 マスを守っているため、Nxc7+ は絶対に避けましょう。",
@@ -415,7 +420,10 @@
         "tactics",
         "fork",
         "conditions"
-      ]
+      ],
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2,
+      "invalidationNote": "旧版は最善手 14. Re1 や 14. Nc3 の合理別解が未登録だったため追加"
     },
     {
       "questionId": "q-cond-6-black-false-check",

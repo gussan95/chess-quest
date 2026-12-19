@@ -1,7 +1,7 @@
 {
   "lessonId": "tac-fork-practical",
   "schemaVersion": 1,
-  "contentVersion": 1,
+  "contentVersion": 2,
   "categoryId": "cat-tactics",
   "courseId": "course-tactics-fork",
   "lessonKind": "standard",
@@ -42,8 +42,8 @@
     "engineVerified": true,
     "aiReviewed": true,
     "humanReviewed": false,
-    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
-    "reviewedAt": "2026-12-19"
+    "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-20"
   },
   "steps": [
     {
@@ -166,7 +166,7 @@
         "fork.practical.choice",
         "fork.condition.false_positive"
       ],
-      "fen": "6k1/5ppp/8/8/8/8/r4PPP/3Q2K1 w - - 0 25",
+      "fen": "6k1/5ppp/8/8/8/8/q4PPP/3Q2K1 w - - 0 25",
       "orientation": "w",
       "shortInstruction": "実戦判断：フォークより強い手がある局面",
       "instruction": "白番です。小さな駒得や様子見を探すより、さらに決定的な一手が隠れています。最善手を指してください。",
@@ -196,7 +196,10 @@
         "practical",
         "no-theme",
         "non-fork"
-      ]
+      ],
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2,
+      "invalidationNote": "旧版はメイト以外にも +440cp 勝勢の別手があったため、即メイトが唯一解になる局面へシャープ化"
     },
     {
       "questionId": "q-prac-4-defense-decision",
@@ -208,27 +211,27 @@
         "fork.practical.choice",
         "fork.defense.prevention"
       ],
-      "fen": "r4rk1/ppp2ppp/8/8/3n4/2Q5/PPP2PPP/R4RK1 w - - 0 16",
+      "fen": "r4rk1/ppp1qppp/8/8/3n4/4Q3/PPP2PPP/R4RK1 w - - 0 18",
       "orientation": "w",
       "shortInstruction": "実戦判断：白番で確実に優位を得る手は？",
-      "instruction": "白番です。黒の攻撃意図も確認して、最善手を指してください。",
-      "explanation": "16. Qxd4 で相手の無防備なナイトを排除しつつ、16... Ne2+ の危険なフォーク脅威も同時に消滅させます。",
+      "instruction": "白番です。黒の攻撃意図と駒の守備状況を確認して、最も強い一手を指してください。",
+      "explanation": "18. Qxe7! で無防備な黒クイーンを奪うのが最も明確な最善手です。戦術の固定観念にとらわれず、常に最も大きな駒得（Captures）を優先して確認しましょう。",
       "acceptedMoves": [
-        "c3d4"
+        "e3e7"
       ],
       "hints": {
-        "level1": "相手の駒で守りのないものがないか (Captures) を確認しましょう。"
+        "level1": "黒の守られていない最も価値の高い駒（Captures）を確認しましょう。"
       },
       "feedback": {
-        "correct": "正解！攻防一体の最善手です。",
-        "incorrect": "無防備な黒の d4 ナイトに注目しましょう。"
+        "correct": "正解！大駒獲得のチャンスを見逃しませんでした。",
+        "incorrect": "盤上のチェック・キャプチャー・脅威を順番に確認しましょう。"
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
         {
-          "from": "c3",
-          "to": "d4",
+          "from": "e3",
+          "to": "e7",
           "color": "green"
         }
       ],
@@ -237,13 +240,16 @@
       "tags": [
         "practical",
         "no-theme"
-      ]
+      ],
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2,
+      "invalidationNote": "旧版は白クイーン丸得の偏った局面だったため均等寄り実戦判断局面へ修正"
     },
     {
       "questionId": "q-prac-5-seq-combo",
       "role": "application",
       "type": "sequence",
-      "questionPurpose": "execute-tactic",
+      "questionPurpose": "find-best-move",
       "stepPhase": "practical",
       "skillTags": [
         "fork.practical.choice",
@@ -306,30 +312,30 @@
       "questionId": "q-prac-6-black-seq-trick",
       "role": "application",
       "type": "sequence",
-      "questionPurpose": "execute-tactic",
+      "questionPurpose": "find-best-move",
       "stepPhase": "practical",
       "skillTags": [
         "fork.practical.choice",
         "fork.pawn.center"
       ],
-      "fen": "5r1k/pp4pp/8/8/4n3/1Q4P1/PP5P/5RK1 b - - 0 20",
+      "fen": "2r3k1/pp3ppp/8/8/3n4/6P1/PP3P1P/2R1R1K1 b - - 0 22",
       "orientation": "b",
       "shortInstruction": "実戦判断（黒番2手）：2手先の決定打を見抜こう",
       "instruction": "黒番です。1手目の強制手から2手目の決定打まで読み切って指してください。",
-      "explanation": "20... Rxf1+! 21. Kxf1 Nd2+! で f1 キングと b3 クイーンを両取りし、決定的な優位を築けます。",
+      "explanation": "22... Rxc1! 23. Rxc1 Ne2+! で g1 キングと c1 ルークを両取りし、決定的な駒得を築けます。",
       "replySelection": "first",
       "solutionLines": [
         {
-          "move": "f8f1",
-          "comment": "チェックで交換に踏み込みます。",
+          "move": "c8c1",
+          "comment": "交換に踏み込みます。",
           "replies": [
             {
-              "move": "g1f1",
+              "move": "e1c1",
               "comment": "白が取り返しました。さあ次の一手は？",
               "next": [
                 {
-                  "move": "e4d2",
-                  "comment": "21... Nd2+! で f1 キングと b3 クイーンを同時に狙えます。"
+                  "move": "d4e2",
+                  "comment": "23... Ne2+! で g1 キングと c1 ルークを両取りできます。"
                 }
               ]
             }
@@ -337,28 +343,28 @@
         }
       ],
       "hints": {
-        "level1": "まずは f 筋のルークを交換するチェック手から読んでみましょう。"
+        "level1": "まずは c 筋のルーク交換から2手先を読んでみましょう。"
       },
       "feedback": {
         "correct": "正解！ヒントなしで黒番の2手誘導フォークを見つけ出しました。",
-        "incorrect": "20... Rxf1+ の交換から 21... Nd2+ の両取りを読んでみましょう。"
+        "incorrect": "22... Rxc1 の交換から 23... Ne2+ の両取りを読んでみましょう。"
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
         {
-          "from": "f8",
-          "to": "f1",
+          "from": "c8",
+          "to": "c1",
           "color": "blue"
         },
         {
-          "from": "d2",
-          "to": "f1",
+          "from": "e2",
+          "to": "g1",
           "color": "green"
         },
         {
-          "from": "d2",
-          "to": "b3",
+          "from": "e2",
+          "to": "c1",
           "color": "green"
         }
       ],
@@ -369,7 +375,10 @@
         "no-theme",
         "black",
         "sequence"
-      ]
+      ],
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2,
+      "invalidationNote": "旧版は相手が Kg2 で回避可能かつ execute-tactic 指定だったため、find-best-move の完全強制局面へ差し替え"
     },
     {
       "questionId": "q-prac-7-nonfork-develop",
@@ -385,13 +394,15 @@
       "orientation": "w",
       "shortInstruction": "実戦判断：フォークがない局面で堅実に指そう",
       "instruction": "白番です。この局面にはすぐ決まるフォークはありません。焦って無理な手を出さず、序盤の原則（中央・展開・キング安全）に沿った合理的な一手を指してください。",
-      "explanation": "4. d3（堅実に中央を支える）、4. Ng5（f7への攻撃）、4. O-O（キング安全確保）、4. Nc3（展開）はいずれも有力な実戦手です。戦術がない局面では原則に戻る判断力が重要です。",
+      "explanation": "4. d3 / 4. Ng5 / 4. Nc3 / 4. Qe2 / 4. d4 / 4. c3 / 4. O-O はいずれも堅実な序盤の展開手です。戦術がない局面では原則に戻る判断力が重要です。",
       "acceptedMoves": [
         "d2d3",
         "e1g1",
         "b1c3",
         "f3g5",
-        "d2d4"
+        "d2d4",
+        "d1e2",
+        "c2c3"
       ],
       "hints": {
         "level1": "キャスリング・展開・中央の支えなど、自然な序盤手を指しましょう。"
@@ -409,7 +420,10 @@
         "practical",
         "no-theme",
         "non-fork"
-      ]
+      ],
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2,
+      "invalidationNote": "旧版は合理的な展開別解（d1e2 等）が未登録だったため追加"
     }
   ],
   "flow": [

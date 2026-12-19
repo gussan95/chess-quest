@@ -32,6 +32,15 @@
 ### 停止地点
 - **Stage 3E（ユーザー実機確認）**：全教材 `humanReviewed: false`。ユーザーの承認後に Stage 3F（他ジャンル展開）へ進む。
 
+### Stage 3E フィードバック対応（2026-12-20 / `v0.3.1`）
+- [x] `q-fm-att-4`（`Rxh4` 直接獲得があるのに `Re4+` を強制していた不備）の原因を特定し、検証スクリプト・バリデータ・教材方針を全面刷新
+- [x] `scripts/verifyLessonsWithStockfish.mjs` を強化（depth 12 / MultiPV=5 / `searchmoves` 個別評価 / 直接駒取りショートカット検出 / 終盤飽和・同等別解検出 / `choose-reasonable` 悪手検出 / `sequence` 相手応手・2手目以降再帰検証 / 警告時 exit 1）
+- [x] `lessonValidator.ts` を強化（`DISALLOWED_EXECUTE_TACTIC_IN_PRACTICAL` / `ASSESSMENT_DUPLICATE_COURSE_FEN` / `INVALID_INVALIDATION_VERSION`）
+- [x] フォーク習得コース全 11 レッスン・73 問を再監査し、不備・偏り・重複・別解漏れ・悪手混入・不合理応手のある問題を修正・差し替え・別解追加（`questionVersion: 2, invalidatedBeforeVersion: 2` 付与）
+- [x] 不適切問題に起因する誤答・不合格評価を履歴削除せずに `evaluationStatus: "invalidated"` として区別し、弱点スキルタグ・復習キュー・不当な習熟度低下を非破壊救済する `reconcileInvalidatedContentHistory()` を実装
+- [x] `docs/curriculum/AUTHORING_GUIDE.md` に戦術強制禁止・強化検証ルール・データ保護手順を追記
+- [x] 停止地点：**Stage 3E（再実機確認待ち）**。Stage 3F および Phase 4 へは未着手。
+
 ## 今後のロードマップ
 - **Stage 3F**：ピン・スキュア・防御・戦略・エンドゲーム等への教材展開
 - **Phase 4**：オープニング・定跡・トラップ・分岐ツリー・レパートリー

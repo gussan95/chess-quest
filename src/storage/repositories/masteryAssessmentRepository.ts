@@ -48,14 +48,20 @@ export async function getPreviouslySeenQuestionIds(
   for (const rec of assessments) {
     const matchTarget = options.targetId ? rec.targetId === options.targetId : false;
     const matchLesson = lessonFilter ? lessonFilter.has(rec.lessonId) : false;
+    const invalidatedSet = new Set(rec.invalidatedQuestionIds ?? []);
     if (!options.targetId && !lessonFilter) {
-      rec.usedQuestionIds.forEach((qid) => seen.add(qid));
+      rec.usedQuestionIds.forEach((qid) => {
+        if (!invalidatedSet.has(qid)) seen.add(qid);
+      });
     } else if (matchTarget || matchLesson) {
-      rec.usedQuestionIds.forEach((qid) => seen.add(qid));
+      rec.usedQuestionIds.forEach((qid) => {
+        if (!invalidatedSet.has(qid)) seen.add(qid);
+      });
     }
   }
 
   for (const h of histories) {
+    if (h.evaluationStatus === 'invalidated') continue;
     if (!lessonFilter || (h.lessonId !== null && lessonFilter.has(h.lessonId))) {
       seen.add(h.questionId);
     }
