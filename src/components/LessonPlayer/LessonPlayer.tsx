@@ -913,28 +913,26 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         </div>
       </header>
 
-      {/* 途中再開トースト通知（盤面を圧迫しないフローティング表示） */}
+      {/* 途中再開通知バー（通常フロー配置で盤面・問題カードに絶対に重ねない） */}
       {showRestoreToast && restoreNotice !== 'fresh' && (
-        <div className="pointer-events-none absolute top-12 inset-x-2 z-30 flex justify-center">
-          <div
-            data-testid="restore-toast"
-            role="status"
-            className="pointer-events-auto flex items-center gap-2 rounded-full border border-sky-500/40 bg-bg-secondary/95 backdrop-blur px-3 py-1.5 text-[11px] text-sky-300 shadow-lg"
+        <div
+          data-testid="restore-toast"
+          role="status"
+          className="shrink-0 flex items-center justify-between gap-2 rounded-lg border border-sky-500/40 bg-sky-500/12 px-3 py-1.5 text-[11px] text-sky-300"
+        >
+          <span className="min-w-0 leading-snug">
+            {restoreNotice === 'exact'
+              ? '前回の途中状態（盤面・試行・ヒント）から再開しました'
+              : '教材の更新に伴い、安全な位置から再開しました'}
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowRestoreToast(false)}
+            aria-label="通知を閉じる"
+            className="shrink-0 rounded-full p-0.5 hover:bg-sky-500/20 text-sky-300 cursor-pointer"
           >
-            <span>
-              {restoreNotice === 'exact'
-                ? '前回の途中状態（盤面・試行・ヒント）から再開しました'
-                : '教材の更新に伴い、安全な位置から再開しました'}
-            </span>
-            <button
-              type="button"
-              onClick={() => setShowRestoreToast(false)}
-              aria-label="通知を閉じる"
-              className="rounded-full p-0.5 hover:bg-sky-500/20 text-sky-300 cursor-pointer"
-            >
-              <X className="w-3 h-3" />
-            </button>
-          </div>
+            <X className="w-3.5 h-3.5" />
+          </button>
         </div>
       )}
 
@@ -1022,8 +1020,11 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             )}
           </div>
 
-          {/* ブロック 2: 正方形チェス盤本体（現行サイズ維持・フィードバックで縮小しない） */}
-          <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2 relative w-full lg:w-[min(540px,calc(100dvh-135px))]">
+          {/* ブロック 2: 正方形チェス盤本体（現行サイズ維持・オーバーレイ重ねなし） */}
+          <div
+            data-testid="lesson-board-container"
+            className="lg:col-start-1 lg:row-start-1 lg:row-span-2 w-full lg:w-[min(540px,calc(100dvh-135px))]"
+          >
           <div className="w-full aspect-square">
             <ChessBoard
               fen={displayFen}
@@ -1053,49 +1054,86 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               }}
             />
           </div>
+        </div>
 
-          {/* Type E / Type F (choice) 用フローティング選択カード */}
+        {/* ブロック 3: 選択肢（Type E/F）＋ フィードバック領域 ＋ 操作ボタン群（モバイル: 盤面直下 / PC: 右カラム下段） */}
+        <section className="lg:col-start-2 lg:row-start-2 w-full flex flex-col gap-2.5 lg:rounded-xl lg:border lg:border-border-subtle lg:bg-bg-secondary lg:p-4 lg:max-h-[calc(100dvh-210px)] lg:overflow-y-auto">
+          {/* Type E / Type F (choice) 選択肢パネル（通常フロー配置・盤面に重ねない・高さ自動調整） */}
           {isChoiceQuestion && !showStepOverlay && (
-            <div className="absolute inset-x-2 bottom-2 z-10 max-h-[68%] overflow-y-auto rounded-xl border border-border-subtle bg-bg-secondary/95 backdrop-blur-sm p-3 shadow-xl space-y-2 max-w-md mx-auto">
-              {choiceOptions.map((opt) => {
-                const checked = session.selectedOptionIds.includes(opt.id);
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    disabled={isQuestionFinished}
-                    onClick={() => {
-                      const exists = session.selectedOptionIds.includes(opt.id);
-                      const next = isMultiChoice
-                        ? exists
-                          ? session.selectedOptionIds.filter((id) => id !== opt.id)
-                          : [...session.selectedOptionIds, opt.id]
-                        : [opt.id];
-                      const nextState = updateDraftSelection(session, { selectedOptionIds: next });
-                      setSession(nextState);
-                      persistSessionUpdate(nextState);
-                    }}
-                    className={`w-full text-left rounded-lg border px-3 py-2 text-xs transition-colors cursor-pointer disabled:cursor-default ${
-                      checked
-                        ? 'border-accent bg-accent/15 text-text-primary font-medium'
-                        : 'border-border-subtle bg-bg-primary/70 text-text-secondary hover:bg-bg-elevated'
-                    }`}
-                  >
-                    <div className="flex items-start gap-2">
-                      <span
-                        className={`mt-0.5 inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border text-[9px] ${
-                          checked
-                            ? 'border-accent bg-accent text-white'
-                            : 'border-slate-500 text-transparent'
-                        }`}
-                      >
-                        ✓
-                      </span>
-                      <span className="leading-snug">{opt.label}</span>
-                    </div>
-                  </button>
-                );
-              })}
+            <div data-testid="choice-panel" className="space-y-2">
+              <div className="flex items-center justify-between gap-2 px-0.5 text-[11px] text-text-muted">
+                <span>
+                  {isMultiChoice
+                    ? '複数選択可（当てはまるものをすべて選択）'
+                    : '1つ選択してください'}
+                </span>
+              </div>
+
+              <div
+                role={isMultiChoice ? 'group' : 'radiogroup'}
+                aria-label="回答の選択肢"
+                className="space-y-1.5"
+              >
+                {choiceOptions.map((opt) => {
+                  const checked = session.selectedOptionIds.includes(opt.id);
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role={isMultiChoice ? 'checkbox' : 'radio'}
+                      aria-checked={checked}
+                      data-choice-kind={isMultiChoice ? 'checkbox' : 'radio'}
+                      disabled={isQuestionFinished}
+                      onClick={() => {
+                        const exists = session.selectedOptionIds.includes(opt.id);
+                        const next = isMultiChoice
+                          ? exists
+                            ? session.selectedOptionIds.filter((id) => id !== opt.id)
+                            : [...session.selectedOptionIds, opt.id]
+                          : [opt.id];
+                        const nextState = updateDraftSelection(session, {
+                          selectedOptionIds: next,
+                        });
+                        setSession(nextState);
+                        persistSessionUpdate(nextState);
+                      }}
+                      className={`w-full min-h-[42px] text-left rounded-xl border px-3 py-2 text-xs transition-colors cursor-pointer disabled:cursor-default ${
+                        checked
+                          ? 'border-accent bg-accent/15 text-text-primary font-medium'
+                          : 'border-border-subtle bg-bg-secondary lg:bg-bg-primary/70 text-text-secondary hover:bg-bg-elevated'
+                      }`}
+                    >
+                      <div className="flex items-start gap-2.5">
+                        {isMultiChoice ? (
+                          <span
+                            aria-hidden="true"
+                            className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border-2 text-[10px] font-bold ${
+                              checked
+                                ? 'border-accent bg-accent text-slate-950'
+                                : 'border-slate-500 text-transparent'
+                            }`}
+                          >
+                            ✓
+                          </span>
+                        ) : (
+                          <span
+                            aria-hidden="true"
+                            className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${
+                              checked ? 'border-accent' : 'border-slate-500'
+                            }`}
+                          >
+                            {checked && (
+                              <span className="h-2 w-2 rounded-full bg-accent" />
+                            )}
+                          </span>
+                        )}
+                        <span className="leading-snug break-words">{opt.label}</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
               {!isQuestionFinished && (
                 <button
                   type="button"
@@ -1117,18 +1155,20 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                       void recordQuestionHistory(effects.historyToRecord, db);
                     }
                   }}
-                  className="w-full rounded-lg bg-accent hover:bg-accent-hover disabled:opacity-40 py-2 text-xs font-semibold text-white cursor-pointer"
+                  className="w-full min-h-[42px] rounded-xl bg-accent hover:bg-accent-hover disabled:opacity-40 px-4 py-2 text-xs font-bold text-slate-950 cursor-pointer"
                 >
                   この選択で回答する
                 </button>
               )}
             </div>
           )}
-        </div>
 
-        {/* ブロック 3: 常設フィードバック領域 ＋ 操作ボタン群（モバイル: 盤面直下 / PC: 右カラム下段） */}
-        <section className="lg:col-start-2 lg:row-start-2 w-full flex flex-col gap-2.5 lg:rounded-xl lg:border lg:border-border-subtle lg:bg-bg-secondary lg:p-4 lg:max-h-[calc(100dvh-210px)] lg:overflow-y-auto">
-          {/* 常設フィードバック / 操作案内 / ヒント領域 */}
+          {/* フィードバック / 操作案内 / ヒント領域（選択式未回答時は重複案内を省略） */}
+          {(session.feedbackText ||
+            (isQuestionFinished && question?.explanation) ||
+            (currentItem.kind === 'step' && isInspectingDemo) ||
+            !isChoiceQuestion ||
+            session.activeHint) && (
           <div className="space-y-1.5">
             {session.feedbackText ? (
               <div
@@ -1179,14 +1219,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                     ? '初期局面です。「次の手」で動きを確認できます。'
                     : `デモ ${session.stepDemoIndex} / ${demoTotal} 手目`)}
               </div>
-            ) : (
+            ) : !isChoiceQuestion ? (
               <div
                 data-testid="board-guidance"
                 className="min-h-[48px] rounded-xl border border-border-subtle/80 bg-bg-secondary/80 px-3 py-2 flex items-center text-xs text-text-secondary leading-snug"
               >
                 {boardGuidanceText}
               </div>
-            )}
+            ) : null}
 
             {session.activeHint && (
               <div className="rounded-xl bg-amber-500/12 border border-amber-500/30 px-3 py-2 text-xs text-text-primary leading-snug">
@@ -1197,6 +1237,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               </div>
             )}
           </div>
+          )}
 
           {/* 操作ボタン群（タップ領域 min-h-[38px]・横スクロールなし） */}
           {currentItem.kind === 'step' ? (
@@ -1453,8 +1494,8 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                     </button>
                   </div>
                 ) : isAssessmentMode ? (
-                  <div className="min-h-[38px] flex items-center justify-center rounded-lg border border-border-subtle/70 bg-bg-secondary/60 px-3 text-[11px] text-text-muted">
-                    確認テスト中（ヒント・解答表示・やり直し不可／初回回答で確定）
+                  <div className="min-h-[36px] flex items-center justify-center rounded-lg border border-border-subtle/70 bg-bg-secondary/60 px-3 text-[11px] text-text-muted">
+                    確認テスト中：ヒント・解答・やり直し不可／初回回答で確定
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-center gap-1.5">

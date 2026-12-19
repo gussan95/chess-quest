@@ -422,4 +422,87 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     expect(screen.queryByText('フォークの基本原理')).not.toBeInTheDocument();
     allDoneHome.unmount();
   });
+
+  it('選択式問題（単一選択・複数選択）がチェス盤コンテナの外に描画され、ラジオボタンとチェックボックスを区別できる', async () => {
+    await ensureDatabaseInitialized(db);
+
+    // 1. 単一選択（tac-fork-basics の q-fork-basics-why）
+    const base = getLessonById('tac-fork-basics')!;
+    const singleLesson = {
+      ...base,
+      steps: [],
+      questions: [base.questions.find((q) => q.questionId === 'q-fork-basics-why')!],
+      flow: [{ kind: 'question' as const, id: 'q-fork-basics-why' }],
+    };
+
+    const singleView = render(
+      <SettingsProvider>
+        <MemoryRouter>
+          <LessonPlayer lesson={singleLesson} initialSnapshot={null} nextLesson={null} />
+        </MemoryRouter>
+      </SettingsProvider>,
+    );
+
+    const boardContainer = screen.getByTestId('lesson-board-container');
+    const choicePanel = screen.getByTestId('choice-panel');
+    expect(boardContainer.contains(choicePanel)).toBe(false);
+    expect(screen.queryByTestId('board-guidance')).not.toBeInTheDocument();
+    expect(screen.getByText('1つ選択してください')).toBeInTheDocument();
+    expect(screen.getByRole('radiogroup', { name: '回答の選択肢' })).toBeInTheDocument();
+
+    const radios = screen.getAllByRole('radio');
+    expect(radios).toHaveLength(3);
+    expect(radios[0]).toHaveAttribute('data-choice-kind', 'radio');
+    fireEvent.click(radios[0]);
+    expect(radios[0]).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(radios[1]);
+    expect(radios[0]).toHaveAttribute('aria-checked', 'false');
+    expect(radios[1]).toHaveAttribute('aria-checked', 'true');
+    singleView.unmount();
+
+    // 2. 複数選択（correctOptionIds が 2 件以上）
+    const multiLesson = {
+      ...singleLesson,
+      lessonId: 'multi-choice-ui-test',
+      questions: [
+        {
+          ...singleLesson.questions[0],
+          questionId: 'q-multi-ui-test',
+          type: 'multiple-choice' as const,
+          options: [
+            { id: 'a', label: '選択肢A（長文テスト：相手のナイトが移動先のマスを守っている）' },
+            { id: 'b', label: '選択肢B（長文テスト：相手がより強いチェックを返せる）' },
+            { id: 'c', label: '選択肢C（ダミー）' },
+          ],
+          correctOptionIds: ['a', 'b'],
+        },
+      ],
+      flow: [{ kind: 'question' as const, id: 'q-multi-ui-test' }],
+    };
+
+    const multiView = render(
+      <SettingsProvider>
+        <MemoryRouter>
+          <LessonPlayer lesson={multiLesson} initialSnapshot={null} nextLesson={null} />
+        </MemoryRouter>
+      </SettingsProvider>,
+    );
+
+    const multiBoard = screen.getByTestId('lesson-board-container');
+    const multiPanel = screen.getByTestId('choice-panel');
+    expect(multiBoard.contains(multiPanel)).toBe(false);
+    expect(screen.getByText('複数選択可（当てはまるものをすべて選択）')).toBeInTheDocument();
+
+    const checkboxes = screen.getAllByRole('checkbox');
+    expect(checkboxes).toHaveLength(3);
+    expect(checkboxes[0]).toHaveAttribute('data-choice-kind', 'checkbox');
+    fireEvent.click(checkboxes[0]);
+    fireEvent.click(checkboxes[1]);
+    expect(checkboxes[0]).toHaveAttribute('aria-checked', 'true');
+    expect(checkboxes[1]).toHaveAttribute('aria-checked', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'この選択で回答する' }));
+    expect(await screen.findByRole('status')).toHaveTextContent(/移動先の安全性確認/);
+    multiView.unmount();
+  });
 });
