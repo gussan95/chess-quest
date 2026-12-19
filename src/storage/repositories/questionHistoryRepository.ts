@@ -81,6 +81,8 @@ export interface RecordQuestionHistoryInput {
   lessonId: string | null;
   questionType?: QuestionType;
   tags?: string[];
+  skillTags?: string[];
+  revealedSolution?: boolean;
   isFirstAttempt: boolean;
   attemptCount: number;
   hintUsedCount: number;
@@ -116,6 +118,8 @@ export async function recordQuestionHistory(
     lessonId: input.lessonId,
     questionType: input.questionType,
     tags: input.tags ? [...input.tags] : [],
+    skillTags: input.skillTags ? [...input.skillTags] : [],
+    revealedSolution: input.revealedSolution ?? false,
     isFirstAttempt: input.isFirstAttempt,
     attemptCount: input.attemptCount,
     hintUsedCount: input.hintUsedCount,

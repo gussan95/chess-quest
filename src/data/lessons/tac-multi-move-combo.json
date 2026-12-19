@@ -1,9 +1,21 @@
 {
   "lessonId": "tac-multi-move-combo",
   "schemaVersion": 1,
-  "contentVersion": 1,
+  "contentVersion": 2,
   "categoryId": "cat-tactics",
+  "courseId": "course-tactics-combo",
   "chapterId": "ch-tactics",
+  "lessonKind": "standard",
+  "difficultyLevel": 3,
+  "skillTags": [
+    "tactics.back_rank.mate"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": false,
+    "aiReviewed": true,
+    "humanReviewed": false
+  },
   "title": "複数手の戦術問題",
   "titleEn": "Multi-Move Tactical Combination",
   "description": "相手の守備駒の性質を見抜き、犠牲や連続チェックを交えた複数手のコンビネーションでチェックメイトを決める実戦問題を学びます。",
@@ -13,8 +25,15 @@
     "実践形式でキングとクイーンの連携メイトを決められる"
   ],
   "difficulty": "intermediate",
-  "prerequisites": ["tac-fork-basics", "tac-pin-basics"],
-  "tags": ["tactics", "combination", "back-rank"],
+  "prerequisites": [
+    "tac-fork-basics",
+    "tac-pin-basics"
+  ],
+  "tags": [
+    "tactics",
+    "combination",
+    "back-rank"
+  ],
   "steps": [
     {
       "stepId": "step-combo-intro",
@@ -23,14 +42,32 @@
       "fen": "6k1/3q1ppp/Q7/8/8/8/5PPP/2R3K1 w - - 0 1",
       "orientation": "w",
       "arrows": [
-        { "from": "c1", "to": "c8", "color": "green" },
-        { "from": "a6", "to": "c8", "color": "blue" }
+        {
+          "from": "c1",
+          "to": "c8",
+          "color": "green"
+        },
+        {
+          "from": "a6",
+          "to": "c8",
+          "color": "blue"
+        }
       ],
       "highlights": [
-        { "square": "g8", "type": "attack" },
-        { "square": "d7", "type": "defense" }
+        {
+          "square": "g8",
+          "type": "attack"
+        },
+        {
+          "square": "d7",
+          "type": "defense"
+        }
       ],
-      "demoMoves": ["c1c8", "d7c8", "a6c8"],
+      "demoMoves": [
+        "c1c8",
+        "d7c8",
+        "a6c8"
+      ],
       "demoMoveComments": {
         "1": "1. Rc8+! c8 マスを2つの駒で狙っているため、ルークを飛び込ませます。",
         "2": "1... Qxc8 守備役のクイーンで取らざるを得ません。",
@@ -120,18 +157,32 @@
         "correct": "素晴らしいコンビネーションです！2手メイトを完璧に読み切りました。",
         "incorrect": "8段目に強制手（チェック）をかけ続けて、黒の守備駒を処理しましょう。",
         "mistakeTags": {
-          "a6c6": ["missed-back-rank-mate"]
+          "a6c6": [
+            "missed-back-rank-mate"
+          ]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "c1", "to": "c8", "color": "green" },
-        { "from": "a6", "to": "c8", "color": "green" }
+        {
+          "from": "c1",
+          "to": "c8",
+          "color": "green"
+        },
+        {
+          "from": "a6",
+          "to": "c8",
+          "color": "green"
+        }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "combination", "mate-in-2"]
+      "tags": [
+        "tactics",
+        "combination",
+        "mate-in-2"
+      ]
     },
     {
       "questionId": "q-combo-queen-sac-mate",
@@ -170,28 +221,43 @@
         "correct": "見事なクイーンサクリファイスからのメイトです！",
         "incorrect": "e8 マスの数を数えて、強制的に守備駒を取り除けないか考えましょう。",
         "mistakeTags": {
-          "e2c4": ["missed-back-rank-sac"]
+          "e2c4": [
+            "missed-back-rank-sac"
+          ]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "e2", "to": "e8", "color": "green" },
-        { "from": "e1", "to": "e8", "color": "blue" }
+        {
+          "from": "e2",
+          "to": "e8",
+          "color": "green"
+        },
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "combination", "back-rank", "sacrifice"]
+      "tags": [
+        "tactics",
+        "combination",
+        "back-rank",
+        "sacrifice"
+      ]
     },
     {
       "questionId": "q-combo-practice-mate",
       "role": "practice",
       "type": "practice",
-      "fen": "7k/8/5Q2/6K1/8/8/8/8 w - - 0 1",
+      "fen": "7k/8/8/5QK1/8/8/8/8 w - - 0 1",
       "orientation": "w",
       "shortInstruction": "3手以内に黒キングをチェックメイトしよう",
       "instruction": "例題3（実践）：3手以内に黒キングをチェックメイトしてください。まず白キングを近づけて相手の退路を制限するのがポイントです。",
-      "explanation": "1. Kg6! により黒は 1... Kg8 しか指せなくなり、続く 2. Qg7# でチェックメイトになります（1. Kf5 でも同様に 1... Kg8 2. Qg7# が成立）。",
+      "explanation": "1. Kg6! により黒は 1... Kg8 の一択となり、続く 2. Qc8# や 2. Qf8# でチェックメイトになります（1. Kf6 でも同様に迫れます）。",
       "successConditions": {
         "goal": "checkmate",
         "maxMoves": 3
@@ -199,12 +265,16 @@
       "scriptConfig": {
         "byMoveHistory": {
           "g5g6": {
-            "moves": ["h8g8"],
+            "moves": [
+              "h8g8"
+            ],
             "selection": "first",
             "comment": "黒は唯一の合法手 1... Kg8 を指しました。次でチェックメイトできます！"
           },
-          "g5f5": {
-            "moves": ["h8g8"],
+          "g5f6": {
+            "moves": [
+              "h8g8"
+            ],
             "selection": "first",
             "comment": "黒は 1... Kg8 と逃げました。次手でチェックメイトしましょう！"
           }
@@ -213,7 +283,7 @@
       "hints": {
         "level1": "いきなりクイーンでチェックし続けるのではなく、白キングを近づけて黒キングの逃げ場を奪います。",
         "level2": "g5 の白キングを g6（または f5）へ進めてみてください。",
-        "level3": "1. Kg6 (g5 → g6) を指し、黒が Kg8 と動いたら 2. Qg7# (f6 → g7) でメイトです。"
+        "level3": "1. Kg6 (g5 → g6) を指し、黒が Kg8 と動いたら 2. Qc8# (f5 → c8) でメイトです。"
       },
       "feedback": {
         "correct": "チェックメイト達成！キングとクイーンの連携で確実に仕留めました。",
@@ -222,14 +292,30 @@
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "g5", "to": "g6", "color": "green" },
-        { "from": "f6", "to": "g7", "color": "green" }
+        {
+          "from": "g5",
+          "to": "g6",
+          "color": "green"
+        },
+        {
+          "from": "f5",
+          "to": "c8",
+          "color": "green"
+        }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["endgame", "practice", "checkmate"]
+      "tags": [
+        "endgame",
+        "practice",
+        "checkmate"
+      ]
     }
   ],
-  "relatedLessons": ["tac-fork-basics"],
-  "sources": ["Chess Quest Sample Curriculum"]
+  "relatedLessons": [
+    "tac-fork-basics"
+  ],
+  "sources": [
+    "Chess Quest Sample Curriculum"
+  ]
 }

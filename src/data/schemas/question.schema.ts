@@ -4,6 +4,7 @@ import {
   ColorSchema,
   FenStringSchema,
   HintsSchema,
+  SkillTagSchema,
   SquareHighlightSchema,
   SquareSchema,
   StableIdSchema,
@@ -86,6 +87,29 @@ const BaseQuestionFields = {
   explanationHighlights: z.array(SquareHighlightSchema).default([]),
   allowSkip: z.boolean().default(true),
   tags: z.array(z.string()).default([]),
+  /** 問題の教育的目的（正誤基準・Stockfish検証方針と照合） */
+  questionPurpose: z
+    .enum([
+      'execute-tactic',
+      'reproduce-opening',
+      'find-best-move',
+      'choose-reasonable',
+      'understand-threat',
+      'judge-validity',
+    ])
+    .optional(),
+  /** 学習ステップフェーズ */
+  stepPhase: z
+    .enum(['concept', 'demo', 'guided', 'check', 'application', 'defense', 'practical', 'mastery'])
+    .optional(),
+  /** 将来の棋譜分析・弱点連携用安定スキルタグ */
+  skillTags: z.array(SkillTagSchema).optional(),
+  /** 対応する学習目標 ID */
+  objectiveIds: z.array(StableIdSchema).optional(),
+  /** 確認テストの出題グループID */
+  poolGroup: z.string().min(1).optional(),
+  /** 意図的な比較問題で同一FENを許可するフラグ */
+  allowDuplicateFen: z.boolean().optional(),
   source: z.string().optional(),
 };
 

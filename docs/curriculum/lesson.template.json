@@ -1,0 +1,84 @@
+{
+  "lessonId": "tac-example-lesson",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
+  "lessonKind": "standard",
+  "title": "レッスンタイトル",
+  "titleEn": "Lesson Title",
+  "description": "このレッスンの概要を1〜2文で記述します。",
+  "objectives": [
+    "学習目標1"
+  ],
+  "difficulty": "beginner",
+  "difficultyLevel": 1,
+  "difficultyFactors": {
+    "prerequisites": 1,
+    "recognition": 1,
+    "candidates": 1,
+    "defense": 1,
+    "combination": 1,
+    "evaluation": 1
+  },
+  "prerequisites": [],
+  "tags": ["tactics"],
+  "skillTags": ["fork.principle.double_attack"],
+  "verification": {
+    "ruleVerified": false,
+    "engineVerified": false,
+    "aiReviewed": false,
+    "humanReviewed": false
+  },
+  "steps": [
+    {
+      "stepId": "step-1",
+      "title": "解説タイトル",
+      "body": "解説本文（なぜ有効か、何に注意するか）。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-example-1",
+      "role": "check",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "guided",
+      "skillTags": ["fork.principle.double_attack"],
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "instruction": "問題文",
+      "explanation": "なぜ有効か・相手の対応・別候補手が不成立な理由・応用できる局面。",
+      "acceptedMoves": ["e2e4"],
+      "hints": {
+        "level1": "考え方のヒント",
+        "level2": "対象の駒やマス",
+        "level3": "正解手"
+      },
+      "feedback": {
+        "correct": "正解フィードバック",
+        "incorrect": "不正解フィードバック"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": ["tactics"]
+    }
+  ],
+  "flow": [
+    { "kind": "step", "id": "step-1" },
+    { "kind": "question", "id": "q-example-1" }
+  ],
+  "relatedLessons": [],
+  "sources": ["Chess Quest Official Curriculum"]
+}

@@ -1,0 +1,410 @@
+{
+  "lessonId": "tac-fork-predict",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
+  "lessonKind": "standard",
+  "title": "相手のフォークを予測する",
+  "titleEn": "Predicting Opponent Forks",
+  "description": "自分の着手前に相手の狙いを見抜き、危険な同色マス配置やナイト・クイーン・ポーンの侵入脅威を予測する力を鍛えます。",
+  "objectives": [
+    "相手のナイト・ポーン・クイーンが次に狙うフォーク手を予測できる",
+    "自分の候補手がフォークを許すブランダーにならないか事前確認できる",
+    "危険な駒配置（同色マス・守備不在）を素早く発見できる"
+  ],
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "difficultyFactors": {
+    "prerequisites": 2,
+    "recognition": 3,
+    "candidates": 3,
+    "defense": 4,
+    "combination": 2,
+    "evaluation": 3
+  },
+  "prerequisites": [
+    "tac-fork-conditions"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "defense",
+    "predict"
+  ],
+  "skillTags": [
+    "fork.defense.recognition",
+    "fork.knight.attack",
+    "fork.pawn.center"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-19"
+  },
+  "steps": [
+    {
+      "stepId": "step-pred-look-opp",
+      "title": "相手の「最危険の1手」を先に探す",
+      "body": "自分の手を指す前に「もし今、相手の手番だったらどんなフォークを狙うか？」と問いかける習慣が、レーティング 1100〜1300 帯のブランダーを劇的に減らします。特に相手ナイトの移動先と、自陣キング・クイーンの同色配置に注意しましょう。",
+      "fen": "r3k2r/ppp2ppp/2n5/3n4/8/2Q5/PPP2PPP/R4RK1 b - - 0 16",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d5",
+          "to": "e3",
+          "color": "amber"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c3",
+          "type": "info"
+        },
+        {
+          "square": "g1",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-pred-blunder",
+      "title": "自分の着手がフォークを生まないかチェック",
+      "body": "「ついクイーンを動かした」「中央で取り返した」その瞬間に、守りが消えたマス（c7/f7/c2/e2/f2）や同色マスに大駒が並んでしまうことがよくあります。予測問題で目を慣らしましょう。",
+      "fen": "r1b1k1nr/pppp1ppp/2n3q1/2bNp3/2B1P3/5N2/PPPP1PPP/R1BQK2R w KQkq - 4 6",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "d5",
+          "to": "c7",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c7",
+          "type": "incorrect"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-pred-1-ne2",
+      "role": "application",
+      "type": "predict",
+      "answerMode": "move",
+      "questionPurpose": "understand-threat",
+      "stepPhase": "guided",
+      "skillTags": [
+        "fork.defense.recognition",
+        "fork.knight.attack"
+      ],
+      "fen": "r4rk1/ppp2ppp/8/8/3n4/2Q5/PPP2PPP/R4RK1 b - - 0 16",
+      "orientation": "w",
+      "shortInstruction": "予測：黒番なら次にどのフォークを指してくる？",
+      "instruction": "予測問題（白視点・黒の手番）：あなたが白として気を抜くと、黒に決定的なフォークを指されます。黒が狙っている一手を盤面上で実際に動かして予測してください。",
+      "explanation": "黒の狙いは 16... Ne2+! です。g1 の白キングと c3 の白クイーンが暗いマスに並んでおり、e2 の守りが消えているため、そのままロイヤルフォークが決まってしまいます。",
+      "acceptedMoves": [
+        "d4e2"
+      ],
+      "hints": {
+        "level1": "黒ナイト(d4)から白キング(g1)と白クイーン(c3)の両方に届くマスを探しましょう。",
+        "level3": "Ne2+ (d4 → e2) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！相手のロイヤルフォークの狙いを正確に見抜きました。",
+        "incorrect": "黒の d4 ナイトが白キングと白クイーンを同時に狙うマスを探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e2",
+          "to": "g1",
+          "color": "red"
+        },
+        {
+          "from": "e2",
+          "to": "c3",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "defense",
+        "predict"
+      ]
+    },
+    {
+      "questionId": "q-pred-2-c7-white",
+      "role": "application",
+      "type": "predict",
+      "answerMode": "move",
+      "questionPurpose": "understand-threat",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.defense.recognition",
+        "fork.knight.attack"
+      ],
+      "fen": "r1b1k1nr/pppp1ppp/2n3q1/2bNp3/2B1P3/5N2/PPPP1PPP/R1BQK2R w KQkq - 4 6",
+      "orientation": "b",
+      "shortInstruction": "予測：黒クイーンが離れた隙に白が狙う手は？",
+      "instruction": "予測問題（黒視点・白の手番）：黒が ...Qg6 と出た直後です。白が次に指してくる最も危険なフォークを予測してください。",
+      "explanation": "黒クイーンが d8 を離れたことで c7 マスの守りが消え、白の 6. Nxc7+!（e8 キング＋a8 ルーク両取り）が成立します。自分の大駒を動かす前には「元のマスが何を守っていたか」を確認しましょう。",
+      "acceptedMoves": [
+        "d5c7"
+      ],
+      "hints": {
+        "level1": "白の d5 ナイトが狙える弱点マス（c7）を確認しましょう。",
+        "level3": "Nxc7+ (d5 → c7) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！守備役の離脱によって生じるフォークを見抜きました。",
+        "incorrect": "白の d5 ナイトの跳躍先から K+R 両取りを探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "c7",
+          "to": "e8",
+          "color": "red"
+        },
+        {
+          "from": "c7",
+          "to": "a8",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "defense",
+        "predict"
+      ]
+    },
+    {
+      "questionId": "q-pred-3-pawn-e5",
+      "role": "application",
+      "type": "predict",
+      "answerMode": "move",
+      "questionPurpose": "understand-threat",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.defense.recognition",
+        "fork.pawn.center"
+      ],
+      "fen": "r1bqk2r/ppp2ppp/3b1n2/8/3PP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 8",
+      "orientation": "b",
+      "shortInstruction": "予測：黒視点で警戒すべき白のポーン突きは？",
+      "instruction": "予測問題（黒視点・白の手番）：黒のビショップ(d6)とナイト(f6)を同じ6段目に並べてしまいました。白から食らう決定的なポーンフォークを予測してください。",
+      "explanation": "8. e5! が d6 ビショップと f6 ナイトを同時に狙う強力なポーンフォークです。マイナーピースを敵ポーン1歩手前で1マス空けて並べるのは危険な形だと覚えておきましょう。",
+      "acceptedMoves": [
+        "e4e5"
+      ],
+      "hints": {
+        "level1": "d6 と f6 の両方を斜めに攻める白のポーン突きがあります。",
+        "level3": "e5 (e4 → e5) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！ポーンフォークの危険配置にすぐ気づけるようになりました。",
+        "incorrect": "d6 と f6 を同時に攻める白のポーンの1マス前進を探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "d6",
+          "color": "red"
+        },
+        {
+          "from": "e5",
+          "to": "f6",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "defense",
+        "predict",
+        "pawn"
+      ]
+    },
+    {
+      "questionId": "q-pred-4-blunder-check",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "understand-threat",
+      "stepPhase": "check",
+      "skillTags": [
+        "fork.defense.recognition",
+        "fork.queen.attack"
+      ],
+      "fen": "rnbqkb1r/ppp1pppp/8/3P4/4n3/8/PP1P1PPP/RNBQKBNR w KQkq - 0 4",
+      "orientation": "b",
+      "shortInstruction": "黒が陥ったフォークの直接原因を選ぼう",
+      "instruction": "理解度確認：黒はナイトを e4 へ出した直後に 4. Qa4+ のフォークを食らいました。このミスを防ぐために最も重要な習慣はどれですか？",
+      "explanation": "無防備な駒（e4 ナイト）とキング（e8）が同時にクイーンの射程に入る配置を許すと、Qa4+ のような一撃で駒を失います。中央に駒を出す前に「相手クイーンからチェックと同時に狙われないか」を確認しましょう。",
+      "options": [
+        {
+          "id": "loose",
+          "label": "無防備な駒を置く前に、相手クイーンのチェック＋両取りラインを確認する"
+        },
+        {
+          "id": "move-king",
+          "label": "序盤からキングを端の隅へ動かす"
+        },
+        {
+          "id": "no-knight",
+          "label": "ナイトは序盤で絶対に中央へ動かさない"
+        }
+      ],
+      "correctOptionIds": [
+        "loose"
+      ],
+      "hints": {
+        "level1": "e4 ナイトが守られていなかったことと、e8 キングへの斜線が開いていたことに注目しましょう。"
+      },
+      "feedback": {
+        "correct": "正解！『浮き駒』を減らすことがすべての戦術防御の第一歩です。",
+        "incorrect": "ナイト展開自体は大切ですが、無防備な配置＋チェック線の同時チェックが重要です。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d1",
+          "to": "a4",
+          "color": "red"
+        },
+        {
+          "from": "a4",
+          "to": "e8",
+          "color": "red"
+        },
+        {
+          "from": "a4",
+          "to": "e4",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "defense",
+        "concept"
+      ]
+    },
+    {
+      "questionId": "q-pred-5-rook-threat",
+      "role": "application",
+      "type": "predict",
+      "answerMode": "move",
+      "questionPurpose": "understand-threat",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.defense.recognition",
+        "fork.rook.attack"
+      ],
+      "fen": "4k3/8/8/1n3R2/8/8/8/4K3 w - - 0 20",
+      "orientation": "b",
+      "shortInstruction": "予測：黒番視点で避けたい白ルークのフォークは？",
+      "instruction": "予測問題（黒視点・白の手番）：黒ナイト(b5)と黒キング(e8)が危険な位置関係にあります。白から来るルークフォークを予測してください。",
+      "explanation": "1. Re5+! により e 筋チェックと 5 段目の b5 ナイト攻撃が同時に決まります。終盤ではキングと小駒を同じ段・筋の交差線に放置しないよう意識しましょう。",
+      "acceptedMoves": [
+        "f5e5"
+      ],
+      "hints": {
+        "level1": "e8 と b5 が交わるマスへ白ルークを動かしてみましょう。",
+        "level3": "Re5+ (f5 → e5) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！終盤でのルークフォーク脅威も予測できました。",
+        "incorrect": "e8 キングと b5 ナイトを直線で結ぶ交差点を探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "e8",
+          "color": "red"
+        },
+        {
+          "from": "e5",
+          "to": "b5",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "defense",
+        "predict",
+        "rook"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-pred-look-opp"
+    },
+    {
+      "kind": "question",
+      "id": "q-pred-1-ne2"
+    },
+    {
+      "kind": "question",
+      "id": "q-pred-2-c7-white"
+    },
+    {
+      "kind": "step",
+      "id": "step-pred-blunder"
+    },
+    {
+      "kind": "question",
+      "id": "q-pred-3-pawn-e5"
+    },
+    {
+      "kind": "question",
+      "id": "q-pred-4-blunder-check"
+    },
+    {
+      "kind": "question",
+      "id": "q-pred-5-rook-threat"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-decoy",
+    "tac-fork-defense"
+  ],
+  "sources": [
+    "Chess Quest Official Curriculum"
+  ]
+}

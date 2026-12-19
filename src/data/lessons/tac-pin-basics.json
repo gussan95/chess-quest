@@ -3,7 +3,17 @@
   "schemaVersion": 1,
   "contentVersion": 3,
   "categoryId": "cat-tactics",
+  "courseId": "course-tactics-pin",
   "chapterId": "ch-tactics",
+  "lessonKind": "standard",
+  "difficultyLevel": 1,
+  "skillTags": ["pin.absolute.attack"],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": false,
+    "aiReviewed": true,
+    "humanReviewed": false
+  },
   "title": "ピンの基本解説",
   "titleEn": "Pin Basics",
   "description": "相手の駒を動けなくする「ピン（釘付け）」の仕組みを、基礎（必要駒のみ）から全駒の実戦問題まで3段階で学びます。",

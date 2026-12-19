@@ -1,7 +1,7 @@
 {
   "name": "chess-quest",
   "private": true,
-  "version": "0.2.10",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate:lessons": "vitest run tests/lessonValidation.test.ts"
+    "validate:lessons": "vitest run tests/lessonValidation.test.ts",
+    "verify:stockfish": "node scripts/verifyLessonsWithStockfish.mjs"
   },
   "dependencies": {
     "chess.js": "^1.0.0",
@@ -30,6 +31,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "fake-indexeddb": "^6.0.0",
     "jsdom": "^25.0.1",
+    "stockfish": "^19.0.2",
     "tailwindcss": "^4.0.0",
     "typescript": "~5.7.2",
     "vite": "^6.0.5",

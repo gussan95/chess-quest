@@ -24,6 +24,7 @@ function createSampleLesson(): Lesson {
     contentVersion: 1,
     categoryId: 'cat-test',
     chapterId: 'ch-test',
+    lessonKind: 'standard',
     title: 'エンジンテスト教材',
     titleEn: 'Engine Test Lesson',
     description: '状態遷移テスト用',
@@ -31,6 +32,7 @@ function createSampleLesson(): Lesson {
     difficulty: 'beginner',
     prerequisites: [],
     tags: ['tactics'],
+    skillTags: [],
     steps: [
       {
         stepId: 'step-1',

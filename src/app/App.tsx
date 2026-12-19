@@ -2,6 +2,8 @@ import React from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AppLayout } from '@/components/Layout/AppLayout';
 import { AcademyPage } from '@/features/academy/AcademyPage';
+import { CategoryPage } from '@/features/academy/CategoryPage';
+import { CoursePage } from '@/features/academy/CoursePage';
 import { LessonPage } from '@/features/academy/LessonPage';
 import { BoardLabPage } from '@/features/boardLab/BoardLabPage';
 import { HomePage } from '@/features/home/HomePage';
@@ -20,6 +22,8 @@ export const App: React.FC = () => {
             <Route path="/" element={<HomePage />} />
             <Route path="/board-lab" element={<BoardLabPage />} />
             <Route path="/academy" element={<AcademyPage />} />
+            <Route path="/academy/category/:categoryId" element={<CategoryPage />} />
+            <Route path="/academy/course/:courseId" element={<CoursePage />} />
             <Route path="/academy/lesson/:lessonId" element={<LessonPage />} />
             <Route
               path="/openings"

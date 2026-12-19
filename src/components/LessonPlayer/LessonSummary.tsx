@@ -1,6 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, CalendarClock, FlaskConical, List, RotateCcw } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  CalendarClock,
+  FlaskConical,
+  List,
+  RotateCcw,
+  Sparkles,
+} from 'lucide-react';
 import type { Lesson } from '@/data/schemas';
 import type { LessonCompletionSummary } from '@/engine/lesson/lessonSession';
 
@@ -9,6 +17,8 @@ interface LessonSummaryProps {
   summary: LessonCompletionSummary;
   nextReviewAt: string | null;
   nextLesson: Lesson | null;
+  courseId?: string;
+  assessmentLessonId?: string;
   onRestartLesson: () => void;
 }
 
@@ -17,16 +27,21 @@ export const LessonSummary: React.FC<LessonSummaryProps> = ({
   summary,
   nextReviewAt,
   nextLesson,
+  courseId,
+  assessmentLessonId,
   onRestartLesson,
 }) => {
   return (
     <div className="mx-auto max-w-2xl rounded-xl border border-border-subtle bg-bg-secondary p-6 space-y-6">
       <div className="text-center space-y-2">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-sky-500/20 text-sky-300">
           <Award className="h-6 w-6" />
         </div>
-        <h1 className="text-2xl font-bold">レッスン完了！</h1>
+        <h1 className="text-2xl font-bold">受講完了！</h1>
         <p className="text-sm text-text-secondary">{lesson.title}</p>
+        <p className="text-[11px] text-text-muted">
+          通常レッスンの完了は「受講完了」として記録されます。「習得確認済み」の認定には総合習得確認テストの合格が必要です。
+        </p>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -67,7 +82,7 @@ export const LessonSummary: React.FC<LessonSummaryProps> = ({
         <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200 flex items-center gap-2">
           <CalendarClock className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>
-            学習済みとして記録しました。今後の総合問題などで見逃しがあった際に自動で復習提案されます。
+            受講完了として記録しました。今後の確認テストや実戦問題で見逃しがあった際に自動で復習提案されます。
           </span>
         </div>
       )}
@@ -80,6 +95,16 @@ export const LessonSummary: React.FC<LessonSummaryProps> = ({
           >
             <span>次のレッスン: {nextLesson.title}</span>
             <ArrowRight className="w-4 h-4" />
+          </Link>
+        )}
+
+        {assessmentLessonId && assessmentLessonId !== nextLesson?.lessonId && (
+          <Link
+            to={`/academy/lesson/${encodeURIComponent(assessmentLessonId)}`}
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 px-4 py-2.5 text-xs font-bold text-slate-950"
+          >
+            <Sparkles className="w-4 h-4" />
+            習得確認テストへ
           </Link>
         )}
 
@@ -101,11 +126,11 @@ export const LessonSummary: React.FC<LessonSummaryProps> = ({
         </Link>
 
         <Link
-          to="/academy"
+          to={courseId ? `/academy/course/${encodeURIComponent(courseId)}` : '/academy'}
           className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border-subtle bg-bg-elevated hover:bg-border-subtle px-4 py-2.5 text-xs font-semibold"
         >
           <List className="w-4 h-4" />
-          一覧へ戻る
+          {courseId ? 'コースへ戻る' : '一覧へ戻る'}
         </Link>
       </div>
     </div>

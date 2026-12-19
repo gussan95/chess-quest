@@ -6,6 +6,7 @@ import type {
   GameRecord,
   LessonProgressRecord,
   LessonSessionSnapshot,
+  MasteryAssessmentRecord,
   QuestionAttemptRecord,
   QuestionHistoryRecord,
   RepertoireRecord,
@@ -14,7 +15,7 @@ import type {
 } from './types';
 
 export const DB_NAME = 'chess_quest_db';
-export const CURRENT_DB_SCHEMA_VERSION = 2;
+export const CURRENT_DB_SCHEMA_VERSION = 3;
 
 export class ChessQuestDB extends Dexie {
   appMeta!: Table<AppMetaRecord, string>;
@@ -22,6 +23,7 @@ export class ChessQuestDB extends Dexie {
   questionHistory!: Table<QuestionHistoryRecord, number>;
   questionAttempts!: Table<QuestionAttemptRecord, number>;
   lessonSessions!: Table<LessonSessionSnapshot, string>;
+  masteryAssessments!: Table<MasteryAssessmentRecord, string>;
   reviewQueue!: Table<ReviewQueueRecord, string>;
   games!: Table<GameRecord, string>;
   analyses!: Table<AnalysisRecord, string>;
@@ -83,6 +85,22 @@ export class ChessQuestDB extends Dexie {
             }
           });
       });
+
+    // Version 3 (Phase 3): 習得確認テスト履歴テーブルを非破壊追加
+    this.version(3).stores({
+      appMeta: 'key',
+      lessonProgress: 'lessonId, status, nextReviewAt, updatedAt',
+      questionHistory: '++id, historyKey, questionId, lessonId, sessionId, answeredAt',
+      questionAttempts: '++id, &attemptKey, questionId, lessonId, sessionId, attemptedAt',
+      lessonSessions: 'lessonId, updatedAt',
+      masteryAssessments: 'assessmentId, scopeType, targetId, lessonId, passed, completedAt',
+      reviewQueue: 'reviewId, itemType, targetId, nextReviewAt',
+      games: 'gameId, source, externalGameId, playedAt, updatedAt',
+      analyses: 'gameId, analyzedAt',
+      bookmarks: 'bookmarkId, fen, createdAt',
+      repertoire: 'entryId, color, positionKey, updatedAt',
+      settings: 'key',
+    });
   }
 }
 

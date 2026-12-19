@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "tags": [
+    {
+      "tagId": "fork.principle.double_attack",
+      "label": "同時攻撃の基本原理",
+      "description": "1つの駒で2つ以上の標的を同時に攻撃する原理。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.knight.attack",
+      "label": "ナイトフォーク",
+      "description": "ナイトのL字の動きで複数駒を同時に狙う戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.knight.royal",
+      "label": "ロイヤルフォーク（K+Q）",
+      "description": "キングとクイーンを同時に狙う決定的なナイトフォーク。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.knight.no_check",
+      "label": "非チェックのナイトフォーク",
+      "description": "チェックを伴わず、クイーン・ルーク・浮き駒を両取りするナイトフォーク。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.pawn.attack",
+      "label": "ポーンフォーク",
+      "description": "ポーンの斜め前進攻撃で2つの駒を同時に狙う戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.pawn.center",
+      "label": "センター・ポーンフォーク",
+      "description": "中央のポーン突きで展開済みのマイナーピースを両取りする戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.queen.attack",
+      "label": "クイーンフォーク",
+      "description": "クイーンの縦横斜めの広い利きを活かした同時攻撃。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.bishop.attack",
+      "label": "ビショップフォーク",
+      "description": "ビショップの斜線攻撃で2つの標的を同時に狙う戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.rook.attack",
+      "label": "ルークフォーク",
+      "description": "ルークの縦横ライン攻撃で2つの標的を同時に狙う戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.king.attack",
+      "label": "キングフォーク",
+      "description": "終盤でキングが2つの無防備な駒を同時に狙う手筋。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.condition.validity",
+      "label": "フォークの成立条件",
+      "description": "標的の価値・守り・攻撃駒の安全からフォーク成立を判断する力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.condition.false_positive",
+      "label": "偽フォークの見極め",
+      "description": "一見フォークの形だが取られる・守られる等で不成立な手を見抜く力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.condition.counter_check",
+      "label": "逆チェック・中間手への注意",
+      "description": "フォーク後に強力なチェックや中間手を返されないか確認する力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.setup.preparation",
+      "label": "フォークの準備",
+      "description": "次の手でフォークできるように駒を中継マスへ運ぶ構想。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.setup.decoy",
+      "label": "誘導によるフォーク",
+      "description": "チェック・交換・犠牲で相手駒をフォークの標的マスへ誘導する戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.setup.deflection",
+      "label": "守備駒のそらし",
+      "description": "フォーク地点を守る相手駒を別の役目へそらして決める戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.setup.sacrifice",
+      "label": "犠牲を伴うフォーク",
+      "description": "駒の犠牲によって決定的なロイヤルフォーク等へ持ち込む手順。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.defense.recognition",
+      "label": "相手フォークの予測",
+      "description": "相手の次手フォーク脅威や自分の悪手が生む隙を予測する力。",
+      "categoryId": "cat-defense"
+    },
+    {
+      "tagId": "fork.defense.prevention",
+      "label": "フォークの事前防御",
+      "description": "攻撃駒の排除・標的配置解消・侵入マス支配で未然に防ぐ力。",
+      "categoryId": "cat-defense"
+    },
+    {
+      "tagId": "fork.defense.mitigation",
+      "label": "フォーク成立後の被害最小化",
+      "description": "避けられない両取りの後に損失を最小に抑える応手を選ぶ力。",
+      "categoryId": "cat-defense"
+    },
+    {
+      "tagId": "fork.defense.counterattack",
+      "label": "フォークへのカウンターアタック",
+      "description": "逆チェックや対抗脅威でフォークの被害を相殺・逆転する技術。",
+      "categoryId": "cat-defense"
+    },
+    {
+      "tagId": "fork.practical.choice",
+      "label": "実戦でのフォーク判断",
+      "description": "戦術名のない局面でフォークの実行・回避・防御を選び分ける判断力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "pin.absolute.attack",
+      "label": "絶対ピンによる攻撃",
+      "description": "キングを背後にした駒をライン上で釘付けにする戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "tactics.back_rank.mate",
+      "label": "バックランクメイト",
+      "description": "最終段に閉じ込められたキングを狙う連続チェックメイト。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "opening.italian.main.white",
+      "label": "イタリアンゲーム（白番）",
+      "description": "1.e4 e5 2.Nf3 Nc6 3.Bc4 の基本構造と狙い。",
+      "categoryId": "cat-openings"
+    },
+    {
+      "tagId": "opening.italian.giuoco_piano.black",
+      "label": "ジオコ・ピアノ（黒番）",
+      "description": "3.Bc4 に対する 3...Bc5 の応戦方針。",
+      "categoryId": "cat-openings"
+    },
+    {
+      "tagId": "opening.principles.development",
+      "label": "序盤の駒展開原則",
+      "description": "中央支配・マイナーピース展開・キング安全確保の基本。",
+      "categoryId": "cat-openings"
+    },
+    {
+      "tagId": "strategy.choice.multi_solution",
+      "label": "複数正解の戦略判断",
+      "description": "目的を満たす複数の合理的手と手順前後の理解。",
+      "categoryId": "cat-strategy"
+    }
+  ]
+}

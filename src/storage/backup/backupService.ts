@@ -19,6 +19,7 @@ export type BackupImportResult =
         questionHistory: number;
         questionAttempts: number;
         lessonSessions: number;
+        masteryAssessments: number;
         reviewQueue: number;
         games: number;
         analyses: number;
@@ -39,6 +40,8 @@ function normalizeQuestionHistoryRecord(
     lessonId: h.lessonId,
     questionType: h.questionType,
     tags: h.tags,
+    skillTags: h.skillTags,
+    revealedSolution: h.revealedSolution ?? false,
     isFirstAttempt: h.isFirstAttempt ?? h.isCorrect,
     attemptCount: h.attemptCount ?? 1,
     hintUsedCount: h.hintUsedCount ?? (h.hintLevelUsed > 0 ? 1 : 0),
@@ -90,6 +93,7 @@ export async function exportAllData(database: ChessQuestDB = defaultDb): Promise
       database.questionHistory,
       database.questionAttempts,
       database.lessonSessions,
+      database.masteryAssessments,
       database.reviewQueue,
       database.games,
       database.analyses,
@@ -103,6 +107,7 @@ export async function exportAllData(database: ChessQuestDB = defaultDb): Promise
         questionHistory,
         questionAttempts,
         lessonSessions,
+        masteryAssessments,
         reviewQueue,
         games,
         analyses,
@@ -114,6 +119,7 @@ export async function exportAllData(database: ChessQuestDB = defaultDb): Promise
         database.questionHistory.toArray(),
         database.questionAttempts.toArray(),
         database.lessonSessions.toArray(),
+        database.masteryAssessments.toArray(),
         database.reviewQueue.toArray(),
         database.games.toArray(),
         database.analyses.toArray(),
@@ -124,7 +130,7 @@ export async function exportAllData(database: ChessQuestDB = defaultDb): Promise
 
       const payload: BackupEnvelope = {
         app: 'chess-quest',
-        backupFormatVersion: 2,
+        backupFormatVersion: 3,
         dbSchemaVersion: CURRENT_DB_SCHEMA_VERSION,
         exportedAt: new Date().toISOString(),
         tables: {
@@ -132,6 +138,7 @@ export async function exportAllData(database: ChessQuestDB = defaultDb): Promise
           questionHistory,
           questionAttempts,
           lessonSessions,
+          masteryAssessments,
           reviewQueue,
           games,
           analyses,
@@ -175,6 +182,7 @@ export async function importBackupData(
         database.questionHistory,
         database.questionAttempts,
         database.lessonSessions,
+        database.masteryAssessments,
         database.reviewQueue,
         database.games,
         database.analyses,
@@ -189,6 +197,7 @@ export async function importBackupData(
             database.questionHistory.clear(),
             database.questionAttempts.clear(),
             database.lessonSessions.clear(),
+            database.masteryAssessments.clear(),
             database.reviewQueue.clear(),
             database.games.clear(),
             database.analyses.clear(),
@@ -204,6 +213,7 @@ export async function importBackupData(
               tables.questionAttempts.map(({ id: _omit, ...rest }) => rest),
             ),
             database.lessonSessions.bulkPut(normalizedSessions),
+            database.masteryAssessments.bulkPut(tables.masteryAssessments),
             database.reviewQueue.bulkPut(tables.reviewQueue),
             database.games.bulkPut(tables.games),
             database.analyses.bulkPut(tables.analyses),
@@ -251,6 +261,13 @@ export async function importBackupData(
           const existingSess = await database.lessonSessions.get(sess.lessonId);
           if (!existingSess || sess.updatedAt >= existingSess.updatedAt) {
             await database.lessonSessions.put(sess);
+          }
+        }
+
+        for (const ma of tables.masteryAssessments) {
+          const existingMa = await database.masteryAssessments.get(ma.assessmentId);
+          if (!existingMa || ma.completedAt >= existingMa.completedAt) {
+            await database.masteryAssessments.put(ma);
           }
         }
 
@@ -320,6 +337,7 @@ export async function importBackupData(
         questionHistory: tables.questionHistory.length,
         questionAttempts: tables.questionAttempts.length,
         lessonSessions: tables.lessonSessions.length,
+        masteryAssessments: tables.masteryAssessments.length,
         reviewQueue: tables.reviewQueue.length,
         games: tables.games.length,
         analyses: tables.analyses.length,

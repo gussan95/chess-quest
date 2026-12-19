@@ -3,7 +3,18 @@
   "schemaVersion": 1,
   "contentVersion": 2,
   "categoryId": "cat-openings",
+  "courseId": "course-opn-principles",
   "chapterId": "ch-openings",
+  "lessonKind": "standard",
+  "difficultyLevel": 1,
+  "side": "both",
+  "skillTags": ["opening.italian.main.white", "opening.italian.giuoco_piano.black", "opening.principles.development"],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": false,
+    "aiReviewed": true,
+    "humanReviewed": false
+  },
   "title": "オープニングの手順再現（イタリアンゲーム入門）",
   "titleEn": "Italian Game Introduction",
   "description": "代表的なオープニング「イタリアンゲーム」の基本手順から、黒の2通りの応手（f7攻防とジオコ・ピアノ）まで順を追って学びます。",

@@ -1,40 +1,171 @@
 {
   "lessonId": "tac-fork-basics",
   "schemaVersion": 1,
-  "contentVersion": 3,
+  "contentVersion": 4,
   "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
   "chapterId": "ch-tactics",
-  "title": "フォークの基本解説",
-  "titleEn": "Fork Basics",
-  "description": "1つの駒で相手の2つ以上の駒を同時に攻撃する基本戦術「フォーク（両取り）」を、基礎（必要駒のみ）から全駒の実戦問題まで3段階で学びます。",
+  "lessonKind": "standard",
+  "title": "フォークの基本原理",
+  "titleEn": "Fork Principles",
+  "description": "1つの駒で2つ以上の標的を同時に攻撃する「フォーク」がなぜ決定的な駒得を生むのかを、解説・実演・実践を交互に繰り返して基礎から実戦2手まで学びます。",
   "objectives": [
-    "フォークの成立条件（同時に2つ以上を攻撃）を理解する",
-    "必要な駒だけの基礎局面と、全駒の実戦局面の両方からフォークを見抜ける",
-    "ナイトとクイーンを使ったフォークを実戦で決められる"
+    "1つの駒で2つ以上を同時攻撃する意味を説明できる",
+    "単なる複数攻撃と有効なフォークの違いを見分けられる",
+    "基礎・全駒実戦・黒番・2手誘い出しの局面でフォークを実行できる"
+  ],
+  "learningObjectives": [
+    {
+      "objectiveId": "obj-fork-principle-basic",
+      "label": "基礎局面と実戦局面でフォークを実行できる",
+      "required": true,
+      "requiredQuestionIds": [
+        "q-fork-ex1-rook",
+        "q-fork-ex2-royal"
+      ],
+      "minAccuracy": 50
+    },
+    {
+      "objectiveId": "obj-fork-principle-why",
+      "label": "フォークが成立する理由を理解している",
+      "required": true,
+      "requiredQuestionIds": [
+        "q-fork-basics-why"
+      ],
+      "minAccuracy": 100
+    }
   ],
   "difficulty": "beginner",
+  "difficultyLevel": 1,
+  "difficultyFactors": {
+    "prerequisites": 1,
+    "recognition": 1,
+    "candidates": 2,
+    "defense": 1,
+    "combination": 2,
+    "evaluation": 1
+  },
   "prerequisites": [],
-  "tags": ["tactics", "fork", "knight", "queen"],
+  "tags": [
+    "tactics",
+    "fork",
+    "knight",
+    "queen"
+  ],
+  "skillTags": [
+    "fork.principle.double_attack",
+    "fork.knight.attack",
+    "fork.pawn.center"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-19"
+  },
   "steps": [
     {
       "stepId": "step-fork-intro",
       "title": "フォーク（両取り）とは",
-      "body": "フォークとは、1つの駒を動かして相手の2つ以上の駒（またはキングと駒）を同時に攻撃する戦術です。相手は1手に1つしか逃げられないため、確実に駒得できます。まずは動きの例を確認するか、「理解した」を押して基礎から実戦までの例題3問に挑戦しましょう。",
+      "body": "フォークとは、1つの駒を動かして相手の2つ以上の駒（またはキングと駒）を同時に攻撃する戦術です。相手は1手に1つしか逃げられないため、確実に駒得できます。まずは動きの例を確認するか、「理解した」を押して基礎から実戦までの例題に挑戦しましょう。",
       "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
       "orientation": "w",
       "arrows": [
-        { "from": "d5", "to": "c7", "color": "green" }
+        {
+          "from": "d5",
+          "to": "c7",
+          "color": "green"
+        }
       ],
       "highlights": [
-        { "square": "e8", "type": "attack" },
-        { "square": "a8", "type": "attack" }
+        {
+          "square": "e8",
+          "type": "attack"
+        },
+        {
+          "square": "a8",
+          "type": "attack"
+        }
       ],
-      "demoMoves": ["d5c7", "e8d7", "c7a8"],
+      "demoMoves": [
+        "d5c7",
+        "e8d7",
+        "c7a8"
+      ],
       "demoMoveComments": {
         "1": "1. Nc7+! e8のキングとa8のルークを同時に攻撃しました。",
         "2": "1... Kd7 黒はキングへのチェックを逃げるしかありません。",
         "3": "2. Nxa8 無防備になったルークを獲得できました。"
       },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-fork-why-fails",
+      "title": "単なる複数攻撃との違い",
+      "body": "2つの駒を同時に狙えても、それだけではフォークとして有効とは限りません。①仕掛けた駒がすぐ取られる、②1手で両方守られる、③価値の高い駒を狙えていない場合は失敗します。次の理解度確認で見分けてみましょう。",
+      "fen": "r3k3/8/4n3/3N4/8/8/8/4K3 w - - 0 1",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d5",
+          "to": "c7",
+          "color": "red"
+        },
+        {
+          "from": "e6",
+          "to": "c7",
+          "color": "amber"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c7",
+          "type": "incorrect"
+        },
+        {
+          "square": "e6",
+          "type": "defense"
+        }
+      ],
+      "demoMoves": [
+        "d5c7",
+        "e6c7"
+      ],
+      "demoMoveComments": {
+        "1": "1. Nc7+? 一見K+Rの両取りですが…",
+        "2": "1... Nxc7 守備役のe6ナイトにそのまま取られてしまいます。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-fork-practical-tip",
+      "title": "全駒実戦でフォークを探すコツ",
+      "body": "駒が増えた実戦局面では、まず「相手の守りが消えたマス（弱点）」と「同じ色に並ぶ価値の高い2駒」を探します。続けて全駒の実戦問題（白番・黒番・2手誘い出し）で体感しましょう。",
+      "fen": "r1b1k1nr/pppp1ppp/2n3q1/2bNp3/2B1P3/5N2/PPPP1PPP/R1BQK2R w KQkq - 4 6",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d5",
+          "to": "c7",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c7",
+          "type": "hint"
+        },
+        {
+          "square": "g6",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
       "allowFreeExplore": true,
       "hints": {}
     }
@@ -44,12 +175,23 @@
       "questionId": "q-fork-ex1-rook",
       "role": "check",
       "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "guided",
+      "skillTags": [
+        "fork.principle.double_attack",
+        "fork.knight.attack"
+      ],
+      "objectiveIds": [
+        "obj-fork-principle-basic"
+      ],
       "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
       "orientation": "w",
       "shortInstruction": "Lv.1 基礎：ナイトでキングとルークをフォークしよう",
       "instruction": "例題1（Lv.1 基礎・必要駒のみ）：d5のナイトを動かして、黒のキング(e8)とルーク(a8)を同時に攻撃するフォークを指してください。",
-      "explanation": "1. Nc7+ により e8 のキングにチェックをかけながら、同時に a8 のルークも攻撃できます。",
-      "acceptedMoves": ["d5c7"],
+      "explanation": "1. Nc7+ により e8 のキングにチェックをかけながら、同時に a8 のルークも攻撃できます。黒はチェックへの対応が必須なため a8 のルークを守れず、次の手でルークを獲得できます。",
+      "acceptedMoves": [
+        "d5c7"
+      ],
       "moveComments": {
         "d5c7": "正解！Nc7+ でキングとルークを同時に攻撃できました。"
       },
@@ -62,32 +204,126 @@
         "correct": "正解！見事なナイトフォークです。",
         "incorrect": "e8 のキングと a8 のルークの両方に利くマスへナイトを動かしましょう。",
         "mistakeTags": {
-          "d5f6": ["check-without-fork"],
-          "d5e7": ["check-to-unsafe-square"]
+          "d5f6": [
+            "check-without-fork"
+          ],
+          "d5e7": [
+            "check-to-unsafe-square"
+          ]
         }
       },
       "arrows": [],
       "highlights": [
-        { "square": "d5", "type": "info" }
+        {
+          "square": "d5",
+          "type": "info"
+        }
       ],
       "explanationArrows": [
-        { "from": "c7", "to": "e8", "color": "green" },
-        { "from": "c7", "to": "a8", "color": "green" }
+        {
+          "from": "c7",
+          "to": "e8",
+          "color": "green"
+        },
+        {
+          "from": "c7",
+          "to": "a8",
+          "color": "green"
+        }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "fork", "knight"]
+      "tags": [
+        "tactics",
+        "fork",
+        "knight"
+      ]
+    },
+    {
+      "questionId": "q-fork-basics-why",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "check",
+      "skillTags": [
+        "fork.principle.double_attack",
+        "fork.condition.validity"
+      ],
+      "objectiveIds": [
+        "obj-fork-principle-why"
+      ],
+      "fen": "r3k3/8/4n3/3N4/8/8/8/4K3 w - - 0 1",
+      "orientation": "w",
+      "shortInstruction": "この局面で 1. Nc7+ が有効でない理由を選ぼう",
+      "instruction": "理解度確認：この局面でも c7 へ跳ねれば e8 キングと a8 ルークを同時に狙えます。しかし 1. Nc7+ は有効なフォークになりません。最も決定的な理由を選んでください。",
+      "explanation": "c7 に跳ねても e6 の黒ナイトに 1... Nxc7 と取られてしまいます。フォークを実行する前には必ず「移動先のマスが相手の駒に守られていないか」を確認しましょう。",
+      "options": [
+        {
+          "id": "safe",
+          "label": "e6 の黒ナイトに c7 で取られてしまうから"
+        },
+        {
+          "id": "value",
+          "label": "ルークよりナイトのほうが価値が高いから"
+        },
+        {
+          "id": "escape",
+          "label": "黒キングが d7 に逃げると同時にルークを守れるから"
+        }
+      ],
+      "correctOptionIds": [
+        "safe"
+      ],
+      "hints": {
+        "level1": "c7 マスを利かせている黒の駒がないか確認しましょう。"
+      },
+      "feedback": {
+        "correct": "正解！移動先の安全性確認はすべての戦術の基本です。",
+        "incorrect": "e6 にある黒ナイトの利きをもう一度チェックしましょう。"
+      },
+      "arrows": [],
+      "highlights": [
+        {
+          "square": "c7",
+          "type": "info"
+        }
+      ],
+      "explanationArrows": [
+        {
+          "from": "e6",
+          "to": "c7",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "concept"
+      ]
     },
     {
       "questionId": "q-fork-ex2-royal",
       "role": "application",
       "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.knight.attack",
+        "fork.principle.double_attack"
+      ],
+      "objectiveIds": [
+        "obj-fork-principle-basic"
+      ],
       "fen": "r1b1k1nr/pppp1ppp/2n3q1/2bNp3/2B1P3/5N2/PPPP1PPP/R1BQK2R w KQkq - 4 6",
       "orientation": "w",
       "shortInstruction": "Lv.2 実戦：全駒の中からナイトフォークを決めよう",
       "instruction": "例題2（Lv.2 実戦・全駒）：黒がクイーンを g6 へ出して c7 の守りが薄くなりました。白番としてキングとルークを同時に狙うフォークを決めてください。",
       "explanation": "6. Nxc7+! で e8 の黒キングにチェックをかけながら a8 のルークを同時に攻撃できます。黒クイーンが d8 から離れたことで c7 が無防備になっていました。",
-      "acceptedMoves": ["d5c7"],
+      "acceptedMoves": [
+        "d5c7"
+      ],
       "moveComments": {
         "d5c7": "見事！Nxc7+ でキングとルークを両取りし、実戦で決定的な駒得になります。"
       },
@@ -100,24 +336,100 @@
         "correct": "完璧な実戦ナイトフォークです！",
         "incorrect": "d5 のナイトで黒キングにチェックをかけつつルークも同時に狙えるマスを探しましょう。",
         "mistakeTags": {
-          "d5f6": ["check-without-fork"],
-          "d5b6": ["knight-captured-by-pawn"]
+          "d5f6": [
+            "check-without-fork"
+          ],
+          "d5b6": [
+            "knight-captured-by-pawn"
+          ]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "c7", "to": "e8", "color": "green" },
-        { "from": "c7", "to": "a8", "color": "green" }
+        {
+          "from": "c7",
+          "to": "e8",
+          "color": "green"
+        },
+        {
+          "from": "c7",
+          "to": "a8",
+          "color": "green"
+        }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "fork", "knight", "practical"]
+      "tags": [
+        "tactics",
+        "fork",
+        "knight",
+        "practical"
+      ]
+    },
+    {
+      "questionId": "q-fork-basics-black-rook",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.knight.attack",
+        "fork.principle.double_attack"
+      ],
+      "fen": "4k3/8/8/8/3n4/8/8/R3K3 b - - 0 1",
+      "orientation": "b",
+      "shortInstruction": "黒番練習：ナイトで白キングとルークをフォーク",
+      "instruction": "黒番の例題：自分の側だけでなく相手側（黒番）からもフォークを見抜く練習です。d4 の黒ナイトで白キング(e1)と白ルーク(a1)を同時に攻撃してください。",
+      "explanation": "1... Nc2+! は e1 の白キングにチェックをかけながら同時に a1 の白ルークを攻撃するナイトフォークです。白が 2. Kd2 とキングを動かしても 2... Nxa1 でルークを獲得できます。",
+      "acceptedMoves": [
+        "d4c2"
+      ],
+      "moveComments": {
+        "d4c2": "正解！1... Nc2+ で白キング(e1)と白ルーク(a1)を両取りしました。"
+      },
+      "hints": {
+        "level1": "黒の d4 ナイトから e1 と a1 の両方に届くマスを探しましょう。",
+        "level2": "c2 マスが e1 と a1 の両方に L 字で届きます。",
+        "level3": "Nc2+ (d4 → c2) を指してください。"
+      },
+      "feedback": {
+        "correct": "素晴らしい！黒番でもフォークを素早く見抜きました。",
+        "incorrect": "e1 の白キングへのチェックと同時に a1 のルークへ利くマスを探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "c2",
+          "to": "e1",
+          "color": "green"
+        },
+        {
+          "from": "c2",
+          "to": "a1",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "knight",
+        "black"
+      ]
     },
     {
       "questionId": "q-fork-ex3-queen",
       "role": "application",
       "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.pawn.center",
+        "fork.setup.decoy"
+      ],
       "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
       "orientation": "w",
       "shortInstruction": "Lv.3 実戦応用（2手）：誘い出しからフォークを決める手順",
@@ -151,28 +463,84 @@
         "correct": "正解！フォークを決めるための誘い出しから両取りまで、2手の読みを完璧に決めました。",
         "incorrect": "1手目は相手を e5 へ誘い出す Nxe5 (f3 → e5)、その後の 2手目で c5 と e5 を同時に狙う手を考えましょう。",
         "mistakeTags": {
-          "f1c4": ["missed-center-fork-trick"]
+          "f1c4": [
+            "missed-center-fork-trick"
+          ]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "f3", "to": "e5", "color": "blue" },
-        { "from": "d2", "to": "d4", "color": "green" },
-        { "from": "d4", "to": "c5", "color": "red" },
-        { "from": "d4", "to": "e5", "color": "red" }
+        {
+          "from": "f3",
+          "to": "e5",
+          "color": "blue"
+        },
+        {
+          "from": "d2",
+          "to": "d4",
+          "color": "green"
+        },
+        {
+          "from": "d4",
+          "to": "c5",
+          "color": "red"
+        },
+        {
+          "from": "d4",
+          "to": "e5",
+          "color": "red"
+        }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "fork", "sequence", "practical"]
+      "tags": [
+        "tactics",
+        "fork",
+        "sequence",
+        "practical"
+      ]
     }
   ],
   "flow": [
-    { "kind": "step", "id": "step-fork-intro" },
-    { "kind": "question", "id": "q-fork-ex1-rook" },
-    { "kind": "question", "id": "q-fork-ex2-royal" },
-    { "kind": "question", "id": "q-fork-ex3-queen" }
+    {
+      "kind": "step",
+      "id": "step-fork-intro"
+    },
+    {
+      "kind": "question",
+      "id": "q-fork-ex1-rook"
+    },
+    {
+      "kind": "step",
+      "id": "step-fork-why-fails"
+    },
+    {
+      "kind": "question",
+      "id": "q-fork-basics-why"
+    },
+    {
+      "kind": "step",
+      "id": "step-fork-practical-tip"
+    },
+    {
+      "kind": "question",
+      "id": "q-fork-ex2-royal"
+    },
+    {
+      "kind": "question",
+      "id": "q-fork-basics-black-rook"
+    },
+    {
+      "kind": "question",
+      "id": "q-fork-ex3-queen"
+    }
   ],
-  "relatedLessons": ["tac-pin-basics"],
-  "sources": ["Chess Quest Sample Curriculum"]
+  "relatedLessons": [
+    "tac-fork-knight",
+    "tac-pin-basics"
+  ],
+  "sources": [
+    "Chess Quest Official Curriculum"
+  ]
 }

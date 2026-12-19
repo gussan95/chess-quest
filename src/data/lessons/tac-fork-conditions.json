@@ -1,0 +1,533 @@
+{
+  "lessonId": "tac-fork-conditions",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
+  "lessonKind": "standard",
+  "title": "フォークの成立条件（成功例と失敗例）",
+  "titleEn": "Conditions for a Valid Fork",
+  "description": "「両取りの形」があっても成立しない偽フォーク（取られる・守られる・逆チェック・同時防御・自キングの危険）を、成功例と失敗例の比較で習得します。",
+  "objectives": [
+    "フォークを仕掛ける前に移動先の安全と標的の守りを確認できる",
+    "逆チェック（中間手）や同時防御による不成立例を見抜ける",
+    "成功例と失敗例を見分けて正しい候補手を選べる"
+  ],
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "difficultyFactors": {
+    "prerequisites": 2,
+    "recognition": 3,
+    "candidates": 3,
+    "defense": 4,
+    "combination": 2,
+    "evaluation": 3
+  },
+  "prerequisites": [
+    "tac-fork-knight",
+    "tac-fork-pawn",
+    "tac-fork-other-pieces"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "conditions"
+  ],
+  "skillTags": [
+    "fork.condition.validity",
+    "fork.condition.false_positive",
+    "fork.condition.counter_check"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-19"
+  },
+  "steps": [
+    {
+      "stepId": "step-cond-5checks",
+      "title": "フォーク不成立の5つの落とし穴",
+      "body": "形だけの「偽フォーク」に引っかかる原因は主に5つです。①仕掛けた駒が取られる ②標的が守られていて駒得にならない ③相手がより強いチェックを返す（逆チェック） ④1手で両方守る／逃げる＋守る ⑤自分のキングが先に詰まされる。成功例と失敗例を必ず比較しましょう。",
+      "fen": "r3k3/8/4n3/3N4/8/8/8/4K3 w - - 0 1",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d5",
+          "to": "c7",
+          "color": "red"
+        },
+        {
+          "from": "e6",
+          "to": "c7",
+          "color": "amber"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c7",
+          "type": "incorrect"
+        }
+      ],
+      "demoMoves": [
+        "d5c7",
+        "e6c7"
+      ],
+      "demoMoveComments": {
+        "1": "1. Nc7+? K+R の形ですが…",
+        "2": "1... Nxc7 守備駒 e6 ナイトにそのまま取られて失敗です。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-cond-countercheck",
+      "title": "逆チェック（中間手）への警戒",
+      "body": "チェックを伴わないフォークは特に危険です。相手が「逃げずにまず自陣へチェックを返す」ことで、次の手に両方の標的を助けてしまう場合があります。",
+      "fen": "r5k1/pp3ppp/4q3/3N4/8/8/PPP2PPP/R5K1 w - - 0 20",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d5",
+          "to": "c7",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e6",
+          "type": "info"
+        },
+        {
+          "square": "e1",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-cond-defense-together",
+      "title": "標的の守り・逃げる＋守るのチェック",
+      "body": "非チェックのフォークでは、価値の高い側の駒が逃げつつ「もう一方の駒を守るマス」へ移動できないか確認しましょう。守られてしまえば単なる空振りに終わることがあります。",
+      "fen": "r4rk1/pp3ppp/2q5/3N4/8/8/PPP2PPP/R4RK1 w - - 0 18",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d5",
+          "to": "e7",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "g8",
+          "type": "attack"
+        },
+        {
+          "square": "c6",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-cond-1-protected-fork",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "check",
+      "skillTags": [
+        "fork.condition.false_positive",
+        "fork.condition.validity"
+      ],
+      "fen": "r1bqk2r/ppp2ppp/2n1b3/8/3PP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 8",
+      "orientation": "w",
+      "shortInstruction": "偽フォークか成立フォークか判別しよう",
+      "instruction": "成立判定：白が 8. d5 と突くと c6 ナイトと e6 ビショップの両取りに見えます。さらにこの局面では d1 クイーンと e4 ポーンが d5 を支えています。次のうち正しい判断はどれですか？",
+      "explanation": "8. d5 は e4 ポーンと d1 クイーンの2つで守られており、黒が 8... Bxd5 としても 9. exd5 で黒ナイトを攻めながら駒得になります（さらに 8... Nb4 なら 9. dxe6 等）。フォークの支えがあるか数えて判断するのがポイントです。",
+      "options": [
+        {
+          "id": "valid",
+          "label": "成立する（d5 は e4 ポーンと d1 クイーンで十分に守られている）"
+        },
+        {
+          "id": "invalid-capture",
+          "label": "不成立（8... Bxd5 でただポーンを失う）"
+        },
+        {
+          "id": "invalid-check",
+          "label": "不成立（黒に逆チェックをかけられる）"
+        }
+      ],
+      "correctOptionIds": [
+        "valid"
+      ],
+      "hints": {
+        "level1": "d5 を守る白の駒と、d5 を攻撃する黒の駒の数を比べましょう。"
+      },
+      "feedback": {
+        "correct": "正解！支えの数を比較できれば、成否を正確に判断できます。",
+        "incorrect": "e4 ポーンと d1 クイーンが d5 マスに利いています。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "d5",
+          "color": "green"
+        },
+        {
+          "from": "e4",
+          "to": "d5",
+          "color": "blue"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "conditions"
+      ]
+    },
+    {
+      "questionId": "q-cond-2-countercheck-trap",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "check",
+      "skillTags": [
+        "fork.condition.counter_check",
+        "fork.condition.false_positive"
+      ],
+      "fen": "r5k1/pp3ppp/4q3/3N4/8/8/PPP2PPP/R5K1 w - - 0 20",
+      "orientation": "w",
+      "shortInstruction": "20. Nc7 に対する黒の反撃を考えよう",
+      "instruction": "成立判定：白が 20. Nc7 で a8 ルークと e6 クイーンを両取りしました。黒が 20... Qe5 で逃げつつ a8 を狙った場合、あるいは 20... Qe1+ のような逆チェックがある場合を想像し、白にとって最も危険な「逆チェック」はどれか選んでください。",
+      "explanation": "非チェックのフォークでは常に「相手が e1 などへチェックを返せるか」を確認する必要があります。20... Qe1+? は 21. Rxe1 で取られて失敗しますが、もし白の a1 ルークがなければ 20... Qe1+ がバックランクメイトになる危険があります！",
+      "options": [
+        {
+          "id": "qe1",
+          "label": "20... Qe1+（もし a1 ルークがなければバックランクメイトになる筋）"
+        },
+        {
+          "id": "qc6",
+          "label": "20... Qc6（a8 を捨てる代わりに c7 ナイトを狙う）"
+        },
+        {
+          "id": "no-check",
+          "label": "黒クイーンは絶対に白キングへチェックできない"
+        }
+      ],
+      "correctOptionIds": [
+        "qe1"
+      ],
+      "hints": {
+        "level1": "白キング(g1)の前に並んだ f2/g2/h2 ポーンに注目しましょう。"
+      },
+      "feedback": {
+        "correct": "正解！チェックを伴わないフォークの前には「バックランク等の逆チェック」を確認する習慣が必須です。",
+        "incorrect": "e6 クイーンが 1 段目に降りてくる筋を確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e6",
+          "to": "e1",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "conditions",
+        "back-rank"
+      ]
+    },
+    {
+      "questionId": "q-cond-3-avoid-fake-fork",
+      "role": "application",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.condition.false_positive",
+        "fork.condition.validity"
+      ],
+      "fen": "r3k2r/ppp2ppp/2n1b3/3N4/8/8/PPP2PPP/R3K2R w KQkq - 0 12",
+      "orientation": "w",
+      "shortInstruction": "12. Nxc7+ が有効か失敗か判断しよう",
+      "instruction": "成立判定：白が 12. Nxc7+ と c7 ポーンを取れば、e8 キングと a8 ルークのフォークです。しかしこの局面には大きな落とし穴があるか確認してください。12. Nxc7+ は成立しますか？",
+      "explanation": "よく見ると c7 マスには黒の c6 ナイトも e6 ビショップも利いていません！（c6 ナイトは b4/d4/e5/e7/a5/b8、e6 ビショップは d5/f5/d7/f7 に利くだけ）。つまり 12. Nxc7+ は一見危なそうでも、実際には完全に成立する好手です。",
+      "options": [
+        {
+          "id": "yes",
+          "label": "成立する（c7 を守る黒の駒が実際にはない）"
+        },
+        {
+          "id": "no-n",
+          "label": "不成立（c6 ナイトに c7 で取られる）"
+        },
+        {
+          "id": "no-b",
+          "label": "不成立（e6 ビショップに c7 で取られる）"
+        }
+      ],
+      "correctOptionIds": [
+        "yes"
+      ],
+      "hints": {
+        "level1": "c6 ナイトと e6 ビショップが本当に c7 マスを攻撃しているか、1マスずつ数えましょう。"
+      },
+      "feedback": {
+        "correct": "正解！思い込みでなく実際に利きを数えることが実戦の強さにつながります。",
+        "incorrect": "ナイトは隣（c6→c7）を取れませんし、ビショップも色違いです。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d5",
+          "to": "c7",
+          "color": "green"
+        },
+        {
+          "from": "c7",
+          "to": "e8",
+          "color": "green"
+        },
+        {
+          "from": "c7",
+          "to": "a8",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "conditions"
+      ]
+    },
+    {
+      "questionId": "q-cond-4-execute-safe-fork",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.condition.validity",
+        "fork.knight.royal"
+      ],
+      "fen": "r3k2r/ppp2ppp/2n1b3/3N4/8/8/PPP2PPP/R3K2R w KQkq - 0 12",
+      "orientation": "w",
+      "allowDuplicateFen": true,
+      "shortInstruction": "安全確認済みのナイトフォークを実行しよう",
+      "instruction": "さきほど安全を確認した局面です。実際に白ナイトを動かしてフォークを決めてください。",
+      "explanation": "12. Nxc7+! により e8 キングへのチェックと a8 ルークへの攻撃を両立できます。12... Kd7 13. Nxa8 で決定的な駒得です。",
+      "acceptedMoves": [
+        "d5c7"
+      ],
+      "hints": {
+        "level1": "d5 のナイトを c7 へ動かします。",
+        "level3": "Nxc7+ (d5 → c7) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！安全確認してから確実に決められました。",
+        "incorrect": "c7 のポーンを取る一手を確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "c7",
+          "to": "e8",
+          "color": "green"
+        },
+        {
+          "from": "c7",
+          "to": "a8",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "knight"
+      ]
+    },
+    {
+      "questionId": "q-cond-5-find-safe-target",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "find-best-move",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.condition.validity",
+        "fork.condition.false_positive"
+      ],
+      "fen": "r3k2r/pp1q1ppp/2n1p3/3N4/8/8/PPP2PPP/R2Q1RK1 w kq - 0 14",
+      "orientation": "w",
+      "shortInstruction": "偽フォークに注意して最善手を選ぼう",
+      "instruction": "実戦応用：14. Nxc7+? は黒クイーン(d7)に取られる偽フォークです！黒キング・黒クイーン・d5 ナイトの安全をよく確認し、白が駒損せず有利を保つ一手（または中央への安全な退避／交換）を指してください。",
+      "explanation": "14. Nxc7+? は 14... Qxc7 でナイトを失う大悪手です。まずは偽フォークを冷静に見送ることが重要で、14. Ne3 または 14. Nf4 と中央の安全なマスへナイトを引けば均衡を保てます。",
+      "acceptedMoves": [
+        "d5e3",
+        "d5f4"
+      ],
+      "hints": {
+        "level1": "d7 の黒クイーンが c7 マスを守っているため、Nxc7+ は絶対に避けましょう。",
+        "level2": "d5 のナイトを安全なマス（e3 や f4 など）へ引きましょう。"
+      },
+      "feedback": {
+        "correct": "正解！偽フォークの罠を冷静に回避しました。",
+        "incorrect": "c7 は黒クイーンに守られています。ナイトを安全なマスへ退避させる手を探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d7",
+          "to": "c7",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "conditions"
+      ]
+    },
+    {
+      "questionId": "q-cond-6-black-false-check",
+      "role": "application",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.condition.false_positive",
+        "fork.defense.recognition"
+      ],
+      "fen": "r4rk1/ppp2ppp/8/8/3n4/2Q5/PPP1RPPP/R5K1 b - - 0 16",
+      "orientation": "b",
+      "shortInstruction": "黒番：16... Ne2+ が成立するか判別しよう",
+      "instruction": "黒番の成立判定：白のルークが e2 に配置されています。黒が 16... Ne2+ と跳ねると g1 キングと c3 クイーンの両取りに見えますが、本当に成立しますか？",
+      "explanation": "e2 は白の e2 ルーク自身の上なので、16... Nxe2+ とルークを取ればチェックがかかり、しかも白クイーン(c3)も同時に攻撃できます。17. Kf1 Nxc3 で決定的勝利です！（※16... Nxe2+ は駒を取るだけでなく、16... Nxe2+ が白キングを逃がしつつクイーンも取る絶大なフォークです）。",
+      "options": [
+        {
+          "id": "strong",
+          "label": "大成立！ルークを取りながらチェック＆クイーン両取りになる"
+        },
+        {
+          "id": "fails",
+          "label": "不成立！白のポーンやナイトに e2 で取られてしまう"
+        },
+        {
+          "id": "blocked",
+          "label": "不成立！クイーンとルークが同じ色ではない"
+        }
+      ],
+      "correctOptionIds": [
+        "strong"
+      ],
+      "hints": {
+        "level1": "e2 マスを守っている白の駒があるか確認しましょう（f1 や g1 など）。"
+      },
+      "feedback": {
+        "correct": "正解！標的の一つ（e2 ルーク）を取りながら別の標的（c3 クイーン）とキングを狙う最強の形です。",
+        "incorrect": "e2 を守る白駒は存在せず、16... Nxe2+ で一気に勝勢になります。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "e2",
+          "color": "green"
+        },
+        {
+          "from": "e2",
+          "to": "g1",
+          "color": "green"
+        },
+        {
+          "from": "e2",
+          "to": "c3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "conditions",
+        "black"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-cond-5checks"
+    },
+    {
+      "kind": "question",
+      "id": "q-cond-1-protected-fork"
+    },
+    {
+      "kind": "step",
+      "id": "step-cond-countercheck"
+    },
+    {
+      "kind": "question",
+      "id": "q-cond-2-countercheck-trap"
+    },
+    {
+      "kind": "step",
+      "id": "step-cond-defense-together"
+    },
+    {
+      "kind": "question",
+      "id": "q-cond-3-avoid-fake-fork"
+    },
+    {
+      "kind": "question",
+      "id": "q-cond-4-execute-safe-fork"
+    },
+    {
+      "kind": "question",
+      "id": "q-cond-5-find-safe-target"
+    },
+    {
+      "kind": "question",
+      "id": "q-cond-6-black-false-check"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-other-pieces",
+    "tac-fork-preparation"
+  ],
+  "sources": [
+    "Chess Quest Official Curriculum"
+  ]
+}

@@ -4,27 +4,38 @@
 - 独自 React + SVG 共通チェス盤、チェスルールラッパー、非破壊タイムライン、IndexedDB v1、ボードラボ、基礎テスト 23 件完了。
 
 ## Phase 2：インタラクティブ学習エンジン（完了）
+- `flow` 混在順、Type A〜H 全問題形式エバリュエータ、IndexedDB v2（セッション・試行履歴）、独立 SRS 初期間隔スケジューラ、サンプル教材 5 本、モバイル集中 UI・縦バランス調整完了（`v0.2.10`）。
 
-実装日: 2026-12-08
+## Phase 3：Chess Academy（Stage 3A〜3D 完了・Stage 3E ユーザー実機確認待ち）
 
-### 実装済み項目
-- [x] データスキーマ拡張（`flow` 混在順、ステップデモ手順・誘導着手、Type B 統一再帰ツリー、Type G スクリプト応手、誤答分類タグ `mistakeTags`）
-- [x] 教材自動ローダー (`src/data/lessonRepository.ts`) & 自動検証器 (`lessonValidator.ts`, `npm run validate:lessons`)
-- [x] Type A〜H 全問題形式エバリュエータ (`src/engine/lesson/evaluators/`)
-  - Type G 簡易合法手フォールバック不使用・`byMoveHistory` > `byPositionKey` 優先・`random` 確定キャッシュ・`unsupported` 非誤答集計
-- [x] レッスン再生エンジン (`lessonSession.ts`) & 将来拡張アダプタ契約 (`adapters.ts`)
-- [x] IndexedDB `version(2)` 非破壊アップグレード（`lessonSessions`, `questionAttempts`, `questionHistory` 拡張）
-  - 直列化保存キュー＆`revision`/`closed`/複数タブ競合防止
-  - 20試行保存上限と総試行カウント整合、二重保存防止 (`attemptKey` / `historyKey`)
-  - Phase 1 バックアップ（`v1`）と Phase 2 バックアップ（`v2`）の相互互換
-- [x] 独立 SRS 初期間隔スケジューラ (`src/engine/srs/basicSrsScheduler.ts`)
-- [x] 動作確認用サンプル教材 5 本（フォーク、ピン、イタリアンゲーム、複数手コンビネーション、複数正解局面）
-- [x] 共通レッスンプレイヤー UI、チェスアカデミー一覧、ホーム画面途中再開導線、ボードラボ `?fen=` 連携
+実装日: 2026-12-19（`v0.3.0`）
+
+### 完了項目
+- [x] **Stage 3A**：全体設計・7 ジャンルカリキュラムマップ・フォーク 11 レッスン構成・追加要件反映
+- [x] **Stage 3B**：アカデミー基盤
+  - カリキュラム v2（`Category -> Course -> LessonEntry[]`, v1 後方互換、Phase 4 オープニング子コース・白黒サイド・合流キー予約）
+  - 5 段階難易度（`Lv.1〜5`＋6 要素）・安定スキルタグマスタ (`src/data/curriculum/skillTags.json`)・4 軸検証フラグ（`ruleVerified`, `engineVerified`, `aiReviewed`, `humanReviewed`）
+  - IndexedDB `version(3)` 非破壊アップグレード（`masteryAssessments` 追加、バックアップ `v3` 対応＋`v1/v2` 互換）
+  - 既存 `mastered` 習得記録保護・手動スキップの `mastered` / `mastery=100` 禁止
+  - 軽量メタデータ境界（`LessonMetadata` / `loadLessonById`）
+  - 階層 UI（アカデミートップ `/academy` → ジャンル `/academy/category/:categoryId` → コース `/academy/course/:courseId` → レッスン・確認テスト `/academy/lesson/:lessonId`、Phase 2 モバイル集中 UI 維持）
+  - 習得確認テスト制御（全履歴未見優先抽出、不足時既出補完明示、途中再開維持、ヒント/解答/やり直し/スキップ禁止、不合格時の弱点レビュー自動登録）
+  - 教材制作ガイドライン・テンプレート（`docs/curriculum/`）
+- [x] **Stage 3C**：フォーク習得コース正式教材 11 レッスン制作（29 ステップ・12 デモ・73 問、黒番 22 問）
+  - `tac-fork-basics`（v4 昇格、既存 3 問 ID 保持）〜 `tac-fork-mastery-test`（16 問プール・5 グループ・2×8 未見セット）
+  - 既存 4 教材へメタデータ追記（`tac-multi-move-combo` の非手番チェック局面修正含む）
+- [x] **Stage 3D**：品質検証
+  - `lessonValidator.ts` 強化（前提循環参照・スキルタグ・プール整合・非手番キングチェック検出）
+  - 開発用 `stockfish` v19.0.2 WASM 検証スクリプト（`npm run verify:stockfish`）整備・全 59 着手評価問題で要確認警告 0 件
+  - 全 12 テストファイル・57 テスト合格、本番ビルド成功
+
+### 停止地点
+- **Stage 3E（ユーザー実機確認）**：全教材 `humanReviewed: false`。ユーザーの承認後に Stage 3F（他ジャンル展開）へ進む。
 
 ## 今後のロードマップ
-- **Phase 3**：チェスアカデミー拡充（カリキュラム階層表示、理解度テストスキップ、初期20〜30レッスン収録）
+- **Stage 3F**：ピン・スキュア・防御・戦略・エンドゲーム等への教材展開
 - **Phase 4**：オープニング・定跡・トラップ・分岐ツリー・レパートリー
 - **Phase 5**：問題演習（Lichess問題データ分割読込）・復習 UI（SRS 深化）
-- **Phase 6**：Stockfish WASM（シングルスレッド Web Worker）・COM対戦・Type G 動的応手接続
+- **Phase 6**：Stockfish WASM（アプリ本体搭載・Web Worker）・COM対戦・Type G 動的応手接続
 - **Phase 7**：局後検討・評価値グラフ・Chess.com 公開 API 連携
-- **Phase 8**：スマホUI最終最適化・PWA・オフライン対応・GitHub Pages 公開
+- **Phase 8**：スマホUI最終最適化・PWA・オフライン対応最終化

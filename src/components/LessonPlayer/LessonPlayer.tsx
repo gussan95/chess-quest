@@ -57,10 +57,19 @@ import {
   undoLastUserMoveInItem,
   updateDraftSelection,
 } from '@/engine/lesson/lessonSession';
+import {
+  evaluateMasteryAssessment,
+  evaluateStandardLessonCompletion,
+} from '@/engine/academy/masteryEvaluator';
+import { getCourseForLesson } from '@/engine/academy/curriculumService';
 import { useSettings } from '@/hooks/useSettings';
 import { db } from '@/storage/database/db';
-import type { LessonSessionSnapshot } from '@/storage/database/types';
+import type {
+  LessonSessionSnapshot,
+  MasteryAssessmentRecord,
+} from '@/storage/database/types';
 import { SessionPersistenceQueue } from '@/storage/repositories/lessonSessionRepository';
+import { recordMasteryAssessment } from '@/storage/repositories/masteryAssessmentRepository';
 import { upsertLessonProgress } from '@/storage/repositories/progressRepository';
 import {
   recordQuestionAttempt,
@@ -68,15 +77,22 @@ import {
 } from '@/storage/repositories/questionHistoryRepository';
 import {
   clearLessonReview,
+  enqueueWeaknessReview,
   scheduleLessonReview,
 } from '@/storage/repositories/reviewQueueRepository';
 import { playChessSound } from '@/utils/sound';
+import { AssessmentSummary } from './AssessmentSummary';
 import { LessonSummary } from './LessonSummary';
 
 interface LessonPlayerProps {
   lesson: Lesson;
   initialSnapshot: LessonSessionSnapshot | null;
   nextLesson: Lesson | null;
+  backPath?: string;
+  courseId?: string;
+  assessmentDrawnQuestionIds?: string[];
+  assessmentUnseenQuestionIds?: string[];
+  onRetakeAssessment?: () => void;
   onManualSkipLesson?: () => Promise<void>;
 }
 
@@ -125,15 +141,26 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   lesson,
   initialSnapshot,
   nextLesson,
+  backPath = '/academy',
+  courseId,
+  assessmentDrawnQuestionIds,
+  assessmentUnseenQuestionIds,
+  onRetakeAssessment,
   onManualSkipLesson,
 }) => {
   const { settings } = useSettings();
   const persistenceQueueRef = useRef<SessionPersistenceQueue>(new SessionPersistenceQueue(db));
   const moreMenuRef = useRef<HTMLDivElement>(null);
+  const isAssessmentMode = lesson.lessonKind === 'mastery_assessment';
 
   const initialRestored = useMemo(
-    () => restoreLessonSession(lesson, initialSnapshot),
-    [lesson, initialSnapshot],
+    () =>
+      restoreLessonSession(lesson, initialSnapshot, Date.now(), {
+        drawnQuestionIds: assessmentDrawnQuestionIds,
+        unseenQuestionIds: assessmentUnseenQuestionIds,
+        assessmentMode: isAssessmentMode,
+      }),
+    [lesson, initialSnapshot, assessmentDrawnQuestionIds, assessmentUnseenQuestionIds, isAssessmentMode],
   );
 
   const [session, setSession] = useState<LessonSessionState>(initialRestored.state);
@@ -146,6 +173,10 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   const [orientationOverride, setOrientationOverride] = useState<Color | null>(null);
   const [freeTimeline, setFreeTimeline] = useState<GameTimelineState | null>(null);
   const [nextReviewAt, setNextReviewAt] = useState<string | null>(null);
+  const [assessmentResult, setAssessmentResult] = useState<{
+    record: MasteryAssessmentRecord;
+    recommendedReviewLessonIds: string[];
+  } | null>(null);
 
   // ポップアップ解説・デモ鑑賞・展開状態・メニュー開閉
   const [stepOverlayDismissed, setStepOverlayDismissed] = useState(false);
@@ -282,14 +313,110 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       return acc + wrong;
     }, 0);
 
-    const hasWeakness =
-      totalIncorrectAttempts > 0 ||
-      summary.skippedCount > 0 ||
-      summary.totalHintsUsed > 0 ||
-      summary.correctCount < summary.totalQuestions;
+    // 確認テストモード: 厳格な習得判定・全履歴連携・弱点レビュー自動登録
+    if (finalState.assessmentMode) {
+      const targetCourseId =
+        finalState.lesson.assessmentConfig?.targetCourseId ?? courseId;
+      const evalOut = evaluateMasteryAssessment(finalState.lesson, finalState, {
+        scopeType: targetCourseId ? 'course' : 'lesson',
+        targetId: targetCourseId ?? finalState.lesson.lessonId,
+        unseenQuestionIds: finalState.unseenQuestionIds ?? [],
+      });
 
+      await recordMasteryAssessment(evalOut.record, db);
+
+      if (evalOut.record.passed) {
+        await clearLessonReview(finalState.lesson.lessonId, db);
+        await upsertLessonProgress(
+          {
+            lessonId: finalState.lesson.lessonId,
+            status: 'mastered',
+            studyCountDelta: 1,
+            correctCountDelta: summary.correctCount,
+            incorrectCountDelta: totalIncorrectAttempts,
+            hintUsedCountDelta: summary.totalHintsUsed,
+            firstAttemptAccuracy: evalOut.record.scorePercent,
+            completionMethod: 'completed',
+            contentVersion: finalState.lesson.contentVersion,
+            lastStepIndex: finalState.playlist.length - 1,
+            lastItemId: finalState.playlist[finalState.playlist.length - 1]?.id,
+            mastery: evalOut.record.scorePercent,
+            masteredAt: evalOut.record.completedAt,
+            masteredContentVersion: finalState.lesson.contentVersion,
+            achievedObjectiveIds: evalOut.achievedObjectiveIds,
+            weakSkillTags: [],
+            lastStudiedAt: evalOut.record.completedAt,
+            nextReviewAt: null,
+          },
+          db,
+        );
+
+        // 飛び級合格: 対象コース内の未受講レッスンには「確認テストによる飛び級 (test-skip)」を記録
+        // ※実際には確認していない個別学習目標は無条件達成にしない
+        if (targetCourseId) {
+          const courseCtx = getCourseForLesson(finalState.lesson.lessonId);
+          if (courseCtx) {
+            for (const entry of courseCtx.course.lessons) {
+              if (entry.status !== 'published' || entry.lessonId === finalState.lesson.lessonId) {
+                continue;
+              }
+              const existing = await db.lessonProgress.get(entry.lessonId);
+              if (!existing || existing.status === 'unstarted' || existing.completionMethod === 'manual-skip') {
+                await upsertLessonProgress(
+                  {
+                    lessonId: entry.lessonId,
+                    status: 'mastered',
+                    completionMethod: 'test-skip',
+                    contentVersion: finalState.lesson.contentVersion,
+                    masteredAt: evalOut.record.completedAt,
+                    lastStudiedAt: evalOut.record.completedAt,
+                    nextReviewAt: null,
+                  },
+                  db,
+                );
+              }
+            }
+          }
+        }
+      } else {
+        // 不合格: 弱点スキルタグに対応するレッスンを復習キューへ登録
+        for (const revLessonId of evalOut.recommendedReviewLessonIds) {
+          await enqueueWeaknessReview(revLessonId, db);
+        }
+        await upsertLessonProgress(
+          {
+            lessonId: finalState.lesson.lessonId,
+            status: 'completed',
+            studyCountDelta: 1,
+            correctCountDelta: summary.correctCount,
+            incorrectCountDelta: totalIncorrectAttempts,
+            hintUsedCountDelta: summary.totalHintsUsed,
+            firstAttemptAccuracy: evalOut.record.scorePercent,
+            completionMethod: 'completed',
+            contentVersion: finalState.lesson.contentVersion,
+            lastStepIndex: finalState.playlist.length - 1,
+            lastItemId: finalState.playlist[finalState.playlist.length - 1]?.id,
+            mastery: evalOut.record.scorePercent,
+            achievedObjectiveIds: evalOut.achievedObjectiveIds,
+            weakSkillTags: evalOut.record.weakSkillTags,
+            lastStudiedAt: evalOut.record.completedAt,
+            preserveMastery: true,
+          },
+          db,
+        );
+      }
+
+      setAssessmentResult({
+        record: evalOut.record,
+        recommendedReviewLessonIds: evalOut.recommendedReviewLessonIds,
+      });
+      return;
+    }
+
+    // 通常レッスン完了: 原則 completed（受講完了）。既に mastered なら preserveMastery で保持。
+    const stdEval = evaluateStandardLessonCompletion(finalState.lesson, finalState);
     let scheduledNextReviewAt: string | null = null;
-    if (hasWeakness) {
+    if (stdEval.hasWeakness) {
       const reviewRecord = await scheduleLessonReview(
         {
           lessonId: finalState.lesson.lessonId,
@@ -310,7 +437,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     await upsertLessonProgress(
       {
         lessonId: finalState.lesson.lessonId,
-        status: 'completed',
+        status: stdEval.status,
         studyCountDelta: 1,
         correctCountDelta: summary.correctCount,
         incorrectCountDelta: totalIncorrectAttempts,
@@ -321,14 +448,17 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         lastStepIndex: finalState.playlist.length - 1,
         lastItemId: finalState.playlist[finalState.playlist.length - 1]?.id,
         mastery: summary.mastery,
+        achievedObjectiveIds: stdEval.achievedObjectiveIds,
+        weakSkillTags: stdEval.weakSkillTags,
         lastStudiedAt: new Date().toISOString(),
         nextReviewAt: scheduledNextReviewAt,
+        preserveMastery: true,
       },
       db,
     );
 
     setNextReviewAt(scheduledNextReviewAt);
-  }, []);
+  }, [courseId]);
 
   const handleRestartFromScratch = async () => {
     setMoreMenuOpen(false);
@@ -430,13 +560,41 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   };
 
   if (session.isLessonCompleted) {
+    if (isAssessmentMode) {
+      if (!assessmentResult) {
+        return (
+          <div className="py-12 text-center text-sm text-text-muted">
+            習得確認テストを集計しています...
+          </div>
+        );
+      }
+      return (
+        <AssessmentSummary
+          lesson={lesson}
+          record={assessmentResult.record}
+          recommendedReviewLessonIds={assessmentResult.recommendedReviewLessonIds}
+          courseId={courseId}
+          onRetakeAssessment={() => {
+            if (onRetakeAssessment) {
+              onRetakeAssessment();
+            } else {
+              void handleRestartFromScratch();
+            }
+          }}
+        />
+      );
+    }
+
     const summary = computeLessonCompletionSummary(session);
+    const courseCtx = getCourseForLesson(lesson.lessonId);
     return (
       <LessonSummary
         lesson={lesson}
         summary={summary}
         nextReviewAt={nextReviewAt}
         nextLesson={nextLesson}
+        courseId={courseId}
+        assessmentLessonId={courseCtx?.course.masteryAssessmentLessonId}
         onRestartLesson={() => void handleRestartFromScratch()}
       />
     );
@@ -467,9 +625,10 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           currentItem.step.acceptedRequiredMoves.length > 0),
     );
 
-  // ポップアップ表示判定
+  // ポップアップ表示判定（確認テストの問題中はテーマ・解説漏れ防止のため非表示）
   const showStepOverlay =
     overlaySlides.length > 0 &&
+    !(isAssessmentMode && currentItem.kind === 'question') &&
     (manualOverlayOpen ||
       (currentItem.kind === 'step' && !stepOverlayDismissed && !isInspectingDemo && !freeTimeline));
 
@@ -643,7 +802,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       <header className="shrink-0 border-b border-border-subtle/70 pb-1.5 space-y-1">
         <div className="flex items-center justify-between gap-1.5">
           <Link
-            to="/academy"
+            to={backPath}
             className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg hover:bg-bg-elevated text-text-secondary shrink-0"
             title="一覧へ戻る"
             aria-label="一覧へ戻る"
@@ -652,6 +811,11 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           </Link>
 
           <div className="flex items-baseline gap-2 min-w-0 flex-1">
+            {isAssessmentMode && (
+              <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300 shrink-0">
+                確認テスト
+              </span>
+            )}
             <h1 className="text-xs sm:text-sm font-bold truncate">{lesson.title}</h1>
             <span className="text-[11px] font-mono text-text-muted shrink-0">
               {session.currentIndex + 1}/{session.playlist.length}
@@ -674,15 +838,17 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                 role="menu"
                 className="absolute right-0 top-full mt-1 z-30 w-44 rounded-xl border border-border-subtle bg-bg-secondary shadow-xl p-1 space-y-0.5"
               >
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => void handleRestartFromScratch()}
-                  className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-text-primary hover:bg-bg-elevated cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5 text-text-muted" />
-                  最初から
-                </button>
+                {!isAssessmentMode && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => void handleRestartFromScratch()}
+                    className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-text-primary hover:bg-bg-elevated cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5 text-text-muted" />
+                    最初から
+                  </button>
+                )}
 
                 {onManualSkipLesson && (
                   <button
@@ -796,6 +962,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                 {question && (
                   <span className="text-text-muted shrink-0">試行 {session.attemptCount}</span>
                 )}
+                {isAssessmentMode &&
+                  question &&
+                  session.unseenQuestionIds &&
+                  !session.unseenQuestionIds.includes(question.questionId) && (
+                    <span className="rounded bg-slate-500/25 px-1.5 py-0.5 text-[10px] font-semibold text-text-secondary shrink-0">
+                      既出（復習出題）
+                    </span>
+                  )}
                 {goalSummary && (
                   <span className="rounded bg-bg-elevated px-1.5 py-0.5 text-[10px] text-text-secondary shrink-0">
                     {goalSummary}
@@ -809,7 +983,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               </div>
 
               <div className="flex items-center gap-1 shrink-0">
-                {question && detailQuestion && (
+                {question && detailQuestion && !isAssessmentMode && (
                   <button
                     type="button"
                     onClick={() => openOverlayAtSlide(overlaySlides.length - 1)}
@@ -1233,25 +1407,27 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                 {/* メインアクション列 */}
                 {isQuestionFinished ? (
                   <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setExplanationExpanded(false);
-                        const nextState = retryCurrentItem(session);
-                        setSession(nextState);
-                        persistSessionUpdate(nextState);
-                        if (question.type === 'free-study') {
-                          const tl = createTimeline(nextState.initialItemFen);
-                          if (tl.ok) setFreeTimeline(tl.state);
-                        }
-                      }}
-                      className="min-h-[40px] inline-flex items-center justify-center gap-1 rounded-lg border border-border-subtle bg-bg-secondary hover:bg-bg-elevated px-3 text-xs text-text-secondary cursor-pointer"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      やり直す
-                    </button>
+                    {!isAssessmentMode && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setExplanationExpanded(false);
+                          const nextState = retryCurrentItem(session);
+                          setSession(nextState);
+                          persistSessionUpdate(nextState);
+                          if (question.type === 'free-study') {
+                            const tl = createTimeline(nextState.initialItemFen);
+                            if (tl.ok) setFreeTimeline(tl.state);
+                          }
+                        }}
+                        className="min-h-[40px] inline-flex items-center justify-center gap-1 rounded-lg border border-border-subtle bg-bg-secondary hover:bg-bg-elevated px-3 text-xs text-text-secondary cursor-pointer"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        やり直す
+                      </button>
+                    )}
 
-                    {overlaySlides.length > 0 && (
+                    {!isAssessmentMode && overlaySlides.length > 0 && (
                       <button
                         type="button"
                         onClick={() => openOverlayAtSlide(0)}
@@ -1268,9 +1444,17 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                       onClick={handleNextItem}
                       className="min-h-[40px] flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3.5 text-xs font-semibold text-white cursor-pointer"
                     >
-                      {isLastItem ? 'レッスンを完了する' : '次の問題へ進む'}
+                      {isLastItem
+                        ? isAssessmentMode
+                          ? '結果を見る'
+                          : 'レッスンを完了する'
+                        : '次の問題へ進む'}
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
+                  </div>
+                ) : isAssessmentMode ? (
+                  <div className="min-h-[38px] flex items-center justify-center rounded-lg border border-border-subtle/70 bg-bg-secondary/60 px-3 text-[11px] text-text-muted">
+                    確認テスト中（ヒント・解答表示・やり直し不可／初回回答で確定）
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -1342,7 +1526,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                   </div>
                 )}
 
-                {!isQuestionFinished && question.allowSkip && (
+                {!isAssessmentMode && !isQuestionFinished && question.allowSkip && (
                   <div className="flex justify-center pt-0.5">
                     <button
                       type="button"

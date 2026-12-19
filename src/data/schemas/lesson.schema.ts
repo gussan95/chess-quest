@@ -2,9 +2,12 @@ import { z } from 'zod';
 import {
   BoardArrowSchema,
   ColorSchema,
+  DifficultyLevelSchema,
   DifficultySchema,
   FenStringSchema,
   HintsSchema,
+  LessonVerificationSchema,
+  SkillTagSchema,
   SquareHighlightSchema,
   SquareSchema,
   StableIdSchema,
@@ -48,19 +51,63 @@ export const LessonStepSchema = z.object({
   allowFreeExplore: z.boolean().default(true),
 });
 
+export const LearningObjectiveSchema = z.object({
+  objectiveId: StableIdSchema,
+  label: z.string().min(1),
+  required: z.boolean().default(true),
+  requiredQuestionIds: z.array(StableIdSchema).optional(),
+  requiredSkillTags: z.array(SkillTagSchema).optional(),
+  minAccuracy: z.number().min(0).max(100).default(50),
+});
+
+export const AssessmentPoolGroupSchema = z.object({
+  groupId: StableIdSchema,
+  label: z.string().min(1),
+  drawCount: z.number().int().positive(),
+  requiredMinCorrect: z.number().int().min(0).default(0),
+});
+
+export const AssessmentConfigSchema = z.object({
+  passThresholdPercent: z.number().min(1).max(100).default(80),
+  drawCount: z.number().int().positive(),
+  disallowHints: z.boolean().default(true),
+  disallowReveal: z.boolean().default(true),
+  hideThemeLabel: z.boolean().default(true),
+  targetCourseId: StableIdSchema.optional(),
+  poolGroups: z.array(AssessmentPoolGroupSchema).default([]),
+});
+
+export const DifficultyFactorsSchema = z.object({
+  prerequisites: z.number().int().min(1).max(5),
+  recognition: z.number().int().min(1).max(5),
+  candidates: z.number().int().min(1).max(5),
+  defense: z.number().int().min(1).max(5),
+  combination: z.number().int().min(1).max(5),
+  evaluation: z.number().int().min(1).max(5),
+});
+
 export const LessonSchema = z.object({
   lessonId: StableIdSchema,
   schemaVersion: z.number().int().positive().default(1),
   contentVersion: z.number().int().positive().default(1),
   categoryId: StableIdSchema,
-  chapterId: StableIdSchema,
+  courseId: StableIdSchema.optional(),
+  chapterId: StableIdSchema.optional(),
+  lessonKind: z.enum(['standard', 'mastery_assessment']).default('standard'),
   title: z.string().min(1),
   titleEn: z.string().min(1),
   description: z.string().min(1),
   objectives: z.array(z.string().min(1)).min(1),
+  learningObjectives: z.array(LearningObjectiveSchema).optional(),
   difficulty: DifficultySchema,
+  difficultyLevel: DifficultyLevelSchema.optional(),
+  difficultyFactors: DifficultyFactorsSchema.optional(),
   prerequisites: z.array(StableIdSchema).default([]),
   tags: z.array(z.string()).default([]),
+  skillTags: z.array(SkillTagSchema).default([]),
+  side: z.enum(['w', 'b', 'both']).optional(),
+  assessmentConfig: AssessmentConfigSchema.optional(),
+  verification: LessonVerificationSchema.optional(),
   steps: z.array(LessonStepSchema).min(1),
   questions: z.array(QuestionSchema).default([]),
   /** 解説と問題を任意順序で混在再生したい場合の参照順序（省略時は steps -> questions 順） */
@@ -69,6 +116,10 @@ export const LessonSchema = z.object({
   sources: z.array(z.string()).default([]),
 });
 
+export type LearningObjective = z.infer<typeof LearningObjectiveSchema>;
+export type AssessmentPoolGroup = z.infer<typeof AssessmentPoolGroupSchema>;
+export type AssessmentConfig = z.infer<typeof AssessmentConfigSchema>;
+export type DifficultyFactors = z.infer<typeof DifficultyFactorsSchema>;
 export type LessonFlowItem = z.infer<typeof LessonFlowItemSchema>;
 export type LessonStep = z.infer<typeof LessonStepSchema>;
 export type Lesson = z.infer<typeof LessonSchema>;

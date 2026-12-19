@@ -15,6 +15,10 @@ export const LessonProgressBackupSchema = z.object({
   lastStepIndex: z.number().int().min(0),
   lastItemId: z.string().optional(),
   mastery: z.number().min(0).max(100),
+  masteredAt: IsoDateTimeSchema.nullable().optional(),
+  masteredContentVersion: z.number().int().min(1).nullable().optional(),
+  achievedObjectiveIds: z.array(z.string()).optional(),
+  weakSkillTags: z.array(z.string()).optional(),
   lastStudiedAt: IsoDateTimeSchema.nullable(),
   nextReviewAt: IsoDateTimeSchema.nullable(),
   updatedAt: IsoDateTimeSchema,
@@ -39,6 +43,8 @@ export const QuestionHistoryBackupSchema = z.object({
     ])
     .optional(),
   tags: z.array(z.string()).optional(),
+  skillTags: z.array(z.string()).optional(),
+  revealedSolution: z.boolean().optional(),
   isFirstAttempt: z.boolean().optional(),
   attemptCount: z.number().int().min(0).optional(),
   hintUsedCount: z.number().int().min(0).optional(),
@@ -76,6 +82,7 @@ const SessionItemResultBackupSchema = z.object({
   hintUsedCount: z.number().int().min(0),
   maxHintLevelUsed: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
   skipped: z.boolean(),
+  revealedSolution: z.boolean().optional(),
   durationMs: z.number().min(0),
 });
 
@@ -111,8 +118,41 @@ export const LessonSessionBackupSchema = z.object({
   initialAutoMovePlayed: z.boolean(),
   completedItemIds: z.array(z.string()),
   itemResults: z.record(z.string(), SessionItemResultBackupSchema),
+  drawnQuestionIds: z.array(z.string()).optional(),
+  unseenQuestionIds: z.array(z.string()).optional(),
+  assessmentMode: z.boolean().optional(),
   startedAt: IsoDateTimeSchema,
   updatedAt: IsoDateTimeSchema,
+});
+
+export const MasteryObjectiveResultBackupSchema = z.object({
+  objectiveId: z.string().min(1),
+  label: z.string().min(1),
+  required: z.boolean(),
+  passed: z.boolean(),
+  correct: z.number().int().min(0),
+  total: z.number().int().min(0),
+  minAccuracy: z.number().min(0).max(100),
+});
+
+export const MasteryAssessmentBackupSchema = z.object({
+  assessmentId: z.string().min(1),
+  scopeType: z.enum(['course', 'lesson']),
+  targetId: z.string().min(1),
+  lessonId: z.string().min(1),
+  contentVersion: z.number().int().min(1),
+  passed: z.boolean(),
+  scorePercent: z.number().min(0).max(100),
+  firstAttemptCorrectCount: z.number().int().min(0),
+  totalQuestions: z.number().int().min(0),
+  hintUsedCount: z.number().int().min(0),
+  revealedCount: z.number().int().min(0),
+  skippedCount: z.number().int().min(0),
+  usedQuestionIds: z.array(z.string()),
+  unseenQuestionIds: z.array(z.string()),
+  weakSkillTags: z.array(z.string()),
+  objectiveResults: z.array(MasteryObjectiveResultBackupSchema),
+  completedAt: IsoDateTimeSchema,
 });
 
 export const ReviewQueueBackupSchema = z.object({
@@ -186,7 +226,7 @@ export const AppSettingsBackupSchema = z.object({
 
 export const BackupEnvelopeSchema = z.object({
   app: z.literal('chess-quest'),
-  backupFormatVersion: z.union([z.literal(1), z.literal(2)]),
+  backupFormatVersion: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   dbSchemaVersion: z.number().int().min(1),
   exportedAt: IsoDateTimeSchema,
   tables: z.object({
@@ -194,6 +234,7 @@ export const BackupEnvelopeSchema = z.object({
     questionHistory: z.array(QuestionHistoryBackupSchema),
     questionAttempts: z.array(QuestionAttemptBackupSchema).optional().default([]),
     lessonSessions: z.array(LessonSessionBackupSchema).optional().default([]),
+    masteryAssessments: z.array(MasteryAssessmentBackupSchema).optional().default([]),
     reviewQueue: z.array(ReviewQueueBackupSchema),
     games: z.array(GameBackupSchema),
     analyses: z.array(AnalysisBackupSchema),

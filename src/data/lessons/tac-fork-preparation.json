@@ -1,0 +1,486 @@
+{
+  "lessonId": "tac-fork-preparation",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
+  "lessonKind": "standard",
+  "title": "フォークの準備（機会を自ら作る）",
+  "titleEn": "Preparing a Fork",
+  "description": "すぐにはフォークできない局面から、中継マスへの移動や盤面開放で次手のフォーク脅威を自ら作り出す考え方を2手手順で習得します。",
+  "objectives": [
+    "フォーク可能なマスへ至る1手前の「中継マス」を見つけられる",
+    "次の手でフォークと別脅威を両立する準備手を指せる",
+    "相手が自然に応じたらフォークを決める2手手順を実行できる"
+  ],
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "difficultyFactors": {
+    "prerequisites": 3,
+    "recognition": 3,
+    "candidates": 4,
+    "defense": 3,
+    "combination": 3,
+    "evaluation": 3
+  },
+  "prerequisites": [
+    "tac-fork-conditions"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "preparation",
+    "sequence"
+  ],
+  "skillTags": [
+    "fork.setup.preparation",
+    "fork.knight.attack",
+    "fork.pawn.center"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-19"
+  },
+  "steps": [
+    {
+      "stepId": "step-prep-stepping",
+      "title": "中継マス（ステップストーン）から逆算する",
+      "body": "強いプレイヤーは「今すぐフォークできるか」だけでなく「1手動かしたらフォークマスに届くか」を逆算します。特にナイトは、標的2駒と同じ色の攻撃マス（例: c7 や e7）からさらに1手戻した中継マスを探します。",
+      "fen": "r3k2r/ppp2ppp/2n1b3/8/8/2N5/PPP2PPP/R3K2R w KQkq - 0 12",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "c3",
+          "to": "b5",
+          "color": "blue"
+        },
+        {
+          "from": "b5",
+          "to": "c7",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "b5",
+          "type": "hint"
+        },
+        {
+          "square": "c7",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "c3b5",
+        "e8c8",
+        "b5a7"
+      ],
+      "demoMoveComments": {
+        "1": "1. Nb5! 次に 2. Nxc7+ の K+R フォークを強く脅かします。",
+        "2": "1... O-O-O もし黒がキャスリングで c7 の狙いを外そうとしても…",
+        "3": "2. Nxa7+! など依然として強いプレッシャーが残ります（黒が防御できなければ駒得）。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-prep-exchange",
+      "title": "相手をフォーク位置へ誘導する準備の1手",
+      "body": "駒交換で相手を動かしたり、中央ポーンを取って相手の取り返しを誘ったりすると、元は存在しなかったフォークが一気に現れます。2手先の盤面を頭の中で描く練習をしましょう。",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "f3",
+          "to": "e5",
+          "color": "blue"
+        },
+        {
+          "from": "d2",
+          "to": "d4",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e5",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [
+        "f3e5",
+        "c6e5",
+        "d2d4"
+      ],
+      "demoMoveComments": {
+        "1": "1. Nxe5! 準備の1手。黒に 1... Nxe5 と取らせます。",
+        "2": "1... Nxe5",
+        "3": "2. d4! 念願のセンター・ポーンフォークが完成！"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-prep-threat-black",
+      "title": "黒番でのフォーク準備",
+      "body": "黒番でも同じ逆算で準備手（c2 や e2 への侵入準備、または中央の交換誘導）を狙えます。常に双方の視点を切り替えましょう。",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "g8",
+          "to": "f6",
+          "color": "blue"
+        },
+        {
+          "from": "f6",
+          "to": "e4",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e4",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-prep-1-nb5-c7",
+      "role": "check",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "guided",
+      "skillTags": [
+        "fork.setup.preparation",
+        "fork.knight.attack"
+      ],
+      "fen": "r3k2r/ppp2ppp/2n1b3/8/8/2N5/PPP2PPP/R3K2R w KQkq - 0 12",
+      "orientation": "w",
+      "shortInstruction": "次手の Nxc7+ フォークを脅かす準備の1手を指そう",
+      "instruction": "今すぐはフォークできませんが、白ナイトを1マス前線へ跳ねさせると次手の 2. Nxc7+（K+R両取り）を強烈に脅かせます。その準備の1手を指してください。",
+      "explanation": "12. Nb5! は次の 13. Nxc7+ フォークを狙う典型的な準備手です。黒は c7 を守るために 12... Rc8 や 12... Kd7・12... O-O-O などの受け身を強制されます。",
+      "acceptedMoves": [
+        "c3b5",
+        "e1c1"
+      ],
+      "hints": {
+        "level1": "c7 マスへ次手で跳ね込める中継マスを探しましょう。",
+        "level2": "c3 のナイトを b5 へ前進させてみましょう。",
+        "level3": "Nb5 (c3 → b5) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！c7 フォークの脅威で主導権を握りました。",
+        "incorrect": "次の1手で c7 に届くナイトの配置を探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "b5",
+          "to": "c7",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "preparation"
+      ]
+    },
+    {
+      "questionId": "q-prep-2-why-reverse",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "check",
+      "skillTags": [
+        "fork.setup.preparation"
+      ],
+      "fen": "r3k2r/ppp2ppp/2n1b3/8/8/2N5/PPP2PPP/R3K2R w KQkq - 0 12",
+      "orientation": "w",
+      "allowDuplicateFen": true,
+      "shortInstruction": "フォークの準備手を探す際の効率的な考え方を選ぼう",
+      "instruction": "理解度確認：今はフォークがない局面で「フォークを作る1手」を見つけるために、最も効果的な考え方はどれですか？",
+      "explanation": "目標のフォーク着地マス（c7 や e7 など）から逆算して、そこに1手で行ける中継マスや相手をそこへ誘導する交換手を探すと、実戦で準備手を素早く見つけられます。",
+      "options": [
+        {
+          "id": "backward",
+          "label": "相手の弱点・フォーク成立マスから逆算して、1手で届く中継マスを探す"
+        },
+        {
+          "id": "random",
+          "label": "とりあえず端のポーンを突いて様子を見る"
+        },
+        {
+          "id": "wait",
+          "label": "相手が自らミスをしてフォークさせてくれるまで待つ"
+        }
+      ],
+      "correctOptionIds": [
+        "backward"
+      ],
+      "hints": {
+        "level1": "ゴール（c7）からスタート（c3）に向かって逆にたどってみましょう。"
+      },
+      "feedback": {
+        "correct": "正解！逆算の思考は準備手だけでなくすべての複数手戦術の武器になります。",
+        "incorrect": "ゴールとなるマスを先に決め、そこへ至るルートを逆算する考え方を意識しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "c7",
+          "to": "b5",
+          "color": "blue"
+        },
+        {
+          "from": "b5",
+          "to": "c3",
+          "color": "blue"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "concept"
+      ]
+    },
+    {
+      "questionId": "q-prep-3-center-trick-seq",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.setup.preparation",
+        "fork.pawn.center"
+      ],
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+      "orientation": "w",
+      "shortInstruction": "2手手順：中央で相手を誘ってからポーンフォーク",
+      "instruction": "実戦応用（2手）：1手目で中央のポーンを取りつつ相手ナイトを誘い出し、黒が取り返した瞬間にポーンフォークを決めてください。",
+      "explanation": "4. Nxe5! Nxe5 5. d4! という有名なセンター・フォーク・トリックです。1手目の交換だけでは駒得に見えませんが、2手目のポーンフォークまでセットで読むことで有利な中央構造を作れます。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "f3e5",
+          "comment": "好手！4. Nxe5! で相手ナイトを e5 に誘い出します。",
+          "replies": [
+            {
+              "move": "c6e5",
+              "comment": "黒は 4... Nxe5 と取り返しました。ここで両取りのポーン突きを決めましょう。",
+              "next": [
+                {
+                  "move": "d2d4",
+                  "comment": "完璧！5. d4! で c5 ビショップと e5 ナイトをフォークしました。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "1手目は e5 ポーンを取る一手、2手目は c5 と e5 を同時に攻めるポーン突きです。",
+        "level3": "1. Nxe5 (f3 → e5) → 2. d4 (d2 → d4)"
+      },
+      "feedback": {
+        "correct": "素晴らしい！準備の交換からポーンフォークまで2手を読み切りました。",
+        "incorrect": "1手目で e5 ポーンを取り、相手が取り返してから d4 を突きましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f3",
+          "to": "e5",
+          "color": "blue"
+        },
+        {
+          "from": "d2",
+          "to": "d4",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "preparation",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-prep-4-black-trick-seq",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.setup.preparation",
+        "fork.pawn.center"
+      ],
+      "fen": "5r1k/pp4pp/8/8/4n3/1Q4P1/PP5P/5RK1 b - - 0 20",
+      "orientation": "b",
+      "shortInstruction": "黒番2手：誘導交換からロイヤルフォークを決めよう",
+      "instruction": "黒番の実戦応用（2手）：1手目にチェックで白キングを f1 へ引きずり出し、2手目で白キングと白クイーンを同時に狙うフォークを決めてください。",
+      "explanation": "20... Rxf1+! 21. Kxf1 Nd2+! で f1 キングと b3 クイーンを両取りします。1手目だけではただのルーク交換に見えますが、2手目のロイヤルフォークまでセットで読むことで決定的な駒得になります。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "f8f1",
+          "comment": "鋭い！20... Rxf1+! で白キングを f1 へ誘い出します。",
+          "replies": [
+            {
+              "move": "g1f1",
+              "comment": "白が 21. Kxf1 と取り返しました。さあ決定的な両取りは？",
+              "next": [
+                {
+                  "move": "e4d2",
+                  "comment": "決まった！21... Nd2+! で f1 キングと b3 クイーンを両取りしました。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "まずは f8 の黒ルークで f1 の白ルークを交換しましょう。",
+        "level3": "1... Rxf1+ (f8 → f1) → 2... Nd2+ (e4 → d2)"
+      },
+      "feedback": {
+        "correct": "完璧！黒番の2手誘導ロイヤルフォークを見事に決めました。",
+        "incorrect": "1手目で f1 ルークを取り、白キングを f1 へ誘導してからフォークしましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f8",
+          "to": "f1",
+          "color": "blue"
+        },
+        {
+          "from": "d2",
+          "to": "f1",
+          "color": "green"
+        },
+        {
+          "from": "d2",
+          "to": "b3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "preparation",
+        "black",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-prep-5-knight-threat-e7",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.setup.preparation",
+        "fork.knight.royal"
+      ],
+      "fen": "r3k2r/ppp2ppp/2n5/4p3/4P3/2N2N2/PPP2PPP/R3K2R w KQkq - 0 12",
+      "orientation": "w",
+      "shortInstruction": "Nd5 から次手の c7 フォークを作ろう",
+      "instruction": "実戦応用：中央の強い前哨マスにナイトを据え、次の手で c7 へのフォーク脅威を作る準備の一手を指してください。",
+      "explanation": "12. Nd5! は中央を支配しながら次手の 13. Nxc7+（K+R フォーク）を強烈に脅かす準備の一手です。黒は受け身に回らざるを得なくなります。",
+      "acceptedMoves": [
+        "c3d5"
+      ],
+      "hints": {
+        "level1": "c7 に1手で届く中央のマス（d5）へナイトを進めましょう。",
+        "level3": "Nd5 (c3 → d5) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！強い前哨を確保しながらフォークの脅威を作れました。",
+        "incorrect": "c7 へ届き、かつ中央を強く抑えるナイトの配置を探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d5",
+          "to": "c7",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "preparation",
+        "knight"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-prep-stepping"
+    },
+    {
+      "kind": "question",
+      "id": "q-prep-1-nb5-c7"
+    },
+    {
+      "kind": "question",
+      "id": "q-prep-2-why-reverse"
+    },
+    {
+      "kind": "step",
+      "id": "step-prep-exchange"
+    },
+    {
+      "kind": "question",
+      "id": "q-prep-3-center-trick-seq"
+    },
+    {
+      "kind": "step",
+      "id": "step-prep-threat-black"
+    },
+    {
+      "kind": "question",
+      "id": "q-prep-4-black-trick-seq"
+    },
+    {
+      "kind": "question",
+      "id": "q-prep-5-knight-threat-e7"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-conditions",
+    "tac-fork-decoy"
+  ],
+  "sources": [
+    "Chess Quest Official Curriculum"
+  ]
+}

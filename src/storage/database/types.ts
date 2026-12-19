@@ -35,9 +35,47 @@ export interface LessonProgressRecord {
   lastItemId?: string;
   /** 0〜100 の習熟度 */
   mastery: number;
+  /** 習得確認済みになった日時（通常再受講で上書き・消失させない） */
+  masteredAt?: string | null;
+  /** 習得確認時の教材コンテンツバージョン */
+  masteredContentVersion?: number | null;
+  /** 確認テスト等で達成済みの学習目標ID */
+  achievedObjectiveIds?: string[];
+  /** 直近で検出された弱点スキルタグ */
+  weakSkillTags?: string[];
   lastStudiedAt: string | null;
   nextReviewAt: string | null;
   updatedAt: string;
+}
+
+export interface MasteryObjectiveResult {
+  objectiveId: string;
+  label: string;
+  required: boolean;
+  passed: boolean;
+  correct: number;
+  total: number;
+  minAccuracy: number;
+}
+
+export interface MasteryAssessmentRecord {
+  assessmentId: string;
+  scopeType: 'course' | 'lesson';
+  targetId: string;
+  lessonId: string;
+  contentVersion: number;
+  passed: boolean;
+  scorePercent: number;
+  firstAttemptCorrectCount: number;
+  totalQuestions: number;
+  hintUsedCount: number;
+  revealedCount: number;
+  skippedCount: number;
+  usedQuestionIds: string[];
+  unseenQuestionIds: string[];
+  weakSkillTags: string[];
+  objectiveResults: MasteryObjectiveResult[];
+  completedAt: string;
 }
 
 export interface QuestionHistoryRecord {
@@ -49,6 +87,9 @@ export interface QuestionHistoryRecord {
   lessonId: string | null;
   questionType?: QuestionType;
   tags?: string[];
+  skillTags?: string[];
+  /** 解答表示を使ったか（確認テストや習得判定の厳格チェック用） */
+  revealedSolution?: boolean;
   /** 初回回答のみで正解したか */
   isFirstAttempt: boolean;
   /** 総試行回数（20試行上限を超えても正確にカウント） */
@@ -103,6 +144,7 @@ export interface SessionItemResult {
   hintUsedCount: number;
   maxHintLevelUsed: 0 | 1 | 2 | 3;
   skipped: boolean;
+  revealedSolution?: boolean;
   durationMs: number;
 }
 
@@ -134,6 +176,12 @@ export interface LessonSessionSnapshot {
   initialAutoMovePlayed: boolean;
   completedItemIds: string[];
   itemResults: Record<string, SessionItemResult>;
+  /** 確認テストで抽選された問題ID列（途中再開時の再抽選防止） */
+  drawnQuestionIds?: string[];
+  /** その受験時点で未見だった問題ID列 */
+  unseenQuestionIds?: string[];
+  /** 確認テストモードフラグ */
+  assessmentMode?: boolean;
   startedAt: string;
   updatedAt: string;
 }

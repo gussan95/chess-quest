@@ -19,6 +19,15 @@ import {
   recordQuestionHistory,
 } from '@/storage/repositories/questionHistoryRepository';
 import { scheduleLessonReview, getReviewQueueItem } from '@/storage/repositories/reviewQueueRepository';
+import {
+  listMasteryAssessments,
+  recordMasteryAssessment,
+} from '@/storage/repositories/masteryAssessmentRepository';
+import {
+  getLessonProgress,
+  markLessonManualSkip,
+  upsertLessonProgress,
+} from '@/storage/repositories/progressRepository';
 
 function makeSnapshot(overrides: Partial<LessonSessionSnapshot> = {}): LessonSessionSnapshot {
   const now = '2026-12-08T00:00:00.000Z';
@@ -166,9 +175,9 @@ describe('Phase 2 ストレージ・DB v2 マイグレーション・競合防�
     expect(hist).toHaveLength(1);
     expect(hist[0].isFirstAttemptCorrect).toBe(true);
 
-    // v2 形式でエクスポートし直せることも確認
-    const exportedV2 = await exportAllData(db);
-    expect(JSON.parse(exportedV2).backupFormatVersion).toBe(2);
+    // v3 形式でエクスポートし直せることも確認
+    const exportedV3 = await exportAllData(db);
+    expect(JSON.parse(exportedV3).backupFormatVersion).toBe(3);
     await db.delete();
   });
 
@@ -329,5 +338,131 @@ describe('Phase 2 ストレージ・DB v2 マイグレーション・競合防�
     expect(rq?.intervalDays).toBe(3);
 
     await db.delete();
+  });
+
+  it('DB version(2) から version(3) へ既存学習履歴・セッションを保持したまま非破壊アップグレードでき、バックアップ v3 往復も動作する', async () => {
+    const dbName = `cq-v2-to-v3-${Date.now()}`;
+    const v2Legacy = new Dexie(dbName);
+    v2Legacy.version(2).stores({
+      appMeta: 'key',
+      lessonProgress: 'lessonId, status, nextReviewAt, updatedAt',
+      questionHistory: '++id, historyKey, questionId, lessonId, sessionId, answeredAt',
+      questionAttempts: '++id, &attemptKey, questionId, lessonId, sessionId, attemptedAt',
+      lessonSessions: 'lessonId, updatedAt',
+      reviewQueue: 'reviewId, itemType, targetId, nextReviewAt',
+      games: 'gameId, source, externalGameId, playedAt, updatedAt',
+      analyses: 'gameId, analyzedAt',
+      bookmarks: 'bookmarkId, fen, createdAt',
+      repertoire: 'entryId, color, positionKey, updatedAt',
+      settings: 'key',
+    });
+    await v2Legacy.open();
+    await v2Legacy.table('lessonProgress').put({
+      lessonId: 'tac-fork-basics',
+      status: 'completed',
+      studyCount: 1,
+      correctCount: 3,
+      incorrectCount: 0,
+      hintUsedCount: 0,
+      firstAttemptAccuracy: 100,
+      completionMethod: 'completed',
+      lastContentVersion: 3,
+      lastStepIndex: 3,
+      mastery: 95,
+      lastStudiedAt: '2026-12-09T00:00:00.000Z',
+      nextReviewAt: null,
+      updatedAt: '2026-12-09T00:00:00.000Z',
+    });
+    v2Legacy.close();
+
+    const v3Db = createChessQuestDB(dbName);
+    await ensureDatabaseInitialized(v3Db);
+
+    // 既存履歴がそのまま保持されていること
+    const lp = await getLessonProgress('tac-fork-basics', v3Db);
+    expect(lp?.status).toBe('completed');
+    expect(lp?.lastContentVersion).toBe(3);
+    expect(lp?.mastery).toBe(95);
+
+    // 手動スキップでは mastered / mastery=100 にならないこと
+    const skipped = await markLessonManualSkip('tac-pin-basics', 3, v3Db);
+    expect(skipped.status).toBe('completed');
+    expect(skipped.completionMethod).toBe('manual-skip');
+    expect(skipped.mastery).toBeLessThan(100);
+
+    // 既に mastered 済みのレッスンを通常再受講・手動スキップしても習得記録が消失しないこと
+    const masteredAt = '2026-12-19T00:00:00.000Z';
+    await upsertLessonProgress(
+      {
+        lessonId: 'tac-fork-knight',
+        status: 'mastered',
+        completionMethod: 'test-skip',
+        contentVersion: 1,
+        mastery: 88,
+        masteredAt,
+        masteredContentVersion: 1,
+        achievedObjectiveIds: ['obj-1'],
+      },
+      v3Db,
+    );
+    const retaken = await upsertLessonProgress(
+      {
+        lessonId: 'tac-fork-knight',
+        status: 'completed',
+        completionMethod: 'completed',
+        contentVersion: 2,
+        mastery: 60,
+      },
+      v3Db,
+    );
+    expect(retaken.status).toBe('mastered');
+    expect(retaken.masteredAt).toBe(masteredAt);
+    expect(retaken.masteredContentVersion).toBe(1);
+    expect(retaken.mastery).toBe(88);
+    expect(retaken.achievedObjectiveIds).toEqual(['obj-1']);
+
+    // masteryAssessments 保存 & backupFormatVersion: 3 往復確認
+    await recordMasteryAssessment(
+      {
+        assessmentId: 'ma-test-1',
+        scopeType: 'course',
+        targetId: 'course-tactics-fork',
+        lessonId: 'tac-fork-mastery-test',
+        contentVersion: 1,
+        passed: true,
+        scorePercent: 88,
+        firstAttemptCorrectCount: 7,
+        totalQuestions: 8,
+        hintUsedCount: 0,
+        revealedCount: 0,
+        skippedCount: 0,
+        usedQuestionIds: ['q-1', 'q-2'],
+        unseenQuestionIds: ['q-1', 'q-2'],
+        weakSkillTags: [],
+        objectiveResults: [],
+        completedAt: '2026-12-19T12:00:00.000Z',
+      },
+      v3Db,
+    );
+
+    const exported = await exportAllData(v3Db);
+    const parsedExport = JSON.parse(exported);
+    expect(parsedExport.backupFormatVersion).toBe(3);
+    expect(parsedExport.tables.masteryAssessments).toHaveLength(1);
+
+    const restoredDb = createChessQuestDB(`cq-v3-restore-${Date.now()}-${Math.random()}`);
+    await ensureDatabaseInitialized(restoredDb);
+    const importRes = await importBackupData(exported, 'replace', restoredDb);
+    if (!importRes.ok) {
+      throw new Error(`importBackupData failed: ${importRes.error}`);
+    }
+    expect(importRes.ok).toBe(true);
+    if (importRes.ok) {
+      expect(importRes.counts.masteryAssessments).toBe(1);
+    }
+    expect(await listMasteryAssessments(restoredDb)).toHaveLength(1);
+
+    await v3Db.delete();
+    await restoredDb.delete();
   });
 });

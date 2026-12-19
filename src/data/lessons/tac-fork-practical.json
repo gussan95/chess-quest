@@ -1,0 +1,460 @@
+{
+  "lessonId": "tac-fork-practical",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
+  "lessonKind": "standard",
+  "title": "実戦応用（戦術名なしの総合判断）",
+  "titleEn": "Practical Decisions (No Theme Hint)",
+  "description": "問題文に「フォーク」「防御」などのヒントを出さず、実戦局面から攻撃・誘導・防御・非フォーク最善手を見分ける総合判断トレーニングです。",
+  "objectives": [
+    "戦術名がない局面からフォークチャンスを自力で見抜ける",
+    "フォークを狙うべきでない局面で冷静に別の最善手・防御手を選べる",
+    "白番・黒番を問わず実戦の判断力を適用できる"
+  ],
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "difficultyFactors": {
+    "prerequisites": 4,
+    "recognition": 4,
+    "candidates": 4,
+    "defense": 4,
+    "combination": 3,
+    "evaluation": 4
+  },
+  "prerequisites": [
+    "tac-fork-decoy",
+    "tac-fork-defense"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "practical"
+  ],
+  "skillTags": [
+    "fork.practical.choice",
+    "fork.condition.false_positive",
+    "fork.defense.prevention"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-19"
+  },
+  "steps": [
+    {
+      "stepId": "step-prac-checklist",
+      "title": "実戦思考の3ステップ（CCT確認）",
+      "body": "ここからは問題文にヒント名がありません。「常にフォークがある」と思い込まず、毎手 ①チェック（Checks） ②駒取り（Captures） ③脅威・相手反撃（Threats）の順で確認して、攻めるべきか守るべきかを判断してください。",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-prac-nonfork",
+      "title": "戦術がなくても焦らない",
+      "body": "実戦の大半の局面では一撃必殺のフォークは存在しません。見かけだけの偽フォークや悪手を避け、駒取り・防御・堅実な展開手を選べる力こそが実戦の安定感につながります。",
+      "fen": "r1bqk2r/ppp2ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-prac-1-white-decision",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "find-best-move",
+      "stepPhase": "practical",
+      "skillTags": [
+        "fork.practical.choice",
+        "fork.knight.royal"
+      ],
+      "fen": "r4rk1/pp3ppp/2q5/3N4/8/8/PPP2PPP/R4RK1 w - - 0 18",
+      "orientation": "w",
+      "shortInstruction": "実戦判断：白番の最善手を指そう",
+      "instruction": "白番です。局面全体を確認し、最も強い一手を指してください。",
+      "explanation": "18. Ne7+! で g8 キングと c6 クイーンを同時に攻撃でき、決定的な駒得になります。",
+      "acceptedMoves": [
+        "d5e7"
+      ],
+      "hints": {
+        "level1": "まずはチェックになる手 (Checks) をすべて洗い出しましょう。"
+      },
+      "feedback": {
+        "correct": "正解！ヒントなしでも決定的な戦術手を見抜きました。",
+        "incorrect": "相手キングにチェックをかけられる有力な候補手を確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e7",
+          "to": "g8",
+          "color": "green"
+        },
+        {
+          "from": "e7",
+          "to": "c6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "practical",
+        "no-theme"
+      ]
+    },
+    {
+      "questionId": "q-prac-2-black-decision",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "find-best-move",
+      "stepPhase": "practical",
+      "skillTags": [
+        "fork.practical.choice",
+        "fork.knight.attack"
+      ],
+      "fen": "4r1k1/ppp2ppp/8/5n2/4Q3/8/PPP2PPP/6RK b - - 0 22",
+      "orientation": "b",
+      "shortInstruction": "実戦判断：黒番の最善手を指そう",
+      "instruction": "黒番です。白クイーンと白キングの配置、および駒の守備を確認して最善手を指してください。",
+      "explanation": "黒番のこの局面では、e8 ルークがそのまま無防備な白クイーン(e4)を 22... Rxe4! と取ることができます。トリック的なフォーク（22... Ng3+?）より確実に大駒を取れる最善手を見逃さないようにしましょう。",
+      "acceptedMoves": [
+        "e8e4"
+      ],
+      "hints": {
+        "level1": "白のクイーン(e4)を攻撃・獲得できる強制手がないか見ましょう。"
+      },
+      "feedback": {
+        "correct": "正解！有利な判断ができました。",
+        "incorrect": "相手のチェック・キャプチャー・脅威を順番に確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "practical",
+        "no-theme",
+        "black"
+      ]
+    },
+    {
+      "questionId": "q-prac-3-mate-not-fork",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "find-best-move",
+      "stepPhase": "practical",
+      "skillTags": [
+        "fork.practical.choice",
+        "fork.condition.false_positive"
+      ],
+      "fen": "6k1/5ppp/8/8/8/8/r4PPP/3Q2K1 w - - 0 25",
+      "orientation": "w",
+      "shortInstruction": "実戦判断：フォークより強い手がある局面",
+      "instruction": "白番です。小さな駒得や様子見を探すより、さらに決定的な一手が隠れています。最善手を指してください。",
+      "explanation": "この局面では 25. Qd8# で即チェックメイトが成立します！駒得だけを探して視野が狭くならず、常に「メイトがないか」を最優先で確認しましょう。",
+      "acceptedMoves": [
+        "d1d8"
+      ],
+      "hints": {
+        "level1": "黒の最終段（8段目）に逃げ道があるか確認しましょう。"
+      },
+      "feedback": {
+        "correct": "正解！フォークにとらわれず即メイトを見抜きました。",
+        "incorrect": "黒キングの退路と 8 段目へのチェックを確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d1",
+          "to": "d8",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "practical",
+        "no-theme",
+        "non-fork"
+      ]
+    },
+    {
+      "questionId": "q-prac-4-defense-decision",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "find-best-move",
+      "stepPhase": "practical",
+      "skillTags": [
+        "fork.practical.choice",
+        "fork.defense.prevention"
+      ],
+      "fen": "r4rk1/ppp2ppp/8/8/3n4/2Q5/PPP2PPP/R4RK1 w - - 0 16",
+      "orientation": "w",
+      "shortInstruction": "実戦判断：白番で確実に優位を得る手は？",
+      "instruction": "白番です。黒の攻撃意図も確認して、最善手を指してください。",
+      "explanation": "16. Qxd4 で相手の無防備なナイトを排除しつつ、16... Ne2+ の危険なフォーク脅威も同時に消滅させます。",
+      "acceptedMoves": [
+        "c3d4"
+      ],
+      "hints": {
+        "level1": "相手の駒で守りのないものがないか (Captures) を確認しましょう。"
+      },
+      "feedback": {
+        "correct": "正解！攻防一体の最善手です。",
+        "incorrect": "無防備な黒の d4 ナイトに注目しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "c3",
+          "to": "d4",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "practical",
+        "no-theme"
+      ]
+    },
+    {
+      "questionId": "q-prac-5-seq-combo",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "practical",
+      "skillTags": [
+        "fork.practical.choice",
+        "fork.setup.decoy"
+      ],
+      "fen": "3qk2r/pp3ppp/8/4N3/8/8/PPP2PPP/3Q2K1 w kq - 0 15",
+      "orientation": "w",
+      "shortInstruction": "実戦判断（2手）：強制交換から決め切ろう",
+      "instruction": "白番です。2手先まで読み切って、明確な駒得へつながる強制手順を指してください。",
+      "explanation": "15. Qxd8+ Kxd8 16. Nxf7+! でキングとルークを同時に攻撃し、決定的な優位を築けます。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "d1d8",
+          "comment": "強制交換から入ります。",
+          "replies": [
+            {
+              "move": "e8d8",
+              "comment": "黒がキングで取り返しました。決め手をどうぞ！",
+              "next": [
+                {
+                  "move": "e5f7",
+                  "comment": "16. Nxf7+! 決定的な駒得です。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "まずは d8 の黒クイーンを取る手から読んでみましょう。"
+      },
+      "feedback": {
+        "correct": "素晴らしい！戦術名なしでも2手の強制手順を読み切りました。",
+        "incorrect": "1手目の強制交換（チェック）から相手応手を読んでみましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d1",
+          "to": "d8",
+          "color": "blue"
+        },
+        {
+          "from": "e5",
+          "to": "f7",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "practical",
+        "no-theme",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-prac-6-black-seq-trick",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "practical",
+      "skillTags": [
+        "fork.practical.choice",
+        "fork.pawn.center"
+      ],
+      "fen": "5r1k/pp4pp/8/8/4n3/1Q4P1/PP5P/5RK1 b - - 0 20",
+      "orientation": "b",
+      "shortInstruction": "実戦判断（黒番2手）：2手先の決定打を見抜こう",
+      "instruction": "黒番です。1手目の強制手から2手目の決定打まで読み切って指してください。",
+      "explanation": "20... Rxf1+! 21. Kxf1 Nd2+! で f1 キングと b3 クイーンを両取りし、決定的な優位を築けます。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "f8f1",
+          "comment": "チェックで交換に踏み込みます。",
+          "replies": [
+            {
+              "move": "g1f1",
+              "comment": "白が取り返しました。さあ次の一手は？",
+              "next": [
+                {
+                  "move": "e4d2",
+                  "comment": "21... Nd2+! で f1 キングと b3 クイーンを同時に狙えます。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "まずは f 筋のルークを交換するチェック手から読んでみましょう。"
+      },
+      "feedback": {
+        "correct": "正解！ヒントなしで黒番の2手誘導フォークを見つけ出しました。",
+        "incorrect": "20... Rxf1+ の交換から 21... Nd2+ の両取りを読んでみましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f8",
+          "to": "f1",
+          "color": "blue"
+        },
+        {
+          "from": "d2",
+          "to": "f1",
+          "color": "green"
+        },
+        {
+          "from": "d2",
+          "to": "b3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "practical",
+        "no-theme",
+        "black",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-prac-7-nonfork-develop",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "choose-reasonable",
+      "stepPhase": "practical",
+      "skillTags": [
+        "fork.practical.choice",
+        "fork.condition.false_positive"
+      ],
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "orientation": "w",
+      "shortInstruction": "実戦判断：フォークがない局面で堅実に指そう",
+      "instruction": "白番です。この局面にはすぐ決まるフォークはありません。焦って無理な手を出さず、序盤の原則（中央・展開・キング安全）に沿った合理的な一手を指してください。",
+      "explanation": "4. d3（堅実に中央を支える）、4. Ng5（f7への攻撃）、4. O-O（キング安全確保）、4. Nc3（展開）はいずれも有力な実戦手です。戦術がない局面では原則に戻る判断力が重要です。",
+      "acceptedMoves": [
+        "d2d3",
+        "e1g1",
+        "b1c3",
+        "f3g5",
+        "d2d4"
+      ],
+      "hints": {
+        "level1": "キャスリング・展開・中央の支えなど、自然な序盤手を指しましょう。"
+      },
+      "feedback": {
+        "correct": "正解！戦術がない局面でも焦らず合理的な手を選べました。",
+        "incorrect": "無理にフォークを狙わず、展開・キャスリング・中央維持から選びましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "practical",
+        "no-theme",
+        "non-fork"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-prac-checklist"
+    },
+    {
+      "kind": "question",
+      "id": "q-prac-1-white-decision"
+    },
+    {
+      "kind": "question",
+      "id": "q-prac-2-black-decision"
+    },
+    {
+      "kind": "question",
+      "id": "q-prac-3-mate-not-fork"
+    },
+    {
+      "kind": "step",
+      "id": "step-prac-nonfork"
+    },
+    {
+      "kind": "question",
+      "id": "q-prac-4-defense-decision"
+    },
+    {
+      "kind": "question",
+      "id": "q-prac-5-seq-combo"
+    },
+    {
+      "kind": "question",
+      "id": "q-prac-6-black-seq-trick"
+    },
+    {
+      "kind": "question",
+      "id": "q-prac-7-nonfork-develop"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-defense",
+    "tac-fork-mastery-test"
+  ],
+  "sources": [
+    "Chess Quest Official Curriculum"
+  ]
+}

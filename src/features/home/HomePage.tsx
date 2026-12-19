@@ -13,27 +13,26 @@ import {
   Puzzle,
   RefreshCw,
 } from 'lucide-react';
-import { getAllLessons, getLessonById } from '@/data/lessonRepository';
-import { buildLessonPlaylist } from '@/engine/lesson/lessonSession';
+import {
+  buildAcademyProgressSnapshot,
+  resolveAcademyCategories,
+  resolveRecommendedActions,
+  type AcademyOverviewStats,
+  type RecommendedActions,
+} from '@/engine/academy/curriculumService';
 import { db } from '@/storage/database/db';
-import type {
-  GameRecord,
-  LessonProgressRecord,
-  LessonSessionSnapshot,
-  ReviewQueueRecord,
-} from '@/storage/database/types';
+import type { GameRecord } from '@/storage/database/types';
 import { listGames } from '@/storage/repositories/gamesRepository';
 import { listActiveLessonSessions } from '@/storage/repositories/lessonSessionRepository';
+import { listMasteryAssessments } from '@/storage/repositories/masteryAssessmentRepository';
 import { listAllLessonProgress } from '@/storage/repositories/progressRepository';
 import { listReviewQueueItems } from '@/storage/repositories/reviewQueueRepository';
 
 export const HomePage: React.FC = () => {
   const [recentGames, setRecentGames] = useState<GameRecord[]>([]);
-  const [activeSessions, setActiveSessions] = useState<LessonSessionSnapshot[]>([]);
-  const [progressList, setProgressList] = useState<LessonProgressRecord[]>([]);
-  const [reviewItems, setReviewItems] = useState<ReviewQueueRecord[]>([]);
+  const [overview, setOverview] = useState<AcademyOverviewStats | null>(null);
+  const [actions, setActions] = useState<RecommendedActions | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const lessons = getAllLessons();
 
   useEffect(() => {
     void Promise.all([
@@ -41,36 +40,24 @@ export const HomePage: React.FC = () => {
       listActiveLessonSessions(db),
       listAllLessonProgress(db),
       listReviewQueueItems(db),
-    ]).then(([games, sessions, progress, reviews]) => {
+      listMasteryAssessments(db),
+    ]).then(([games, sessions, progress, reviews, assessments]) => {
+      const snap = buildAcademyProgressSnapshot(progress, sessions, reviews, assessments);
       setRecentGames(games.slice(0, 3));
-      setActiveSessions(sessions);
-      setProgressList(progress);
-      setReviewItems(reviews);
+      setOverview(resolveAcademyCategories(snap).overview);
+      setActions(resolveRecommendedActions(snap));
       setIsLoaded(true);
     });
   }, []);
 
-  const completedLessonIds = new Set(
-    progressList
-      .filter((p) => p.status === 'completed' || p.status === 'mastered')
-      .map((p) => p.lessonId),
-  );
-  const completedCount = completedLessonIds.size;
+  const completedCount = overview?.completedCount ?? 0;
+  const masteredCount = overview?.masteredCount ?? 0;
+  const publishedCount = overview?.publishedLessonCount ?? 0;
 
-  const latestSession =
-    activeSessions.find((s) => !completedLessonIds.has(s.lessonId)) ?? null;
-  const latestLesson = latestSession ? getLessonById(latestSession.lessonId) : undefined;
-
-  const recommendedLesson =
-    lessons.find((l) => !completedLessonIds.has(l.lessonId)) ?? null;
-
-  const reviewLessonIds = new Set(
-    reviewItems.filter((r) => r.itemType === 'lesson').map((r) => r.targetId),
-  );
-  const reviewLesson =
-    !recommendedLesson
-      ? lessons.find((l) => reviewLessonIds.has(l.lessonId)) ?? null
-      : null;
+  const latestSession = actions?.resumeSession?.session ?? null;
+  const latestLesson = actions?.resumeSession?.metadata ?? null;
+  const recommendedLesson = actions?.recommendedLesson?.metadata ?? null;
+  const reviewLesson = !recommendedLesson ? (actions?.reviewLessons[0]?.metadata ?? null) : null;
 
   return (
     <div className="h-full flex flex-col justify-between gap-3">
@@ -81,10 +68,11 @@ export const HomePage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold text-accent">
                 <CheckCircle2 className="h-3 w-3" />
-                Phase 2 稼働中
+                Phase 3 稼働中
               </span>
               <span className="text-xs text-text-muted">
-                完了: <strong className="text-text-primary">{completedCount} / {lessons.length}</strong> レッスン
+                受講: <strong className="text-text-primary">{completedCount} / {publishedCount}</strong>
+                {' '}・ 習得: <strong className="text-emerald-300">{masteredCount}</strong>
               </span>
             </div>
             <h1 className="text-lg sm:text-xl font-bold tracking-tight">
@@ -129,7 +117,10 @@ export const HomePage: React.FC = () => {
               </div>
               <h2 className="text-base font-bold">{latestLesson.title}</h2>
               <p className="text-xs text-text-secondary">
-                進捗: {latestSession.currentIndex + 1} / {buildLessonPlaylist(latestLesson).length}{' '}
+                進捗: {latestSession.currentIndex + 1} /{' '}
+                {latestSession.drawnQuestionIds
+                  ? latestSession.drawnQuestionIds.length + latestLesson.stepCount
+                  : latestLesson.playlistCount}{' '}
                 ・ {new Date(latestSession.updatedAt).toLocaleString('ja-JP')}
               </p>
             </div>

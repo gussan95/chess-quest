@@ -1,0 +1,465 @@
+{
+  "lessonId": "tac-fork-pawn",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
+  "lessonKind": "standard",
+  "title": "ポーンフォーク",
+  "titleEn": "Pawn Forks",
+  "description": "最も価値の低い駒であるポーンが、前進1手でマイナーピース2つを脅かす強力なポーンフォークのパターンと成立条件を学びます。",
+  "objectives": [
+    "ポーンの斜め前進攻撃で発生する両取りパターンを認識する",
+    "中央突き（e5 / d5 / d4 / e4）のポーンフォークを白番・黒番で決められる",
+    "ポーンが守られているか・取り返されないかの条件を確認できる"
+  ],
+  "difficulty": "beginner",
+  "difficultyLevel": 2,
+  "difficultyFactors": {
+    "prerequisites": 2,
+    "recognition": 2,
+    "candidates": 2,
+    "defense": 2,
+    "combination": 1,
+    "evaluation": 2
+  },
+  "prerequisites": [
+    "tac-fork-basics"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "pawn"
+  ],
+  "skillTags": [
+    "fork.pawn.attack",
+    "fork.pawn.center"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-19"
+  },
+  "steps": [
+    {
+      "stepId": "step-pf-intro",
+      "title": "価値1点のポーンで3点×2を同時に狙う",
+      "body": "ポーンフォークは、価値の低いポーンが相手のナイトやビショップ2つを同時に攻撃できるため、非常に強力な戦術です。相手のマイナーピースが同じ段に「1マス空けて」並んだときが絶好の合図です。",
+      "fen": "r1bqk2r/ppp2ppp/3b1n2/8/3PP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 8",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "e4",
+          "to": "e5",
+          "color": "green"
+        },
+        {
+          "from": "e5",
+          "to": "d6",
+          "color": "red"
+        },
+        {
+          "from": "e5",
+          "to": "f6",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "d6",
+          "type": "attack"
+        },
+        {
+          "square": "f6",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "e4e5",
+        "d6e5",
+        "d4e5"
+      ],
+      "demoMoveComments": {
+        "1": "1. e5! d6 のビショップと f6 のナイトを同時に攻撃します。",
+        "2": "1... Bxe5 と取っても、d4 ポーンで守られているため…",
+        "3": "2. dxe5 と取り返して駒得＋さらに f6 ナイトを攻撃できます！"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-pf-support",
+      "title": "ポーンの「背後の守り」を確認しよう",
+      "body": "ポーンを前に突いて両取りしても、そのポーンを味方の駒や別ポーンが守っていなければ、相手の標的のどちらかにそのまま取られてしまいます。必ず「取った後に取り返せるか」まで読みましょう。",
+      "fen": "r1bq1rk1/pp3ppp/1n1b4/8/2PP4/5N2/PP3PPP/R1BQ1RK1 w - - 0 12",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "c4",
+          "to": "c5",
+          "color": "green"
+        },
+        {
+          "from": "c5",
+          "to": "b6",
+          "color": "red"
+        },
+        {
+          "from": "c5",
+          "to": "d6",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c5",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-pf-black",
+      "title": "黒番でのカウンター・ポーンフォーク",
+      "body": "白が不用意にナイトとビショップを 3 段目に並べた場合、黒の d5→d4 や e5→e4 が一気に形勢を決めます。序盤で常に両側のポーン突きを確認する習慣をつけましょう。",
+      "fen": "r1bq1rk1/ppp2ppp/2n2n2/4p3/8/3B1N2/PPP2PPP/RNBQ1RK1 b - - 0 8",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "e5",
+          "to": "e4",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "d3",
+          "type": "attack"
+        },
+        {
+          "square": "f3",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-pf-1-center-e5",
+      "role": "check",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "guided",
+      "skillTags": [
+        "fork.pawn.attack",
+        "fork.pawn.center"
+      ],
+      "fen": "r1bqk2r/ppp2ppp/3b1n2/8/3PP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 8",
+      "orientation": "w",
+      "shortInstruction": "中央ポーンを突いてビショップとナイトをフォーク",
+      "instruction": "黒のビショップ(d6)とナイト(f6)が同じ6段目に1マス空けて並んでいます。白のポーンを前進させて両取りを決めてください。",
+      "explanation": "8. e5! により d6 ビショップと f6 ナイトを同時に攻撃します。黒が 8... Bxe5 と取っても 9. dxe5 で取り返せるため（しかも f6 ナイトへの攻撃が続く）、確実に駒得です。",
+      "acceptedMoves": [
+        "e4e5"
+      ],
+      "hints": {
+        "level1": "d6 と f6 の両方の斜め下に当たるマスはどこでしょうか。",
+        "level2": "e4 のポーンを1マス進めましょう。",
+        "level3": "e5 (e4 → e5) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！最も古典的で強力なセンター・ポーンフォークです。",
+        "incorrect": "d6 と f6 の両方を斜めに攻撃できるポーン突きを探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "d6",
+          "color": "green"
+        },
+        {
+          "from": "e5",
+          "to": "f6",
+          "color": "green"
+        },
+        {
+          "from": "d4",
+          "to": "e5",
+          "color": "blue"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "pawn",
+        "center"
+      ]
+    },
+    {
+      "questionId": "q-pf-2-support-check",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "check",
+      "skillTags": [
+        "fork.pawn.attack",
+        "fork.condition.validity"
+      ],
+      "fen": "r1bq1rk1/pp3ppp/1n1b4/8/2PP4/5N2/PP3PPP/R1BQ1RK1 w - - 0 12",
+      "orientation": "w",
+      "shortInstruction": "c4-c5 のポーンフォークが成立するか判断しよう",
+      "instruction": "理解度確認：この局面で白が 12. c5 と突くと、b6 のナイトと d6 のビショップを同時に狙えます。もし黒が 12... Bxc5 と取ってきた場合、白はどうなるでしょうか？",
+      "explanation": "12. c5 に対し 12... Bxc5 と取っても、13. dxc5 で d4 ポーンが取り返せます（さらに b6 の黒ナイトを攻撃したまま）。ポーンフォークでは「背後の味方の支え」があることで初めて成立します。",
+      "options": [
+        {
+          "id": "recapture",
+          "label": "d4 ポーンで c5 を取り返せるため、白が有利になる"
+        },
+        {
+          "id": "lose-pawn",
+          "label": "誰も守っていないので白がただポーンを損する"
+        },
+        {
+          "id": "draw",
+          "label": "必ず同じ価値の駒交換になって互角に終わる"
+        }
+      ],
+      "correctOptionIds": [
+        "recapture"
+      ],
+      "hints": {
+        "level1": "d4 にある白のポーンの利き先を見てみましょう。"
+      },
+      "feedback": {
+        "correct": "正解！d4 ポーンの支えがあるため黒は c5 を安全に取れません。",
+        "incorrect": "c5 マスを守っている白のポーンがないか確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "c5",
+          "color": "blue"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "pawn",
+        "concept"
+      ]
+    },
+    {
+      "questionId": "q-pf-3-d5-nb",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.pawn.attack",
+        "fork.pawn.center"
+      ],
+      "fen": "r2qk2r/ppp2ppp/2n1b3/8/3PP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 8",
+      "orientation": "w",
+      "shortInstruction": "クイーンの利きを活かして d5 フォークを決めよう",
+      "instruction": "実戦応用：黒のナイト(c6)とビショップ(e6)が並んでいます。d1 のクイーンによる縦の支えも計算に入れて、決定的なポーンフォークを指してください。",
+      "explanation": "8. d5! で c6 ナイトと e6 ビショップを両取りできます。e4 ポーンと d1 クイーンが支えているため（e6 のビショップで取れば 9. dxe6 等ではなく、8... Bxd5 9. exd5 で黒ナイトをさらに攻撃しつつ駒得）、非常に強力です。",
+      "acceptedMoves": [
+        "d4d5"
+      ],
+      "hints": {
+        "level1": "c6 と e6 の両方を攻撃できるマスへポーンを進めましょう。",
+        "level2": "d4 のポーンを d5 へ進めてください。",
+        "level3": "d5 (d4 → d5) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！d1 クイーンと e4 ポーンの支えで d5 フォークが完璧に決まります。",
+        "incorrect": "c6 ナイトと e6 ビショップの間を狙うポーン突きを探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d5",
+          "to": "c6",
+          "color": "green"
+        },
+        {
+          "from": "d5",
+          "to": "e6",
+          "color": "green"
+        },
+        {
+          "from": "e4",
+          "to": "d5",
+          "color": "blue"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "pawn",
+        "center"
+      ]
+    },
+    {
+      "questionId": "q-pf-4-wing-c5",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.pawn.attack"
+      ],
+      "fen": "r1bq1rk1/pp3ppp/1n1b4/8/2PP4/5N2/PP3PPP/R1BQ1RK1 w - - 0 12",
+      "orientation": "w",
+      "allowDuplicateFen": true,
+      "shortInstruction": "c5 のポーンフォークを実行しよう",
+      "instruction": "先ほど成立条件を確認した局面です。黒の b6 ナイトと d6 ビショップを同時に狙う一手を指してください。",
+      "explanation": "12. c5! は c 列・d 列の連結ポーンが威力を発揮する典型的な手筋です。b6 ナイトと d6 ビショップの両方を狙い、黒がどちらを引いても他方を獲得できます。",
+      "acceptedMoves": [
+        "c4c5"
+      ],
+      "hints": {
+        "level1": "c4 のポーンを前進させましょう。",
+        "level3": "c5 (c4 → c5) を指してください。"
+      },
+      "feedback": {
+        "correct": "見事！連結ポーンの力を活かしたフォークです。",
+        "incorrect": "b6 と d6 の両方に届くマスへポーンを進めてください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "c5",
+          "to": "b6",
+          "color": "green"
+        },
+        {
+          "from": "c5",
+          "to": "d6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "pawn",
+        "wing"
+      ]
+    },
+    {
+      "questionId": "q-pf-5-black-e4",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.pawn.attack",
+        "fork.pawn.center"
+      ],
+      "fen": "r1bq1rk1/ppp2ppp/2n2n2/4p3/8/3B1N2/PPP2PPP/RNBQ1RK1 b - - 0 8",
+      "orientation": "b",
+      "shortInstruction": "黒番：e4 のポーンフォークを決めよう",
+      "instruction": "黒番の実戦問題：白のビショップ(d3)とナイト(f3)が3段目に並んでいます。黒のポーンを突いて両取りを決めてください。",
+      "explanation": "8... e4! で白の d3 ビショップと f3 ナイトを同時に攻撃します。黒の d5 ポーンはなくても 9. Bxe4 Nxe4 で黒が駒得になるため（f3 ナイトが e4 を守っている黒ナイトに取られたり、白がビショップを引けば f3 ナイトが落ちる）、確実に優位に立てます。",
+      "acceptedMoves": [
+        "e5e4"
+      ],
+      "hints": {
+        "level1": "d3 と f3 の両方を斜めに狙うマスへ黒ポーンを進めましょう。",
+        "level2": "e5 の黒ポーンを1マス進めます。",
+        "level3": "e4 (e5 → e4) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！黒番でも中央のポーンフォークを鮮やかに決めました。",
+        "incorrect": "d3 の白ビショップと f3 の白ナイトを同時に狙う一手を指しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e4",
+          "to": "d3",
+          "color": "green"
+        },
+        {
+          "from": "e4",
+          "to": "f3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "pawn",
+        "black"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-pf-intro"
+    },
+    {
+      "kind": "question",
+      "id": "q-pf-1-center-e5"
+    },
+    {
+      "kind": "step",
+      "id": "step-pf-support"
+    },
+    {
+      "kind": "question",
+      "id": "q-pf-2-support-check"
+    },
+    {
+      "kind": "question",
+      "id": "q-pf-3-d5-nb"
+    },
+    {
+      "kind": "question",
+      "id": "q-pf-4-wing-c5"
+    },
+    {
+      "kind": "step",
+      "id": "step-pf-black"
+    },
+    {
+      "kind": "question",
+      "id": "q-pf-5-black-e4"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-knight",
+    "tac-fork-other-pieces"
+  ],
+  "sources": [
+    "Chess Quest Official Curriculum"
+  ]
+}

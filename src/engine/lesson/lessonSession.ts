@@ -57,6 +57,12 @@ export interface LessonSessionState {
   startedAt: string;
   updatedAt: string;
   isLessonCompleted: boolean;
+  /** 確認テストで抽選された問題ID列（途中再開時の再抽選防止） */
+  drawnQuestionIds?: string[];
+  /** その受験開始時点で未見だった問題ID列 */
+  unseenQuestionIds?: string[];
+  /** 確認テストモード（ヒント・解答表示・やり直し・スキップ無効、初回回答で確定） */
+  assessmentMode: boolean;
 }
 
 export interface SessionActionEffects {
@@ -68,9 +74,27 @@ export interface SessionActionEffects {
 
 export type SessionRestoreStatus = 'fresh' | 'exact' | 'fallback-item' | 'fallback-start';
 
-export function buildLessonPlaylist(lesson: Lesson): LessonPlaylistItem[] {
+export function buildLessonPlaylist(
+  lesson: Lesson,
+  drawnQuestionIds?: string[],
+): LessonPlaylistItem[] {
   const stepMap = new Map(lesson.steps.map((s) => [s.stepId, s]));
   const questionMap = new Map(lesson.questions.map((q) => [q.questionId, q]));
+
+  if (drawnQuestionIds && drawnQuestionIds.length > 0) {
+    const items: LessonPlaylistItem[] = lesson.steps.map((step) => ({
+      kind: 'step' as const,
+      id: step.stepId,
+      step,
+    }));
+    for (const qid of drawnQuestionIds) {
+      const q = questionMap.get(qid);
+      if (q) {
+        items.push({ kind: 'question', id: q.questionId, question: q });
+      }
+    }
+    if (items.length > 0) return items;
+  }
 
   if (lesson.flow && lesson.flow.length > 0) {
     const items: LessonPlaylistItem[] = [];
@@ -143,11 +167,21 @@ function initializeItemSlice(item: LessonPlaylistItem): {
   };
 }
 
+export interface FreshSessionOptions {
+  drawnQuestionIds?: string[];
+  unseenQuestionIds?: string[];
+  assessmentMode?: boolean;
+}
+
 export function createFreshLessonSession(
   lesson: Lesson,
   nowMs: number = Date.now(),
+  options: FreshSessionOptions = {},
 ): LessonSessionState {
-  const playlist = buildLessonPlaylist(lesson);
+  const assessmentMode = options.assessmentMode ?? lesson.lessonKind === 'mastery_assessment';
+  const drawnQuestionIds = options.drawnQuestionIds;
+  const unseenQuestionIds = options.unseenQuestionIds;
+  const playlist = buildLessonPlaylist(lesson, drawnQuestionIds);
   const firstItem = playlist[0];
   const init = initializeItemSlice(firstItem);
   const iso = new Date(nowMs).toISOString();
@@ -186,6 +220,9 @@ export function createFreshLessonSession(
     startedAt: iso,
     updatedAt: iso,
     isLessonCompleted: false,
+    drawnQuestionIds: drawnQuestionIds ? [...drawnQuestionIds] : undefined,
+    unseenQuestionIds: unseenQuestionIds ? [...unseenQuestionIds] : undefined,
+    assessmentMode,
   };
 }
 
@@ -219,15 +256,20 @@ export function restoreLessonSession(
   lesson: Lesson,
   snapshot: LessonSessionSnapshot | null,
   nowMs: number = Date.now(),
+  freshOptions: FreshSessionOptions = {},
 ): { state: LessonSessionState; restoreStatus: SessionRestoreStatus } {
   if (!snapshot || snapshot.closed) {
     return {
-      state: createFreshLessonSession(lesson, nowMs),
+      state: createFreshLessonSession(lesson, nowMs, freshOptions),
       restoreStatus: 'fresh',
     };
   }
 
-  const playlist = buildLessonPlaylist(lesson);
+  const restoredAssessmentMode =
+    snapshot.assessmentMode ?? freshOptions.assessmentMode ?? lesson.lessonKind === 'mastery_assessment';
+  const restoredDrawnIds = snapshot.drawnQuestionIds ?? freshOptions.drawnQuestionIds;
+  const restoredUnseenIds = snapshot.unseenQuestionIds ?? freshOptions.unseenQuestionIds;
+  const playlist = buildLessonPlaylist(lesson, restoredDrawnIds);
   const validItemIds = new Set(playlist.map((p) => p.id));
 
   // 完了済み項目・結果は現在も存在する ID だけ保持
@@ -343,6 +385,9 @@ export function restoreLessonSession(
         startedAt: snapshot.startedAt,
         updatedAt: new Date(nowMs).toISOString(),
         isLessonCompleted: false,
+        drawnQuestionIds: restoredDrawnIds ? [...restoredDrawnIds] : undefined,
+        unseenQuestionIds: restoredUnseenIds ? [...restoredUnseenIds] : undefined,
+        assessmentMode: restoredAssessmentMode,
       },
       restoreStatus: 'fallback-item',
     };
@@ -419,6 +464,9 @@ export function restoreLessonSession(
       startedAt: snapshot.startedAt,
       updatedAt: snapshot.updatedAt,
       isLessonCompleted: false,
+      drawnQuestionIds: restoredDrawnIds ? [...restoredDrawnIds] : undefined,
+      unseenQuestionIds: restoredUnseenIds ? [...restoredUnseenIds] : undefined,
+      assessmentMode: restoredAssessmentMode,
     },
     restoreStatus: 'exact',
   };
@@ -450,6 +498,9 @@ export function toSessionSnapshot(state: LessonSessionState): LessonSessionSnaps
     initialAutoMovePlayed: state.initialAutoMovePlayed,
     completedItemIds: [...state.completedItemIds],
     itemResults: { ...state.itemResults },
+    drawnQuestionIds: state.drawnQuestionIds ? [...state.drawnQuestionIds] : undefined,
+    unseenQuestionIds: state.unseenQuestionIds ? [...state.unseenQuestionIds] : undefined,
+    assessmentMode: state.assessmentMode,
     startedAt: state.startedAt,
     updatedAt: state.updatedAt,
   };
@@ -751,8 +802,74 @@ export function submitQuestionAnswer(
     };
   }
 
-  // 不正解（直前の正しい局面を維持して再挑戦可能に）
+  // 不正解（確認テストモードでは初回誤答で問題確定・再回答不可）
   if (evalRes.outcome === 'incorrect') {
+    if (state.assessmentMode) {
+      const durationMs = Math.max(0, nowMs - state.itemStartedAtMs);
+      const completedIds = state.completedItemIds.includes(item.id)
+        ? state.completedItemIds
+        : [...state.completedItemIds, item.id];
+
+      const existingRes = state.itemResults[item.id];
+      const resultRecord: SessionItemResult = existingRes ?? {
+        itemId: item.id,
+        kind: 'question',
+        completed: true,
+        isCorrect: false,
+        isFirstAttemptCorrect: false,
+        attemptCount: nextAttemptCount,
+        hintUsedCount: state.hintUsedCountInItem,
+        maxHintLevelUsed: state.maxHintLevelUsed,
+        skipped: false,
+        revealedSolution: false,
+        durationMs,
+      };
+
+      const historyToRecord: RecordQuestionHistoryInput | undefined = existingRes
+        ? undefined
+        : {
+            sessionId: state.sessionId,
+            questionId: q.questionId,
+            lessonId: state.lesson.lessonId,
+            questionType: q.type,
+            tags: q.tags,
+            skillTags: q.skillTags,
+            revealedSolution: false,
+            isFirstAttempt: nextAttemptCount === 1,
+            attemptCount: nextAttemptCount,
+            hintUsedCount: state.hintUsedCountInItem,
+            hintLevelUsed: state.maxHintLevelUsed,
+            isFirstAttemptCorrect: false,
+            isCorrect: false,
+            skipped: false,
+            durationMs,
+            answeredAt: new Date(nowMs).toISOString(),
+          };
+
+      return {
+        attemptToRecord,
+        historyToRecord,
+        soundEffect: 'illegal',
+        state: bumpRevision(
+          state,
+          {
+            answerState: 'skipped', // 回答確定・次へ進める状態に固定
+            attemptCount: nextAttemptCount,
+            feedbackText: `不正解として記録しました（確認テストのため再回答不可）。${evalRes.feedbackText}`,
+            feedbackTone: 'error',
+            transientHighlights: evalRes.boardHighlights,
+            transientArrows: evalRes.boardArrows,
+            completedItemIds: completedIds,
+            itemResults: {
+              ...state.itemResults,
+              [item.id]: resultRecord,
+            },
+          },
+          nowMs,
+        ),
+      };
+    }
+
     return {
       attemptToRecord,
       soundEffect: 'illegal',
@@ -814,6 +931,8 @@ export function submitQuestionAnswer(
     lessonId: state.lesson.lessonId,
     questionType: q.type,
     tags: q.tags,
+    skillTags: q.skillTags,
+    revealedSolution: false,
     isFirstAttempt,
     attemptCount: nextAttemptCount,
     hintUsedCount: state.hintUsedCountInItem,
@@ -856,6 +975,9 @@ export function requestQuestionHint(
   state: LessonSessionState,
   nowMs: number = Date.now(),
 ): LessonSessionState {
+  if (state.assessmentMode && (state.lesson.assessmentConfig?.disallowHints ?? true)) {
+    return state;
+  }
   const item = state.playlist[state.currentIndex];
   if (item.kind !== 'question') return state;
 
@@ -883,6 +1005,9 @@ export function revealQuestionSolution(
   state: LessonSessionState,
   nowMs: number = Date.now(),
 ): SessionActionEffects {
+  if (state.assessmentMode && (state.lesson.assessmentConfig?.disallowReveal ?? true)) {
+    return { state };
+  }
   const item = state.playlist[state.currentIndex];
   if (item.kind !== 'question') return { state };
 
@@ -904,6 +1029,8 @@ export function revealQuestionSolution(
         lessonId: state.lesson.lessonId,
         questionType: q.type,
         tags: q.tags,
+        skillTags: q.skillTags,
+        revealedSolution: true,
         isFirstAttempt: false,
         attemptCount: finalAttemptCount,
         hintUsedCount: state.hintUsedCountInItem,
@@ -940,6 +1067,7 @@ export function revealQuestionSolution(
                 hintUsedCount: state.hintUsedCountInItem,
                 maxHintLevelUsed: state.maxHintLevelUsed,
                 skipped: false,
+                revealedSolution: true,
                 durationMs,
               },
             },
@@ -953,6 +1081,7 @@ export function skipCurrentItem(
   state: LessonSessionState,
   nowMs: number = Date.now(),
 ): SessionActionEffects {
+  if (state.assessmentMode) return { state };
   const item = state.playlist[state.currentIndex];
   const durationMs = Math.max(0, nowMs - state.itemStartedAtMs);
   const completedIds = state.completedItemIds.includes(item.id)
@@ -1019,6 +1148,8 @@ export function retryCurrentItem(
   state: LessonSessionState,
   nowMs: number = Date.now(),
 ): LessonSessionState {
+  // 確認テストモードではやり直しによる初回回答リセットを禁止
+  if (state.assessmentMode) return state;
   const item = state.playlist[state.currentIndex];
   const init = initializeItemSlice(item);
   return bumpRevision(

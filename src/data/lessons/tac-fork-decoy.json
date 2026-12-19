@@ -1,0 +1,617 @@
+{
+  "lessonId": "tac-fork-decoy",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
+  "lessonKind": "standard",
+  "title": "誘導によるフォーク（複数手コンビネーション）",
+  "titleEn": "Forcing Forks with Decoys & Sacrifices",
+  "description": "チェック・駒交換・駒犠牲を使って相手のキングや大駒をフォークの標的マスへ強制的に引きずり込む2〜3手のコンビネーションを学びます。",
+  "objectives": [
+    "チェックによる強制移動で相手のキングをフォークの射程に誘導できる",
+    "大駒の犠牲からロイヤルフォークへつなぐ手順を読み切れる",
+    "守備駒をそらしてフォークを成立させることができる"
+  ],
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "difficultyFactors": {
+    "prerequisites": 3,
+    "recognition": 4,
+    "candidates": 4,
+    "defense": 4,
+    "combination": 4,
+    "evaluation": 4
+  },
+  "prerequisites": [
+    "tac-fork-preparation"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "decoy",
+    "sacrifice",
+    "sequence"
+  ],
+  "skillTags": [
+    "fork.setup.decoy",
+    "fork.setup.deflection",
+    "fork.setup.sacrifice"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-19"
+  },
+  "steps": [
+    {
+      "stepId": "step-decoy-sac",
+      "title": "大駒の交換・犠牲でキングをフォーク位置へ誘導する",
+      "body": "「相手のキングがあと1マス動いてくれればフォークになるのに…」と思ったら、チェックや交換・犠牲で無理やりそこへ誘導できないか考えましょう。一時的に駒を渡しても、直後のロイヤルフォークでそれ以上に取り返せば大勝利です。",
+      "fen": "3qk2r/pp3ppp/8/4N3/8/8/PPP2PPP/3Q2K1 w kq - 0 15",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d1",
+          "to": "d8",
+          "color": "blue"
+        },
+        {
+          "from": "e5",
+          "to": "f7",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "d8",
+          "type": "info"
+        },
+        {
+          "square": "f7",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "d1d8",
+        "e8d8",
+        "e5f7"
+      ],
+      "demoMoveComments": {
+        "1": "1. Qxd8+! クイーン交換で黒キングを d8 へ強制誘導します。",
+        "2": "1... Kxd8 唯一の応手です。",
+        "3": "2. Nxf7+! d8 キングと h8 ルークを同時にフォークし、交換後に丸ごとルーク得！"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-decoy-rook-sac",
+      "title": "ルーク犠牲によるロイヤルフォーク誘導",
+      "body": "ルークでチェックをかけて相手のクイーンやキングを強制的に特定のマスへ引きずり出すと、ナイトが一撃でロイヤルフォークを決める形が生まれます。",
+      "fen": "4r1k1/pp1q1p1p/6p1/3N4/8/8/PPP3PP/4R1K1 w - - 0 20",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        },
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e8",
+          "type": "info"
+        },
+        {
+          "square": "g8",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "e1e8",
+        "d7e8",
+        "d5f6"
+      ],
+      "demoMoveComments": {
+        "1": "1. Rxe8+! チェックで黒クイーンを e8 へ誘導します。",
+        "2": "1... Qxe8 取り返すしかありません。",
+        "3": "2. Nf6+! g8 キングと e8 クイーンへの決定的なロイヤルフォーク！"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-decoy-check",
+      "title": "黒番視点とルークフォークへの誘導",
+      "body": "同じ誘導原理は黒番でも、またルーク取り合いからナイトフォークにつなげる形でも頻出します。実戦で2手先まで強制手を読み切る練習を続けましょう。",
+      "fen": "5r1k/pp4pp/8/8/4n3/1Q4P1/PP5P/5RK1 b - - 0 20",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "f8",
+          "to": "f1",
+          "color": "blue"
+        },
+        {
+          "from": "e4",
+          "to": "d2",
+          "color": "green"
+        }
+      ],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-decoy-1-qxd8-nf7",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "guided",
+      "skillTags": [
+        "fork.setup.decoy",
+        "fork.setup.sacrifice"
+      ],
+      "fen": "3qk2r/pp3ppp/8/4N3/8/8/PPP2PPP/3Q2K1 w kq - 0 15",
+      "orientation": "w",
+      "shortInstruction": "2手：クイーン交換でキングを誘導してフォーク",
+      "instruction": "黒キング(e8)をフォークしやすいマスへ強制的に引きずり出す 1 手目の強制手を指し、黒が取り返したらすかさずナイトフォークを決めてください（全2手）。",
+      "explanation": "15. Qxd8+! でクイーン交換を強制すると、15... Kxd8 の一択となり、続く 16. Nxf7+! で d8 キングと h8 ルークを同時にフォークしてルークを丸ごと獲得できます。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "d1d8",
+          "comment": "好手！15. Qxd8+! で黒キングを d8 へ強制誘導します。",
+          "replies": [
+            {
+              "move": "e8d8",
+              "comment": "黒は 15... Kxd8 と取り返しました。さあ決定的なナイトフォークは？",
+              "next": [
+                {
+                  "move": "e5f7",
+                  "comment": "完璧！16. Nxf7+! で d8 キングと h8 ルークのフォークが決まりました。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "まずは d8 の黒クイーンを交換して黒キングを d8 へ動かしましょう。",
+        "level3": "1. Qxd8+ (d1 → d8) → 2. Nxf7+ (e5 → f7)"
+      },
+      "feedback": {
+        "correct": "素晴らしい！交換を使ってキングをフォーク位置へ誘導できました。",
+        "incorrect": "1手目で Qxd8+ と交換し、相手のキングを引きずり出してからフォークしましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d1",
+          "to": "d8",
+          "color": "blue"
+        },
+        {
+          "from": "e5",
+          "to": "f7",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "decoy",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-decoy-2-why-order",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "check",
+      "skillTags": [
+        "fork.setup.decoy",
+        "fork.setup.deflection"
+      ],
+      "fen": "4r1k1/pp1q1p1p/6p1/3N4/8/8/PPP3PP/4R1K1 w - - 0 20",
+      "orientation": "w",
+      "shortInstruction": "誘導の狙いを正しく説明している選択肢を選ぼう",
+      "instruction": "理解度確認：この局面で 20. Rxe8+! Qxe8 21. Nf6+! のようにまずルークを突入させる「誘導」の最大の目的はどれですか？",
+      "explanation": "強制手（チェック・捕獲）を使って相手のキングやクイーンを「より弱い配置」へ動かし、直後のロイヤルフォークを成立させるのが誘導（デコイ）の本質です。",
+      "options": [
+        {
+          "id": "lure",
+          "label": "相手の大駒やキングを、次手のフォークが届く危険なマスへ強制的に動かすこと"
+        },
+        {
+          "id": "draw",
+          "label": "駒を減らして必ず引き分けに持ち込むこと"
+        },
+        {
+          "id": "tempo-loss",
+          "label": "ただ自分のルークを捨てて相手に時間を与えること"
+        }
+      ],
+      "correctOptionIds": [
+        "lure"
+      ],
+      "hints": {
+        "level1": "チェックを受けた黒のクイーンがどこへ動かざるを得ないかを想像しましょう。"
+      },
+      "feedback": {
+        "correct": "正解！強制手→標的誘導→フォーク決行の3ステップを意識しましょう。",
+        "incorrect": "誘導は相手の大駒やキングをフォークの射程内へ強制移動させる技術です。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        },
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "decoy",
+        "concept"
+      ]
+    },
+    {
+      "questionId": "q-decoy-3-deflect-queen",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.setup.decoy",
+        "fork.setup.sacrifice",
+        "fork.knight.royal"
+      ],
+      "fen": "4r1k1/pp1q1p1p/6p1/3N4/8/8/PPP3PP/4R1K1 w - - 0 20",
+      "orientation": "w",
+      "allowDuplicateFen": true,
+      "shortInstruction": "2手：ルーク突入でクイーンを誘って Nf6+！",
+      "instruction": "実戦応用（2手）：1手目にチェックで黒クイーンを e8 へ誘導し、2手目で決定的なロイヤルフォークを決めてください。",
+      "explanation": "20. Rxe8+! Qxe8 21. Nf6+! により g8 キングと e8 クイーンの両取りが成立します。黒に g7 ポーンがないため f6 ナイトは取られず、クイーンを獲得できます。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "e1e8",
+          "comment": "20. Rxe8+! チェックで黒クイーンを e8 へ誘導します。",
+          "replies": [
+            {
+              "move": "d7e8",
+              "comment": "黒は 20... Qxe8 と取り返しました。さあロイヤルフォークを決めましょう！",
+              "next": [
+                {
+                  "move": "d5f6",
+                  "comment": "完璧！21. Nf6+! で g8 キングと e8 クイーンを同時に仕留めました。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "まずは e1 ルークで e8 ルークを取って黒クイーンを誘導しましょう。",
+        "level3": "1. Rxe8+ (e1 → e8) → 2. Nf6+ (d5 → f6)"
+      },
+      "feedback": {
+        "correct": "見事！ルーク誘導からのロイヤルフォークを完璧に決めました。",
+        "incorrect": "e1 ルークで e8 を取る強制チェックから始めましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        },
+        {
+          "from": "f6",
+          "to": "g8",
+          "color": "green"
+        },
+        {
+          "from": "f6",
+          "to": "e8",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "decoy",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-decoy-4-rxe8-ne7",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.setup.decoy",
+        "fork.setup.sacrifice",
+        "fork.knight.royal"
+      ],
+      "fen": "5rk1/pp4pp/1q4p1/4N3/8/8/PPP3PP/5R1K w - - 0 20",
+      "orientation": "w",
+      "shortInstruction": "2手：ルーク交換でキングを f8 へ誘って Nd7+！",
+      "instruction": "実戦応用（2手）：1手目にチェック付きでルークを突入させて黒キングを f8 へ引き出し、2手目でキングとクイーンをフォークしてください。",
+      "explanation": "20. Rxf8+! Kxf8 21. Nd7+! により f8 キングと b6 クイーンへのロイヤルフォークが決まります。チェックを逃げるしかなくクイーンを丸ごと獲得できます。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "f1f8",
+          "comment": "20. Rxf8+! 黒キングを f8 へ誘導します。",
+          "replies": [
+            {
+              "move": "g8f8",
+              "comment": "黒は 20... Kxf8 と取り返しました。さあ決定的なロイヤルフォークは？",
+              "next": [
+                {
+                  "move": "e5d7",
+                  "comment": "決まった！21. Nd7+! で f8 キングと b6 クイーンを両取りしました。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "まずは f1 ルークで f8 ルークを取りましょう。",
+        "level3": "1. Rxf8+ (f1 → f8) → 2. Nd7+ (e5 → d7)"
+      },
+      "feedback": {
+        "correct": "素晴らしい！キング誘導からの鮮烈なロイヤルフォークです。",
+        "incorrect": "1手目で f 筋のルークを交換し、2手目で Nd7+ を狙いましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f1",
+          "to": "f8",
+          "color": "blue"
+        },
+        {
+          "from": "d7",
+          "to": "f8",
+          "color": "green"
+        },
+        {
+          "from": "d7",
+          "to": "b6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "decoy",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-decoy-5-nxd8-black",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.setup.decoy",
+        "fork.setup.sacrifice",
+        "fork.knight.royal"
+      ],
+      "fen": "5r1k/pp4pp/8/8/4n3/1Q4P1/PP5P/5RK1 b - - 0 20",
+      "orientation": "b",
+      "shortInstruction": "黒番2手：ルーク誘導から Nd2+ ロイヤルフォーク",
+      "instruction": "黒番の実戦応用（2手）：1手目にチェックで白キングを f1 へ引きずり出し、2手目で白キングと白クイーンを同時に狙うフォークを決めてください。",
+      "explanation": "20... Rxf1+! 21. Kxf1 Nd2+! により f1 の白キングと b3 の白クイーンが同時に攻撃され、黒がクイーンを獲得して勝勢になります。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "f8f1",
+          "comment": "20... Rxf1+! 白キングを f1 へ誘導します。",
+          "replies": [
+            {
+              "move": "g1f1",
+              "comment": "白が 21. Kxf1 と取り返しました。さあ決定打をどうぞ！",
+              "next": [
+                {
+                  "move": "e4d2",
+                  "comment": "完璧！21... Nd2+! で f1 キングと b3 クイーンを両取りしました。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "まずは f8 の黒ルークで f1 の白ルークを取りましょう。",
+        "level3": "1... Rxf1+ (f8 → f1) → 2... Nd2+ (e4 → d2)"
+      },
+      "feedback": {
+        "correct": "正解！黒番でも誘導ロイヤルフォークを見事に決めました。",
+        "incorrect": "1手目で f1 ルークを交換し、白キングの位置が変わる瞬間を狙いましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f8",
+          "to": "f1",
+          "color": "blue"
+        },
+        {
+          "from": "d2",
+          "to": "f1",
+          "color": "green"
+        },
+        {
+          "from": "d2",
+          "to": "b3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "decoy",
+        "black",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-decoy-6-sac-check-f6",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.setup.decoy",
+        "fork.setup.deflection",
+        "fork.knight.attack"
+      ],
+      "fen": "2r2rk1/pp3ppp/8/3N4/8/8/PP3PPP/2R3K1 w - - 0 20",
+      "orientation": "w",
+      "shortInstruction": "2手：ルーク交換で c8 へ誘って Ne7+ フォーク",
+      "instruction": "実戦応用（2手）：1手目のルーク交換で黒ルークを c8 へ引き寄せ、2手目のナイトフォークでルークを丸ごと獲得してください。",
+      "explanation": "20. Rxc8! Rxc8 21. Ne7+! で g8 キングへのチェックと c8 ルークへの攻撃を同時に成立させます。20. Ne7+ を先に指すと c8 のルークを守られる余地があるため、まず交換で c8 に誘う順番が重要です。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "c1c8",
+          "comment": "20. Rxc8! 交換で黒の f8 ルークを c8 へ誘導します。",
+          "replies": [
+            {
+              "move": "f8c8",
+              "comment": "黒は 20... Rxc8 と取り返しました。さあ決定打をどうぞ！",
+              "next": [
+                {
+                  "move": "d5e7",
+                  "comment": "見事！21. Ne7+! で g8 キングと c8 ルークのフォークが決まりました。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {
+        "level1": "まずは c1 ルークで c8 ルークを取って、f8 ルークを c8 へ誘導しましょう。",
+        "level3": "1. Rxc8 (c1 → c8) → 2. Ne7+ (d5 → e7)"
+      },
+      "feedback": {
+        "correct": "正解！交換の順番を意識した鋭い2手誘導フォークです。",
+        "incorrect": "1手目で Rxc8 と交換し、f8 ルークが c8 へ出た瞬間を狙いましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "c1",
+          "to": "c8",
+          "color": "blue"
+        },
+        {
+          "from": "e7",
+          "to": "g8",
+          "color": "green"
+        },
+        {
+          "from": "e7",
+          "to": "c8",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "decoy",
+        "sequence"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-decoy-sac"
+    },
+    {
+      "kind": "question",
+      "id": "q-decoy-1-qxd8-nf7"
+    },
+    {
+      "kind": "step",
+      "id": "step-decoy-rook-sac"
+    },
+    {
+      "kind": "question",
+      "id": "q-decoy-2-why-order"
+    },
+    {
+      "kind": "question",
+      "id": "q-decoy-3-deflect-queen"
+    },
+    {
+      "kind": "question",
+      "id": "q-decoy-4-rxe8-ne7"
+    },
+    {
+      "kind": "step",
+      "id": "step-decoy-check"
+    },
+    {
+      "kind": "question",
+      "id": "q-decoy-5-nxd8-black"
+    },
+    {
+      "kind": "question",
+      "id": "q-decoy-6-sac-check-f6"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-preparation",
+    "tac-fork-predict"
+  ],
+  "sources": [
+    "Chess Quest Official Curriculum"
+  ]
+}

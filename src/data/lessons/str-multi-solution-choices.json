@@ -3,7 +3,17 @@
   "schemaVersion": 1,
   "contentVersion": 1,
   "categoryId": "cat-strategy",
+  "courseId": "course-str-evaluation",
   "chapterId": "ch-opening-principles",
+  "lessonKind": "standard",
+  "difficultyLevel": 2,
+  "skillTags": ["strategy.choice.multi_solution"],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": false,
+    "aiReviewed": true,
+    "humanReviewed": false
+  },
   "title": "正解が複数存在する局面問題",
   "titleEn": "Multiple Valid Solutions",
   "description": "チェスでは唯一の最善手だけでなく、同じ戦略目標を満たす複数の好手や手順前後が存在します。3つの実戦例題で柔軟な判断力を養います。",

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { getAllLessons, getRawCurriculumData, getRawLessonDataList } from '@/data/lessonRepository';
+import {
+  getAllLessons,
+  getRawCurriculumData,
+  getRawLessonDataList,
+  getRawSkillTagData,
+} from '@/data/lessonRepository';
 import { INITIAL_FEN } from '@/engine/chessRules';
 import {
   validateLessonCollection,
@@ -136,22 +141,89 @@ describe('教材データ自動検証器 (lessonValidator)', () => {
     expect(codes).toContain('UNKNOWN_CURRICULUM_LESSON_ID');
   });
 
-  it('収録されているサンプル教材5本およびカリキュラムJSONがすべてエラー0で検証を通過する', () => {
+  it('循環前提・未登録スキルタグ・非手番キングチェック・確認テストプール不足を検出できる', () => {
+    const a = makeBaseLesson({
+      lessonId: 'cycle-a',
+      prerequisites: ['cycle-b'],
+      skillTags: ['unknown.invalid.tag'],
+      questions: [
+        {
+          questionId: 'q-opp-check',
+          type: 'single-move',
+          // 白の手番なのに黒キング e8 が白ルーク e1 にチェックされている不正局面
+          fen: '4k3/8/8/8/8/8/8/4RK2 w - - 0 1',
+          instruction: '不正局面',
+          explanation: 'エラー検出用',
+          acceptedMoves: ['f1e2'],
+        },
+      ],
+    });
+    const b = makeBaseLesson({
+      lessonId: 'cycle-b',
+      prerequisites: ['cycle-a'],
+      assessmentConfig: {
+        passThresholdPercent: 80,
+        drawCount: 5,
+        disallowHints: true,
+        disallowReveal: true,
+        hideThemeLabel: true,
+        poolGroups: [{ groupId: 'grp1', label: 'G1', drawCount: 2, requiredMinCorrect: 1 }],
+      },
+      questions: [
+        {
+          questionId: 'q-b1',
+          type: 'single-move',
+          poolGroup: 'grp1',
+          fen: INITIAL_FEN,
+          instruction: 'e4',
+          explanation: 'e4',
+          acceptedMoves: ['e2e4'],
+        },
+      ],
+    });
+
+    const skillTags = {
+      schemaVersion: 1,
+      tags: [{ tagId: 'fork.knight.attack', label: 'ナイトフォーク', description: '説明' }],
+    };
+
+    const res = validateLessonCollection([a, b], undefined, skillTags);
+    expect(res.ok).toBe(false);
+    const codes = res.issues.map((i) => i.code);
+    expect(codes).toContain('PREREQUISITE_CYCLE');
+    expect(codes).toContain('UNKNOWN_SKILL_TAG');
+    expect(codes).toContain('OPPONENT_KING_ALREADY_IN_CHECK');
+    expect(codes).toContain('ASSESSMENT_POOL_TOO_SMALL');
+    expect(codes).toContain('ASSESSMENT_GROUP_POOL_TOO_SMALL');
+  });
+
+  it('収録されている全15教材（フォーク正式11本＋既存4本）・カリキュラムv2・スキルタグがエラー0で検証を通過する', () => {
     const rawLessons = getRawLessonDataList();
     const rawCurriculum = getRawCurriculumData();
+    const rawSkillTags = getRawSkillTagData();
 
-    expect(rawLessons.length).toBeGreaterThanOrEqual(5);
-    const res = validateLessonCollection(rawLessons, rawCurriculum);
+    expect(rawLessons.length).toBeGreaterThanOrEqual(15);
+    const res = validateLessonCollection(rawLessons, rawCurriculum, rawSkillTags);
     expect(res.issues.filter((i) => i.severity === 'error')).toEqual([]);
     expect(res.ok).toBe(true);
 
     const loaded = getAllLessons();
-    expect(loaded.map((l) => l.lessonId)).toEqual([
+    expect(loaded.slice(0, 11).map((l) => l.lessonId)).toEqual([
       'tac-fork-basics',
-      'tac-pin-basics',
-      'tac-multi-move-combo',
-      'opn-italian-intro',
-      'str-multi-solution-choices',
+      'tac-fork-knight',
+      'tac-fork-pawn',
+      'tac-fork-other-pieces',
+      'tac-fork-conditions',
+      'tac-fork-preparation',
+      'tac-fork-decoy',
+      'tac-fork-predict',
+      'tac-fork-defense',
+      'tac-fork-practical',
+      'tac-fork-mastery-test',
     ]);
+    // ステージ3E前のため humanReviewed はすべて false
+    for (const l of loaded) {
+      expect(l.verification?.humanReviewed).toBe(false);
+    }
   });
 });

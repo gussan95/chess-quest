@@ -1,43 +1,91 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { LessonPlayer } from '@/components/LessonPlayer/LessonPlayer';
-import { getAllLessons, getLessonById } from '@/data/lessonRepository';
+import { getLessonById } from '@/data/lessonRepository';
+import {
+  getCourseForLesson,
+  getNextLessonMetadataInCourse,
+} from '@/engine/academy/curriculumService';
+import { selectAssessmentQuestions } from '@/engine/academy/masteryEvaluator';
 import { db } from '@/storage/database/db';
 import type { LessonSessionSnapshot } from '@/storage/database/types';
 import {
   forceCloseActiveLessonSession,
   loadActiveLessonSession,
 } from '@/storage/repositories/lessonSessionRepository';
-import { upsertLessonProgress } from '@/storage/repositories/progressRepository';
+import { getPreviouslySeenQuestionIds } from '@/storage/repositories/masteryAssessmentRepository';
+import { markLessonManualSkip } from '@/storage/repositories/progressRepository';
 import { clearLessonReview } from '@/storage/repositories/reviewQueueRepository';
 
 export const LessonPage: React.FC = () => {
   const { lessonId } = useParams<{ lessonId: string }>();
   const navigate = useNavigate();
 
-  const lesson = lessonId ? getLessonById(lessonId) : undefined;
-  const allLessons = getAllLessons();
-  const nextLesson = lesson
-    ? allLessons[allLessons.findIndex((l) => l.lessonId === lesson.lessonId) + 1] ?? null
-    : null;
+  const lesson = useMemo(() => (lessonId ? getLessonById(lessonId) : undefined), [lessonId]);
+  const courseCtx = useMemo(
+    () => (lesson ? getCourseForLesson(lesson.lessonId) : null),
+    [lesson],
+  );
+  const nextMeta = useMemo(
+    () => (lesson ? getNextLessonMetadataInCourse(lesson.lessonId) : null),
+    [lesson],
+  );
+  const nextLesson = useMemo(
+    () => (nextMeta ? (getLessonById(nextMeta.lessonId) ?? null) : null),
+    [nextMeta],
+  );
+  const backPath = courseCtx
+    ? `/academy/course/${encodeURIComponent(courseCtx.course.courseId)}`
+    : '/academy';
 
   const [loadedState, setLoadedState] = useState<{
     lessonId: string;
     snapshot: LessonSessionSnapshot | null;
+    drawnQuestionIds?: string[];
+    unseenQuestionIds?: string[];
   } | null>(null);
 
-  useEffect(() => {
-    if (!lessonId) return;
-    let cancelled = false;
-    void loadActiveLessonSession(lessonId, db).then((snap) => {
-      if (!cancelled) {
-        setLoadedState({ lessonId, snapshot: snap });
+  const loadSession = useCallback(
+    async (forceFreshAssessment = false) => {
+      if (!lessonId || !lesson) return;
+      const snap = forceFreshAssessment ? null : await loadActiveLessonSession(lessonId, db);
+
+      let drawnQuestionIds: string[] | undefined;
+      let unseenQuestionIds: string[] | undefined;
+
+      if (lesson.lessonKind === 'mastery_assessment') {
+        if (snap?.drawnQuestionIds && snap.drawnQuestionIds.length > 0) {
+          drawnQuestionIds = snap.drawnQuestionIds;
+          unseenQuestionIds = snap.unseenQuestionIds ?? [];
+        } else {
+          // 直近1回だけでなく全受験履歴・関連回答履歴から既出問題IDを取得
+          const targetId = lesson.assessmentConfig?.targetCourseId ?? courseCtx?.course.courseId;
+          const courseLessonIds = courseCtx
+            ? courseCtx.course.lessons.map((l) => l.lessonId)
+            : [lesson.lessonId];
+          const seen = await getPreviouslySeenQuestionIds(
+            { lessonIds: courseLessonIds, targetId },
+            db,
+          );
+          const picked = selectAssessmentQuestions(lesson, seen);
+          drawnQuestionIds = picked.drawnQuestionIds;
+          unseenQuestionIds = picked.unseenQuestionIds;
+        }
       }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [lessonId]);
+
+      setLoadedState({
+        lessonId,
+        snapshot: snap,
+        drawnQuestionIds,
+        unseenQuestionIds,
+      });
+    },
+    [lessonId, lesson, courseCtx],
+  );
+
+  useEffect(() => {
+    void loadSession(false);
+  }, [loadSession]);
 
   if (!lesson) {
     return (
@@ -66,32 +114,34 @@ export const LessonPage: React.FC = () => {
 
   const handleManualSkipLesson = async () => {
     await forceCloseActiveLessonSession(lesson.lessonId, db);
-
     await clearLessonReview(lesson.lessonId, db);
+    await markLessonManualSkip(lesson.lessonId, lesson.contentVersion, db);
+    navigate(backPath);
+  };
 
-    await upsertLessonProgress(
-      {
-        lessonId: lesson.lessonId,
-        status: 'completed',
-        completionMethod: 'manual-skip',
-        contentVersion: lesson.contentVersion,
-        mastery: 100,
-        lastStudiedAt: new Date().toISOString(),
-        nextReviewAt: null,
-      },
-      db,
-    );
-
-    navigate('/academy');
+  const handleRetakeAssessment = async () => {
+    await forceCloseActiveLessonSession(lesson.lessonId, db);
+    await loadSession(true);
   };
 
   return (
     <LessonPlayer
-      key={lesson.lessonId}
+      key={`${lesson.lessonId}-${loadedState.drawnQuestionIds?.join(',') ?? 'std'}`}
       lesson={lesson}
       initialSnapshot={loadedState.snapshot}
       nextLesson={nextLesson}
-      onManualSkipLesson={handleManualSkipLesson}
+      backPath={backPath}
+      courseId={courseCtx?.course.courseId}
+      assessmentDrawnQuestionIds={loadedState.drawnQuestionIds}
+      assessmentUnseenQuestionIds={loadedState.unseenQuestionIds}
+      onRetakeAssessment={
+        lesson.lessonKind === 'mastery_assessment'
+          ? () => void handleRetakeAssessment()
+          : undefined
+      }
+      onManualSkipLesson={
+        lesson.lessonKind === 'mastery_assessment' ? undefined : handleManualSkipLesson
+      }
     />
   );
 };

@@ -1,0 +1,540 @@
+{
+  "lessonId": "tac-fork-knight",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
+  "lessonKind": "standard",
+  "title": "ナイトフォーク",
+  "titleEn": "Knight Forks",
+  "description": "チェスで最も見落としやすいナイトのL字フォークを、同色マスの性質・ファミリーフォーク・非チェック両取り・黒番視点の4段階で習得します。",
+  "objectives": [
+    "同色マスに並ぶ2駒がナイトフォークの標的になる規則を理解する",
+    "キングとクイーン（ロイヤルフォーク）を白番・黒番で見抜ける",
+    "チェックを伴わないクイーン・ルークの両取りを発見できる"
+  ],
+  "difficulty": "beginner",
+  "difficultyLevel": 2,
+  "difficultyFactors": {
+    "prerequisites": 2,
+    "recognition": 2,
+    "candidates": 3,
+    "defense": 2,
+    "combination": 2,
+    "evaluation": 2
+  },
+  "prerequisites": [
+    "tac-fork-basics"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "knight"
+  ],
+  "skillTags": [
+    "fork.knight.attack",
+    "fork.knight.royal",
+    "fork.knight.no_check"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-19"
+  },
+  "steps": [
+    {
+      "stepId": "step-nf-same-color",
+      "title": "同じ色のマスに並ぶ2駒を狙う",
+      "body": "ナイトが移動するたびに着地マスの色は必ず反転します。つまり、1つのマスにいるナイトが攻撃するマスはすべて「同じ色」です。相手のキングとクイーンが同じ色のマスに並んだら、ロイヤルフォークのサインを見逃さないようにしましょう。",
+      "fen": "6k1/8/2q5/3N4/8/8/8/6K1 w - - 0 1",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d5",
+          "to": "e7",
+          "color": "green"
+        },
+        {
+          "from": "e7",
+          "to": "g8",
+          "color": "red"
+        },
+        {
+          "from": "e7",
+          "to": "c6",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "g8",
+          "type": "attack"
+        },
+        {
+          "square": "c6",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "d5e7",
+        "g8f8",
+        "e7c6"
+      ],
+      "demoMoveComments": {
+        "1": "1. Ne7+! e7 は暗マスで、そこから狙える g8（キング）と c6（クイーン）はどちらも明マスです。",
+        "2": "1... Kf8 チェックを逃げるしかありません。",
+        "3": "2. Nxc6 無防備になったクイーンを獲得できます。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-nf-nocheck-tip",
+      "title": "チェックなしのナイトフォーク",
+      "body": "キングが狙えなくても、クイーンとルークを同時に攻撃できれば相手は価値の高いクイーンを逃がすしかなく、ルーク（エクスチェンジ以上）を獲得できます。ただし、フォーク駒が取られないか必ず確認しましょう。",
+      "fen": "r5k1/pp3ppp/4q3/3N4/8/8/PPP2PPP/R5K1 w - - 0 20",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d5",
+          "to": "c7",
+          "color": "green"
+        },
+        {
+          "from": "c7",
+          "to": "a8",
+          "color": "red"
+        },
+        {
+          "from": "c7",
+          "to": "e6",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "a8",
+          "type": "attack"
+        },
+        {
+          "square": "e6",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "d5c7",
+        "e6c6",
+        "c7a8"
+      ],
+      "demoMoveComments": {
+        "1": "1. Nc7! チェックはかかりませんが、a8 のルークと e6 のクイーンを同時に攻撃します。",
+        "2": "1... Qc6 黒はクイーンを守るしかありません。",
+        "3": "2. Nxa8 ルークを丸ごと獲得できます。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-nf-black-view",
+      "title": "黒番視点と危険マス e2・f2・c2・f7",
+      "body": "序盤・中盤のナイトフォークは、キャスリング前後で守りの薄くなりやすい c7/f7/e7 や、白陣の c2/e2/f2 への侵入から頻出します。黒番でも同じパターンを見つけられるようにしましょう。",
+      "fen": "r4rk1/ppp2ppp/8/8/3n4/2Q5/PPP2PPP/R4RK1 b - - 0 16",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "d4",
+          "to": "e2",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "g1",
+          "type": "attack"
+        },
+        {
+          "square": "c3",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-nf-1-royal",
+      "role": "check",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "guided",
+      "skillTags": [
+        "fork.knight.royal",
+        "fork.knight.attack"
+      ],
+      "fen": "6k1/8/2q5/3N4/8/8/8/6K1 w - - 0 1",
+      "orientation": "w",
+      "shortInstruction": "同色マスのキングとクイーンをフォークしよう",
+      "instruction": "黒キング(g8)と黒クイーン(c6)が同じ色のマスに並んでいます。d5 のナイトで決定的なロイヤルフォークを指してください。",
+      "explanation": "1. Ne7+ により g8 のキングへチェックをかけつつ c6 のクイーンを同時に攻撃します。他のチェック手がない局面では同色マスのペアを探す癖をつけましょう。",
+      "acceptedMoves": [
+        "d5e7"
+      ],
+      "hints": {
+        "level1": "g8 と c6 の両方に L 字で届くマスが d5 から1手だけあります。",
+        "level2": "d5 のナイトを e 列の 7 段目へ動かしましょう。",
+        "level3": "Ne7+ (d5 → e7) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！1. Ne7+ の鮮やかなロイヤルフォークです。",
+        "incorrect": "g8 キングと c6 クイーンの両方に届くマスを探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e7",
+          "to": "g8",
+          "color": "green"
+        },
+        {
+          "from": "e7",
+          "to": "c6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "knight",
+        "royal"
+      ]
+    },
+    {
+      "questionId": "q-nf-2-same-color-why",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "check",
+      "skillTags": [
+        "fork.knight.attack",
+        "fork.knight.royal"
+      ],
+      "fen": "r4rk1/pp3ppp/2q5/3N4/8/8/PPP2PPP/R4RK1 w - - 0 18",
+      "orientation": "w",
+      "shortInstruction": "ナイトフォークが成立しやすい配置の法則を選ぼう",
+      "instruction": "理解度確認：実戦の盤面で「ナイトフォークが起きるかもしれない」と素早く気づくために、最も有効な観察ポイントを選んでください。",
+      "explanation": "ナイトの攻撃先マスはすべて同じ色になるため、相手のキング・クイーン・ルークなどの価値の高い駒が「同じ色のマス」かつ適度な距離に並んだときが最大のチャンスです。",
+      "options": [
+        {
+          "id": "same-color",
+          "label": "相手の価値の高い2駒が同じ色のマスに並んでいるかを見る"
+        },
+        {
+          "id": "same-file",
+          "label": "相手の2駒が同じ縦の筋に並んでいるかを見る"
+        },
+        {
+          "id": "edge",
+          "label": "常に盤面の端のマスだけを確認する"
+        }
+      ],
+      "correctOptionIds": [
+        "same-color"
+      ],
+      "hints": {
+        "level1": "ナイトの1回の移動でマスの色がどう変わるかを思い出しましょう。"
+      },
+      "feedback": {
+        "correct": "正解！同色マスを意識するとフォークの発見速度が一気に上がります。",
+        "incorrect": "同じ縦筋や斜めはルークやビショップの領域です。ナイトの性質に注目しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d5",
+          "to": "e7",
+          "color": "green"
+        },
+        {
+          "from": "e7",
+          "to": "g8",
+          "color": "red"
+        },
+        {
+          "from": "e7",
+          "to": "c6",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "knight",
+        "concept"
+      ]
+    },
+    {
+      "questionId": "q-nf-3-practical-family",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.knight.royal",
+        "fork.knight.attack"
+      ],
+      "fen": "r4rk1/pp3ppp/2q5/3N4/8/8/PPP2PPP/R4RK1 w - - 0 18",
+      "orientation": "w",
+      "allowDuplicateFen": true,
+      "shortInstruction": "実戦配置からロイヤルフォークを決めよう",
+      "instruction": "実戦応用：黒はキャスリング済みで一見安全に見えますが、ナイトの侵入マスが空いています。キングとクイーンを同時に狙う一手を指してください。",
+      "explanation": "18. Ne7+! は g8 の黒キングにチェックをかけながら c6 の黒クイーンを同時に攻撃する実戦のロイヤルフォークです。e7 を守る黒駒が存在しないため、次の手でクイーンを獲得できます。",
+      "acceptedMoves": [
+        "d5e7"
+      ],
+      "hints": {
+        "level1": "g8 キングと c6 クイーンがどちらも明るいマスに並んでいます。",
+        "level2": "d5 のナイトを e7 へ跳ねさせてみましょう。",
+        "level3": "Ne7+ (d5 → e7) を指してください。"
+      },
+      "feedback": {
+        "correct": "見事！実戦の駒配置からロイヤルフォークを仕留めました。",
+        "incorrect": "e7 マスが黒駒に守られていないか確認しながら、K+Q 両取りの跳躍を探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e7",
+          "to": "g8",
+          "color": "green"
+        },
+        {
+          "from": "e7",
+          "to": "c6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "knight",
+        "practical"
+      ]
+    },
+    {
+      "questionId": "q-nf-4-nocheck-qr",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.knight.no_check",
+        "fork.knight.attack"
+      ],
+      "fen": "r5k1/pp3ppp/4q3/3N4/8/8/PPP2PPP/R5K1 w - - 0 20",
+      "orientation": "w",
+      "shortInstruction": "チェックなしでクイーンとルークを両取りしよう",
+      "instruction": "黒キングは g8 にいてチェックはかかりませんが、黒のルーク(a8)とクイーン(e6)に隙があります。大きな駒得につながる非チェックのフォークを指してください。",
+      "explanation": "20. Nc7! によりチェックなしでも a8 ルークと e6 クイーンの両方が攻撃されます。黒はクイーンを逃げても a8 ルークを失います（もし 20... Qe5 で a8 を守らず反撃しようとしても 21. Nxa8 で決定的な駒得です）。",
+      "acceptedMoves": [
+        "d5c7"
+      ],
+      "hints": {
+        "level1": "a8 ルークと e6 クイーンの両方に届くマスがあります。",
+        "level2": "d5 のナイトを c7 へ進めてみましょう。",
+        "level3": "Nc7 (d5 → c7) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！チェックを伴わないフォークも見抜けるようになりました。",
+        "incorrect": "キングだけでなく、無防備なルークとクイーンを結ぶマスを探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "c7",
+          "to": "a8",
+          "color": "green"
+        },
+        {
+          "from": "c7",
+          "to": "e6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "knight",
+        "no-check"
+      ]
+    },
+    {
+      "questionId": "q-nf-5-f7-royal",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.knight.royal",
+        "fork.knight.attack"
+      ],
+      "fen": "3q1r1k/ppp3pp/8/4N3/8/8/PPP2PPP/3R2K1 w - - 0 15",
+      "orientation": "w",
+      "shortInstruction": "黒キング(h8)とクイーン(d8)をフォークしよう",
+      "instruction": "黒がキングを h8 に引き、f7 が少し弱くなっています。d1 のルークの支援や f7 マスに注目し、決定的なナイトフォークを指してください。",
+      "explanation": "15. Nf7+! で h8 キングへのチェックと d8 クイーンへの攻撃を同時に仕掛けます。もし黒が 15... Rxf7 と取れば 16. Rxd8+ Rf8 17. Rxf8# でバックランクメイトになるため、黒はルークで取れずクイーンを失います！（なお 15. Rxd8 による直接獲得も同等の有力手です）",
+      "acceptedMoves": [
+        "e5f7",
+        "d1d8"
+      ],
+      "hints": {
+        "level1": "f7 へ跳ねると h8 と d8 に同時に届きます。",
+        "level2": "黒ルークが f7 を取り返したら、d8 で何が起きるか見てみましょう。",
+        "level3": "Nf7+ (e5 → f7) を指してください。"
+      },
+      "feedback": {
+        "correct": "素晴らしい！バックランクメイトの脅威で f7 ナイトが守られている高級なフォークです。",
+        "incorrect": "e5 ナイトの攻撃先と d1 ルークの縦の利きを組み合わせて考えましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f7",
+          "to": "h8",
+          "color": "green"
+        },
+        {
+          "from": "f7",
+          "to": "d8",
+          "color": "green"
+        },
+        {
+          "from": "d1",
+          "to": "d8",
+          "color": "blue"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "knight",
+        "combination"
+      ]
+    },
+    {
+      "questionId": "q-nf-6-black-royal",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.knight.royal",
+        "fork.knight.attack"
+      ],
+      "fen": "r4rk1/ppp2ppp/8/8/3n4/2Q5/PPP2PPP/R4RK1 b - - 0 16",
+      "orientation": "b",
+      "shortInstruction": "黒番：白キング(g1)と白クイーン(c3)をフォーク",
+      "instruction": "黒番の実戦問題：白のクイーンが c3 に出ており、e2 の守りが消えています。黒ナイトを動かしてロイヤルフォークを決めてください。",
+      "explanation": "16... Ne2+! で g1 の白キングへチェックをかけつつ c3 の白クイーンを同時に狙えます。白はチェックを逃げるしかなく、次の手でクイーンを獲得できます。",
+      "acceptedMoves": [
+        "d4e2"
+      ],
+      "hints": {
+        "level1": "g1 キングと c3 クイーンがどちらも暗いマスに並んでいます。",
+        "level2": "d4 の黒ナイトを e2 へ跳ねさせてください。",
+        "level3": "Ne2+ (d4 → e2) を指してください。"
+      },
+      "feedback": {
+        "correct": "完璧！黒番でもロイヤルフォークを確実に決めました。",
+        "incorrect": "g1 と c3 の両方に届く e2 マスへの跳躍を確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e2",
+          "to": "g1",
+          "color": "green"
+        },
+        {
+          "from": "e2",
+          "to": "c3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "knight",
+        "black"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-nf-same-color"
+    },
+    {
+      "kind": "question",
+      "id": "q-nf-1-royal"
+    },
+    {
+      "kind": "question",
+      "id": "q-nf-2-same-color-why"
+    },
+    {
+      "kind": "question",
+      "id": "q-nf-3-practical-family"
+    },
+    {
+      "kind": "step",
+      "id": "step-nf-nocheck-tip"
+    },
+    {
+      "kind": "question",
+      "id": "q-nf-4-nocheck-qr"
+    },
+    {
+      "kind": "question",
+      "id": "q-nf-5-f7-royal"
+    },
+    {
+      "kind": "step",
+      "id": "step-nf-black-view"
+    },
+    {
+      "kind": "question",
+      "id": "q-nf-6-black-royal"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-basics",
+    "tac-fork-pawn"
+  ],
+  "sources": [
+    "Chess Quest Official Curriculum"
+  ]
+}

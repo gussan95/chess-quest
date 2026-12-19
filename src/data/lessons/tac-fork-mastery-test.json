@@ -1,0 +1,853 @@
+{
+  "lessonId": "tac-fork-mastery-test",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
+  "lessonKind": "mastery_assessment",
+  "title": "フォーク総合習得確認テスト",
+  "titleEn": "Fork Mastery Assessment",
+  "description": "未見局面16問のプールから毎回8問を出題します（再受験時は未見問題を優先）。ヒント・解答表示なし初回正答率80%以上＋必須目標クリアで「習得確認済み」認定されます。",
+  "objectives": [
+    "直接的な両取りをヒントなしで見抜ける",
+    "複数手の準備・誘導を実行できる",
+    "成否・偽戦術を正確に判断できる",
+    "相手の脅威を予測・防御できる",
+    "戦術名のない実戦局面で最善の判断ができる"
+  ],
+  "learningObjectives": [
+    {
+      "objectiveId": "obj-fm-attack",
+      "label": "直接攻撃（白番・黒番）",
+      "required": true,
+      "requiredSkillTags": [
+        "fork.knight.attack",
+        "fork.pawn.attack",
+        "fork.queen.attack",
+        "fork.rook.attack",
+        "fork.king.attack"
+      ],
+      "minAccuracy": 50
+    },
+    {
+      "objectiveId": "obj-fm-sequence",
+      "label": "準備・誘導の複数手手順",
+      "required": true,
+      "requiredSkillTags": [
+        "fork.setup.preparation",
+        "fork.setup.decoy"
+      ],
+      "minAccuracy": 50
+    },
+    {
+      "objectiveId": "obj-fm-validity",
+      "label": "成立・不成立の判断",
+      "required": true,
+      "requiredSkillTags": [
+        "fork.condition.validity",
+        "fork.condition.false_positive"
+      ],
+      "minAccuracy": 50
+    },
+    {
+      "objectiveId": "obj-fm-defense",
+      "label": "相手脅威の予測と防御",
+      "required": true,
+      "requiredSkillTags": [
+        "fork.defense.recognition",
+        "fork.defense.prevention"
+      ],
+      "minAccuracy": 50
+    }
+  ],
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "difficultyFactors": {
+    "prerequisites": 4,
+    "recognition": 4,
+    "candidates": 4,
+    "defense": 4,
+    "combination": 4,
+    "evaluation": 4
+  },
+  "prerequisites": [],
+  "tags": [
+    "tactics",
+    "fork",
+    "assessment"
+  ],
+  "skillTags": [
+    "fork.principle.double_attack",
+    "fork.knight.attack",
+    "fork.pawn.attack",
+    "fork.queen.attack",
+    "fork.rook.attack",
+    "fork.king.attack",
+    "fork.condition.validity",
+    "fork.condition.false_positive",
+    "fork.setup.preparation",
+    "fork.setup.decoy",
+    "fork.defense.recognition",
+    "fork.defense.prevention",
+    "fork.practical.choice"
+  ],
+  "assessmentConfig": {
+    "passThresholdPercent": 80,
+    "drawCount": 8,
+    "disallowHints": true,
+    "disallowReveal": true,
+    "hideThemeLabel": true,
+    "targetCourseId": "course-tactics-fork",
+    "poolGroups": [
+      {
+        "groupId": "attack",
+        "label": "直接攻撃",
+        "drawCount": 2,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "sequence",
+        "label": "準備・誘導（複数手）",
+        "drawCount": 2,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "validity",
+        "label": "成否・偽戦術判断",
+        "drawCount": 1,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "defense",
+        "label": "脅威予測・防御",
+        "drawCount": 2,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "practical",
+        "label": "実戦総合判断",
+        "drawCount": 1,
+        "requiredMinCorrect": 0
+      }
+    ]
+  },
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-19"
+  },
+  "steps": [
+    {
+      "stepId": "step-fm-notice",
+      "title": "習得確認テストの注意事項",
+      "body": "問題プール16問からバランスよく8問を出題します。再受験時は全履歴を参照し、未見問題を優先して出題します。\n\n・ヒント・解答表示・やり直し・スキップはできません。\n・各問題は初回回答で確定します。\n・初回正答率 80% 以上（7/8以上）かつ必須目標クリアで「習得確認済み」に認定されます。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": false,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-fm-att-1",
+      "poolGroup": "attack",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.knight.attack",
+        "fork.knight.royal"
+      ],
+      "objectiveIds": [
+        "obj-fm-attack"
+      ],
+      "fen": "5rk1/pp3ppp/2r5/3N4/8/8/PPP2PPP/4R1K1 w - - 0 24",
+      "orientation": "w",
+      "shortInstruction": "白番：決定的な一手を指してください",
+      "instruction": "テスト問題（白番）：最も有利になる決定的な一手を指してください。",
+      "explanation": "24. Ne7+! で g8 キングへのチェックと c6 ルークへの攻撃を両立し、ルークを獲得できます。",
+      "acceptedMoves": [
+        "d5e7"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork"
+      ]
+    },
+    {
+      "questionId": "q-fm-att-2",
+      "poolGroup": "attack",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.pawn.attack",
+        "fork.pawn.center"
+      ],
+      "objectiveIds": [
+        "obj-fm-attack"
+      ],
+      "fen": "r1bq1rk1/ppp2ppp/3b1n2/8/3PP3/5N2/PPP2PPP/R1BQ1RK1 w - - 0 9",
+      "orientation": "w",
+      "shortInstruction": "白番：最も強い一手を指してください",
+      "instruction": "テスト問題（白番）：中央のポーン構造と相手駒の位置を見て最善手を指してください。",
+      "explanation": "9. e5! で d6 ビショップと f6 ナイトを両取りできます。",
+      "acceptedMoves": [
+        "e4e5"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork"
+      ]
+    },
+    {
+      "questionId": "q-fm-att-3",
+      "poolGroup": "attack",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.knight.attack",
+        "fork.knight.royal"
+      ],
+      "objectiveIds": [
+        "obj-fm-attack"
+      ],
+      "fen": "6k1/pp3ppp/8/8/5n2/2Q5/PPP2PPP/6K1 b - - 0 22",
+      "orientation": "b",
+      "shortInstruction": "黒番：最も強い一手を指してください",
+      "instruction": "テスト問題（黒番）：局面をよく確認し、決定的な一手を指してください。",
+      "explanation": "22... Ne2+! で g1 キングと c3 クイーンの両取りが決まります。",
+      "acceptedMoves": [
+        "f4e2"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "black"
+      ]
+    },
+    {
+      "questionId": "q-fm-att-4",
+      "poolGroup": "attack",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.rook.attack",
+        "fork.king.attack"
+      ],
+      "objectiveIds": [
+        "obj-fm-attack"
+      ],
+      "fen": "4k3/8/8/8/5r1B/8/8/4K3 b - - 0 30",
+      "orientation": "b",
+      "shortInstruction": "黒番：最も強い一手を指してください",
+      "instruction": "テスト問題（黒番・終盤）：一気に優位を確定させる一手を指してください。",
+      "explanation": "30... Re4+! で e1 の白キングへのチェックと h4 の無防備なビショップへの攻撃を同時に成立させます。",
+      "acceptedMoves": [
+        "f4e4"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork"
+      ]
+    },
+    {
+      "questionId": "q-fm-seq-1",
+      "poolGroup": "sequence",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.setup.decoy",
+        "fork.knight.royal"
+      ],
+      "objectiveIds": [
+        "obj-fm-sequence"
+      ],
+      "fen": "3qk2r/pp3ppp/8/4N3/8/8/PPP2PPP/3Q2K1 w kq - 0 16",
+      "orientation": "w",
+      "shortInstruction": "白番（2手）：強制手順で優位を決めてください",
+      "instruction": "テスト問題（白番・2手）：相手の応手まで読み切って決定打を続けてください。",
+      "explanation": "16. Qxd8+ Kxd8 17. Nxf7+! の2手誘導フォークです。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "d1d8",
+          "replies": [
+            {
+              "move": "e8d8",
+              "next": [
+                {
+                  "move": "e5f7"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-fm-seq-2",
+      "poolGroup": "sequence",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.setup.preparation",
+        "fork.pawn.center"
+      ],
+      "objectiveIds": [
+        "obj-fm-sequence"
+      ],
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 5",
+      "orientation": "w",
+      "shortInstruction": "白番（2手）：中央での連続手順を決めてください",
+      "instruction": "テスト問題（白番・2手）：2手目で明確な形勢優位を生む手順を指してください。",
+      "explanation": "5. Nxe5 Nxe5 6. d4! のセンター・フォーク・トリックです。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "f3e5",
+          "replies": [
+            {
+              "move": "c6e5",
+              "next": [
+                {
+                  "move": "d2d4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-fm-seq-3",
+      "poolGroup": "sequence",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.setup.preparation",
+        "fork.pawn.center"
+      ],
+      "objectiveIds": [
+        "obj-fm-sequence"
+      ],
+      "fen": "5r1k/pp4pp/8/8/4n3/1Q4P1/PP5P/5RK1 b - - 0 21",
+      "orientation": "b",
+      "shortInstruction": "黒番（2手）：強制手順で決定的な優位を築いてください",
+      "instruction": "テスト問題（黒番・2手）：相手の応手まで読み切って連続手を指してください。",
+      "explanation": "21... Rxf1+! 22. Kxf1 Nd2+! で f1 キングと b3 クイーンを両取りします。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "f8f1",
+          "replies": [
+            {
+              "move": "g1f1",
+              "next": [
+                {
+                  "move": "e4d2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "black",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-fm-seq-4",
+      "poolGroup": "sequence",
+      "role": "application",
+      "type": "sequence",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.setup.decoy",
+        "fork.setup.preparation"
+      ],
+      "objectiveIds": [
+        "obj-fm-sequence"
+      ],
+      "fen": "2r2rk1/pp4pp/5p2/3N4/8/8/PP3PPP/2R3K1 w - - 0 22",
+      "orientation": "w",
+      "shortInstruction": "白番（2手）：強制手順を決めてください",
+      "instruction": "テスト問題（白番・2手）：交換から決定打まで続けてください。",
+      "explanation": "22. Rxc8! Rxc8 23. Ne7+! で g8 キングと c8 ルークを同時に攻撃します。",
+      "replySelection": "first",
+      "solutionLines": [
+        {
+          "move": "c1c8",
+          "replies": [
+            {
+              "move": "f8c8",
+              "next": [
+                {
+                  "move": "d5e7"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "sequence"
+      ]
+    },
+    {
+      "questionId": "q-fm-val-1",
+      "poolGroup": "validity",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.condition.validity",
+        "fork.condition.false_positive"
+      ],
+      "objectiveIds": [
+        "obj-fm-validity"
+      ],
+      "fen": "r3k3/8/4n3/3N4/8/8/8/4K3 w - - 0 2",
+      "orientation": "w",
+      "shortInstruction": "1. Nc7+ の成否を判断してください",
+      "instruction": "テスト問題：この局面で白が 1. Nc7+ を指す判断として最も正しいものはどれですか？",
+      "explanation": "e6 の黒ナイトに c7 で取られてしまうため不成立です。",
+      "options": [
+        {
+          "id": "bad-cap",
+          "label": "不成立：e6 の黒ナイトに取られて失敗する"
+        },
+        {
+          "id": "good",
+          "label": "成立：a8 のルークを確実に獲得できる"
+        },
+        {
+          "id": "mate",
+          "label": "成立：そのままチェックメイトになる"
+        }
+      ],
+      "correctOptionIds": [
+        "bad-cap"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork"
+      ]
+    },
+    {
+      "questionId": "q-fm-val-2",
+      "poolGroup": "validity",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.condition.false_positive",
+        "fork.condition.validity"
+      ],
+      "objectiveIds": [
+        "obj-fm-validity"
+      ],
+      "fen": "r3k2r/pp1q1ppp/2n1p3/3N4/8/8/PPP2PPP/R2Q1RK1 w kq - 0 15",
+      "orientation": "w",
+      "shortInstruction": "15. Nxc7+ の成否を判断してください",
+      "instruction": "テスト問題：この局面で 15. Nxc7+ を指した場合の正しい評価はどれですか？",
+      "explanation": "d7 の黒クイーンが c7 を守っているため 15... Qxc7 でナイトを失います。",
+      "options": [
+        {
+          "id": "q-guards",
+          "label": "不成立：d7 の黒クイーンが c7 を守っている"
+        },
+        {
+          "id": "win-rook",
+          "label": "成立：a8 のルークを一方的に取れる"
+        },
+        {
+          "id": "win-queen",
+          "label": "成立：黒クイーンをそのまま取れる"
+        }
+      ],
+      "correctOptionIds": [
+        "q-guards"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork"
+      ]
+    },
+    {
+      "questionId": "q-fm-def-1",
+      "poolGroup": "defense",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "find-best-move",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.defense.prevention"
+      ],
+      "objectiveIds": [
+        "obj-fm-defense"
+      ],
+      "fen": "r4rk1/ppp2ppp/8/8/5n2/2Q5/PPP2PPP/R4RK1 w - - 0 17",
+      "orientation": "w",
+      "shortInstruction": "白番：相手の狙いを防ぐ最善手を指してください",
+      "instruction": "テスト問題（白番）：黒の次の狙いに気をつけて最善手を指してください。",
+      "explanation": "黒の 17... Ne2+ を防ぎつつ安全を確保する手（Stockfish 検証で確定）。",
+      "acceptedMoves": [
+        "f1e1",
+        "g1h1",
+        "c3e3"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "defense"
+      ]
+    },
+    {
+      "questionId": "q-fm-def-2",
+      "poolGroup": "defense",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "choose-reasonable",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.defense.prevention"
+      ],
+      "objectiveIds": [
+        "obj-fm-defense"
+      ],
+      "fen": "r3k2r/ppp2ppp/2n5/1N6/8/8/PPP2PPP/R3K2R b KQkq - 1 13",
+      "orientation": "b",
+      "shortInstruction": "黒番：白の次の脅威を防いでください",
+      "instruction": "テスト問題（黒番）：白の強力な侵入脅威を未然に防ぐ手を指してください。",
+      "explanation": "O-O-O・Rc8・Kd7・Kd8 で c7 への侵入を防ぎます。",
+      "acceptedMoves": [
+        "e8c8",
+        "a8c8",
+        "e8d7",
+        "e8d8"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "defense",
+        "black"
+      ]
+    },
+    {
+      "questionId": "q-fm-def-3",
+      "poolGroup": "defense",
+      "role": "application",
+      "type": "predict",
+      "answerMode": "move",
+      "questionPurpose": "understand-threat",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.defense.recognition",
+        "fork.knight.attack"
+      ],
+      "objectiveIds": [
+        "obj-fm-defense"
+      ],
+      "fen": "r4rk1/ppp2ppp/8/8/5n2/2Q5/PPP2PPP/R4RK1 b - - 0 17",
+      "orientation": "w",
+      "allowDuplicateFen": true,
+      "shortInstruction": "予測：黒番なら次に狙ってくる決定打は？",
+      "instruction": "テスト問題（黒の手番を予測）：白が何もしないと黒に指される最も危険な手を動かしてください。",
+      "explanation": "17... Ne2+! で g1 キングと c3 クイーンが両取りされます。",
+      "acceptedMoves": [
+        "f4e2"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "defense",
+        "predict"
+      ]
+    },
+    {
+      "questionId": "q-fm-def-4",
+      "poolGroup": "defense",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "choose-reasonable",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.defense.prevention"
+      ],
+      "objectiveIds": [
+        "obj-fm-defense"
+      ],
+      "fen": "r1bq1rk1/ppp2ppp/3b1n2/8/3PP3/5N2/PPP2PPP/R1BQ1RK1 b - - 0 9",
+      "orientation": "b",
+      "shortInstruction": "黒番：次の脅威を未然に防ぐ手を指してください",
+      "instruction": "テスト問題（黒番）：白の次手を予測して安全に回避してください。",
+      "explanation": "9... Bb4 / 9... Be7 / 9... Nd7 等で 10. e5 の両取りを未然に防ぎます。",
+      "acceptedMoves": [
+        "d6b4",
+        "d6e7",
+        "f6d7",
+        "f6e4",
+        "d6f4"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "defense",
+        "black"
+      ]
+    },
+    {
+      "questionId": "q-fm-prac-1",
+      "poolGroup": "practical",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "find-best-move",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.practical.choice",
+        "fork.queen.attack"
+      ],
+      "fen": "rnbqkb1r/ppp1pppp/8/3P4/4n3/8/PP1P1PPP/RNBQKBNR w KQkq - 0 5",
+      "orientation": "w",
+      "shortInstruction": "白番：実戦での最善手を指してください",
+      "instruction": "テスト問題（白番）：局面全体から最も強い一手を指してください。",
+      "explanation": "5. Qa4+! で e8 キングへのチェックと e4 ナイトへの攻撃を両立できます。",
+      "acceptedMoves": [
+        "d1a4"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "practical"
+      ]
+    },
+    {
+      "questionId": "q-fm-prac-2",
+      "poolGroup": "practical",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "find-best-move",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "fork.practical.choice",
+        "fork.king.attack"
+      ],
+      "fen": "7k/8/8/2n1r3/8/3K4/8/8 w - - 0 42",
+      "orientation": "w",
+      "shortInstruction": "白番：終盤での最善手を指してください",
+      "instruction": "テスト問題（白番・終盤）：最も有利になる一手を指してください。",
+      "explanation": "42. Kd4! で c5 ナイトと e5 ルークを同時に攻撃します。",
+      "acceptedMoves": [
+        "d3d4"
+      ],
+      "hints": {},
+      "feedback": {
+        "correct": "記録しました。",
+        "incorrect": "記録しました。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "practical",
+        "endgame"
+      ]
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-practical"
+  ],
+  "sources": [
+    "Chess Quest Official Curriculum"
+  ]
+}

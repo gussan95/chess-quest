@@ -29,7 +29,7 @@ interface NavItem {
 
 const PRIMARY_NAV: NavItem[] = [
   { to: '/', label: 'ホーム', icon: Home },
-  { to: '/academy', label: 'アカデミー', icon: BookOpen, badge: 'P2' },
+  { to: '/academy', label: 'アカデミー', icon: BookOpen, badge: 'P3' },
   { to: '/board-lab', label: 'ボードラボ', icon: FlaskConical, badge: 'P1' },
   { to: '/openings', label: 'オープニング', icon: Compass, badge: '予定' },
   { to: '/puzzles', label: '問題演習', icon: Puzzle, badge: '予定' },
@@ -67,7 +67,7 @@ export const AppLayout: React.FC = () => {
             </div>
             <div>
               <div className="font-bold tracking-tight text-sm leading-tight">Chess Quest</div>
-              <div className="text-[10px] text-text-muted">Phase 2 学習エンジン</div>
+              <div className="text-[10px] text-text-muted">Phase 3 アカデミー</div>
             </div>
           </div>
           <button
@@ -104,7 +104,7 @@ export const AppLayout: React.FC = () => {
                 {item.badge && (
                   <span
                     className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                      item.badge === 'P1' || item.badge === 'P2'
+                      item.badge === 'P1' || item.badge === 'P2' || item.badge === 'P3'
                         ? 'bg-accent/20 text-accent'
                         : 'bg-bg-elevated text-text-muted'
                     }`}

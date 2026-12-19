@@ -5,6 +5,7 @@ import { AppLayout } from '@/components/Layout/AppLayout';
 import { LessonPlayer } from '@/components/LessonPlayer/LessonPlayer';
 import { getAllLessons, getLessonById } from '@/data/lessonRepository';
 import { AcademyPage } from '@/features/academy/AcademyPage';
+import { CoursePage } from '@/features/academy/CoursePage';
 import { LessonPage } from '@/features/academy/LessonPage';
 import { HomePage } from '@/features/home/HomePage';
 import { AppUpdateProvider } from '@/hooks/useAppUpdate';
@@ -86,8 +87,18 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     fireEvent.click(screen.getByRole('button', { name: /詳しく/ }));
     expect(screen.getByText(/1\. Nc7\+ により e8 のキングにチェック/)).toBeInTheDocument();
 
-    // 例題2へ進む: 全駒実戦のナイトフォーク
+    // 理解度確認の解説ステップ → Type E 選択問題
     fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
+    expect(screen.getByRole('dialog', { name: '単なる複数攻撃との違い' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
+    fireEvent.click(screen.getByText(/e6 の黒ナイトに c7 で取られてしまうから/));
+    fireEvent.click(screen.getByRole('button', { name: /この選択で回答する/ }));
+    expect(screen.getByText(/移動先の安全性確認/)).toBeInTheDocument();
+
+    // 全駒実戦の解説ステップ → 例題2
+    fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
+    expect(screen.getByRole('dialog', { name: '全駒実戦でフォークを探すコツ' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
     expect(screen.getByText(/黒がクイーンを g6 へ出して/)).toBeInTheDocument();
 
     // ヒント Level 1 を表示
@@ -101,6 +112,12 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     // 正解 (d5 -> c7)
     playTapMove('d5', 'c7', 5);
     expect(screen.getByText(/実戦で決定的な駒得になります/)).toBeInTheDocument();
+
+    // 黒番基礎フォーク (d4 -> c2)
+    fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
+    expect(screen.getByText(/黒番の例題/)).toBeInTheDocument();
+    playTapMove('d4', 'c2', 11);
+    expect(screen.getByRole('status')).toHaveTextContent(/両取り/);
 
     // 例題3へ進む: 全駒実戦応用の2手フォーク (f3 -> e5 -> 相手 c6 -> e5 -> d2 -> d4)
     fireEvent.click(screen.getByRole('button', { name: /次の問題へ進む/ }));
@@ -117,10 +134,10 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     playTapMove('d2', 'd4', 9);
     expect(screen.getByRole('status')).toHaveTextContent(/両取り/);
 
-    // レッスン完了へ
+    // レッスン完了へ（通常レッスンは「受講完了！」）
     fireEvent.click(screen.getByRole('button', { name: /レッスンを完了する/ }));
     await waitFor(() => {
-      expect(screen.getByText('レッスン完了！')).toBeInTheDocument();
+      expect(screen.getByText('受講完了！')).toBeInTheDocument();
     });
 
     // 完了後にセッションが closed 扱い（active でない）になっていること
@@ -198,11 +215,12 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     const view = render(
       <AppUpdateProvider>
         <SettingsProvider>
-          <MemoryRouter initialEntries={['/academy']}>
+          <MemoryRouter initialEntries={['/academy/course/course-tactics-pin']}>
             <Routes>
               <Route element={<AppLayout />}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/academy" element={<AcademyPage />} />
+                <Route path="/academy/course/:courseId" element={<CoursePage />} />
                 <Route path="/academy/lesson/:lessonId" element={<LessonPage />} />
               </Route>
             </Routes>
@@ -211,14 +229,13 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
       </AppUpdateProvider>,
     );
 
-    // アカデミー一覧ではモバイル用ナビが表示されている
+    // コース一覧ではモバイル用ナビが表示されている
     expect(await screen.findByText('ピンの基本解説')).toBeInTheDocument();
     expect(screen.getByLabelText('モバイル下部メニュー')).toBeInTheDocument();
     expect(screen.getByLabelText('メニューを開く')).toBeInTheDocument();
 
     // ピンの基本解説を開く → 集中モードによりモバイルヘッダーと下部ナビは非表示になる
-    const startLinks = screen.getAllByRole('link', { name: /学習を始める/ });
-    fireEvent.click(startLinks[1]); // 2番目: tac-pin-basics
+    fireEvent.click(screen.getByRole('link', { name: /学習を始める/ }));
 
     expect(
       await screen.findByRole('dialog', { name: 'ピン（釘付け）の仕組み' }),
@@ -277,38 +294,36 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     resumedApp.unmount();
   });
 
-  it('学習済み項目は「内容を見る」となり、誤答・見逃し検出時のみ「要復習」「復習する」が表示される', async () => {
+  it('コース画面で手動スキップは受講完了（手動スキップ）となり、要復習時のみ「復習する」が表示される', async () => {
     const view = render(
       <SettingsProvider>
-        <MemoryRouter initialEntries={['/academy']}>
+        <MemoryRouter initialEntries={['/academy/course/course-tactics-fork']}>
           <Routes>
-            <Route path="/academy" element={<AcademyPage />} />
+            <Route path="/academy/course/:courseId" element={<CoursePage />} />
           </Routes>
         </MemoryRouter>
       </SettingsProvider>,
     );
 
-    expect(await screen.findByText('フォークの基本解説')).toBeInTheDocument();
-    // 初期状態では「復習する」ボタンは存在しない
+    expect(await screen.findByText('フォークの基本原理')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /復習する/ })).not.toBeInTheDocument();
 
-    // 1つ目のレッスンをスキップ（学習済み）に設定
-    const skipButtons = screen.getAllByRole('button', { name: /スキップ/ });
+    // 1つ目のレッスンを手動スキップに設定
+    const skipButtons = screen.getAllByRole('button', { name: /手動スキップ/ });
     fireEvent.click(skipButtons[0]);
 
-    expect(await screen.findByText('学習済み')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /内容を見る/ })).toBeInTheDocument();
+    expect(await screen.findByText('受講完了（手動スキップ）')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /復習する/ })).not.toBeInTheDocument();
     view.unmount();
 
-    // 総合問題などでフォーク見逃しが起きた想定で enqueueWeaknessReview を登録
+    // 弱点検出時のみ要復習・復習するが表示される
     await enqueueWeaknessReview('tac-fork-basics', db);
 
     const viewWithWeakness = render(
       <SettingsProvider>
-        <MemoryRouter initialEntries={['/academy']}>
+        <MemoryRouter initialEntries={['/academy/course/course-tactics-fork']}>
           <Routes>
-            <Route path="/academy" element={<AcademyPage />} />
+            <Route path="/academy/course/:courseId" element={<CoursePage />} />
           </Routes>
         </MemoryRouter>
       </SettingsProvider>,
@@ -337,6 +352,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/academy" element={<AcademyPage />} />
+            <Route path="/academy/course/:courseId" element={<CoursePage />} />
             <Route path="/academy/lesson/:lessonId" element={<LessonPage />} />
           </Routes>
         </MemoryRouter>
@@ -354,11 +370,13 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     const markDoneItem = await screen.findByRole('menuitem', { name: /学習済みにする/ });
     fireEvent.click(markDoneItem);
 
-    expect(await screen.findByText('チェスアカデミー')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'フォーク習得コース' }),
+    ).toBeInTheDocument();
     expect(await loadActiveLessonSession('tac-fork-basics', db)).toBeNull();
     view.unmount();
 
-    // ホーム画面を表示すると、フォークではなく次の未完了レッスン「ピンの基本解説」がおすすめに出る
+    // ホーム画面を表示すると、フォークの基本原理ではなく次の未完了レッスン「ナイトフォーク」がおすすめに出る
     const homeView = render(
       <SettingsProvider>
         <MemoryRouter initialEntries={['/']}>
@@ -370,11 +388,11 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     );
 
     expect(await screen.findByText('おすすめの次のレッスン')).toBeInTheDocument();
-    expect(screen.getByText('ピンの基本解説')).toBeInTheDocument();
-    expect(screen.queryByText('フォークの基本解説')).not.toBeInTheDocument();
+    expect(screen.getByText('ナイトフォーク')).toBeInTheDocument();
+    expect(screen.queryByText('フォークの基本原理')).not.toBeInTheDocument();
     homeView.unmount();
 
-    // 全5レッスンを完了済みにした状態では「すべてのレッスンを学習済みです！」となり、フォークに戻らない
+    // 全15レッスンを完了済みにした状態では「すべてのレッスンを学習済みです！」となり、フォークに戻らない
     for (const l of getAllLessons()) {
       await upsertLessonProgress(
         {
@@ -382,7 +400,6 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
           status: 'completed',
           completionMethod: 'manual-skip',
           contentVersion: l.contentVersion,
-          mastery: 100,
           lastStudiedAt: new Date().toISOString(),
           nextReviewAt: null,
         },
@@ -402,7 +419,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
     expect(await screen.findByText('すべてのレッスンを学習済みです！')).toBeInTheDocument();
     expect(screen.queryByText('おすすめの次のレッスン')).not.toBeInTheDocument();
-    expect(screen.queryByText('フォークの基本解説')).not.toBeInTheDocument();
+    expect(screen.queryByText('フォークの基本原理')).not.toBeInTheDocument();
     allDoneHome.unmount();
   });
 });

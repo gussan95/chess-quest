@@ -1,3 +1,4 @@
+import { Chess } from 'chess.js';
 import {
   applyMove,
   getBoardPieces,
@@ -6,7 +7,9 @@ import {
 import {
   CurriculumManifestSchema,
   LessonSchema,
-  type CurriculumManifest,
+  SkillTagManifestSchema,
+  normalizeCurriculumManifest,
+  type CurriculumManifestV2,
   type Lesson,
   type PlayerMoveNode,
   type Question,
@@ -25,7 +28,7 @@ export interface ValidationResult {
   ok: boolean;
   issues: ValidationIssue[];
   validatedLessons: Lesson[];
-  validatedCurriculum: CurriculumManifest | null;
+  validatedCurriculum: CurriculumManifestV2 | null;
 }
 
 function validateSequenceTree(
@@ -94,6 +97,18 @@ function validateSequenceTree(
   });
 }
 
+function isOpponentAlreadyInCheck(fen: string): boolean {
+  const parts = fen.trim().split(/\s+/);
+  if (parts.length !== 6) return false;
+  parts[1] = parts[1] === 'w' ? 'b' : 'w';
+  try {
+    const flipped = new Chess(parts.join(' '));
+    return flipped.inCheck();
+  } catch {
+    return true;
+  }
+}
+
 function validateQuestion(
   q: Question,
   lessonId: string,
@@ -114,6 +129,18 @@ function validateQuestion(
 
   let startFen = fenCheck.normalizedFen;
 
+  if (isOpponentAlreadyInCheck(startFen)) {
+    issues.push({
+      severity: 'error',
+      code: 'OPPONENT_KING_ALREADY_IN_CHECK',
+      lessonId,
+      itemId: q.questionId,
+      path: `questions.${q.questionId}.fen`,
+      message: `非手番側のキングが既にチェック状態である不正な局面です (${startFen})。`,
+    });
+    return;
+  }
+
   if (q.initialOpponentMove) {
     const initMove = applyMove(startFen, q.initialOpponentMove);
     if (!initMove.ok) {
@@ -132,7 +159,19 @@ function validateQuestion(
 
   switch (q.type) {
     case 'single-move': {
+      const seenMoves = new Set<string>();
       q.acceptedMoves.forEach((uci, idx) => {
+        if (seenMoves.has(uci)) {
+          issues.push({
+            severity: 'error',
+            code: 'DUPLICATE_ACCEPTED_MOVE',
+            lessonId,
+            itemId: q.questionId,
+            path: `questions.${q.questionId}.acceptedMoves[${idx}]`,
+            message: `acceptedMoves 内で着手 "${uci}" が重複しています。`,
+          });
+        }
+        seenMoves.add(uci);
         const res = applyMove(startFen, uci);
         if (!res.ok) {
           issues.push({
@@ -184,7 +223,20 @@ function validateQuestion(
     }
 
     case 'multiple-choice': {
-      const optionIds = new Set(q.options.map((o) => o.id));
+      const optionIds = new Set<string>();
+      q.options.forEach((o, idx) => {
+        if (optionIds.has(o.id)) {
+          issues.push({
+            severity: 'error',
+            code: 'DUPLICATE_OPTION_ID',
+            lessonId,
+            itemId: q.questionId,
+            path: `questions.${q.questionId}.options[${idx}].id`,
+            message: `選択肢ID "${o.id}" が重複しています。`,
+          });
+        }
+        optionIds.add(o.id);
+      });
       q.correctOptionIds.forEach((cid, idx) => {
         if (!optionIds.has(cid)) {
           issues.push({
@@ -387,6 +439,18 @@ export function validateLessonData(rawLesson: unknown): {
       continue;
     }
 
+    if (isOpponentAlreadyInCheck(fenCheck.normalizedFen)) {
+      issues.push({
+        severity: 'error',
+        code: 'OPPONENT_KING_ALREADY_IN_CHECK',
+        lessonId: lesson.lessonId,
+        itemId: step.stepId,
+        path: `steps.${step.stepId}.fen`,
+        message: `非手番側のキングが既にチェック状態である不正なステップ局面です (${fenCheck.normalizedFen})。`,
+      });
+      continue;
+    }
+
     let simFen = fenCheck.normalizedFen;
     step.demoMoves.forEach((uci, idx) => {
       const res = applyMove(simFen, uci);
@@ -512,17 +576,79 @@ export function validateLessonData(rawLesson: unknown): {
   };
 }
 
+function detectPrerequisiteCycles(
+  graph: Map<string, string[]>,
+  code: string,
+  labelPrefix: string,
+  issues: ValidationIssue[],
+): void {
+  const visiting = new Set<string>();
+  const visited = new Set<string>();
+  const reported = new Set<string>();
+
+  const dfs = (node: string, stack: string[]) => {
+    if (visiting.has(node)) {
+      const cycleStart = stack.indexOf(node);
+      const cycle = [...stack.slice(cycleStart), node].join(' -> ');
+      if (!reported.has(cycle)) {
+        reported.add(cycle);
+        issues.push({
+          severity: 'error',
+          code,
+          lessonId: node,
+          path: `${labelPrefix}.${node}.prerequisites`,
+          message: `前提関係の循環参照を検出しました: ${cycle}`,
+        });
+      }
+      return;
+    }
+    if (visited.has(node)) return;
+    visiting.add(node);
+    const deps = graph.get(node) ?? [];
+    for (const dep of deps) {
+      if (graph.has(dep)) {
+        dfs(dep, [...stack, node]);
+      }
+    }
+    visiting.delete(node);
+    visited.add(node);
+  };
+
+  for (const node of graph.keys()) {
+    dfs(node, []);
+  }
+}
+
 /**
- * 複数教材とカリキュラムマニフェスト全体の重複・参照整合性を検証する
+ * 複数教材・カリキュラムマニフェスト・スキルタグマスタ全体の重複・循環参照・整合性を検証する
  */
 export function validateLessonCollection(
   rawLessons: unknown[],
   rawCurriculum?: unknown,
+  rawSkillTags?: unknown,
 ): ValidationResult {
   const issues: ValidationIssue[] = [];
   const validatedLessons: Lesson[] = [];
   const seenLessonIds = new Set<string>();
   const seenGlobalQuestionIds = new Map<string, string>();
+  const lessonById = new Map<string, Lesson>();
+
+  let knownSkillTags: Set<string> | null = null;
+  if (rawSkillTags !== undefined) {
+    const tagParsed = SkillTagManifestSchema.safeParse(rawSkillTags);
+    if (!tagParsed.success) {
+      for (const issue of tagParsed.error.issues) {
+        issues.push({
+          severity: 'error',
+          code: 'SKILL_TAG_SCHEMA_ERROR',
+          path: `skillTags.${issue.path.join('.')}`,
+          message: issue.message,
+        });
+      }
+    } else {
+      knownSkillTags = new Set(tagParsed.data.tags.map((t) => t.tagId));
+    }
+  }
 
   for (const raw of rawLessons) {
     const res = validateLessonData(raw);
@@ -540,7 +666,64 @@ export function validateLessonCollection(
       });
     }
     seenLessonIds.add(lesson.lessonId);
+    lessonById.set(lesson.lessonId, lesson);
 
+    // スキルタグ存在チェック（レッスン本体）
+    if (knownSkillTags) {
+      for (const tag of lesson.skillTags ?? []) {
+        if (!knownSkillTags.has(tag)) {
+          issues.push({
+            severity: 'error',
+            code: 'UNKNOWN_SKILL_TAG',
+            lessonId: lesson.lessonId,
+            path: `lessons.${lesson.lessonId}.skillTags`,
+            message: `未登録のスキルタグ "${tag}" が使用されています。`,
+          });
+        }
+      }
+    }
+
+    // 学習目標ID重複 & 参照チェック
+    const objectiveIdSet = new Set<string>();
+    for (const obj of lesson.learningObjectives ?? []) {
+      if (objectiveIdSet.has(obj.objectiveId)) {
+        issues.push({
+          severity: 'error',
+          code: 'DUPLICATE_OBJECTIVE_ID',
+          lessonId: lesson.lessonId,
+          path: `lessons.${lesson.lessonId}.learningObjectives`,
+          message: `objectiveId "${obj.objectiveId}" が重複しています。`,
+        });
+      }
+      objectiveIdSet.add(obj.objectiveId);
+    }
+
+    // 確認テストプール設定検証
+    if (lesson.assessmentConfig) {
+      if (lesson.assessmentConfig.drawCount > lesson.questions.length) {
+        issues.push({
+          severity: 'error',
+          code: 'ASSESSMENT_POOL_TOO_SMALL',
+          lessonId: lesson.lessonId,
+          path: `lessons.${lesson.lessonId}.assessmentConfig.drawCount`,
+          message: `drawCount (${lesson.assessmentConfig.drawCount}) が問題数 (${lesson.questions.length}) を超えています。`,
+        });
+      }
+      for (const group of lesson.assessmentConfig.poolGroups) {
+        const count = lesson.questions.filter((q) => q.poolGroup === group.groupId).length;
+        if (count < group.drawCount) {
+          issues.push({
+            severity: 'error',
+            code: 'ASSESSMENT_GROUP_POOL_TOO_SMALL',
+            lessonId: lesson.lessonId,
+            path: `lessons.${lesson.lessonId}.assessmentConfig.poolGroups.${group.groupId}`,
+            message: `poolGroup "${group.groupId}" の問題数 (${count}) が drawCount (${group.drawCount}) 未満です。`,
+          });
+        }
+      }
+    }
+
+    const seenFensInLesson = new Map<string, string>();
     for (const q of lesson.questions) {
       const prevOwner = seenGlobalQuestionIds.get(q.questionId);
       if (prevOwner && prevOwner !== lesson.lessonId) {
@@ -554,13 +737,63 @@ export function validateLessonCollection(
         });
       }
       seenGlobalQuestionIds.set(q.questionId, lesson.lessonId);
+
+      if (knownSkillTags) {
+        for (const tag of q.skillTags ?? []) {
+          if (!knownSkillTags.has(tag)) {
+            issues.push({
+              severity: 'error',
+              code: 'UNKNOWN_QUESTION_SKILL_TAG',
+              lessonId: lesson.lessonId,
+              itemId: q.questionId,
+              path: `questions.${q.questionId}.skillTags`,
+              message: `未登録のスキルタグ "${tag}" が使用されています。`,
+            });
+          }
+        }
+      }
+
+      if (objectiveIdSet.size > 0 && q.objectiveIds) {
+        for (const oid of q.objectiveIds) {
+          if (!objectiveIdSet.has(oid)) {
+            issues.push({
+              severity: 'error',
+              code: 'UNKNOWN_OBJECTIVE_ID',
+              lessonId: lesson.lessonId,
+              itemId: q.questionId,
+              path: `questions.${q.questionId}.objectiveIds`,
+              message: `未定義の objectiveId "${oid}" を参照しています。`,
+            });
+          }
+        }
+      }
+
+      // 不要な FEN 重複チェック（allowDuplicateFen が true の意図的比較問題は除外）
+      if (!q.allowDuplicateFen) {
+        const fenKey = q.fen.trim().split(/\s+/).slice(0, 4).join(' ');
+        const prevQ = seenFensInLesson.get(fenKey);
+        if (prevQ) {
+          issues.push({
+            severity: 'warning',
+            code: 'DUPLICATE_QUESTION_FEN',
+            lessonId: lesson.lessonId,
+            itemId: q.questionId,
+            path: `questions.${q.questionId}.fen`,
+            message: `同一レッスン内で "${prevQ}" と同じ局面 (FEN) が重複しています。意図的な場合は allowDuplicateFen: true を設定してください。`,
+          });
+        } else {
+          seenFensInLesson.set(fenKey, q.questionId);
+        }
+      }
     }
 
     validatedLessons.push(lesson);
   }
 
-  // prerequisites / relatedLessons の参照先チェック
+  // prerequisites / relatedLessons の参照先チェック + 循環参照チェック
+  const lessonPrereqGraph = new Map<string, string[]>();
   for (const lesson of validatedLessons) {
+    lessonPrereqGraph.set(lesson.lessonId, lesson.prerequisites);
     for (const prereq of lesson.prerequisites) {
       if (!seenLessonIds.has(prereq)) {
         issues.push({
@@ -584,8 +817,9 @@ export function validateLessonCollection(
       }
     }
   }
+  detectPrerequisiteCycles(lessonPrereqGraph, 'PREREQUISITE_CYCLE', 'lessons', issues);
 
-  let validatedCurriculum: CurriculumManifest | null = null;
+  let validatedCurriculum: CurriculumManifestV2 | null = null;
   if (rawCurriculum !== undefined) {
     const currParsed = CurriculumManifestSchema.safeParse(rawCurriculum);
     if (!currParsed.success) {
@@ -598,22 +832,59 @@ export function validateLessonCollection(
         });
       }
     } else {
-      validatedCurriculum = currParsed.data;
+      validatedCurriculum = normalizeCurriculumManifest(currParsed.data);
+      const coursePrereqGraph = new Map<string, string[]>();
+      const seenCourseIds = new Set<string>();
+      const seenCategoryIds = new Set<string>();
+
       for (const cat of validatedCurriculum.categories) {
-        for (const ch of cat.chapters) {
-          for (const lid of ch.lessonIds) {
-            if (!seenLessonIds.has(lid)) {
+        if (seenCategoryIds.has(cat.categoryId)) {
+          issues.push({
+            severity: 'error',
+            code: 'DUPLICATE_CATEGORY_ID',
+            path: `curriculum.${cat.categoryId}`,
+            message: `categoryId "${cat.categoryId}" が重複しています。`,
+          });
+        }
+        seenCategoryIds.add(cat.categoryId);
+
+        for (const course of cat.courses) {
+          if (seenCourseIds.has(course.courseId)) {
+            issues.push({
+              severity: 'error',
+              code: 'DUPLICATE_COURSE_ID',
+              path: `curriculum.${cat.categoryId}.${course.courseId}`,
+              message: `courseId "${course.courseId}" が重複しています。`,
+            });
+          }
+          seenCourseIds.add(course.courseId);
+          coursePrereqGraph.set(course.courseId, course.prerequisites);
+
+          for (const entry of course.lessons) {
+            if (entry.status === 'published' && !seenLessonIds.has(entry.lessonId)) {
               issues.push({
                 severity: 'error',
                 code: 'UNKNOWN_CURRICULUM_LESSON_ID',
-                itemId: lid,
-                path: `curriculum.${cat.categoryId}.${ch.chapterId}`,
-                message: `カリキュラムが参照する lessonId "${lid}" が教材データに存在しません。`,
+                itemId: entry.lessonId,
+                path: `curriculum.${cat.categoryId}.${course.courseId}`,
+                message: `カリキュラムが参照する公開 lessonId "${entry.lessonId}" が教材データに存在しません。`,
               });
+            } else if (entry.status === 'published' && course.status === 'published') {
+              const lesson = lessonById.get(entry.lessonId);
+              if (lesson && lesson.verification && !lesson.verification.ruleVerified) {
+                issues.push({
+                  severity: 'warning',
+                  code: 'UNVERIFIED_PUBLISHED_LESSON',
+                  lessonId: lesson.lessonId,
+                  path: `lessons.${lesson.lessonId}.verification.ruleVerified`,
+                  message: `公開コース内の教材 "${lesson.lessonId}" が ruleVerified: false です。`,
+                });
+              }
             }
           }
         }
       }
+      detectPrerequisiteCycles(coursePrereqGraph, 'COURSE_PREREQUISITE_CYCLE', 'courses', issues);
     }
   }
 

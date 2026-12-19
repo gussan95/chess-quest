@@ -31,6 +31,41 @@ export const FenStringSchema = z
 
 export const DifficultySchema = z.enum(['beginner', 'intermediate', 'advanced', 'master']);
 
+/** ジャンルから独立して管理する5段階難易度 (1:基礎, 2:初級, 3:中級, 4:上級, 5:発展) */
+export const DifficultyLevelSchema = z.union([
+  z.literal(1),
+  z.literal(2),
+  z.literal(3),
+  z.literal(4),
+  z.literal(5),
+]);
+
+export type DifficultyLevel = z.infer<typeof DifficultyLevelSchema>;
+
+/** 安定IDとしての戦術・スキルタグ (<domain>.<concept>.<aspect>[.<side>]) */
+export const SkillTagSchema = z
+  .string()
+  .min(3)
+  .max(96)
+  .regex(
+    /^[a-z0-9_]+(\.[a-z0-9_]+){1,3}$/,
+    'スキルタグは <domain>.<concept>.<aspect>[.<side>] の形式で指定してください',
+  );
+
+export type SkillTag = z.infer<typeof SkillTagSchema>;
+
+/** 4種の検証状態を独立記録するスキーマ（未実施を true にしない） */
+export const LessonVerificationSchema = z.object({
+  ruleVerified: z.boolean().default(false),
+  engineVerified: z.boolean().default(false),
+  aiReviewed: z.boolean().default(false),
+  humanReviewed: z.boolean().default(false),
+  engineNotes: z.string().optional(),
+  reviewedAt: z.string().optional(),
+});
+
+export type LessonVerification = z.infer<typeof LessonVerificationSchema>;
+
 export const BoardArrowSchema = z.object({
   from: SquareSchema,
   to: SquareSchema,

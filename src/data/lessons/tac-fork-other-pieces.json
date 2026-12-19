@@ -1,0 +1,537 @@
+{
+  "lessonId": "tac-fork-other-pieces",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
+  "lessonKind": "standard",
+  "title": "クイーン・その他の駒によるフォーク",
+  "titleEn": "Queen, Bishop, Rook & King Forks",
+  "description": "ナイトやポーンだけでなく、クイーン・ビショップ・ルーク・キングが引き起こすフォークの特徴を解説・実演・実践の交互サイクルで学びます。",
+  "objectives": [
+    "クイーンの広い攻撃範囲（斜めチェック＋横/縦の浮き駒）を活用できる",
+    "ビショップの斜線・ルークの直線フォークを見抜ける",
+    "終盤でキングが2つの無防備な駒を同時に攻める手筋を使える"
+  ],
+  "difficulty": "beginner",
+  "difficultyLevel": 2,
+  "difficultyFactors": {
+    "prerequisites": 2,
+    "recognition": 2,
+    "candidates": 3,
+    "defense": 2,
+    "combination": 1,
+    "evaluation": 2
+  },
+  "prerequisites": [
+    "tac-fork-basics"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "queen",
+    "bishop",
+    "rook",
+    "king"
+  ],
+  "skillTags": [
+    "fork.queen.attack",
+    "fork.bishop.attack",
+    "fork.rook.attack",
+    "fork.king.attack"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-19"
+  },
+  "steps": [
+    {
+      "stepId": "step-op-queen",
+      "title": "クイーンフォーク：最も危険な「チェック＋無防備駒」",
+      "body": "クイーンは縦・横・斜めのすべてに利くため、フォークの王様です。特に「斜めにチェックをかけつつ、横または縦に利かせて浮いた駒（守られていない駒）を取る」形は序盤〜中盤で非常に多く発生します。",
+      "fen": "rnbqkb1r/ppp1pppp/8/3P4/4n3/8/PP1P1PPP/RNBQKBNR w KQkq - 0 4",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d1",
+          "to": "a4",
+          "color": "green"
+        },
+        {
+          "from": "a4",
+          "to": "e8",
+          "color": "red"
+        },
+        {
+          "from": "a4",
+          "to": "e4",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e8",
+          "type": "attack"
+        },
+        {
+          "square": "e4",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "d1a4",
+        "c8d7",
+        "a4e4"
+      ],
+      "demoMoveComments": {
+        "1": "1. Qa4+! e8 キングへの斜めチェックと、e4 ナイトへの横攻撃を同時に仕掛けます。",
+        "2": "1... Bd7 どのようにチェックを防いでも e4 ナイトを守れません。",
+        "3": "2. Qxe4 無防備なナイトをそのまま獲得！"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-op-bishop",
+      "title": "ビショップフォーク：交差する2本の斜線",
+      "body": "ビショップは同じ色の2本の斜線を同時に攻撃できます。価値の高い駒（キング・クイーン・ルーク）同士が1つの交差点で結ばれるマスを探しましょう。",
+      "fen": "r4k2/8/8/8/1b6/8/PPP2PPP/4B1K1 w - - 0 22",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "e1",
+          "to": "b4",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "b4",
+          "type": "attack"
+        },
+        {
+          "square": "f8",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-op-rook",
+      "title": "ルークフォーク：開いたファイルとランク",
+      "body": "ルークは縦と横の直線でチェックと浮き駒攻撃を両立できます。特に終盤で相手キングと無防備なマイナーピースが同じ段に並んだときに絶大な威力を発揮します。",
+      "fen": "4k3/8/8/1n3R2/8/8/8/4K3 w - - 0 20",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "f5",
+          "to": "e5",
+          "color": "green"
+        },
+        {
+          "from": "e5",
+          "to": "e8",
+          "color": "red"
+        },
+        {
+          "from": "e5",
+          "to": "b5",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e8",
+          "type": "attack"
+        },
+        {
+          "square": "b5",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "f5e5",
+        "e8d7",
+        "e5b5"
+      ],
+      "demoMoveComments": {
+        "1": "1. Re5+! 縦に e8 キングをチェックしながら横に b5 ナイトを攻撃します。",
+        "2": "1... Kd7 チェックを逃げるしかありません。",
+        "3": "2. Rxb5 ナイトを丸ごと獲得！"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-op-king",
+      "title": "キングフォーク：終盤で戦う強いキング",
+      "body": "駒が減った終盤では、キング自身が攻撃駒になります。互いに守り合えていない相手の2駒の間にキングが踏み込めば、相手は両方同時に逃げられず駒を失います。",
+      "fen": "7k/8/8/2n1r3/8/3K4/8/8 w - - 0 40",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d3",
+          "to": "d4",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c5",
+          "type": "attack"
+        },
+        {
+          "square": "e5",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-op-1-queen-qa4",
+      "role": "check",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "guided",
+      "skillTags": [
+        "fork.queen.attack"
+      ],
+      "fen": "rnbqkb1r/ppp1pppp/8/3P4/4n3/8/PP1P1PPP/RNBQKBNR w KQkq - 0 4",
+      "orientation": "w",
+      "shortInstruction": "クイーンでチェック＋無防備ナイトを両取り",
+      "instruction": "黒が中央へ飛び出させた e4 のナイトは守りがありません。白クイーンを動かしてキング(e8)へのチェックと同時に e4 ナイトを攻撃してください。",
+      "explanation": "4. Qa4+! は a4 から斜めに e8 キングをチェックしつつ、4 段目を横切って無防備な e4 ナイトを同時に攻撃する典型的なクイーンフォークです。",
+      "acceptedMoves": [
+        "d1a4"
+      ],
+      "hints": {
+        "level1": "e8 への斜めチェックと 4 段目の e4 への横攻撃が交わるマスを探しましょう。",
+        "level2": "d1 のクイーンを a4 へ出してみましょう。",
+        "level3": "Qa4+ (d1 → a4) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！序盤で実戦頻出のクイーンフォークです。",
+        "incorrect": "e8 キングと e4 ナイトの両方に利くクイーンの移動先を探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "a4",
+          "to": "e8",
+          "color": "green"
+        },
+        {
+          "from": "a4",
+          "to": "e4",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "queen"
+      ]
+    },
+    {
+      "questionId": "q-op-2-queen-d8",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.queen.attack"
+      ],
+      "fen": "r5k1/6pp/5p2/8/8/8/5PPP/3Q2K1 w - - 0 25",
+      "orientation": "w",
+      "shortInstruction": "クイーンでキングとルークをフォーク",
+      "instruction": "黒の f7 斜線が開いており、a8 のルークも無防備です。クイーンを中央へ出してキング(g8)へのチェックと a8 ルークへの攻撃を同時に決めてください。",
+      "explanation": "25. Qd5+! は d5 から斜めに g8 キングへチェックをかけながら、反対側の斜線で無防備な a8 ルークを同時に攻撃する決定的なクイーンフォークです。25... Kf8 26. Qxa8+ でルークを獲得できます。",
+      "acceptedMoves": [
+        "d1d5"
+      ],
+      "hints": {
+        "level1": "g8 キングへの斜めチェックと a8 ルークへの斜め攻撃が交わるマスがあります。",
+        "level2": "d1 のクイーンを中央の d5 へ進めてみましょう。",
+        "level3": "Qd5+ (d1 → d5) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！1手で見事な斜線クイーンフォークを決めました。",
+        "incorrect": "a8 と g8 の両方に斜線で利く中央のマスを探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d5",
+          "to": "g8",
+          "color": "green"
+        },
+        {
+          "from": "d5",
+          "to": "a8",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "queen"
+      ]
+    },
+    {
+      "questionId": "q-op-3-bishop-fork",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.bishop.attack"
+      ],
+      "fen": "r4k2/8/8/8/1b6/8/PPP2PPP/4B1K1 w - - 0 22",
+      "orientation": "w",
+      "shortInstruction": "ビショップで黒キングとビショップを両取り",
+      "instruction": "黒のビショップ(b4)が孤立しており、キングは f8 にいます。白ビショップで b4 ビショップへの攻撃と f8 キングへのチェックを同時に行いましょう。",
+      "explanation": "22. Bxb4+! は取りながらチェックをかける強力なフォーク的攻撃です。",
+      "acceptedMoves": [
+        "e1b4"
+      ],
+      "hints": {
+        "level1": "b4 を取ると同時にチェックがかからないか確認しましょう。",
+        "level3": "Bxb4+ (e1 → b4) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！斜線の利きを活かして有利を広げました。",
+        "incorrect": "b4 の無防備な黒ビショップと f8 キングの位置関係を見ましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "b4",
+          "to": "f8",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "bishop"
+      ]
+    },
+    {
+      "questionId": "q-op-4-rook-fork",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.rook.attack"
+      ],
+      "fen": "4k3/8/8/1n3R2/8/8/8/4K3 w - - 0 20",
+      "orientation": "w",
+      "shortInstruction": "ルークでキングとナイトをフォークしよう",
+      "instruction": "黒キング(e8)と黒ナイト(b5)が同じ筋・段で狙える位置にあります。白ルークで両取りを決めてください。",
+      "explanation": "1. Re5+! は e 筋でキングにチェックをかけながら、5 段目の無防備な b5 ナイトを同時に攻撃します。",
+      "acceptedMoves": [
+        "f5e5"
+      ],
+      "hints": {
+        "level1": "e 筋と 5 段目が交わるマスにルークを動かしましょう。",
+        "level3": "Re5+ (f5 → e5) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！縦と横の同時攻撃でルークフォークが成立しました。",
+        "incorrect": "e8 キングへのチェックと b5 ナイトへの攻撃を同時に成立させるマスを探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "e8",
+          "color": "green"
+        },
+        {
+          "from": "e5",
+          "to": "b5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "rook"
+      ]
+    },
+    {
+      "questionId": "q-op-5-king-fork",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "execute-tactic",
+      "stepPhase": "application",
+      "skillTags": [
+        "fork.king.attack"
+      ],
+      "fen": "7k/8/8/2n1r3/8/3K4/8/8 w - - 0 40",
+      "orientation": "w",
+      "shortInstruction": "終盤のキングで2つの駒を同時に攻撃しよう",
+      "instruction": "終盤で黒のナイト(c5)とルーク(e5)がどちらも守りのない位置にあります。白キングを前進させて両取りを決めてください。",
+      "explanation": "40. Kd4! で黒の c5 ナイトと e5 ルークを同時に攻撃します。黒はルークを逃げれば c5 ナイトを失います。",
+      "acceptedMoves": [
+        "d3d4"
+      ],
+      "hints": {
+        "level1": "c5 と e5 の両方に隣接するマスへ白キングを進めましょう。",
+        "level3": "Kd4 (d3 → d4) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！終盤ではキング自身も鋭いフォークの武器になります。",
+        "incorrect": "黒の2駒（c5 と e5）が互いに守れているか見ながら、真ん中のマスを探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "c5",
+          "color": "green"
+        },
+        {
+          "from": "d4",
+          "to": "e5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "king",
+        "endgame"
+      ]
+    },
+    {
+      "questionId": "q-op-6-compare-choice",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "check",
+      "skillTags": [
+        "fork.queen.attack",
+        "fork.bishop.attack",
+        "fork.rook.attack"
+      ],
+      "fen": "4k3/8/8/1n3R2/8/8/8/4K3 w - - 0 20",
+      "orientation": "w",
+      "allowDuplicateFen": true,
+      "shortInstruction": "各駒のフォーク特性の違いを選ぼう",
+      "instruction": "理解度確認：ナイトフォークと比べたとき、クイーン・ビショップ・ルークによるフォークの大きな特徴（注意点）はどれですか？",
+      "explanation": "遠距離駒（Q/B/R）のフォークは、途中に相手駒が割り込んで防がれたり（合駒）、同じライン上で逆に取られたりする点に注意が必要です。一方ナイトは飛び越えられるため合駒できません。",
+      "options": [
+        {
+          "id": "line-block",
+          "label": "遠距離ライン攻撃なので、途中に合駒されたり取り返されたりする点に注意が必要"
+        },
+        {
+          "id": "no-check",
+          "label": "遠距離駒はキングにチェックをかけながらフォークできない"
+        },
+        {
+          "id": "same-color",
+          "label": "ルークは同じ色のマスに並ぶ駒しかフォークできない"
+        }
+      ],
+      "correctOptionIds": [
+        "line-block"
+      ],
+      "hints": {
+        "level1": "ナイトにあって、Q・B・R にない特殊な性質（飛び越え）を考えましょう。"
+      },
+      "feedback": {
+        "correct": "正解！駒ごとの特性の違いを知ると実戦で読み漏れが減ります。",
+        "incorrect": "ナイトだけが駒を飛び越えられます。Q/B/R は直線・斜線上で遮られる可能性があります。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "concept"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-op-queen"
+    },
+    {
+      "kind": "question",
+      "id": "q-op-1-queen-qa4"
+    },
+    {
+      "kind": "question",
+      "id": "q-op-2-queen-d8"
+    },
+    {
+      "kind": "step",
+      "id": "step-op-bishop"
+    },
+    {
+      "kind": "question",
+      "id": "q-op-3-bishop-fork"
+    },
+    {
+      "kind": "step",
+      "id": "step-op-rook"
+    },
+    {
+      "kind": "question",
+      "id": "q-op-4-rook-fork"
+    },
+    {
+      "kind": "step",
+      "id": "step-op-king"
+    },
+    {
+      "kind": "question",
+      "id": "q-op-5-king-fork"
+    },
+    {
+      "kind": "question",
+      "id": "q-op-6-compare-choice"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-pawn",
+    "tac-fork-conditions"
+  ],
+  "sources": [
+    "Chess Quest Official Curriculum"
+  ]
+}

@@ -200,4 +200,77 @@ describe('教材・問題データスキーマ (Zod)', () => {
     };
     expect(LessonSchema.safeParse(badLesson).success).toBe(false);
   });
+
+  it('Phase 3 のカリキュラム v2・5段階難易度・4軸検証フラグ・スキルタグを受理し、v1 マニフェストとも後方互換を持つ', () => {
+    const v2Manifest = {
+      manifestVersion: 2,
+      categories: [
+        {
+          categoryId: 'cat-tactics',
+          title: '戦術',
+          titleEn: 'Tactics',
+          description: '戦術学習',
+          courses: [
+            {
+              courseId: 'course-fork',
+              title: 'フォーク',
+              titleEn: 'Fork',
+              description: 'フォーク解説',
+              status: 'published',
+              difficultyRange: [1, 4],
+              prerequisites: [],
+              skillTags: ['fork.knight.attack'],
+              lessons: [
+                { lessonId: 'tac-fork-basics', status: 'published', difficultyLevel: 1 },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    expect(CurriculumManifestSchema.safeParse(v2Manifest).success).toBe(true);
+
+    const v1Manifest = {
+      manifestVersion: 1,
+      categories: [
+        {
+          categoryId: 'cat-tactics',
+          title: '戦術',
+          description: '旧形式',
+          chapters: [
+            {
+              chapterId: 'ch-1',
+              title: '章1',
+              titleEn: 'Ch1',
+              description: '旧章',
+              lessonIds: ['tac-fork-basics'],
+            },
+          ],
+        },
+      ],
+    };
+    expect(CurriculumManifestSchema.safeParse(v1Manifest).success).toBe(true);
+
+    const p3Lesson = {
+      lessonId: 'tac-p3-sample',
+      categoryId: 'cat-tactics',
+      courseId: 'course-fork',
+      lessonKind: 'standard',
+      title: 'テスト',
+      titleEn: 'Test',
+      description: '概要',
+      objectives: ['目標'],
+      difficulty: 'beginner',
+      difficultyLevel: 2,
+      skillTags: ['fork.knight.attack'],
+      verification: {
+        ruleVerified: true,
+        engineVerified: false,
+        aiReviewed: true,
+        humanReviewed: false,
+      },
+      steps: [{ stepId: 'step-1', title: 'S', body: 'B', fen: INITIAL_FEN }],
+    };
+    expect(LessonSchema.safeParse(p3Lesson).success).toBe(true);
+  });
 });

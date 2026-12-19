@@ -1,53 +1,352 @@
 {
-  "manifestVersion": 1,
+  "manifestVersion": 2,
   "categories": [
+    {
+      "categoryId": "cat-fundamentals",
+      "title": "基礎知識",
+      "titleEn": "Fundamentals",
+      "description": "駒の動き・価値・利き・安全・基本チェックメイトを学びます。",
+      "icon": "graduation-cap",
+      "courses": [
+        {
+          "courseId": "course-fund-basics",
+          "title": "駒の動きと価値・基本ルール",
+          "titleEn": "Piece Movement & Rules",
+          "description": "駒の働きと特殊ルール、チェックとチェックメイトの基礎を習得します。",
+          "status": "coming_soon",
+          "difficultyRange": [1, 1],
+          "prerequisites": [],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-fund-safety",
+          "title": "駒の利き・守り・駒交換",
+          "titleEn": "Control, Defense & Exchanges",
+          "description": "守られている駒と無防備な駒の見分け方、有利な駒交換を学びます。",
+          "status": "coming_soon",
+          "difficultyRange": [1, 2],
+          "prerequisites": ["course-fund-basics"],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-fund-basic-mates",
+          "title": "基本的なチェックメイト",
+          "titleEn": "Basic Checkmates",
+          "description": "実戦で頻出する基礎メイトパターンを学びます。",
+          "status": "coming_soon",
+          "difficultyRange": [1, 2],
+          "prerequisites": ["course-fund-basics"],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        }
+      ]
+    },
     {
       "categoryId": "cat-tactics",
       "title": "戦術・タクティクス",
-      "description": "実戦で頻出する戦術パターンと連続手筋を学びます。",
-      "chapters": [
+      "titleEn": "Tactics",
+      "description": "実戦で頻出する戦術の原理・成立条件・誘導・防御・応用を体系的に学びます。",
+      "icon": "swords",
+      "courses": [
         {
-          "chapterId": "ch-tactics",
-          "title": "Chapter 2：戦術・タクティクス（Phase 2 サンプル）",
-          "titleEn": "Tactics",
-          "description": "学習エンジンの動作確認用サンプル教材です。",
-          "lessonIds": [
-            "tac-fork-basics",
-            "tac-pin-basics",
-            "tac-multi-move-combo"
-          ]
+          "courseId": "course-tactics-fork",
+          "title": "フォーク習得コース",
+          "titleEn": "Fork Mastery Course",
+          "description": "1つの駒で複数の標的を同時攻撃する「フォーク」を、基本原理・各駒パターン・成立条件・準備・誘導・予測・防御・実戦応用・確認テストまで体系的に習得します。",
+          "status": "published",
+          "difficultyRange": [1, 4],
+          "prerequisites": [],
+          "skillTags": [
+            "fork.principle.double_attack",
+            "fork.knight.attack",
+            "fork.pawn.attack",
+            "fork.queen.attack",
+            "fork.condition.validity",
+            "fork.setup.preparation",
+            "fork.setup.decoy",
+            "fork.defense.recognition",
+            "fork.defense.prevention",
+            "fork.practical.choice"
+          ],
+          "masteryAssessmentLessonId": "tac-fork-mastery-test",
+          "lessons": [
+            { "lessonId": "tac-fork-basics", "status": "published", "difficultyLevel": 1, "isMasteryTest": false },
+            { "lessonId": "tac-fork-knight", "status": "published", "difficultyLevel": 2, "isMasteryTest": false },
+            { "lessonId": "tac-fork-pawn", "status": "published", "difficultyLevel": 2, "isMasteryTest": false },
+            { "lessonId": "tac-fork-other-pieces", "status": "published", "difficultyLevel": 2, "isMasteryTest": false },
+            { "lessonId": "tac-fork-conditions", "status": "published", "difficultyLevel": 3, "isMasteryTest": false },
+            { "lessonId": "tac-fork-preparation", "status": "published", "difficultyLevel": 3, "isMasteryTest": false },
+            { "lessonId": "tac-fork-decoy", "status": "published", "difficultyLevel": 4, "isMasteryTest": false },
+            { "lessonId": "tac-fork-predict", "status": "published", "difficultyLevel": 3, "isMasteryTest": false },
+            { "lessonId": "tac-fork-defense", "status": "published", "difficultyLevel": 3, "isMasteryTest": false },
+            { "lessonId": "tac-fork-practical", "status": "published", "difficultyLevel": 4, "isMasteryTest": false },
+            { "lessonId": "tac-fork-mastery-test", "status": "published", "difficultyLevel": 4, "isMasteryTest": true }
+          ],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-tactics-pin",
+          "title": "ピン習得コース",
+          "titleEn": "Pin Mastery Course",
+          "description": "絶対ピン・相対ピン・ピンを活かした攻撃と対処を学びます（現在導入レッスンのみ公開・Stage 3F 以降で拡充予定）。",
+          "status": "beta",
+          "difficultyRange": [1, 4],
+          "prerequisites": [],
+          "skillTags": ["pin.absolute.attack"],
+          "lessons": [
+            { "lessonId": "tac-pin-basics", "status": "published", "difficultyLevel": 1, "isMasteryTest": false },
+            {
+              "lessonId": "tac-pin-relative-planned",
+              "status": "coming_soon",
+              "placeholderTitle": "相対ピンと集中攻撃",
+              "placeholderDescription": "Stage 3F 以降に追加予定の正式レッスンです。",
+              "difficultyLevel": 2,
+              "isMasteryTest": false
+            }
+          ],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-tactics-combo",
+          "title": "メイトパターン＆コンビネーション",
+          "titleEn": "Mate Patterns & Combinations",
+          "description": "バックランクメイトや犠牲を含む複数手の戦術を学びます（現在サンプル教材1本公開）。",
+          "status": "beta",
+          "difficultyRange": [2, 5],
+          "prerequisites": [],
+          "skillTags": ["tactics.back_rank.mate"],
+          "lessons": [
+            { "lessonId": "tac-multi-move-combo", "status": "published", "difficultyLevel": 3, "isMasteryTest": false }
+          ],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-tactics-skewer",
+          "title": "スキュア（串刺し）",
+          "titleEn": "Skewer",
+          "description": "価値の高い駒を狙って背後の駒を獲得する戦術を学びます。",
+          "status": "coming_soon",
+          "difficultyRange": [2, 3],
+          "prerequisites": ["course-tactics-pin"],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-tactics-discovered",
+          "title": "ディスカバードアタック＆ダブルチェック",
+          "titleEn": "Discovered Attacks",
+          "description": "駒をどかすことで隠れた利きを開く強力な戦術を学びます。",
+          "status": "coming_soon",
+          "difficultyRange": [2, 4],
+          "prerequisites": ["course-tactics-fork"],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-tactics-defenders",
+          "title": "守備駒の除去・ディフレクション・誘導・オーバーロード",
+          "titleEn": "Attacking Defenders",
+          "description": "守りの要を崩して戦術を成立させる中級以上の技術です。",
+          "status": "coming_soon",
+          "difficultyRange": [3, 4],
+          "prerequisites": ["course-tactics-fork"],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-tactics-advanced",
+          "title": "インターフェアランス・中間手・犠牲・トラッピング",
+          "titleEn": "Advanced Tactics",
+          "description": "遮断・中間手・駒犠牲・駒捕獲など高度な手筋を学びます。",
+          "status": "coming_soon",
+          "difficultyRange": [3, 5],
+          "prerequisites": ["course-tactics-defenders"],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-defense",
+      "title": "防御",
+      "titleEn": "Defense",
+      "description": "相手の脅威を事前に見抜き、戦術を防ぎ、劣勢を粘る力を養います。",
+      "icon": "shield",
+      "courses": [
+        {
+          "courseId": "course-def-basics",
+          "title": "相手の脅威発見と防御の基本",
+          "titleEn": "Spotting Threats & Basic Defense",
+          "description": "候補手予測・フォーク/ピン予測・キング安全の確保を学びます（フォーク防御は戦術コース Lesson 8–9 でも学習可能）。",
+          "status": "coming_soon",
+          "difficultyRange": [2, 3],
+          "prerequisites": [],
+          "skillTags": ["fork.defense.recognition", "fork.defense.prevention"],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-def-tactical",
+          "title": "戦術防御とカウンターアタック",
+          "titleEn": "Tactical Defense & Counterplay",
+          "description": "メイト脅威や戦術への反撃・被害最小化を学びます。",
+          "status": "coming_soon",
+          "difficultyRange": [3, 4],
+          "prerequisites": ["course-def-basics"],
+          "skillTags": ["fork.defense.mitigation", "fork.defense.counterattack"],
+          "lessons": [],
+          "transpositionPositionKeys": []
         }
       ]
     },
     {
       "categoryId": "cat-openings",
       "title": "オープニング",
-      "description": "オープニングの原則と代表的な手順を学びます。",
-      "chapters": [
+      "titleEn": "Openings",
+      "description": "序盤の基本原則と、各着手の意味を理解するオープニング学習です（Phase 4 で本格派生形を拡張）。",
+      "icon": "compass",
+      "courses": [
         {
-          "chapterId": "ch-openings",
-          "title": "Chapter 3：オープニングの基本（Phase 2 サンプル）",
-          "titleEn": "Openings",
-          "description": "定跡手順再現と予測・自由研究のサンプル教材です。",
-          "lessonIds": [
-            "opn-italian-intro"
-          ]
+          "courseId": "course-opn-principles",
+          "title": "序盤の基本原則と導入",
+          "titleEn": "Opening Principles & Intro",
+          "description": "中央支配・展開・テンポ・キング安全を学びます（イタリアンゲーム導入サンプル収録）。",
+          "status": "beta",
+          "difficultyRange": [1, 3],
+          "prerequisites": [],
+          "skillTags": [
+            "opening.italian.main.white",
+            "opening.italian.giuoco_piano.black",
+            "opening.principles.development"
+          ],
+          "lessons": [
+            { "lessonId": "opn-italian-intro", "status": "published", "difficultyLevel": 1, "isMasteryTest": false }
+          ],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-opn-italian",
+          "title": "イタリアン・ゲーム体系（Phase 4 拡張予約）",
+          "titleEn": "Italian Game System",
+          "description": "ジオコ・ピアノ、ジオコ・ピアニッシモ、ツー・ナイツ等の派生形ツリーと白黒独立進捗に対応予定。",
+          "status": "coming_soon",
+          "difficultyRange": [2, 4],
+          "prerequisites": ["course-opn-principles"],
+          "skillTags": ["opening.italian.main.white", "opening.italian.giuoco_piano.black"],
+          "side": "both",
+          "openingEco": "C50-C54",
+          "lessons": [],
+          "transpositionPositionKeys": []
         }
       ]
     },
     {
       "categoryId": "cat-strategy",
-      "title": "戦略・思考法",
-      "description": "複数の正解手・戦略判断を伴う局面を学びます。",
-      "chapters": [
+      "title": "戦略",
+      "titleEn": "Strategy",
+      "description": "局面評価・駒の活性化・ポーン構造・長期計画を学びます。",
+      "icon": "layers",
+      "courses": [
         {
-          "chapterId": "ch-opening-principles",
-          "title": "複数正解と判断力（Phase 2 サンプル）",
-          "titleEn": "Strategic Choices",
-          "description": "複数正解手・複数正解手順・複数選択問題のサンプル教材です。",
-          "lessonIds": [
-            "str-multi-solution-choices"
-          ]
+          "courseId": "course-str-evaluation",
+          "title": "局面評価と判断力の基礎",
+          "titleEn": "Evaluation & Decision Making",
+          "description": "複数の合理的候補手や手順前後を比較し、柔軟な判断力を養います。",
+          "status": "beta",
+          "difficultyRange": [2, 3],
+          "prerequisites": [],
+          "skillTags": ["strategy.choice.multi_solution"],
+          "lessons": [
+            { "lessonId": "str-multi-solution-choices", "status": "published", "difficultyLevel": 2, "isMasteryTest": false }
+          ],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-str-pawns",
+          "title": "ポーン構造と長期計画",
+          "titleEn": "Pawn Structures & Plans",
+          "description": "孤立ポーン・パスポーン・ポーンブレイクなど中盤の骨格を学びます。",
+          "status": "coming_soon",
+          "difficultyRange": [3, 5],
+          "prerequisites": ["course-str-evaluation"],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-endgame",
+      "title": "エンドゲーム",
+      "titleEn": "Endgame",
+      "description": "キング＆ポーン、ルーク終盤、勝ち切りと引き分け技術を学びます。",
+      "icon": "flag",
+      "courses": [
+        {
+          "courseId": "course-end-kp",
+          "title": "キング＆ポーン終盤",
+          "titleEn": "King & Pawn Endgames",
+          "description": "オポジション・スクエアルール・キースクエア・ツークツワンクを学びます。",
+          "status": "coming_soon",
+          "difficultyRange": [1, 3],
+          "prerequisites": [],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-end-pieces",
+          "title": "大駒・小駒エンドゲーム",
+          "titleEn": "Piece Endgames",
+          "description": "ルーク・ビショップ・ナイト・クイーン終盤の定石的な勝ち筋と引き分け筋です。",
+          "status": "coming_soon",
+          "difficultyRange": [3, 5],
+          "prerequisites": ["course-end-kp"],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        }
+      ]
+    },
+    {
+      "categoryId": "cat-calculation",
+      "title": "実戦思考",
+      "titleEn": "Calculation",
+      "description": "候補手の生成・CCT・ブランダーチェック・複数手の先読みを鍛えます。",
+      "icon": "brain",
+      "courses": [
+        {
+          "courseId": "course-calc-basics",
+          "title": "候補手生成・CCT・ブランダー防止",
+          "titleEn": "Candidate Moves & Blunder Check",
+          "description": "チェック・キャプチャー・脅威を体系的に確認する思考習慣を身につけます。",
+          "status": "coming_soon",
+          "difficultyRange": [2, 4],
+          "prerequisites": [],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-calc-advanced",
+          "title": "先読みと総合局面判断",
+          "titleEn": "Deep Calculation & Judgement",
+          "description": "手順の順序や計算の打ち切り、攻撃と防御の優先順位を実戦形式で判断します。",
+          "status": "coming_soon",
+          "difficultyRange": [3, 5],
+          "prerequisites": ["course-calc-basics"],
+          "skillTags": [],
+          "lessons": [],
+          "transpositionPositionKeys": []
         }
       ]
     }

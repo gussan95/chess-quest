@@ -1,0 +1,429 @@
+{
+  "lessonId": "tac-fork-defense",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork",
+  "lessonKind": "standard",
+  "title": "フォークへの防御と被害最小化",
+  "titleEn": "Defending Against Forks",
+  "description": "フォークを食らう前に防ぐ3原則（攻撃駒の排除・標的配置の解消・侵入マスの支配）と、成立後の被害最小化・カウンターアタックを学びます。",
+  "objectives": [
+    "フォーク成立前に合理的な防御手を選べる",
+    "複数の防御手段（移動・守り・排除）を使い分けられる",
+    "避けられないフォーク後も被害を最小化する応手を選べる"
+  ],
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "difficultyFactors": {
+    "prerequisites": 3,
+    "recognition": 3,
+    "candidates": 4,
+    "defense": 4,
+    "combination": 2,
+    "evaluation": 3
+  },
+  "prerequisites": [
+    "tac-fork-predict"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "defense"
+  ],
+  "skillTags": [
+    "fork.defense.prevention",
+    "fork.defense.mitigation",
+    "fork.defense.counterattack"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM depth 10 MultiPV=3 検証済み (要確認警告 0)",
+    "reviewedAt": "2026-12-19"
+  },
+  "steps": [
+    {
+      "stepId": "step-def-3ways",
+      "title": "フォークを未然に防ぐ3つの方法",
+      "body": "相手のフォーク脅威を見つけたら、次の3つの方法で防ぎます。①フォークを仕掛ける駒を排除する（取る・追い払う） ②標的2駒の配置を崩す（同色・同段を解消する） ③フォーク着地マスを守る・塞ぐ。最も駒得・安定する手を選びましょう。",
+      "fen": "r4rk1/ppp2ppp/8/8/3n4/2Q5/PPP2PPP/R4RK1 w - - 0 16",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "c3",
+          "to": "d4",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e2",
+          "type": "incorrect"
+        },
+        {
+          "square": "d4",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-def-after",
+      "title": "成立後も諦めない：被害最小化と逆襲",
+      "body": "万が一フォークを食らっても、慌てて投了する必要はありません。「安い駒で済む選択」をとり、逆チェックや別の駒取りで損失を最小限に抑えることが実戦の勝率を大きく高めます。",
+      "fen": "r5k1/ppN2ppp/4q3/8/8/8/PPP2PPP/R5K1 b - - 0 21",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "e6",
+          "to": "c6",
+          "color": "green"
+        },
+        {
+          "from": "e6",
+          "to": "e5",
+          "color": "blue"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "a8",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-def-1-qxd4-prevent",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "find-best-move",
+      "stepPhase": "defense",
+      "skillTags": [
+        "fork.defense.prevention"
+      ],
+      "fen": "r4rk1/ppp2ppp/8/8/3n4/2Q5/PPP2PPP/R4RK1 w - - 0 16",
+      "orientation": "w",
+      "shortInstruction": "黒の 16... Ne2+ を防ぐ最強の一手を指そう",
+      "instruction": "防御問題（白番）：黒は次に 16... Ne2+（g1 キング＋c3 クイーン両取り）を狙っています。攻撃側の駒を排除してフォークを完全に消滅させる最善手を指してください。",
+      "explanation": "16. Qxd4! はフォークを仕掛ける黒ナイトそのものを取り除き、脅威を消しつつ駒得までできます。もしクイーンを逃がすだけだと黒ナイトが中央に居座り続けますが、この局面では黒ナイトが無防備なので取るのが最善です。",
+      "acceptedMoves": [
+        "c3d4"
+      ],
+      "hints": {
+        "level1": "黒の d4 ナイトに守備がついているか確認しましょう。",
+        "level3": "Qxd4 (c3 → d4) を指してください。"
+      },
+      "feedback": {
+        "correct": "正解！無防備な攻撃駒を排除して一石二鳥の防御です。",
+        "incorrect": "e2 を守るか逃げるだけでなく、黒の d4 ナイト自身を取れないか確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "c3",
+          "to": "d4",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "defense"
+      ]
+    },
+    {
+      "questionId": "q-def-2-protect-c7",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "choose-reasonable",
+      "stepPhase": "defense",
+      "skillTags": [
+        "fork.defense.prevention"
+      ],
+      "fen": "r3k2r/ppp2ppp/2n1b3/1N6/8/8/PPP2PPP/R3K2R b KQkq - 1 12",
+      "orientation": "b",
+      "shortInstruction": "黒番：次手の Nxc7+ フォークを防ごう",
+      "instruction": "防御問題（黒番）：白は 12. Nb5 と跳ね、次手の 13. Nxc7+（K+R 両取り）を狙っています。c7 のフォークを防ぐ合理的な防御手を1つ指してください。",
+      "explanation": "12... O-O-O!（c7 をキングで守りつつルークも移動）、12... Rc8（ルークを逃がしつつ c7 を守る）、12... Kd7（キングで c7 を守る）、12... Kd8（c7 守り）のいずれも Nxc7+ を防ぎます。自分の目的に合う最善の防御を選びましょう。",
+      "acceptedMoves": [
+        "e8c8",
+        "a8c8",
+        "e8d7",
+        "e8d8"
+      ],
+      "hints": {
+        "level1": "c7 マスを守るか、キングとルークの位置関係を崩しましょう。",
+        "level2": "キャスリング (O-O-O) や 12... Rc8・12... Kd7 が有力です。"
+      },
+      "feedback": {
+        "correct": "正解！合理的な防御手で c7 フォークを未然に防ぎました。",
+        "incorrect": "c7 への侵入を守れているか、K+R 両取りが消えているか確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "a8",
+          "to": "c8",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "defense",
+        "black"
+      ]
+    },
+    {
+      "questionId": "q-def-3-break-alignment",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "choose-reasonable",
+      "stepPhase": "defense",
+      "skillTags": [
+        "fork.defense.prevention"
+      ],
+      "fen": "rnbqkb1r/ppp1pppp/8/3P4/4n3/8/PP1P1PPP/RNBQKBNR b KQkq - 0 4",
+      "orientation": "b",
+      "shortInstruction": "黒番：白の Qa4+ フォークを未然に防ごう",
+      "instruction": "防御問題（黒番）：このまま放置すると白に 5. Qa4+!（e8 キング＋e4 ナイト両取り）を食らってナイトを失います。フォークを未然に防ぐ合理的な防御手を指してください。",
+      "explanation": "4... Nf6（浮いたナイトを退避させる）、4... Nd6（ナイトを引く）、4... c6（c6 ポーンで Qa4 の斜線を遮りやすくする）、4... Nc6、4... Bd7 など、e4 の無防備なナイトを逃がすか e8 への斜線を対策すれば Qa4+ のフォークを防げます。",
+      "acceptedMoves": [
+        "e4f6",
+        "e4d6",
+        "e4c5",
+        "c7c6",
+        "b8c6",
+        "c8d7"
+      ],
+      "hints": {
+        "level1": "無防備な e4 ナイトを安全なマスへ退かせるか、e8 キングへの斜線対策をしましょう。"
+      },
+      "feedback": {
+        "correct": "正解！Qa4+ のクイーンフォーク脅威を未然に回避しました。",
+        "incorrect": "e4 ナイトの安全を確保する手、または a4-e8 斜線を塞ぐ手を指しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "defense",
+        "black"
+      ]
+    },
+    {
+      "questionId": "q-def-4-mitigate-loss",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "choose-reasonable",
+      "stepPhase": "defense",
+      "skillTags": [
+        "fork.defense.mitigation",
+        "fork.defense.counterattack"
+      ],
+      "fen": "r5k1/ppN2ppp/4q3/8/8/8/PPP2PPP/R5K1 b - - 0 21",
+      "orientation": "b",
+      "shortInstruction": "フォーク成立後：クイーンを逃がしつつ反撃・被害最小化",
+      "instruction": "被害最小化（黒番）：白に 21. Nc7 と a8 ルーク・e6 クイーンをフォークされてしまいました。クイーンを奪われないよう安全なマスへ逃げつつ、白の 1 段目や c7 ナイトへの対抗を残す手を指してください。",
+      "explanation": "21... Qe5 で逃げつつ c7 ナイトと b2 を同時に狙ったり、21... Qc6 / 21... Qb6 でナイトにプレッシャーを残すのが実戦的な粘りです。特に 21... Qe1+? は 22. Rxe1 でクイーンを失う大悪手なので注意！",
+      "acceptedMoves": [
+        "e6e5",
+        "e6c6",
+        "e6b6",
+        "e6c8",
+        "e6d7",
+        "e6e7"
+      ],
+      "hints": {
+        "level1": "まずは価値の高い e6 クイーンを安全なマスへ逃がしましょう。",
+        "level2": "Qe5 や Qc6 のように白の c7 ナイトを狙い返すマスが実戦的です。"
+      },
+      "feedback": {
+        "correct": "正解！クイーンを守りつつ被害を最小限に抑える応手です。",
+        "incorrect": "e6 の黒クイーンを白に取られない安全なマスへ逃がしましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e6",
+          "to": "e5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "defense",
+        "black",
+        "mitigation"
+      ]
+    },
+    {
+      "questionId": "q-def-5-counter-check-choice",
+      "role": "check",
+      "type": "multiple-choice",
+      "questionPurpose": "judge-validity",
+      "stepPhase": "check",
+      "skillTags": [
+        "fork.defense.prevention",
+        "fork.defense.mitigation"
+      ],
+      "fen": "r3k2r/ppp2ppp/2n1b3/1N6/8/8/PPP2PPP/R3K2R b KQkq - 1 12",
+      "orientation": "b",
+      "allowDuplicateFen": true,
+      "shortInstruction": "フォーク防御の優先順位を選ぼう",
+      "instruction": "理解度確認：相手のフォーク脅威を見つけたとき、一般的にはどの対応を最優先で検討すべきですか？",
+      "explanation": "まず『無防備な攻撃駒を取れるか』『逆チェックやより強い反撃がないか』を確認し、それがなければ標的配置の解消や着地マスの守備へ進みます。防御手も常に能動的に検討するのがコツです。",
+      "options": [
+        {
+          "id": "active",
+          "label": "①攻撃駒の排除 ②逆チェック／カウンター ③配置解消・着地マス守備 の順に確認する"
+        },
+        {
+          "id": "ignore",
+          "label": "相手の戦術は無視して自分の攻撃だけ続ける"
+        },
+        {
+          "id": "sac-always",
+          "label": "常に価値の高い駒を捨てて諦める"
+        }
+      ],
+      "correctOptionIds": [
+        "active"
+      ],
+      "hints": {
+        "level1": "脅威そのものを消せる強い手がないか最初に確認します。"
+      },
+      "feedback": {
+        "correct": "正解！受け身一辺倒にならない防御の優先順位です。",
+        "incorrect": "まずは相手の攻撃駒そのものを排除したり反撃したりする積極的防御を確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "defense",
+        "concept"
+      ]
+    },
+    {
+      "questionId": "q-def-6-prevent-e5-pawn",
+      "role": "application",
+      "type": "single-move",
+      "questionPurpose": "choose-reasonable",
+      "stepPhase": "defense",
+      "skillTags": [
+        "fork.defense.prevention",
+        "fork.pawn.center"
+      ],
+      "fen": "r1bqk2r/ppp2ppp/3b1n2/8/3PP3/2N5/PPP2PPP/R1BQK2R b KQkq - 0 8",
+      "orientation": "b",
+      "shortInstruction": "黒番：白の 9. e5 ポーンフォークを未然に防ごう",
+      "instruction": "防御問題（黒番）：このまま放置すると白に e5 と突かれて d6 ビショップと f6 ナイトをフォークされます。この脅威を未然に防ぐ合理的な防御手を指してください。",
+      "explanation": "8... Bb4（ビショップを逃がしつつ c3 をピン）、8... Be7（安全に引く）、8... Nd7（ナイトを引く）、8... Bg4 などの配置解消で e5 ポーンフォークを未然に防げます。",
+      "acceptedMoves": [
+        "d6b4",
+        "d6e7",
+        "f6d7",
+        "f6d5",
+        "d6f4"
+      ],
+      "hints": {
+        "level1": "d6 ビショップと f6 ナイトが6段目に並んでいる形を崩しましょう。",
+        "level2": "d6 ビショップを安全なマスへ退くか、ナイトを動かします。"
+      },
+      "feedback": {
+        "correct": "正解！同じ段に並んでいた2駒の配置を崩してポーンフォークを防ぎました。",
+        "incorrect": "e5 と突かれて両取りされないよう、ビショップかナイトを安全な場所へ動かしましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d6",
+          "to": "b4",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "defense",
+        "black",
+        "pawn"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-def-3ways"
+    },
+    {
+      "kind": "question",
+      "id": "q-def-1-qxd4-prevent"
+    },
+    {
+      "kind": "question",
+      "id": "q-def-2-protect-c7"
+    },
+    {
+      "kind": "question",
+      "id": "q-def-3-break-alignment"
+    },
+    {
+      "kind": "question",
+      "id": "q-def-6-prevent-e5-pawn"
+    },
+    {
+      "kind": "step",
+      "id": "step-def-after"
+    },
+    {
+      "kind": "question",
+      "id": "q-def-4-mitigate-loss"
+    },
+    {
+      "kind": "question",
+      "id": "q-def-5-counter-check-choice"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-predict",
+    "tac-fork-practical"
+  ],
+  "sources": [
+    "Chess Quest Official Curriculum"
+  ]
+}
