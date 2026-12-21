@@ -15,6 +15,7 @@ import { getLessonMetadataById, getSkillTagLabel } from '@/data/lessonRepository
 import {
   buildAcademyProgressSnapshot,
   DIFFICULTY_LEVEL_LABELS,
+  findCategoryById,
   findCourseById,
   type ResolvedCourse,
 } from '@/engine/academy/curriculumService';
@@ -36,6 +37,7 @@ import {
 export const CoursePage: React.FC = () => {
   const { courseId } = useParams<{ courseId: string }>();
   const [resolved, setResolved] = useState<ResolvedCourse | null>(null);
+  const [childCourses, setChildCourses] = useState<ResolvedCourse[]>([]);
   const [loaded, setLoaded] = useState(false);
 
   const loadData = useCallback(async () => {
@@ -47,7 +49,16 @@ export const CoursePage: React.FC = () => {
       listMasteryAssessments(db),
     ]);
     const snap = buildAcademyProgressSnapshot(progressList, sessions, reviews, assessments);
-    setResolved(findCourseById(courseId, snap) ?? null);
+    const found = findCourseById(courseId, snap) ?? null;
+    setResolved(found);
+    if (found) {
+      const cat = findCategoryById(found.category.categoryId, snap);
+      setChildCourses(
+        (cat?.courses ?? []).filter((c) => c.course.parentCourseId === found.course.courseId),
+      );
+    } else {
+      setChildCourses([]);
+    }
     setLoaded(true);
   }, [courseId]);
 
@@ -179,6 +190,44 @@ export const CoursePage: React.FC = () => {
               </Link>
             </div>
           )}
+
+          {childCourses.length > 0 && (
+            <div className="space-y-2 pt-0.5">
+              {childCourses.map((child) => (
+                <div
+                  key={child.course.courseId}
+                  data-testid={`child-course-card-${child.course.courseId}`}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-sky-500/35 bg-sky-500/10 p-3"
+                >
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-sky-300">
+                      <span>発展コース: {child.course.title}</span>
+                      <span className="rounded bg-bg-elevated px-1.5 py-0.5 text-[10px] font-medium text-text-secondary">
+                        Lv.{child.course.difficultyRange[0]}〜{child.course.difficultyRange[1]}
+                      </span>
+                      {child.stats.courseMastered && (
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                          <Award className="w-3 h-3" />
+                          習得確認済み
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-text-secondary leading-relaxed">
+                      基礎コースの習得認定とは独立して管理されます（受講 {child.stats.completedCount}/
+                      {child.stats.publishedLessonCount}・習得確認 {child.stats.masteredCount}/
+                      {child.stats.publishedLessonCount}）。
+                    </p>
+                  </div>
+                  <Link
+                    to={`/academy/course/${encodeURIComponent(child.course.courseId)}`}
+                    className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 px-3.5 py-2 text-xs font-bold text-slate-950"
+                  >
+                    発展コースへ進む
+                  </Link>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -303,7 +352,9 @@ export const CoursePage: React.FC = () => {
                   </p>
                 )}
 
-                {metadata.skillTags.length > 0 && (
+                {!metadata.hideThemeLabel &&
+                  course.courseId !== 'course-tactics-mixed' &&
+                  metadata.skillTags.length > 0 && (
                   <div className="flex flex-wrap gap-1 pt-0.5">
                     {metadata.skillTags.slice(0, 3).map((tag) => (
                       <span

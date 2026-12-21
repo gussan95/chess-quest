@@ -1,0 +1,354 @@
+{
+  "lessonId": "tac-skewer-basics",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-skewer",
+  "lessonKind": "standard",
+  "difficulty": "beginner",
+  "difficultyLevel": 2,
+  "difficultyFactors": {
+    "prerequisites": 1,
+    "recognition": 2,
+    "candidates": 2,
+    "defense": 2,
+    "combination": 2,
+    "evaluation": 2
+  },
+  "prerequisites": [
+    "tac-pin-basics"
+  ],
+  "title": "スキュア（串刺し）の基本原理",
+  "titleEn": "Skewer Basics",
+  "description": "「価値の高い駒が手前、価値の低い駒が後ろ」に並んだラインを貫き、手前の駒が逃げたところで背後の駒を奪うスキュアの仕組みを学びます。",
+  "objectives": [
+    "ピンとスキュアの決定的な並び順の違いを説明できる",
+    "絶対スキュア（キング→大駒）を横列・縦列で決められる",
+    "黒番でもスキュアを見抜いてルークやクイーンを奪える"
+  ],
+  "tags": [
+    "tactics",
+    "skewer"
+  ],
+  "skillTags": [
+    "skewer.absolute.attack",
+    "skewer.relative.attack"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-skb-1",
+      "title": "スキュアは「逆ピン」：高い駒が手前、安い駒が後ろ",
+      "body": "ピンは「安い駒が手前・高い駒が後ろ」ですが、スキュアはその逆で「高い駒（キングやクイーン）が手前・狙う駒が後ろ」に並んでいる時に成立します。手前の駒は逃げざるを得ず、その瞬間に後ろの駒をタダで獲得できます。",
+      "fen": "8/6pp/5p2/4k2r/8/8/R4PPP/6K1 w - - 0 24",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "a2",
+          "to": "a5",
+          "color": "green"
+        },
+        {
+          "from": "a5",
+          "to": "h5",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e5",
+          "type": "info"
+        },
+        {
+          "square": "h5",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "a2a5",
+        "e5e6",
+        "a5h5"
+      ],
+      "demoMoveComments": {
+        "1": "1. Ra5+! 手前の黒キングにチェック！",
+        "2": "1... Ke6 キングが逃げざるを得ません。",
+        "3": "2. Rxh5 背後のルークを獲得します！"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-skb-2",
+      "title": "クイーンによるスキュアと相対スキュア",
+      "body": "ルークだけでなくクイーンやビショップでもスキュアは決まります。特に終盤はキングが中央へ出てくるため、チェック1発で後ろの大駒を串刺しにできるチャンスが急増します。",
+      "fen": "8/5ppp/8/4k2q/8/8/5PPP/3Q2K1 w - - 0 24",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d1",
+          "to": "h5",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e5",
+          "type": "info"
+        },
+        {
+          "square": "h5",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-skb-1-rook-abs",
+      "role": "check",
+      "type": "single-move",
+      "stepPhase": "guided",
+      "questionPurpose": "execute-tactic",
+      "fen": "8/6pp/5p2/4k2r/8/8/R4PPP/6K1 w - - 0 24",
+      "orientation": "w",
+      "shortInstruction": "白番：5段目の横ラインでキングとルークを串刺しにしよう",
+      "instruction": "白番：黒キング(e5)と黒ルーク(h5)が同じ横列に並んでいます。決定的なスキュアを指してください。",
+      "explanation": "1. Ra5+! で e5 の黒キングにチェックをかけると、キングは退避するしかなく、次の手で 2. Rxh5 とルークを獲得できます。",
+      "acceptedMoves": [
+        "a2a5"
+      ],
+      "hints": {
+        "level1": "e5 キングと h5 ルークが同じ5段目に並んでいます。",
+        "level2": "a2 ルークを 5 段目へ上げてチェックをかけましょう。",
+        "level3": "Ra5+ (a2→a5)。"
+      },
+      "feedback": {
+        "correct": "正解！1. Ra5+! で教科書的な絶対スキュアを決めました。",
+        "incorrect": "e5 キングと h5 ルークを結ぶ横ラインからチェックをかけましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "a2",
+          "to": "a5",
+          "color": "green"
+        },
+        {
+          "from": "a5",
+          "to": "h5",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "h5",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "rook"
+      ],
+      "skillTags": [
+        "skewer.absolute.attack"
+      ]
+    },
+    {
+      "questionId": "q-skb-2-diff-choice",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "check",
+      "questionPurpose": "judge-validity",
+      "fen": "8/6pp/5p2/4k2r/8/8/R4PPP/6K1 w - - 0 24",
+      "orientation": "w",
+      "instruction": "「ピン」と「スキュア」の最も分かりやすい見分け方はどれですか？",
+      "explanation": "どちらも一直線に3つの駒が並ぶ手筋ですが、ピンは「価値の低い駒が前・高い駒が後ろ」、スキュアは「価値の高い駒が前・低い（または同等以下の）駒が後ろ」という並び順です。",
+      "options": [
+        {
+          "id": "a",
+          "label": "スキュアは価値の高い駒が手前・狙う駒が後ろ、ピンはその逆"
+        },
+        {
+          "id": "b",
+          "label": "スキュアはナイトだけで行う戦術である"
+        },
+        {
+          "id": "c",
+          "label": "ピンは終盤でしか使えず、スキュアは序盤でしか使えない"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "攻撃駒から見て「キングやクイーンが手前か、奥か」を比較しましょう。"
+      },
+      "feedback": {
+        "correct": "正確です！同じ一直線戦術でも、並び順で性質が真逆になります。",
+        "incorrect": "手前と後ろの駒の「価値の大小」を思い出してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "concept"
+      ],
+      "skillTags": [
+        "skewer.absolute.attack",
+        "skewer.relative.attack"
+      ]
+    },
+    {
+      "questionId": "q-skb-3-black-rook",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "6k1/r4ppp/8/8/4K2R/5P2/6PP/8 b - - 0 24",
+      "orientation": "b",
+      "shortInstruction": "黒番：白キングと白ルークの並びを突いて串刺しにしよう",
+      "instruction": "黒番：白キング(e4)と白ルーク(h4)が同じ横列に並んでいます。黒ルークで絶対スキュアを決めてください。",
+      "explanation": "1... Ra4+! で白キング(e4)にチェックをかけると、退避後に 2... Rxh4 でルークを獲得できます。",
+      "acceptedMoves": [
+        "a7a4"
+      ],
+      "hints": {
+        "level1": "4段目に白キング(e4)と白ルーク(h4)が並んでいます。",
+        "level2": "a7 ルークを 4 段目へ下げてチェックをかけましょう。",
+        "level3": "Ra4+ (a7→a4)。"
+      },
+      "feedback": {
+        "correct": "見事！黒番でも横ラインの絶対スキュアを決めました。",
+        "incorrect": "白キングと白ルークが並ぶ 4 段目にルークを運びましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "a7",
+          "to": "a4",
+          "color": "green"
+        },
+        {
+          "from": "a4",
+          "to": "h4",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "h4",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "black"
+      ],
+      "skillTags": [
+        "skewer.absolute.attack"
+      ]
+    },
+    {
+      "questionId": "q-skb-4-queen-end",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "8/5ppp/8/4k2q/8/8/5PPP/3Q2K1 w - - 0 24",
+      "orientation": "w",
+      "shortInstruction": "白番：終盤のクイーン対クイーンで決定的な一撃を決めよう",
+      "instruction": "白番：黒キング(e5)と黒クイーン(h5)の配置に注目し、一気に勝負を決める一手を指してください。",
+      "explanation": "1. Qxh5+! はチェック付きで黒クイーンを直接獲得できる最強の一手です（同じ横列・斜線上の大駒配置は常に真っ先にチェック！）。",
+      "acceptedMoves": [
+        "d1h5"
+      ],
+      "hints": {
+        "level1": "d1 から斜めに伸びるラインを確認してください。",
+        "level2": "黒クイーンがそのまま無防備に並んでいます。",
+        "level3": "Qxh5+ (d1→h5)。"
+      },
+      "feedback": {
+        "correct": "正解！大駒が並んだ局面では、より単純で確実な直接捕獲も逃さない目が大切です。",
+        "incorrect": "d1-h5 の斜線に何がいるか確認してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d1",
+          "to": "h5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "h5",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "queen"
+      ],
+      "skillTags": [
+        "skewer.relative.attack"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-skb-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-skb-1-rook-abs"
+    },
+    {
+      "kind": "question",
+      "id": "q-skb-2-diff-choice"
+    },
+    {
+      "kind": "step",
+      "id": "step-skb-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-skb-3-black-rook"
+    },
+    {
+      "kind": "question",
+      "id": "q-skb-4-queen-end"
+    }
+  ],
+  "relatedLessons": [
+    "tac-pin-basics",
+    "tac-skewer-setup"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

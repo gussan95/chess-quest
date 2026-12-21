@@ -1,0 +1,489 @@
+{
+  "lessonId": "tac-pin-mastery-test",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-pin",
+  "lessonKind": "mastery_assessment",
+  "hideThemeLabel": true,
+  "title": "ピン総合習得確認テスト",
+  "titleEn": "Pin Mastery Assessment",
+  "description": "未見問題7問のプールから5問を出題します。ヒント・解答表示なし初回正答率80%以上＋必須目標クリアで認定されます。",
+  "objectives": [
+    "絶対ピン・相対ピンをヒントなしで見抜ける",
+    "ピンを活かした複合手順・追撃を白番・黒番で実行できる",
+    "ピンの脅威と防御方法を正確に判断できる"
+  ],
+  "learningObjectives": [
+    {
+      "objectiveId": "obj-pm-attack",
+      "label": "ピンによる攻撃と応用",
+      "required": true,
+      "requiredSkillTags": [
+        "pin.absolute.attack",
+        "pin.setup.combination"
+      ],
+      "minAccuracy": 50
+    },
+    {
+      "objectiveId": "obj-pm-def",
+      "label": "成立条件と防御判断",
+      "required": true,
+      "requiredSkillTags": [
+        "pin.condition.validity",
+        "pin.defense.prevention"
+      ],
+      "minAccuracy": 50
+    }
+  ],
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "difficultyFactors": {
+    "prerequisites": 3,
+    "recognition": 4,
+    "candidates": 4,
+    "defense": 4,
+    "combination": 4,
+    "evaluation": 4
+  },
+  "prerequisites": [],
+  "tags": [
+    "tactics",
+    "pin",
+    "assessment"
+  ],
+  "skillTags": [
+    "pin.absolute.attack",
+    "pin.relative.attack",
+    "pin.condition.validity",
+    "pin.setup.combination",
+    "pin.defense.prevention"
+  ],
+  "assessmentConfig": {
+    "passThresholdPercent": 80,
+    "drawCount": 5,
+    "disallowHints": true,
+    "disallowReveal": true,
+    "hideThemeLabel": true,
+    "targetCourseId": "course-tactics-pin",
+    "poolGroups": [
+      {
+        "groupId": "attack",
+        "label": "ピン攻撃",
+        "drawCount": 2,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "combo",
+        "label": "複合手順",
+        "drawCount": 2,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "def",
+        "label": "条件・防御",
+        "drawCount": 1,
+        "requiredMinCorrect": 0
+      }
+    ]
+  },
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-pm-notice",
+      "title": "ピン確認テストの注意事項",
+      "body": "未見7問のプールから5問を出題します。\n\n・ヒント・解答表示・やり直し・スキップはできません。\n・各問題は初回回答で確定します。\n・初回正答率80%以上（4/5以上）＋必須目標クリアで認定されます。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": false,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-pm-att-1",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "attack",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r3k2r/ppp2ppp/2n5/4q3/8/2NP4/PP3PPP/R2Q1RK1 w - - 0 16",
+      "orientation": "w",
+      "instruction": "白番：最も大きな戦果を挙げる一手を指してください。",
+      "explanation": "1. Re1! で e5 クイーンを e8 キングに絶対ピンします。",
+      "acceptedMoves": [
+        "f1e1"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f1",
+          "to": "e1",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "pin"
+      ],
+      "skillTags": [
+        "pin.absolute.attack"
+      ]
+    },
+    {
+      "questionId": "q-pm-att-2",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "attack",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q1rk1/ppp2ppp/2n5/8/4Q3/P1N5/1PP2PPP/R3K2R b - - 0 17",
+      "orientation": "b",
+      "instruction": "黒番：相手の陣形の弱点を突く最善手を指してください。",
+      "explanation": "1... Rfe8! で白の e4 クイーンを e1 キングに絶対ピンします。",
+      "acceptedMoves": [
+        "f8e8"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f8",
+          "to": "e8",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "pin",
+        "black"
+      ],
+      "skillTags": [
+        "pin.absolute.attack"
+      ]
+    },
+    {
+      "questionId": "q-pm-att-3",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "attack",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r3k2r/ppp2ppp/4n3/8/3P4/2N4P/PPP2PP1/R3R1K1 w - - 0 19",
+      "orientation": "w",
+      "instruction": "白番：最も安く確実に優位を確定させる一手を指してください。",
+      "explanation": "1. d5! で絶対ピンされた e6 ナイトにポーンで追い討ちをかけます。",
+      "acceptedMoves": [
+        "d4d5"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "d5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "pin",
+        "pp"
+      ],
+      "skillTags": [
+        "pin.absolute.attack"
+      ]
+    },
+    {
+      "questionId": "q-pm-combo-1",
+      "role": "application",
+      "type": "sequence",
+      "poolGroup": "combo",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q2k1/ppp2ppp/2n5/3N4/6Q1/P7/1PP2PPP/4R1K1 w - - 0 26",
+      "orientation": "w",
+      "instruction": "白番：最も大きな戦果を挙げる連続手順を指してください。",
+      "explanation": "1. Re8+! Qxe8 2. Nf6+!（g7 は g4 クイーンにピン）→ 3. Nxe8 でクイーンを獲得します。",
+      "solutionLines": [
+        {
+          "move": "e1e8",
+          "replies": [
+            {
+              "move": "d8e8",
+              "next": [
+                {
+                  "move": "d5f6",
+                  "replies": [
+                    {
+                      "move": "g8f8",
+                      "next": [
+                        {
+                          "move": "f6e8"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g8h8",
+                      "next": [
+                        {
+                          "move": "f6e8"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        },
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "pin",
+        "combo"
+      ],
+      "skillTags": [
+        "pin.setup.combination"
+      ]
+    },
+    {
+      "questionId": "q-pm-combo-2",
+      "role": "application",
+      "type": "sequence",
+      "poolGroup": "combo",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "4r1k1/ppp2pp1/7p/6q1/3n4/2N5/PPP2PPP/R2Q2K1 b - - 0 26",
+      "orientation": "b",
+      "instruction": "黒番：一気に優位を確定させる連続手順を指してください。",
+      "explanation": "1... Re1+! 2. Qxe1 Nf3+!（g2 は g5 クイーンにピン）→ 3... Nxe1 でクイーンを獲得します。",
+      "solutionLines": [
+        {
+          "move": "e8e1",
+          "replies": [
+            {
+              "move": "d1e1",
+              "next": [
+                {
+                  "move": "d4f3",
+                  "replies": [
+                    {
+                      "move": "g1f1",
+                      "next": [
+                        {
+                          "move": "f3e1"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g1h1",
+                      "next": [
+                        {
+                          "move": "f3e1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e8",
+          "to": "e1",
+          "color": "blue"
+        },
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "pin",
+        "combo",
+        "black"
+      ],
+      "skillTags": [
+        "pin.setup.combination"
+      ]
+    },
+    {
+      "questionId": "q-pm-def-1",
+      "role": "check",
+      "type": "multiple-choice",
+      "poolGroup": "def",
+      "stepPhase": "mastery",
+      "questionPurpose": "judge-validity",
+      "fen": "4k3/8/8/8/8/8/4r3/4R1K1 w - - 0 30",
+      "orientation": "w",
+      "instruction": "「ピンされている駒」への対処として、最も基本的な3原則の組み合わせはどれですか？",
+      "explanation": "背後の駒をラインから外す（Unpin）・合駒でラインを遮断する・守備を追加またはカウンターアタックを返す、の3つが基本です。",
+      "options": [
+        {
+          "id": "a",
+          "label": "背後の駒の退避・合駒による遮断・守備追加やカウンターアタック"
+        },
+        {
+          "id": "b",
+          "label": "常に同じ駒で取り返すことだけを待つ"
+        },
+        {
+          "id": "c",
+          "label": "背後の大駒を無視して前の駒をすぐ逃がす"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "pin",
+        "defense"
+      ],
+      "skillTags": [
+        "pin.defense.prevention"
+      ]
+    },
+    {
+      "questionId": "q-pm-def-2",
+      "role": "check",
+      "type": "multiple-choice",
+      "poolGroup": "def",
+      "stepPhase": "mastery",
+      "questionPurpose": "judge-validity",
+      "fen": "r3k2r/ppp2ppp/2n5/4q3/8/2NP4/PPP2PPP/R2Q1RK1 w - - 0 15",
+      "orientation": "w",
+      "instruction": "1. Re1! と指す前に、必ず確認すべき最重要事項はどれですか？",
+      "explanation": "ルークの移動先（e1）が安全で、かつ相手がチェックや別の強力な反撃（バックランクメイトなど）でピンを外せないか確認します。",
+      "options": [
+        {
+          "id": "a",
+          "label": "e1 が相手から守られているか、また相手に逆チェックやバックランクメイトの反撃がないか"
+        },
+        {
+          "id": "b",
+          "label": "e1 に移動するとポーンが増えるかどうか"
+        },
+        {
+          "id": "c",
+          "label": "相手が次の手にキャスリングできるかどうか"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "pin",
+        "conditions"
+      ],
+      "skillTags": [
+        "pin.condition.validity"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-pm-notice"
+    },
+    {
+      "kind": "question",
+      "id": "q-pm-att-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-pm-att-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-pm-att-3"
+    },
+    {
+      "kind": "question",
+      "id": "q-pm-combo-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-pm-combo-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-pm-def-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-pm-def-2"
+    }
+  ],
+  "relatedLessons": [
+    "tac-pin-basics",
+    "tac-pin-defense"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

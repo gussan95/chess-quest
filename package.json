@@ -1,11 +1,12 @@
 {
   "name": "chess-quest",
   "private": true,
-  "version": "0.3.2",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "generate:metadata": "node scripts/generateLessonMetadata.mjs",
+    "build": "npm run generate:metadata && tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

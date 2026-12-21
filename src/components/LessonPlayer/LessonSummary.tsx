@@ -16,7 +16,7 @@ interface LessonSummaryProps {
   lesson: Lesson;
   summary: LessonCompletionSummary;
   nextReviewAt: string | null;
-  nextLesson: Lesson | null;
+  nextLesson: { lessonId: string; title: string } | null;
   courseId?: string;
   assessmentLessonId?: string;
   onRestartLesson: () => void;

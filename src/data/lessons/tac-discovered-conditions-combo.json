@@ -1,0 +1,356 @@
+{
+  "lessonId": "tac-discovered-conditions-combo",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-discovered",
+  "lessonKind": "standard",
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "difficultyFactors": {
+    "prerequisites": 2,
+    "recognition": 4,
+    "candidates": 4,
+    "defense": 3,
+    "combination": 4,
+    "evaluation": 4
+  },
+  "prerequisites": [
+    "tac-discovered-basics"
+  ],
+  "title": "ダブルチェック・成立条件と応用",
+  "titleEn": "Double Checks & Validity",
+  "description": "相手に合駒も捕獲も許さない最強戦術「ダブルチェック」と、黒番の開き攻撃、さらに不成立になる偽の開き攻撃を学びます。",
+  "objectives": [
+    "ダブルチェックに対して相手の唯一の合法手が「キング移動」だけだと理解する",
+    "黒番でも開き攻撃を見抜いて決定打を放てる",
+    "開いた先が防がれる「偽の開き攻撃」を見極められる"
+  ],
+  "tags": [
+    "tactics",
+    "discovered",
+    "double-check",
+    "conditions"
+  ],
+  "skillTags": [
+    "discovered.double_check.attack",
+    "discovered.condition.validity",
+    "discovered.condition.false_positive",
+    "discovered.setup.combination"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-dcc-1",
+      "title": "ダブルチェックは「キング移動のみ強制」の絶対兵器",
+      "body": "動かした駒自身と、後ろから開いた駒の両方で同時にチェックをかける手を「ダブルチェック」と呼びます。2つの駒を同時に取ることも同時に合駒することもできないため、相手はキングを動かすしかありません。",
+      "fen": "r2qk2r/ppp2ppp/4N3/3p4/8/8/PPP2PPP/R2QR1K1 w - - 0 20",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "e6",
+          "to": "c7",
+          "color": "green"
+        },
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e8",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "e6c7"
+      ],
+      "demoMoveComments": {
+        "1": "1. Nc7+! e1 ルークと c7 ナイトのダブルチェック！黒はキングを逃がすしかありません。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-dcc-2",
+      "title": "黒番の開き攻撃と「偽の開き攻撃」",
+      "body": "開き攻撃は自分が仕掛けるだけでなく、相手の配列に警戒すべき戦術です。特に「開いた先のマスが既に守られている」「動かす駒の脅威より強い逆チェックを返される」ケースに注意しましょう。",
+      "fen": "3q1rk1/ppprbppp/4p3/8/2BnP3/2N5/PPPQ1PPP/R4RK1 b - - 0 24",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+        },
+        {
+          "from": "d7",
+          "to": "d2",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "d2",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-dcc-1-dbl-rule",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "check",
+      "questionPurpose": "judge-validity",
+      "fen": "r2qk2r/ppp2ppp/4N3/3p4/8/8/PPP2PPP/R2QR1K1 w - - 0 20",
+      "orientation": "w",
+      "instruction": "ダブルチェックを受けた側がルール上取れる唯一の防御手段はどれですか？",
+      "explanation": "2つの駒が同時にチェックをかけている場合、どちらか一方を取る・遮るだけではもう一方のチェックが残ってしまうため、ルール上「キングを安全なマスへ動かす」しかありません。",
+      "options": [
+        {
+          "id": "a",
+          "label": "キングを安全なマスへ移動させる（合駒も駒取りも不可）"
+        },
+        {
+          "id": "b",
+          "label": "どちらか価値の高い方のチェック駒を取る"
+        },
+        {
+          "id": "c",
+          "label": "間にあるポーンを動かしてどちらか一方を遮断する"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "2方向のチェックを同時に消す方法を考えてください。"
+      },
+      "feedback": {
+        "correct": "正確です！ダブルチェックが「メイトへの切符」と呼ばれる理由です。",
+        "incorrect": "片方のチェックだけを防いでも反則になります。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "double-check",
+        "concept"
+      ],
+      "skillTags": [
+        "discovered.double_check.attack"
+      ]
+    },
+    {
+      "questionId": "q-dcc-2-black-att",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "3q1rk1/ppprbppp/4p3/8/2BnP3/2N5/PPPQ1PPP/R4RK1 b - - 0 24",
+      "orientation": "b",
+      "shortInstruction": "黒番：d 筋の開き攻撃で白クイーンとキング陣を同時に襲おう",
+      "instruction": "黒番：d7 の黒ルークと d2 の白クイーンが d 筋に並んでいます。最も痛烈な開き攻撃を指してください。",
+      "explanation": "1... Nf3+! で g1 キングへチェックをかけつつ d 筋の黒ルーク d7 を開通させます。2. gxf3 Rxd2 で白クイーンを獲得できる大決定打です。",
+      "acceptedMoves": [
+        "d4f3"
+      ],
+      "hints": {
+        "level1": "d4 ナイトをどかすと、d7 ルークが白クイーン d2 を直接睨みます。",
+        "level2": "さらにチェックをかけながら動けるマスへ跳びましょう。",
+        "level3": "Nf3+ (d4→f3)。"
+      },
+      "feedback": {
+        "correct": "鮮やか！黒番でも教科書通りのディスカバードチェック＋クイーン奪取です。",
+        "incorrect": "d4 ナイトをチェック付きで逃がして d 筋を開放しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+        },
+        {
+          "from": "d7",
+          "to": "d2",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "d2",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "black",
+        "check"
+      ],
+      "skillTags": [
+        "discovered.check.attack",
+        "discovered.setup.combination"
+      ]
+    },
+    {
+      "questionId": "q-dcc-3-noncheck-p",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "r2q1rk1/ppp1bppp/2n1p3/3B4/8/4PN2/PPQ2PPP/3R1RK1 w - - 0 24",
+      "orientation": "w",
+      "shortInstruction": "白番：中央の配置を活かして黒陣を一気に崩す一手を指そう",
+      "instruction": "白番：d4 ポーンがなくなり d 筋が開いています。最も確実に大きな優位を奪う一手を指してください。",
+      "explanation": "1. Bxc6! で黒ナイトを獲得しつつ、d 筋のルークによる圧力も一気に高める最強の一手です（d8 クイーンは逃げざるを得ません）。",
+      "acceptedMoves": [
+        "d5c6"
+      ],
+      "hints": {
+        "level1": "d5 ビショップを動かした時、後ろの d1 ルークが誰を睨むか見てみましょう。",
+        "level2": "黒の c6 ナイトを取りながら d 筋を開放します。",
+        "level3": "Bxc6 (d5→c6)。"
+      },
+      "feedback": {
+        "correct": "見事！非チェックでも背後ルークの睨みで相手を完全に縛りました。",
+        "incorrect": "d5 ビショップをどかして d8 クイーンへの攻撃を開く手を探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d5",
+          "to": "c6",
+          "color": "green"
+        },
+        {
+          "from": "d1",
+          "to": "d8",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "d8",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "noncheck"
+      ],
+      "skillTags": [
+        "discovered.attack.basic",
+        "discovered.condition.validity"
+      ]
+    },
+    {
+      "questionId": "q-dcc-4-false-pos",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "check",
+      "questionPurpose": "judge-validity",
+      "fen": "r2q1rk1/ppp1bppp/2n1p3/3B4/8/4PN2/PPQ2PPP/3R1RK1 w - - 0 24",
+      "orientation": "w",
+      "instruction": "開き攻撃を放つ前に「不成立になる偽の開き攻撃」を見抜く最重要チェック項目はどれですか？",
+      "explanation": "開いた先が「キングへのチェックでない」場合は、相手が「どかした駒を取る／別のより大きなチェックを返す／後ろの標的を逃がす」などで切り返せるか必ず確かめます。",
+      "options": [
+        {
+          "id": "a",
+          "label": "非チェックの開き攻撃では、相手の逆チェックや標的退避による切り返しがないか"
+        },
+        {
+          "id": "b",
+          "label": "動かした駒が元のマスに必ず戻れるかどうか"
+        },
+        {
+          "id": "c",
+          "label": "盤面にビショップが2枚残っているかどうか"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "「チェックなし」の時は、相手にも反撃の選択肢が残っている点を思い出しましょう。"
+      },
+      "feedback": {
+        "correct": "正確です！これが実戦で手痛い見落としをゼロにする習慣です。",
+        "incorrect": "相手の逆襲手段や防御の有無に注目しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "conditions",
+        "concept"
+      ],
+      "skillTags": [
+        "discovered.condition.validity",
+        "discovered.condition.false_positive"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-dcc-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcc-1-dbl-rule"
+    },
+    {
+      "kind": "step",
+      "id": "step-dcc-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcc-2-black-att"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcc-3-noncheck-p"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcc-4-false-pos"
+    }
+  ],
+  "relatedLessons": [
+    "tac-discovered-basics",
+    "tac-discovered-defense"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

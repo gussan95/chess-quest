@@ -1,0 +1,461 @@
+{
+  "lessonId": "tac-mixed-advanced",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-mixed",
+  "lessonKind": "standard",
+  "hideThemeLabel": true,
+  "difficulty": "master",
+  "difficultyLevel": 5,
+  "difficultyFactors": {
+    "prerequisites": 4,
+    "recognition": 5,
+    "candidates": 5,
+    "defense": 5,
+    "combination": 5,
+    "evaluation": 5
+  },
+  "prerequisites": [
+    "tac-mixed-intermediate",
+    "tac-fork-adv-mastery"
+  ],
+  "title": "実戦混合トレーニング（上級・複数手）",
+  "titleEn": "Mixed Tactics Training (Advanced)",
+  "description": "戦術名を伏せたまま、3手先（5プライ）の連続手順・複数応手分岐・そして戦術なしの冷静な判断までを織り交ぜた上級トレーニングです。",
+  "objectives": [
+    "手がかりなしで3手先（5プライ）の決定的な連続手順を読み切れる",
+    "相手の有力な2分岐応手すべてに正しく応対できる",
+    "複雑な局面でも単純かつ安全な駒取りを正しく選択できる"
+  ],
+  "tags": [
+    "tactics",
+    "mixed",
+    "advanced",
+    "3move"
+  ],
+  "skillTags": [
+    "mixed.tactics.combination",
+    "mixed.tactics.selection",
+    "mixed.tactics.no_tactic"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-mixa-1",
+      "title": "着手前に頭の中で「最終局面まで」読み切ろう",
+      "body": "上級編では3手先（5プライ）や分岐を含む実戦問題と、単純な最善手が正解の局面が混在します。手筋名を推測せず、すべての強制手と相手の最善応手を冷静に比較してください。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": false,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-mixa-1-w3m",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q2k1/pp3pp1/2np3p/3N4/3P2Q1/8/PP3PPP/4R1K1 w - - 0 26",
+      "orientation": "w",
+      "shortInstruction": "白番：最も大きな戦果を挙げる連続手順を指してください",
+      "instruction": "白番：強制手を読み切って、決定的な優位を確立する連続手順を指してください。",
+      "explanation": "1. Re8+! Qxe8 2. Nf6+!（g7 は g4 クイーンにピン）→ 2... Kf8/Kh8 → 3. Nxe8（ピン＋誘導＋ロイヤルフォーク）でクイーンを獲得します。",
+      "solutionLines": [
+        {
+          "move": "e1e8",
+          "replies": [
+            {
+              "move": "d8e8",
+              "next": [
+                {
+                  "move": "d5f6",
+                  "replies": [
+                    {
+                      "move": "g8f8",
+                      "next": [
+                        {
+                          "move": "f6e8"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g8h8",
+                      "next": [
+                        {
+                          "move": "f6e8"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {
+        "level1": "相手のキング周辺の守備駒が本当に動けるか確認してください。"
+      },
+      "feedback": {
+        "correct": "見事！3手先の複合手順をヒントなしで完遂しました。",
+        "incorrect": "強制チェックから繋がる2手目・3手目の配置を読みましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        },
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "advanced",
+        "3move"
+      ],
+      "skillTags": [
+        "mixed.tactics.combination"
+      ]
+    },
+    {
+      "questionId": "q-mixa-2-b3m",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "3q2kr/pp1r1pp1/7p/8/4n3/1N6/PPQ2PPP/3RK2R b - - 0 29",
+      "orientation": "b",
+      "shortInstruction": "黒番：一気に優位を奪う連続手順を指してください",
+      "instruction": "黒番：中央の縦列とキングの位置に着目し、最善の連続手順を指してください。",
+      "explanation": "1... Rxd1+! 2. Qxd1 Qxd1+! 3. Kxd1 Nxf2+!（2連交換誘導→K+Rフォーク）でルークを獲得できます。",
+      "solutionLines": [
+        {
+          "move": "d7d1",
+          "replies": [
+            {
+              "move": "c2d1",
+              "next": [
+                {
+                  "move": "d8d1",
+                  "replies": [
+                    {
+                      "move": "e1d1",
+                      "next": [
+                        {
+                          "move": "e4f2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {
+        "level1": "d ファイルの交換のあとにキングがどこへ移動させられるか読んでみましょう。"
+      },
+      "feedback": {
+        "correct": "完璧！黒番で3手先（5プライ）の誘導を決着させました。",
+        "incorrect": "まず d ファイルの強制交換から計算してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d7",
+          "to": "d1",
+          "color": "blue"
+        },
+        {
+          "from": "e4",
+          "to": "f2",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "advanced",
+        "black",
+        "3move"
+      ],
+      "skillTags": [
+        "mixed.tactics.combination"
+      ]
+    },
+    {
+      "questionId": "q-mixa-3-branch",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "2r2rk1/ppqb1pp1/2n1p2p/3p1N2/3P4/4P3/PPQ1BPPP/2R2RK1 w - - 0 26",
+      "orientation": "w",
+      "shortInstruction": "白番：相手の2通りの応手すべてを読み切って決めてください",
+      "instruction": "白番：相手の守備構造の弱点を突き、どちらの応手に対しても正確に仕留めてください。",
+      "explanation": "1. Ne7+!（過負荷＋分岐攻撃）に対し 1... Nxe7 なら 2. Qxc7、1... Kh8 なら 2. Nxc8 で大優勢になります。",
+      "solutionLines": [
+        {
+          "move": "f5e7",
+          "replies": [
+            {
+              "move": "c6e7",
+              "next": [
+                {
+                  "move": "c2c7"
+                }
+              ]
+            },
+            {
+              "move": "g8h8",
+              "next": [
+                {
+                  "move": "e7c8"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {
+        "level1": "c6 の駒が同時に守っている役割を数えてみましょう。"
+      },
+      "feedback": {
+        "correct": "素晴らしい！両分岐を正確に読み切りました。",
+        "incorrect": "e7 チェック後の相手の2つの応手を比べてください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f5",
+          "to": "e7",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "advanced",
+        "branches"
+      ],
+      "skillTags": [
+        "mixed.tactics.combination"
+      ]
+    },
+    {
+      "questionId": "q-mixa-4-sk2m",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "8/6pp/5p2/4k2r/8/P7/1R3PPP/6K1 w - - 0 27",
+      "orientation": "w",
+      "shortInstruction": "白番：終盤の決定打を最後まで完遂してください",
+      "instruction": "白番：相手のキングと大駒の配置を突き、2手で優位を確定させてください。",
+      "explanation": "1. Rb5+!（絶対スキュア）→ キング退避 → 2. Rxh5 でルークを獲得できます。",
+      "solutionLines": [
+        {
+          "move": "b2b5",
+          "replies": [
+            {
+              "move": "e5e6",
+              "next": [
+                {
+                  "move": "b5h5"
+                }
+              ]
+            },
+            {
+              "move": "e5d6",
+              "next": [
+                {
+                  "move": "b5h5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {
+        "level1": "5段目の横ラインに注目してください。"
+      },
+      "feedback": {
+        "correct": "正確です！終盤でも一瞬で串刺しを仕留めました。",
+        "incorrect": "e5 と h5 の並びに注目してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "b2",
+          "to": "b5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "advanced"
+      ],
+      "skillTags": [
+        "mixed.tactics.selection"
+      ]
+    },
+    {
+      "questionId": "q-mixa-5-b-disc",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "3q1rk1/1pprbppp/p3p3/8/2BnP3/2N5/PPPQ1PPP/R4RK1 b - - 0 26",
+      "orientation": "b",
+      "shortInstruction": "黒番：最も大きな戦果を挙げる一手を指してください",
+      "instruction": "黒番：縦列の配置とチェックの可能性を確認し、最善手を指してください。",
+      "explanation": "1... Nf3+!（ディスカバードチェック）で 2. gxf3 Rxd2 となり白クイーンを奪取できます。",
+      "acceptedMoves": [
+        "d4f3"
+      ],
+      "hints": {
+        "level1": "d ファイルで向かい合っている大駒の間の駒を見てみましょう。"
+      },
+      "feedback": {
+        "correct": "鋭い！黒番でも鮮やかな開きチェックを決めました。",
+        "incorrect": "チェックを伴うナイト移動でどのラインが開くか確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "advanced",
+        "black"
+      ],
+      "skillTags": [
+        "mixed.tactics.selection"
+      ]
+    },
+    {
+      "questionId": "q-mixa-6-notactic",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q1rk1/1pp2pp1/p3pn1p/2bp4/1n1P4/2NB1N2/PPPQ1PPP/R3R1K1 w - - 0 20",
+      "orientation": "w",
+      "shortInstruction": "白番：最も合理的かつ確実な一手を指してください",
+      "instruction": "白番：複雑な手順を無理に読まず、最も確実に得をする一手を指してください。",
+      "explanation": "1. dxc5!（戦術なし・単純駒取り）で無防備な黒ビショップを獲得できます。複雑な問題が続いた後ほど「素直に取れる駒を見逃さない」冷静さが問われます。",
+      "acceptedMoves": [
+        "d4c5"
+      ],
+      "hints": {
+        "level1": "難しい手を考える前に、今すぐ安全に取れる相手の駒がないか確認しましょう。"
+      },
+      "feedback": {
+        "correct": "冷静な実戦判断です！複雑な問題群の中で見事に正解しました。",
+        "incorrect": "素直に安全に取れる相手の駒をまず探してみてください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "c5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "c5",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "advanced",
+        "no-tactic"
+      ],
+      "skillTags": [
+        "mixed.tactics.no_tactic"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-mixa-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixa-1-w3m"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixa-2-b3m"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixa-3-branch"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixa-4-sk2m"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixa-5-b-disc"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixa-6-notactic"
+    }
+  ],
+  "relatedLessons": [
+    "tac-mixed-intermediate",
+    "tac-mixed-mastery-test"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "lessonId": "tac-mixed-intermediate",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-mixed",
+  "lessonKind": "standard",
+  "hideThemeLabel": true,
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "difficultyFactors": {
+    "prerequisites": 3,
+    "recognition": 4,
+    "candidates": 3,
+    "defense": 3,
+    "combination": 3,
+    "evaluation": 3
+  },
+  "prerequisites": [
+    "tac-fork-basics",
+    "tac-pin-basics",
+    "tac-skewer-basics",
+    "tac-discovered-basics"
+  ],
+  "title": "実戦混合トレーニング（中級）",
+  "titleEn": "Mixed Tactics Training (Intermediate)",
+  "description": "手筋名を伏せた状態で、攻撃・反撃・そして「派手な手筋がない局面の単純な駒取り」までを実戦と同じ感覚で判断します。",
+  "objectives": [
+    "戦術名のヒントなしで局面から最適な手筋を見つけ出せる",
+    "守備・反撃が最善となる局面を冷静に判断できる",
+    "複雑な手筋が不要な局面で単純かつ確実な駒取りを選べる"
+  ],
+  "tags": [
+    "tactics",
+    "mixed",
+    "practical"
+  ],
+  "skillTags": [
+    "mixed.tactics.selection",
+    "mixed.tactics.defense",
+    "mixed.tactics.no_tactic"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-mixi-1",
+      "title": "戦術名は出ません：CCT（チェック・キャプチャー・脅威）で読もう",
+      "body": "実戦では「次の手はフォークです」とは誰も教えてくれません。全6問とも戦術名を非表示にしています。まずチェック・駒取り・脅威を順に点検し、派手な戦術がないときは素直に安全かつ最も得な一手を選んでください。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": false,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-mixi-1-w",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "r3k2r/1pp2ppp/p1n5/4q3/8/2N5/PPP2PPP/R2Q1RK1 w - - 0 16",
+      "orientation": "w",
+      "shortInstruction": "白番：最も合理的な最善手を指してください",
+      "instruction": "白番：盤面全体を確認し、最も大きな優位を築ける一手を指してください。",
+      "explanation": "1. Re1!（ピン）で e5 の黒クイーンを e8 キングに絶対ピンでき、決定的な優位を奪えます。",
+      "acceptedMoves": [
+        "f1e1"
+      ],
+      "hints": {
+        "level1": "中央の開いた縦列（e ファイル）上の配置を確認してください。"
+      },
+      "feedback": {
+        "correct": "見事！手筋名のヒントなしで最善手を発見しました。",
+        "incorrect": "e ファイル上の相手大駒とキングの位置関係を見てみましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f1",
+          "to": "e1",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "practical"
+      ],
+      "skillTags": [
+        "mixed.tactics.selection"
+      ]
+    },
+    {
+      "questionId": "q-mixi-2-b",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "6k1/r5pp/5p2/8/4K2R/5P2/6PP/8 b - - 0 25",
+      "orientation": "b",
+      "shortInstruction": "黒番：一気に勝負を決める一手を指してください",
+      "instruction": "黒番：相手の配置の隙を突く最善手を指してください。",
+      "explanation": "1... Ra4+!（絶対スキュア）で白キング e4 と白ルーク h4 を串刺しにし、ルークを獲得できます。",
+      "acceptedMoves": [
+        "a7a4"
+      ],
+      "hints": {
+        "level1": "4段目に並んでいる白の2つの駒に注目してください。"
+      },
+      "feedback": {
+        "correct": "鋭い！横ラインの串刺しを正確に捉えました。",
+        "incorrect": "同じ横列に並んだ相手の重要駒を探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "a7",
+          "to": "a4",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "practical",
+        "black"
+      ],
+      "skillTags": [
+        "mixed.tactics.selection"
+      ]
+    },
+    {
+      "questionId": "q-mixi-3-w",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "r3k2r/pppb1ppp/2q5/3pN3/3P4/P7/1PP2PPP/R2QR1K1 w - - 0 22",
+      "orientation": "w",
+      "shortInstruction": "白番：最も大きな戦果を挙げる一手を指してください",
+      "instruction": "白番：チェックと駒取りの可能性を点検し、決定打を指してください。",
+      "explanation": "1. Nxc6+!（ディスカバードチェック）で e1 ルークのチェックを開きつつ黒クイーンを獲得します。",
+      "acceptedMoves": [
+        "e5c6"
+      ],
+      "hints": {
+        "level1": "e ファイル上の自分のルークと相手キングの間の駒を確認しましょう。"
+      },
+      "feedback": {
+        "correct": "鮮やか！開いたチェックと駒取りの同時発動を見抜きました。",
+        "incorrect": "e5 の駒がどいた時のラインを確認してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "c6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "practical"
+      ],
+      "skillTags": [
+        "mixed.tactics.selection"
+      ]
+    },
+    {
+      "questionId": "q-mixi-4-b-def",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q1rk1/1pp2ppp/p1n5/4b3/2B5/2N5/PPP2PPP/R2QR1K1 b - - 0 15",
+      "orientation": "b",
+      "shortInstruction": "黒番：白の圧力に対する最善の反撃・対応を指してください",
+      "instruction": "黒番：e5 のビショップが狙われています。最も有力な一手を選んでください。",
+      "explanation": "1... Qh4!（カウンターアタック）で c4 ビショップと h2 メイト脅威を同時に狙い、主導権を一気に奪い返します。",
+      "acceptedMoves": [
+        "d8h4"
+      ],
+      "hints": {
+        "level1": "守り一方ではなく、相手陣の c4 と h2 の弱点にも目を向けましょう。"
+      },
+      "feedback": {
+        "correct": "素晴らしい判断！積極的な反撃で局面を掌握しました。",
+        "incorrect": "相手の弱点を同時に突くクイーンの展開先を探してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d8",
+          "to": "h4",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "practical",
+        "defense",
+        "black"
+      ],
+      "skillTags": [
+        "mixed.tactics.defense"
+      ]
+    },
+    {
+      "questionId": "q-mixi-5-w-notactic",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q1rk1/ppp2pp1/4pn1p/2bp4/1n1P4/2NB1N2/PPPQ1PPP/R3R1K1 w - - 0 19",
+      "orientation": "w",
+      "shortInstruction": "白番：最も確実で合理的な一手を指してください",
+      "instruction": "白番：難しい仕掛けを探す必要はありません。最も素直に優位を取れる一手を指してください。",
+      "explanation": "1. dxc5!（戦術なし・単純駒取り）で無防備な黒ビショップを安全に獲得できます。派手な戦術に飛びつかず、素直に取れる駒を逃さない力が実戦で非常に重要です。",
+      "acceptedMoves": [
+        "d4c5"
+      ],
+      "hints": {
+        "level1": "特別な手筋を探す前に、今すぐ安全に取れる相手の駒がないか確認しましょう。"
+      },
+      "feedback": {
+        "correct": "冷静な判断です！不要な戦術を探さず確実に駒得しました。",
+        "incorrect": "まず「無防備でそのまま取れる相手の駒」がないか調べましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "c5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "c5",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "practical",
+        "no-tactic"
+      ],
+      "skillTags": [
+        "mixed.tactics.no_tactic"
+      ]
+    },
+    {
+      "questionId": "q-mixi-6-b-w",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "r3k2r/1pp2ppp/p3n3/8/3P4/2N5/PPP2PPP/R3R1K1 w - - 0 19",
+      "orientation": "w",
+      "shortInstruction": "白番：最も安く確実に優位を広げる一手を指してください",
+      "instruction": "白番：相手の陣形の弱点を突く最善手を指してください。",
+      "explanation": "1. d5!（ピンされた駒へのポーン追撃）で動けない e6 ナイトに攻撃を足し、確実に駒得できます。",
+      "acceptedMoves": [
+        "d4d5"
+      ],
+      "hints": {
+        "level1": "動けなくなっている相手の駒を、一番安い駒で襲えないか確認しましょう。"
+      },
+      "feedback": {
+        "correct": "見事！最も経済的な方法で決定打を決めました。",
+        "incorrect": "中央のポーン前進で何が起きるか見てください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "d5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "mixed",
+        "practical"
+      ],
+      "skillTags": [
+        "mixed.tactics.selection"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-mixi-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixi-1-w"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixi-2-b"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixi-3-w"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixi-4-b-def"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixi-5-w-notactic"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixi-6-b-w"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-practical",
+    "tac-mixed-advanced"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

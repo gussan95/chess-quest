@@ -9,7 +9,7 @@
  *   5. Type B (sequence) の相手応手妥当性 (IRRATIONAL_OPPONENT_REPLY) および2手目以降の再帰検証
  *
  * 使い方:
- *   node scripts/verifyLessonsWithStockfish.mjs [--prefix tac-fork] [--depth 12] [--multipv 5] [--report path] [--no-strict]
+ *   node scripts/verifyLessonsWithStockfish.mjs [--prefix tac-fork,tac-pin | --all] [--depth 12] [--multipv 5] [--report path] [--no-strict]
  */
 import { spawn } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -30,11 +30,54 @@ const getArg = (flag, fallback) => {
 };
 const hasFlag = (flag) => args.includes(flag);
 
-const prefixFilter = getArg('--prefix', 'tac-fork');
+const verifyAll = hasFlag('--all');
+const prefixArg = verifyAll ? '' : getArg('--prefix', 'tac-fork');
+const prefixes = prefixArg
+  ? prefixArg.split(',').map((s) => s.trim()).filter(Boolean)
+  : [];
 const depth = Number(getArg('--depth', '12'));
 const multiPv = Number(getArg('--multipv', '5'));
 const reportPath = getArg('--report', '');
 const strict = !hasFlag('--no-strict');
+
+function computeSequenceStats(nodes, currentMoves = 1) {
+  let minUserMoves = Infinity;
+  let maxUserMoves = 0;
+  let multiBranchNodeCount = 0;
+  let totalReplies = 0;
+
+  for (const node of nodes ?? []) {
+    const replies = node.replies ?? [];
+    if (replies.length === 0) {
+      minUserMoves = Math.min(minUserMoves, currentMoves);
+      maxUserMoves = Math.max(maxUserMoves, currentMoves);
+      continue;
+    }
+    if (replies.length >= 2) {
+      multiBranchNodeCount += 1;
+    }
+    totalReplies += replies.length;
+    for (const r of replies) {
+      if (r.next && r.next.length > 0) {
+        const sub = computeSequenceStats(r.next, currentMoves + 1);
+        minUserMoves = Math.min(minUserMoves, sub.minUserMoves);
+        maxUserMoves = Math.max(maxUserMoves, sub.maxUserMoves);
+        multiBranchNodeCount += sub.multiBranchNodeCount;
+        totalReplies += sub.totalReplies;
+      } else {
+        minUserMoves = Math.min(minUserMoves, currentMoves);
+        maxUserMoves = Math.max(maxUserMoves, currentMoves);
+      }
+    }
+  }
+
+  return {
+    minUserMoves: minUserMoves === Infinity ? 1 : minUserMoves,
+    maxUserMoves: maxUserMoves || 1,
+    multiBranchNodeCount,
+    totalReplies,
+  };
+}
 
 const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 
@@ -490,6 +533,7 @@ async function auditSequenceBranch({
   mpv,
   warnings,
   infos,
+  branchResults = [],
   isRoot = true,
 }) {
   const playerMoves = nodes.map((n) => n.move);
@@ -525,7 +569,17 @@ async function auditSequenceBranch({
       const oppExp = oppRes.pvs[0];
       if (oppBest && oppExp) {
         const repDrop = oppBest.cp - oppExp.cp;
-        if (repDrop > 120 && !(isMateForMover(oppBest) && isMateForMover(oppExp))) {
+        const ok = !(repDrop > 120 && !(isMateForMover(oppBest) && isMateForMover(oppExp)));
+        branchResults.push({
+          at: `${pathPrefix}->${node.move}`,
+          reply: reply.move,
+          score: formatScore(oppExp),
+          bestReply: oppBest.move,
+          bestScore: formatScore(oppBest),
+          dropCp: repDrop,
+          ok,
+        });
+        if (!ok) {
           warnings.push({
             code: 'IRRATIONAL_OPPONENT_REPLY',
             message: `${pathPrefix}->${node.move} に対する相手応手 ${reply.move} (${formatScore(oppExp)}) が最善応手 ${oppBest.move} (${formatScore(oppBest)}) より ${repDrop}cp 劣ります`,
@@ -554,6 +608,7 @@ async function auditSequenceBranch({
           mpv,
           warnings,
           infos,
+          branchResults,
           isRoot: false,
         });
       }
@@ -569,7 +624,7 @@ async function main() {
 
   const files = readdirSync(lessonsDir)
     .filter((f) => f.endsWith('.json'))
-    .filter((f) => !prefixFilter || f.startsWith(prefixFilter))
+    .filter((f) => prefixes.length === 0 || prefixes.some((p) => f.startsWith(p)))
     .sort();
 
   const runner = new StockfishRunner(enginePath);
@@ -578,8 +633,21 @@ async function main() {
   const report = {
     generatedAt: new Date().toISOString(),
     engine: 'stockfish-19-lite-single (WASM)',
-    depth,
+    baseDepth: depth,
     multiPv,
+    summary: {
+      lessonCount: files.length,
+      totalQuestions: 0,
+      checkedQuestions: 0,
+      skippedQuestions: 0,
+      totalWarnings: 0,
+      multiBranchQuestions: 0,
+      verifiedReplyEdges: 0,
+      failedReplyEdges: 0,
+      byDifficulty: {},
+      byCourse: {},
+      byUserMoveCount: {},
+    },
     lessons: [],
   };
 
@@ -588,8 +656,20 @@ async function main() {
 
   for (const file of files) {
     const lesson = JSON.parse(readFileSync(path.join(lessonsDir, file), 'utf-8'));
-    console.log(`\n=== ${lesson.lessonId} (${lesson.title}) [${lesson.lessonKind ?? 'standard'}] ===`);
-    const lessonReport = { lessonId: lesson.lessonId, title: lesson.title, questions: [] };
+    const lv = lesson.difficultyLevel ?? 1;
+    const courseId = lesson.courseId ?? 'unknown';
+    console.log(`\n=== ${lesson.lessonId} (${lesson.title}) [${lesson.lessonKind ?? 'standard'}, Lv.${lv}] ===`);
+    const lessonReport = {
+      lessonId: lesson.lessonId,
+      courseId,
+      difficultyLevel: lv,
+      title: lesson.title,
+      questionCount: (lesson.questions ?? []).length,
+      questions: [],
+    };
+    report.summary.byCourse[courseId] = (report.summary.byCourse[courseId] ?? 0) + lessonReport.questionCount;
+    report.summary.byDifficulty[`Lv.${lv}`] = (report.summary.byDifficulty[`Lv.${lv}`] ?? 0) + lessonReport.questionCount;
+    report.summary.totalQuestions += lessonReport.questionCount;
 
     for (const q of lesson.questions ?? []) {
       const purpose = q.questionPurpose ?? 'execute-tactic';
@@ -609,6 +689,7 @@ async function main() {
               : [];
 
       if (candidateMoves.length === 0) {
+        report.summary.skippedQuestions += 1;
         lessonReport.questions.push({
           questionId: q.questionId,
           type: q.type,
@@ -632,10 +713,28 @@ async function main() {
         continue;
       }
 
+      const seqStats = q.type === 'sequence' ? computeSequenceStats(q.solutionLines) : null;
+      const userMovesCount = seqStats ? seqStats.maxUserMoves : 1;
+      report.summary.byUserMoveCount[`${userMovesCount}`] =
+        (report.summary.byUserMoveCount[`${userMovesCount}`] ?? 0) + 1;
+      if (seqStats && seqStats.multiBranchNodeCount > 0) {
+        report.summary.multiBranchQuestions += 1;
+      }
+
+      // 難易度・手数連動の探索深度自動強化
+      const effectiveDepth =
+        lv >= 5 || userMovesCount >= 3
+          ? Math.max(depth, 14)
+          : lv >= 4
+            ? Math.max(depth, 13)
+            : depth;
+
       checkedQuestions += 1;
+      report.summary.checkedQuestions += 1;
       const matBefore = materialDiff(startFen, side);
       const qWarnings = [];
       const qInfos = [];
+      const qBranches = [];
 
       if (q.type === 'sequence') {
         await auditSequenceBranch({
@@ -645,12 +744,15 @@ async function main() {
           nodes: q.solutionLines,
           currentFen: startFen,
           pathPrefix: q.questionId,
-          searchDepth: depth,
+          searchDepth: effectiveDepth,
           mpv: multiPv,
           warnings: qWarnings,
           infos: qInfos,
+          branchResults: qBranches,
           isRoot: true,
         });
+        report.summary.verifiedReplyEdges += qBranches.length;
+        report.summary.failedReplyEdges += qBranches.filter((b) => !b.ok).length;
       } else {
         const res = await auditMovePosition({
           runner,
@@ -659,7 +761,7 @@ async function main() {
           fen: startFen,
           acceptedMoves: candidateMoves,
           contextLabel: q.questionId,
-          searchDepth: depth,
+          searchDepth: effectiveDepth,
           mpv: multiPv,
           isFollowup: false,
         });
@@ -669,18 +771,23 @@ async function main() {
 
       if (qWarnings.length > 0) {
         totalWarnings += qWarnings.length;
-        console.log(`  [WARN] ${q.questionId} (${purpose}, mat=${matBefore}, acc=[${candidateMoves.join(',')}])`);
+        console.log(`  [WARN] ${q.questionId} (d=${effectiveDepth}, ${purpose}, mat=${matBefore}, acc=[${candidateMoves.join(',')}])`);
         for (const w of qWarnings) console.log(`         ! [${w.code}] ${w.message}`);
       } else {
-        console.log(`  [OK]   ${q.questionId} (${purpose}, mat=${matBefore}, acc=[${candidateMoves.join(',')}]) ${qInfos.length ? `— ${qInfos.join(' | ')}` : ''}`);
+        const branchTag = qBranches.length > 0 ? `, branches=${qBranches.length}` : '';
+        console.log(`  [OK]   ${q.questionId} (d=${effectiveDepth}, ${purpose}, mat=${matBefore}${branchTag}, acc=[${candidateMoves.join(',')}]) ${qInfos.length ? `— ${qInfos.join(' | ')}` : ''}`);
       }
 
       lessonReport.questions.push({
         questionId: q.questionId,
         type: q.type,
         purpose,
+        effectiveDepth,
+        userMoveCount: userMovesCount,
+        multiBranchNodeCount: seqStats?.multiBranchNodeCount ?? 0,
         acceptedMoves: candidateMoves,
         materialBefore: matBefore,
+        branches: qBranches,
         warnings: qWarnings,
         infos: qInfos,
       });
@@ -689,9 +796,13 @@ async function main() {
     report.lessons.push(lessonReport);
   }
 
+  report.summary.totalWarnings = totalWarnings;
   runner.close();
 
-  console.log(`\n完了: 検証問題数=${checkedQuestions}, 要確認警告=${totalWarnings}`);
+  console.log(`\n完了: レッスン=${files.length}, 全問題=${report.summary.totalQuestions}, 着手検証=${checkedQuestions}, 分岐問題=${report.summary.multiBranchQuestions}, 検証応手辺=${report.summary.verifiedReplyEdges}(不合格${report.summary.failedReplyEdges}), 要確認警告=${totalWarnings}`);
+  console.log(`コース別問題数: ${JSON.stringify(report.summary.byCourse)}`);
+  console.log(`難易度別問題数: ${JSON.stringify(report.summary.byDifficulty)}`);
+  console.log(`ユーザー着手手数別(着手問題): ${JSON.stringify(report.summary.byUserMoveCount)}`);
   if (reportPath) {
     const abs = path.isAbsolute(reportPath) ? reportPath : path.join(rootDir, reportPath);
     writeFileSync(abs, JSON.stringify(report, null, 2), 'utf-8');

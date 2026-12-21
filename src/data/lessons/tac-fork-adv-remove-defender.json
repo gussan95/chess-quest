@@ -1,0 +1,491 @@
+{
+  "lessonId": "tac-fork-adv-remove-defender",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork-advanced",
+  "lessonKind": "standard",
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "difficultyFactors": {
+    "prerequisites": 4,
+    "recognition": 4,
+    "candidates": 4,
+    "defense": 4,
+    "combination": 5,
+    "evaluation": 4
+  },
+  "prerequisites": [
+    "tac-fork-adv-3move"
+  ],
+  "title": "守備駒の除去・犠牲と誘導フォーク",
+  "titleEn": "Deflection, Sacrifice & 3-Move Forks",
+  "description": "ルークやクイーンを2連続で交換・犠牲にして相手キングをフォーク射程に引きずり込み、3手目でフォークを完成させる技術を習得します。",
+  "objectives": [
+    "重駒の連続交換誘導から3手目（5プライ目）でK+Rフォークを決められる",
+    "白番・黒番・左右反転した配置でも同じ誘導構造を見抜ける",
+    "1手目の交換を急ぐべきか、守備駒の配置を先に確かめるべきか判断できる"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "advanced",
+    "sacrifice",
+    "decoy",
+    "3move"
+  ],
+  "skillTags": [
+    "fork.advanced.remove_defender",
+    "fork.advanced.sacrifice_decoy",
+    "fork.advanced.multimove"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-fard-1",
+      "title": "「2連交換」でキングを目標マスへ強制移動させる",
+      "body": "「今すぐ Nxf7+ したくても黒の d8 ルークや c7 クイーンが邪魔、しかもキングが e8 にいる」——そんな時は 1. Rxd8+! Qxd8 2. Qxd8+! Kxd8 のように重駒を 2 回続けて交換誘導すると、キングを強制的に d8 へ運んで 3. Nxf7+! の K+R フォークが決まります。",
+      "fen": "3rk2r/ppq2ppp/8/4N3/8/8/PP1R1PPP/3Q2K1 w - - 0 28",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d2",
+          "to": "d8",
+          "color": "blue"
+        },
+        {
+          "from": "d1",
+          "to": "d8",
+          "color": "blue"
+        },
+        {
+          "from": "e5",
+          "to": "f7",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "d8",
+          "type": "info"
+        },
+        {
+          "square": "h8",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "d2d8",
+        "c7d8",
+        "d1d8",
+        "e8d8",
+        "e5f7"
+      ],
+      "demoMoveComments": {
+        "1": "1. Rxd8+! まずルークで d8 へ強制交換を迫ります。",
+        "2": "1... Qxd8 クイーンが取り返します。",
+        "3": "2. Qxd8+! もう1回クイーンで交換誘導！",
+        "4": "2... Kxd8 黒キングが強制的に d8 へ移動！",
+        "5": "3. Nxf7+! d8 キングと h8 ルークを同時攻撃（K+Rフォーク成立）。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-fard-2",
+      "title": "なぜ 1 手目の順序を間違えると失敗するのか",
+      "body": "先に 1. Nxf7+ と飛び込むのは大悪手です。キングが e8 のままでは f7 が守られているうえ、取り返されてしまいます。2 連交換で「キングを e8 から d8 へ1マスずらす」ことで初めて f7 の K+R フォークが成立します。",
+      "fen": "3rk2r/ppq2ppp/8/4N3/8/8/PP1R1PPP/3Q2K1 w - - 0 28",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "e5",
+          "to": "f7",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "f7",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-fard-1-white-3m",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "3rk2r/ppq2ppp/8/4N3/8/8/PP1R1PPP/3Q2K1 w - - 0 28",
+      "orientation": "w",
+      "shortInstruction": "白番3手（5プライ）：2連交換でキングを誘導しフォークを決めよう",
+      "instruction": "白番（3手）：黒にポーン2個分押されている局面です。d ファイルの重駒を使って黒キングを誘導し、3手目で決定的な両取りを決めてください。",
+      "explanation": "1. Rxd8+! Qxd8 2. Qxd8+! Kxd8 3. Nxf7+! が美しい 3 手（5 プライ）の交換誘導フォークです。3手目で d8 キングと h8 ルークを同時に攻撃し、逆転勝ちします。",
+      "solutionLines": [
+        {
+          "move": "d2d8",
+          "comment": "好手！1. Rxd8+! で交換誘導の始まりです。",
+          "replies": [
+            {
+              "move": "c7d8",
+              "comment": "1... Qxd8 でした。続けてクイーンで交換を迫りましょう。",
+              "next": [
+                {
+                  "move": "d1d8",
+                  "comment": "完璧！2. Qxd8+! で黒キングを d8 へ強制移動させます。",
+                  "replies": [
+                    {
+                      "move": "e8d8",
+                      "comment": "2... Kxd8。いよいよ 3 手目のフォークです！",
+                      "next": [
+                        {
+                          "move": "e5f7",
+                          "comment": "鮮やか！3. Nxf7+! で K+R フォーク成立です。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {
+        "level1": "h8 の黒ルークと e8 の黒キングを、e5 ナイトの f7 チェックで同時に狙える配置を作ります。",
+        "level2": "d ファイルでルーク交換→クイーン交換と続けてチェックをかけましょう。",
+        "level3": "1. Rxd8+ (d2→d8) → Qxd8 → 2. Qxd8+ (d1→d8) → Kxd8 → 3. Nxf7+ (e5→f7)。"
+      },
+      "feedback": {
+        "correct": "見事！3手目（5プライ目）で K+R フォークを完成させました。",
+        "incorrect": "先にナイトを動かすと失敗します。d ファイルの重駒交換から逆算しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d2",
+          "to": "d8",
+          "color": "blue"
+        },
+        {
+          "from": "d1",
+          "to": "d8",
+          "color": "blue"
+        },
+        {
+          "from": "e5",
+          "to": "f7",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "h8",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.remove_defender",
+        "fork.advanced.multimove"
+      ]
+    },
+    {
+      "questionId": "q-fard-2-black-3m",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "3q2k1/pp1r1ppp/8/8/4n3/8/PPQ2PPP/3RK2R b - - 0 28",
+      "orientation": "b",
+      "shortInstruction": "黒番3手（5プライ）：劣勢から2連交換フォークで逆転しよう",
+      "instruction": "黒番（3手）：d ファイルがオープンで白キングが e1 に残っています。2連続の強制交換から3手目で K+R フォークを成立させてください。",
+      "explanation": "1... Rxd1+! 2. Qxd1 Qxd1+! 3. Kxd1 Nxf2+! で d1 キングと h1 ルークを同時に攻撃する K+R フォークが成立し、大逆転となります。",
+      "solutionLines": [
+        {
+          "move": "d7d1",
+          "comment": "好手！1... Rxd1+! で白の d1 へ飛び込みます。",
+          "replies": [
+            {
+              "move": "c2d1",
+              "comment": "2. Qxd1 と取り返しました。2回目の交換誘導を！",
+              "next": [
+                {
+                  "move": "d8d1",
+                  "comment": "2... Qxd1+! で白キングを d1 に釘付けにします。",
+                  "replies": [
+                    {
+                      "move": "e1d1",
+                      "comment": "3. Kxd1 が強制です。決定打を放ちましょう！",
+                      "next": [
+                        {
+                          "move": "e4f2",
+                          "comment": "完璧！3... Nxf2+! で K+R フォーク成立です。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {
+        "level1": "h1 ルークと d1 マスの距離関係に注目してください。",
+        "level2": "d ファイルでルーク交換→クイーン交換を続けると、白キングが d1 に誘い出されます。",
+        "level3": "1... Rxd1+ (d7→d1) → Qxd1 → 2... Qxd1+ (d8→d1) → Kxd1 → 3... Nxf2+ (e4→f2)。"
+      },
+      "feedback": {
+        "correct": "完璧です！黒番でも 3 手目のフォークを見抜けました。",
+        "incorrect": "d ファイルの連続交換で白キングを d1 へ引きずり出す手順を読みましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d7",
+          "to": "d1",
+          "color": "blue"
+        },
+        {
+          "from": "d8",
+          "to": "d1",
+          "color": "blue"
+        },
+        {
+          "from": "e4",
+          "to": "f2",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "h1",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "black",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.sacrifice_decoy",
+        "fork.advanced.multimove"
+      ]
+    },
+    {
+      "questionId": "q-fard-3-why-wait",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "check",
+      "questionPurpose": "judge-validity",
+      "fen": "3rk2r/ppq2ppp/8/4N3/8/8/PP1R1PPP/3Q2K1 w - - 0 28",
+      "orientation": "w",
+      "instruction": "例題1と同じ局面で、1手目にいきなり 1. Nxf7+?? と指さずに 1. Rxd8+! から始める最も本質的な理由はどれですか？",
+      "explanation": "1手目では黒キングが e8 にいるため 1. Nxf7?? はチェックにすらならず、Kxf7 とタダ取りされるか d8 ルークを守られてしまいます。2連交換で黒キングを d8 へ強制移動させることで、f7 が「Kd8 と Rh8 の同時攻撃（チェック付きフォーク）」になります。",
+      "options": [
+        {
+          "id": "a",
+          "label": "1. Nxf7 ではチェックにならず Kxf7 と取られてしまう。2連交換でキングを d8 へ誘うことでチェック付き K+R フォークが成立する",
+          "explanation": "正解です！チェックの有無とキング位置の誘導が決定的な差です。"
+        },
+        {
+          "id": "b",
+          "label": "d8 の黒ルークと交換してポーン構造を良くするため",
+          "explanation": "ポーン構造の改善ではなく、キングをフォークの標的マス d8 へ強制移動させるのが目的です。"
+        },
+        {
+          "id": "c",
+          "label": "黒クイーンが d2 ルークを守っているから",
+          "explanation": "黒クイーンは d2 ではなく d8 を守っています。"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "1手目に e5 のナイトを f7 に動かしたとき、e8 の黒キングにチェックがかかるか確認してください。"
+      },
+      "feedback": {
+        "correct": "その通りです！フォークは「誘導して初めて成立する」ことが多くあります。",
+        "incorrect": "e8 キングと d8 キングの違い（f7 からの利き）を見比べてみましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "f7",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "d8",
+          "type": "info"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "concept"
+      ],
+      "skillTags": [
+        "fork.advanced.remove_defender",
+        "fork.condition.validity"
+      ]
+    },
+    {
+      "questionId": "q-fard-4-mirror-e-file",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "3rk2r/ppq2ppp/8/4N3/8/P7/1P1R1PPP/3Q2K1 w - - 0 28",
+      "orientation": "w",
+      "shortInstruction": "白番3手（5プライ）：ポーン形の違う配置でも2連交換フォークを決めよう",
+      "instruction": "白番（3手）：a3/b2 型で素材差のある局面です。d ファイルの連続交換で黒キングを誘導し、3手目で K+R フォークを完成させてください。",
+      "explanation": "1. Rxd8+! Qxd8 2. Qxd8+! Kxd8 3. Nxf7+! で d8 キングと h8 ルークを同時に攻撃する 3 手（5 プライ）の交換誘導フォークです。ポーン構造が変わっても同じ原理で決まります。",
+      "solutionLines": [
+        {
+          "move": "d2d8",
+          "comment": "好手！1. Rxd8+! で交換誘導の始まりです。",
+          "replies": [
+            {
+              "move": "c7d8",
+              "comment": "1... Qxd8 でした。2回目の交換誘導を！",
+              "next": [
+                {
+                  "move": "d1d8",
+                  "comment": "完璧！2. Qxd8+! で黒キングを d8 へ強制移動させます。",
+                  "replies": [
+                    {
+                      "move": "e8d8",
+                      "comment": "2... Kxd8。3手目のフォークを決めましょう！",
+                      "next": [
+                        {
+                          "move": "e5f7",
+                          "comment": "鮮やか！3. Nxf7+! で K+R フォーク成立です。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {
+        "level1": "h8 の黒ルークと e8 の黒キングを、e5 ナイトの f7 チェックで同時に狙える配置を作ります。",
+        "level2": "d ファイルでルーク交換→クイーン交換と続けてチェックをかけましょう。",
+        "level3": "1. Rxd8+ (d2→d8) → Qxd8 → 2. Qxd8+ (d1→d8) → Kxd8 → 3. Nxf7+ (e5→f7)。"
+      },
+      "feedback": {
+        "correct": "見事！ポーン配置が変わっても 3 手目の K+R フォークを正確に決めました。",
+        "incorrect": "先にナイトを動かすと失敗します。d ファイルの連続交換から逆算しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d2",
+          "to": "d8",
+          "color": "blue"
+        },
+        {
+          "from": "d1",
+          "to": "d8",
+          "color": "blue"
+        },
+        {
+          "from": "e5",
+          "to": "f7",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "h8",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "3move",
+        "practical"
+      ],
+      "skillTags": [
+        "fork.advanced.multimove",
+        "fork.advanced.remove_defender"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-fard-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-fard-1-white-3m"
+    },
+    {
+      "kind": "question",
+      "id": "q-fard-2-black-3m"
+    },
+    {
+      "kind": "step",
+      "id": "step-fard-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-fard-3-why-wait"
+    },
+    {
+      "kind": "question",
+      "id": "q-fard-4-mirror-e-file"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-adv-3move",
+    "tac-fork-adv-combination"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

@@ -1,18 +1,22 @@
 {
   "lessonId": "tac-pin-basics",
   "schemaVersion": 1,
-  "contentVersion": 3,
+  "contentVersion": 4,
   "categoryId": "cat-tactics",
   "courseId": "course-tactics-pin",
   "chapterId": "ch-tactics",
   "lessonKind": "standard",
   "difficultyLevel": 1,
-  "skillTags": ["pin.absolute.attack"],
+  "skillTags": [
+    "pin.absolute.attack"
+  ],
   "verification": {
     "ruleVerified": true,
-    "engineVerified": false,
+    "engineVerified": true,
     "aiReviewed": true,
-    "humanReviewed": false
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
   },
   "title": "ピンの基本解説",
   "titleEn": "Pin Basics",
@@ -24,7 +28,10 @@
   ],
   "difficulty": "beginner",
   "prerequisites": [],
-  "tags": ["tactics", "pin"],
+  "tags": [
+    "tactics",
+    "pin"
+  ],
   "steps": [
     {
       "stepId": "step-pin-intro",
@@ -33,12 +40,25 @@
       "fen": "4k3/8/2n5/1B6/8/8/8/4K3 w - - 0 1",
       "orientation": "w",
       "arrows": [
-        { "from": "b5", "to": "e8", "color": "red" }
+        {
+          "from": "b5",
+          "to": "e8",
+          "color": "red"
+        }
       ],
       "highlights": [
-        { "square": "b5", "type": "attack" },
-        { "square": "c6", "type": "info" },
-        { "square": "e8", "type": "defense" }
+        {
+          "square": "b5",
+          "type": "attack"
+        },
+        {
+          "square": "c6",
+          "type": "info"
+        },
+        {
+          "square": "e8",
+          "type": "defense"
+        }
       ],
       "demoMoves": [],
       "demoMoveComments": {},
@@ -56,7 +76,9 @@
       "shortInstruction": "Lv.1 基礎：ルークでクイーンをキングに絶対ピンしよう",
       "instruction": "例題1（Lv.1 基礎・必要駒のみ）：b2のルークを動かして、黒のクイーン(e7)をキング(e8)に絶対ピンしてください。",
       "explanation": "1. Re2 と移動すると、e7 のクイーンが e8 のキングに絶対ピンされます。黒はクイーンを逃げられず、1... Qxe2+ には 2. Kxe2 で取り返せます。",
-      "acceptedMoves": ["b2e2"],
+      "acceptedMoves": [
+        "b2e2"
+      ],
       "moveComments": {
         "b2e2": "正解！1. Re2 で黒クイーンをキングに釘付けにしました。"
       },
@@ -69,21 +91,40 @@
         "correct": "正解！Re2 でクイーンをキングにピンできました。",
         "incorrect": "e7 のクイーンと e8 のキングを結ぶ縦列にルークを動かしましょう。",
         "mistakeTags": {
-          "b2b7": ["horizontal-pin-confused"]
+          "b2b7": [
+            "horizontal-pin-confused"
+          ]
         }
       },
       "arrows": [],
       "highlights": [
-        { "square": "e7", "type": "info" },
-        { "square": "e8", "type": "info" }
+        {
+          "square": "e7",
+          "type": "info"
+        },
+        {
+          "square": "e8",
+          "type": "info"
+        }
       ],
       "explanationArrows": [
-        { "from": "b2", "to": "e2", "color": "green" },
-        { "from": "e2", "to": "e8", "color": "red" }
+        {
+          "from": "b2",
+          "to": "e2",
+          "color": "green"
+        },
+        {
+          "from": "e2",
+          "to": "e8",
+          "color": "red"
+        }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "pin"]
+      "tags": [
+        "tactics",
+        "pin"
+      ]
     },
     {
       "questionId": "q-pin-ex2-pressure",
@@ -94,7 +135,9 @@
       "shortInstruction": "Lv.2 実戦：開いた縦列からルークで絶対ピンを決めよう",
       "instruction": "例題2（Lv.2 実戦・全駒）：eファイルが開き、黒キング(e8)の前に e4 の黒ナイトが並んでいます。ルークを動かして e4 ナイトを絶対ピンし、主導権を握ってください。",
       "explanation": "6. Re1! で e4 の黒ナイトを e8 のキングに絶対ピンできます。黒ナイトは逃げられず、黒は防戦を強いられて白が大きく有利になります。",
-      "acceptedMoves": ["f1e1"],
+      "acceptedMoves": [
+        "f1e1"
+      ],
       "moveComments": {
         "f1e1": "好手！6. Re1 で e4 ナイトをキングに釘付けにしました。"
       },
@@ -107,40 +150,54 @@
         "correct": "見事な実戦ピンです！開いた縦列にルークを並べる基本手筋です。",
         "incorrect": "e4 のナイトと e8 のキングを結ぶ e 列にルークを移動させましょう。",
         "mistakeTags": {
-          "f3d4": ["missed-e-file-pin"]
+          "f3d4": [
+            "missed-e-file-pin"
+          ]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "f1", "to": "e1", "color": "green" },
-        { "from": "e1", "to": "e8", "color": "red" }
+        {
+          "from": "f1",
+          "to": "e1",
+          "color": "green"
+        },
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "red"
+        }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "pin", "practical"]
+      "tags": [
+        "tactics",
+        "pin",
+        "practical"
+      ]
     },
     {
       "questionId": "q-pin-ex3-bishop",
       "role": "application",
       "type": "sequence",
-      "fen": "rnb1k2r/pppp1ppp/5q2/2b1n3/2B5/2NP1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+      "fen": "r3k3/ppp2ppp/5q2/4r3/8/8/PPPQ1PPP/R3R1K1 w - - 0 16",
       "orientation": "w",
-      "shortInstruction": "Lv.3 実戦応用（2手）：誘い出しから絶対ピンを決める手順",
-      "instruction": "例題3（Lv.3 実戦応用・全駒2手）：e 筋を挟んで黒キングが e8 にいますが、まだピンは決まりません。まず 1 手目で黒クイーンを危険な e5 マスへ誘い出し、2 手目でルークの絶対ピンを決めてください（全2手）。",
-      "explanation": "1手目に 7. Nxe5! で中央のナイトを取り、黒クイーンが 7... Qxe5 と取り返したところを見計らって 8. Re1! と指します。これで e5 の黒クイーンが e8 の黒キングに絶対ピンされ、クイーンを仕留められます。",
+      "shortInstruction": "Lv.3 実戦応用（2手）：強制チェック誘導から絶対ピンを決める手順",
+      "instruction": "例題3（Lv.3 実戦応用・全駒2手）：e ファイルで黒キングが e8 に残っています。まず 1 手目の強制チェックで黒クイーンを e5 へ誘い出し、2 手目で絶対ピンを決めてください（全2手）。",
+      "explanation": "1手目に 1. Rxe5+! で中央のルーク（e5）を取りながらチェックをかけます。黒はクイーンで 1... Qxe5 と取り返しますが、すかさず 2. Re1! で e5 の黒クイーンを e8 の黒キングに絶対ピンでき、クイーンを仕留められます。",
       "solutionLines": [
         {
-          "move": "f3e5",
-          "comment": "好手！7. Nxe5! で黒クイーンを e 筋の e5 へ誘い出します。続けて絶対ピンを決めましょう。",
+          "move": "e1e5",
+          "comment": "好手！1. Rxe5+! でチェックをかけ、黒クイーンを e5 へ誘い出します。",
           "replies": [
             {
               "move": "f6e5",
-              "comment": "黒は 7... Qxe5 と取り返しました。この瞬間に e8 キングへの絶対ピンを決める一手は？",
+              "comment": "黒は 1... Qxe5 と取り返しました。この瞬間に e8 キングへの絶対ピンを決める一手は？",
               "next": [
                 {
-                  "move": "f1e1",
-                  "comment": "鮮やか！8. Re1! で e5 の黒クイーンを e8 キングに絶対ピンしました。"
+                  "move": "a1e1",
+                  "comment": "鮮やか！2. Re1! で e5 の黒クイーンを e8 キングに絶対ピンしました。"
                 }
               ]
             }
@@ -149,29 +206,56 @@
       ],
       "replySelection": "first",
       "hints": {
-        "level1": "e 筋に黒キング(e8)がいます。中央の e5 へ黒クイーンをおびき出せば、ルークで串刺しにできます。",
-        "level2": "1手目は f3 のナイトで e5 ナイトを取ります。黒クイーンが取り返したら、ルークを e 筋へ回しましょう。",
-        "level3": "1手目は Nxe5 (f3 → e5)、黒が Qxe5 と応じたら 2手目は Re1 (f1 → e1) を指してください。"
+        "level1": "e 筋に黒キング(e8)がいます。中央の e5 へ黒クイーンを強制的に誘い出せば、もう1枚のルークで串刺しにできます。",
+        "level2": "1手目は e1 のルークで e5 ルークを取ってチェックをかけます。黒クイーンが取り返したら、a1 ルークを e 筋へ回しましょう。",
+        "level3": "1手目は Rxe5+ (e1 → e5)、黒が Qxe5 と応じたら 2手目は Re1 (a1 → e1) を指してください。"
       },
       "feedback": {
-        "correct": "完璧です！相手クイーンをライン上へ誘い出してから仕留める実戦的な2手ピンです。",
-        "incorrect": "1手目で e5 ナイトを取って黒クイーンを誘い出し、2手目で Re1 (f1 → e1) による絶対ピンを狙いましょう。",
+        "correct": "完璧です！強制チェックで相手クイーンをライン上へ誘い出してから仕留める実戦的な2手ピンです。",
+        "incorrect": "1手目で e5 ルークをチェックで取って黒クイーンを誘い出し、2手目で Re1 (a1 → e1) による絶対ピンを狙いましょう。",
         "mistakeTags": {
-          "f1e1": ["pin-before-luring-queen"]
+          "a1e1": [
+            "pin-before-luring-queen"
+          ]
         }
       },
       "arrows": [],
       "highlights": [],
       "explanationArrows": [
-        { "from": "f3", "to": "e5", "color": "blue" },
-        { "from": "f1", "to": "e1", "color": "green" },
-        { "from": "e1", "to": "e8", "color": "red" }
+        {
+          "from": "e1",
+          "to": "e5",
+          "color": "blue"
+        },
+        {
+          "from": "a1",
+          "to": "e1",
+          "color": "green"
+        },
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "red"
+        }
       ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["tactics", "pin", "rook", "sequence", "practical"]
+      "tags": [
+        "tactics",
+        "pin",
+        "rook",
+        "sequence",
+        "practical"
+      ],
+      "questionVersion": 2,
+      "invalidatedBeforeVersion": 2,
+      "invalidationNote": "旧局面は事前素材差が大きく他の優勢手が存在したため、均衡局面での2手誘い出しピンへ改善"
     }
   ],
-  "relatedLessons": ["tac-fork-basics"],
-  "sources": ["Chess Quest Sample Curriculum"]
+  "relatedLessons": [
+    "tac-fork-basics"
+  ],
+  "sources": [
+    "Chess Quest Sample Curriculum"
+  ]
 }

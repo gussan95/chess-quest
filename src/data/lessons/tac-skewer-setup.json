@@ -1,0 +1,370 @@
+{
+  "lessonId": "tac-skewer-setup",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-skewer",
+  "lessonKind": "standard",
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "difficultyFactors": {
+    "prerequisites": 2,
+    "recognition": 3,
+    "candidates": 3,
+    "defense": 3,
+    "combination": 4,
+    "evaluation": 4
+  },
+  "prerequisites": [
+    "tac-skewer-basics"
+  ],
+  "title": "相対スキュア・誘導と実戦応用",
+  "titleEn": "Relative Skewers & Practical Setups",
+  "description": "実戦のミドルゲームで発生する相対スキュア、キングを直線へ誘導する複数手手順、偽スキュアを見分ける成立条件を学びます。",
+  "objectives": [
+    "相手キングをバックランクから押し出すなど、複数手の串刺し・追撃を読み切れる",
+    "クイーンやルーク同士の睨み合いから決定的な駒得を奪える",
+    "背後の駒を守られたり反撃されたりする不成立形を見抜ける"
+  ],
+  "tags": [
+    "tactics",
+    "skewer",
+    "setup",
+    "sequence"
+  ],
+  "skillTags": [
+    "skewer.relative.attack",
+    "skewer.setup.decoy",
+    "skewer.condition.validity",
+    "skewer.condition.false_positive"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-sks-1",
+      "title": "同じファイルに並んだ大駒を狙い撃て",
+      "body": "「手前のクイーンが守られている」ように見えても、背後のルークまで一直線に繋がっているなら相対スキュアや過負荷交換のチャンスです。ライン上の攻防を最後まで読み切りましょう。",
+      "fen": "3r1rk1/ppp2ppp/3q4/8/8/8/PPP1QPPP/3R1RK1 w - - 0 24",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d1",
+          "to": "d6",
+          "color": "green"
+        },
+        {
+          "from": "d6",
+          "to": "d8",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "d6",
+          "type": "attack"
+        },
+        {
+          "square": "d8",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "d1d6",
+        "d8d6"
+      ],
+      "demoMoveComments": {
+        "1": "1. Rxd6! クイーンとルークの縦列対峙を突いて大優勢に！",
+        "2": "1... Rxd6（黒は d 筋を失いクイーン損）"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-sks-2",
+      "title": "偽スキュアに注意：逆チェックと守り",
+      "body": "スキュアの形に見えても、相手が「手前の駒を動かさずに合駒する」「より強い逆チェックを返す」「逃げながら後ろの駒を守る」場合は失敗します。次の問題で実戦の成立条件も確認しましょう。",
+      "fen": "5rk1/ppp2ppp/r7/1q5Q/8/8/PP3PPP/R4RK1 w - - 0 24",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "h5",
+          "to": "b5",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "b5",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-sks-1-rel-qr",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "3r1rk1/ppp2ppp/3q4/8/8/8/PPP1QPPP/3R1RK1 w - - 0 24",
+      "orientation": "w",
+      "shortInstruction": "白番：d 筋に並ぶ大駒を突き抜く決定打を指そう",
+      "instruction": "白番：黒クイーン(d6)と黒ルーク(d8)が縦に並んでいます。最も大きな戦果を挙げる一手を指してください。",
+      "explanation": "1. Rxd6! が d 筋の縦ラインを利用した決定打です（cxd6 や Rxd6 で取り返してもクイーン対ルークで白が大勝ちします）。",
+      "acceptedMoves": [
+        "d1d6"
+      ],
+      "hints": {
+        "level1": "d ファイル上の d1 ルーク、d6 クイーン、d8 ルークの並びを確認しましょう。",
+        "level2": "d6 の黒クイーンは黒ルーク d8 に守られていますが、ルークで飛び込んで得をします。",
+        "level3": "Rxd6 (d1→d6)。"
+      },
+      "feedback": {
+        "correct": "正解！ルークでクイーンを打ち抜く痛烈な一撃です。",
+        "incorrect": "d ファイル上の大駒の配置を確認してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d1",
+          "to": "d6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "d6",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "relative"
+      ],
+      "skillTags": [
+        "skewer.relative.attack"
+      ]
+    },
+    {
+      "questionId": "q-sks-2-lure-seq",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "8/6pp/5p2/4k2r/8/8/R4PPP/6K1 w - - 0 25",
+      "orientation": "w",
+      "shortInstruction": "白番2手：串刺しチェックから背後のルーク獲得まで完遂しよう",
+      "instruction": "白番（2手）：1手目で絶対スキュアを決め、黒キングの退避後に背後のルークを正確に獲得してください。",
+      "explanation": "1. Ra5+! Ke6（あるいは Kf4/Kd4/Ke4）2. Rxh5 で完全にルークを奪い取ります。",
+      "solutionLines": [
+        {
+          "move": "a2a5",
+          "replies": [
+            {
+              "move": "e5e6",
+              "next": [
+                {
+                  "move": "a5h5"
+                }
+              ]
+            },
+            {
+              "move": "e5d6",
+              "next": [
+                {
+                  "move": "a5h5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {
+        "level1": "e5 と h5 を結ぶ5段目に注目しましょう。",
+        "level2": "1. Ra5+! で黒キングを動かしてから 2. Rxh5。",
+        "level3": "1. Ra5+ (a2→a5) → キング退避 → 2. Rxh5 (a5→h5)。"
+      },
+      "feedback": {
+        "correct": "正確です！チェック後のどの退避でも確実にルークを回収できました。",
+        "incorrect": "まずは5段目からチェックをかけ、退避後に h5 を取りましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "a2",
+          "to": "a5",
+          "color": "green"
+        },
+        {
+          "from": "a5",
+          "to": "h5",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "h5",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "sequence"
+      ],
+      "skillTags": [
+        "skewer.setup.decoy",
+        "skewer.absolute.attack"
+      ]
+    },
+    {
+      "questionId": "q-sks-3-black-r2",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "3q2k1/p4ppp/8/8/8/8/PrP1KPPQ/3R4 b - - 0 24",
+      "orientation": "b",
+      "shortInstruction": "黒番：2段目に潜り込んだルークで主導権を奪おう",
+      "instruction": "黒番：白キングが e2 に浮き、白の陣形が乱れています。最も強力な一手を指してください。",
+      "explanation": "1... Rxc2+! でチェックを奪いつつ、白キングと白の守備陣を完全に崩壊させます（2. Ke3 Qe8+ など致命的）。",
+      "acceptedMoves": [
+        "b2c2"
+      ],
+      "hints": {
+        "level1": "2段目の黒ルークが白キング e2 と同じ横列にいます。",
+        "level2": "c2 ポーンを取ってチェックをかけましょう。",
+        "level3": "Rxc2+ (b2→c2)。"
+      },
+      "feedback": {
+        "correct": "好手！チェックでテンポを奪い、白陣を完全に切り崩しました。",
+        "incorrect": "2段目のラインを活かして白キングに迫りましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "b2",
+          "to": "c2",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "e2",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "black"
+      ],
+      "skillTags": [
+        "skewer.relative.attack"
+      ]
+    },
+    {
+      "questionId": "q-sks-4-false-choice",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "check",
+      "questionPurpose": "judge-validity",
+      "fen": "r7/5ppp/8/3k4/8/8/PP3PPP/4R1K1 w - - 0 28",
+      "orientation": "w",
+      "instruction": "一見スキュアに見える手を指す前に、「偽スキュア」を防ぐために確認すべき最重要条件はどれですか？",
+      "explanation": "手前の駒が逃げた先に「後ろの駒を守るマス」があったり、手前の駒を動かさずに「逆チェックや合駒」を返されたりすると不成立になります。またスキュアを放った自分の駒がタダで取られないかの確認も必須です。",
+      "options": [
+        {
+          "id": "a",
+          "label": "自分の攻撃駒が取られないか、また相手が手前を守りながら逃げたり逆チェックを返せないか"
+        },
+        {
+          "id": "b",
+          "label": "盤面上にポーンが偶数個残っているかどうか"
+        },
+        {
+          "id": "c",
+          "label": "常にビショップよりルークの方がスキュアに向いているという思い込み"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "相手の応手として「取る」「守る」「合駒」「逆チェック」を想像してみましょう。"
+      },
+      "feedback": {
+        "correct": "完璧な確認リストです！これで実戦でのうっかり見落としを防げます。",
+        "incorrect": "攻撃側の安全性と相手の防御手段に着目してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "conditions",
+        "concept"
+      ],
+      "skillTags": [
+        "skewer.condition.validity",
+        "skewer.condition.false_positive"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-sks-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-sks-1-rel-qr"
+    },
+    {
+      "kind": "question",
+      "id": "q-sks-2-lure-seq"
+    },
+    {
+      "kind": "step",
+      "id": "step-sks-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-sks-3-black-r2"
+    },
+    {
+      "kind": "question",
+      "id": "q-sks-4-false-choice"
+    }
+  ],
+  "relatedLessons": [
+    "tac-skewer-basics",
+    "tac-skewer-defense"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

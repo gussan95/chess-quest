@@ -1,4 +1,4 @@
-import { getAllLessons } from '@/data/lessonRepository';
+import { getAllLessonMetadata } from '@/data/lessonRepository';
 import type { Lesson } from '@/data/schemas';
 import { type ChessQuestDB, db as defaultDb } from '../database/db';
 import type { MasteryAssessmentRecord, QuestionHistoryRecord } from '../database/types';
@@ -25,23 +25,38 @@ export interface ReconcileInvalidationSummary {
 export function getInvalidatedQuestionRules(
   lessons?: Lesson[],
 ): Map<string, InvalidatedQuestionRule> {
-  const source = lessons ?? getAllLessons();
   const map = new Map<string, InvalidatedQuestionRule>();
 
-  for (const lesson of source) {
-    for (const q of lesson.questions) {
-      if (q.invalidatedBeforeVersion && q.invalidatedBeforeVersion >= 2) {
-        map.set(q.questionId, {
-          questionId: q.questionId,
-          lessonId: lesson.lessonId,
-          lessonContentVersion: lesson.contentVersion,
-          minValidVersion: q.invalidatedBeforeVersion,
-          reason:
-            q.invalidationNote ??
-            '教材品質再監査に伴う修正・差し替え前の旧版問題のため評価対象外',
-          skillTags: q.skillTags ?? [],
-        });
+  if (lessons) {
+    for (const lesson of lessons) {
+      for (const q of lesson.questions) {
+        if (q.invalidatedBeforeVersion && q.invalidatedBeforeVersion >= 2) {
+          map.set(q.questionId, {
+            questionId: q.questionId,
+            lessonId: lesson.lessonId,
+            lessonContentVersion: lesson.contentVersion,
+            minValidVersion: q.invalidatedBeforeVersion,
+            reason:
+              q.invalidationNote ??
+              '教材品質再監査に伴う修正・差し替え前の旧版問題のため評価対象外',
+            skillTags: q.skillTags ?? [],
+          });
+        }
       }
+    }
+    return map;
+  }
+
+  for (const meta of getAllLessonMetadata()) {
+    for (const iq of meta.invalidatedQuestions ?? []) {
+      map.set(iq.questionId, {
+        questionId: iq.questionId,
+        lessonId: meta.lessonId,
+        lessonContentVersion: meta.contentVersion,
+        minValidVersion: iq.minValidVersion,
+        reason: iq.reason,
+        skillTags: iq.skillTags,
+      });
     }
   }
 
@@ -306,7 +321,8 @@ export async function reconcileInvalidatedContentHistory(
         const currentProgressMap = new Map(
           (await database.lessonProgress.toArray()).map((p) => [p.lessonId, p]),
         );
-        const lessonList = lessons ?? getAllLessons();
+        const lessonList: Array<{ lessonId: string; skillTags?: string[] }> =
+          lessons ?? getAllLessonMetadata();
         const lessonMap = new Map(lessonList.map((l) => [l.lessonId, l]));
 
         for (const rev of allReviews) {

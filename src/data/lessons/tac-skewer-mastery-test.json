@@ -1,0 +1,439 @@
+{
+  "lessonId": "tac-skewer-mastery-test",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-skewer",
+  "lessonKind": "mastery_assessment",
+  "hideThemeLabel": true,
+  "title": "スキュア総合習得確認テスト",
+  "titleEn": "Skewer Mastery Assessment",
+  "description": "未見問題7問のプールから5問を出題します。ヒント・解答表示なし初回正答率80%以上＋必須目標クリアで認定されます。",
+  "objectives": [
+    "絶対・相対スキュアをヒントなしで見抜ける",
+    "チェック後の回収まで正確に完遂できる",
+    "スキュアの成立条件と防御原則を正しく判断できる"
+  ],
+  "learningObjectives": [
+    {
+      "objectiveId": "obj-skm-att",
+      "label": "スキュアによる攻撃",
+      "required": true,
+      "requiredSkillTags": [
+        "skewer.absolute.attack",
+        "skewer.relative.attack"
+      ],
+      "minAccuracy": 50
+    },
+    {
+      "objectiveId": "obj-skm-def",
+      "label": "条件理解と防御",
+      "required": true,
+      "requiredSkillTags": [
+        "skewer.condition.validity",
+        "skewer.defense.prevention"
+      ],
+      "minAccuracy": 50
+    }
+  ],
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "difficultyFactors": {
+    "prerequisites": 3,
+    "recognition": 4,
+    "candidates": 3,
+    "defense": 4,
+    "combination": 4,
+    "evaluation": 4
+  },
+  "prerequisites": [],
+  "tags": [
+    "tactics",
+    "skewer",
+    "assessment"
+  ],
+  "skillTags": [
+    "skewer.absolute.attack",
+    "skewer.relative.attack",
+    "skewer.condition.validity",
+    "skewer.defense.prevention"
+  ],
+  "assessmentConfig": {
+    "passThresholdPercent": 80,
+    "drawCount": 5,
+    "disallowHints": true,
+    "disallowReveal": true,
+    "hideThemeLabel": true,
+    "targetCourseId": "course-tactics-skewer",
+    "poolGroups": [
+      {
+        "groupId": "abs",
+        "label": "絶対・手順",
+        "drawCount": 2,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "rel",
+        "label": "相対・実戦",
+        "drawCount": 2,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "def",
+        "label": "条件・防御",
+        "drawCount": 1,
+        "requiredMinCorrect": 0
+      }
+    ]
+  },
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-skm-notice",
+      "title": "スキュア確認テストの注意事項",
+      "body": "未見7問のプールから5問を出題します。\n\n・ヒント・解答表示・やり直し・スキップはできません。\n・各問題は初回回答で確定します。\n・初回正答率80%以上（4/5以上）＋必須目標クリアで認定されます。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": false,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-skm-abs-1",
+      "role": "application",
+      "type": "sequence",
+      "poolGroup": "abs",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "8/6p1/5p1p/4k2r/8/8/R4PPP/6K1 w - - 0 26",
+      "orientation": "w",
+      "instruction": "白番：最も大きな戦果を挙げる2手手順を指してください。",
+      "explanation": "1. Ra5+! で絶対スキュアを決め、退避後に 2. Rxh5 でルークを獲得します。",
+      "solutionLines": [
+        {
+          "move": "a2a5",
+          "replies": [
+            {
+              "move": "e5e6",
+              "next": [
+                {
+                  "move": "a5h5"
+                }
+              ]
+            },
+            {
+              "move": "e5d6",
+              "next": [
+                {
+                  "move": "a5h5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "a2",
+          "to": "a5",
+          "color": "green"
+        },
+        {
+          "from": "a5",
+          "to": "h5",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "skewer"
+      ],
+      "skillTags": [
+        "skewer.absolute.attack"
+      ]
+    },
+    {
+      "questionId": "q-skm-abs-2",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "abs",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "6k1/r4pp1/7p/8/4K2R/5P2/6PP/8 b - - 0 26",
+      "orientation": "b",
+      "instruction": "黒番：一気に勝負を決める一手を指してください。",
+      "explanation": "1... Ra4+! で白キング(e4)と白ルーク(h4)を串刺しにします。",
+      "acceptedMoves": [
+        "a7a4"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "a7",
+          "to": "a4",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "skewer",
+        "black"
+      ],
+      "skillTags": [
+        "skewer.absolute.attack"
+      ]
+    },
+    {
+      "questionId": "q-skm-abs-3",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "abs",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r7/ppk2ppp/8/8/2q5/8/PP1Q1PPP/2R3K1 w - - 0 25",
+      "orientation": "w",
+      "instruction": "白番：黒のキングの危険な位置を突き、決定的な一手を指してください。",
+      "explanation": "1. Rxc4+! でチェックをかけながら黒クイーンを獲得し、そのままメイト網へ追い込みます。",
+      "acceptedMoves": [
+        "c1c4"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "c1",
+          "to": "c4",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "skewer"
+      ],
+      "skillTags": [
+        "skewer.absolute.attack"
+      ]
+    },
+    {
+      "questionId": "q-skm-rel-1",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "rel",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "3r1rk1/ppp2pp1/3q3p/8/8/8/PPP1QPPP/3R1RK1 w - - 0 26",
+      "orientation": "w",
+      "instruction": "白番：最善の一手を指してください。",
+      "explanation": "1. Rxd6! で d 筋に並んだ黒のクイーンとルークの配置を咎めます。",
+      "acceptedMoves": [
+        "d1d6"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d1",
+          "to": "d6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "skewer"
+      ],
+      "skillTags": [
+        "skewer.relative.attack"
+      ]
+    },
+    {
+      "questionId": "q-skm-rel-2",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "rel",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "3q2k1/p4pp1/7p/8/8/8/PrP1KPPQ/3R4 b - - 0 26",
+      "orientation": "b",
+      "instruction": "黒番：最も大きな戦果を挙げる一手を指してください。",
+      "explanation": "1... Rxc2+! でチェックを奪いつつ白キングと守備を崩壊させます。",
+      "acceptedMoves": [
+        "b2c2"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "b2",
+          "to": "c2",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "skewer",
+        "black"
+      ],
+      "skillTags": [
+        "skewer.relative.attack"
+      ]
+    },
+    {
+      "questionId": "q-skm-def-1",
+      "role": "check",
+      "type": "multiple-choice",
+      "poolGroup": "def",
+      "stepPhase": "mastery",
+      "questionPurpose": "judge-validity",
+      "fen": "8/5ppp/8/4k3/8/8/5PPP/4R1K1 b - - 0 28",
+      "orientation": "b",
+      "instruction": "スキュアが成立しない「偽スキュア」の代表例はどれですか？",
+      "explanation": "攻撃駒の到着マスが守られている、相手が逆チェックを返せる、手前の駒が後ろを守りながら逃げられる場合は不成立になります。",
+      "options": [
+        {
+          "id": "a",
+          "label": "手前の駒が逃げる際に後ろの駒を守れるマスへ移動できる・または攻撃駒がタダで取れる"
+        },
+        {
+          "id": "b",
+          "label": "相手キングの後ろに無防備なルークが置かれている"
+        },
+        {
+          "id": "c",
+          "label": "攻撃駒が相手から守られていないが相手の利きが届かない"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "skewer",
+        "conditions"
+      ],
+      "skillTags": [
+        "skewer.condition.validity"
+      ]
+    },
+    {
+      "questionId": "q-skm-def-2",
+      "role": "check",
+      "type": "multiple-choice",
+      "poolGroup": "def",
+      "stepPhase": "mastery",
+      "questionPurpose": "judge-validity",
+      "fen": "8/6pp/8/3k3r/8/8/5PPP/4R1K1 b - - 0 28",
+      "orientation": "b",
+      "instruction": "終盤でスキュア被害を最小限に抑えるための最も基本的な心がけはどれですか？",
+      "explanation": "キングと大駒（ルーク・クイーン）を同じ縦列・横列・斜線上に無造作に並べないことが最大の予防策です。",
+      "options": [
+        {
+          "id": "a",
+          "label": "キングと大駒を同じ横列・縦列・斜線上に不用意に並べない"
+        },
+        {
+          "id": "b",
+          "label": "キングを常に盤面の隅から出さない"
+        },
+        {
+          "id": "c",
+          "label": "ルークを常にキングの隣に置き続ける"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "skewer",
+        "defense"
+      ],
+      "skillTags": [
+        "skewer.defense.prevention"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-skm-notice"
+    },
+    {
+      "kind": "question",
+      "id": "q-skm-abs-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-skm-abs-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-skm-abs-3"
+    },
+    {
+      "kind": "question",
+      "id": "q-skm-rel-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-skm-rel-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-skm-def-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-skm-def-2"
+    }
+  ],
+  "relatedLessons": [
+    "tac-skewer-basics",
+    "tac-skewer-defense"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

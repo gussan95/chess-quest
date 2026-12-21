@@ -106,6 +106,8 @@ export const LessonSchema = z.object({
   tags: z.array(z.string()).default([]),
   skillTags: z.array(SkillTagSchema).default([]),
   side: z.enum(['w', 'b', 'both']).optional(),
+  /** 混合トレーニングなど、回答確定前に戦術テーマ名や事前詳細を露出させないフラグ */
+  hideThemeLabel: z.boolean().optional(),
   assessmentConfig: AssessmentConfigSchema.optional(),
   verification: LessonVerificationSchema.optional(),
   steps: z.array(LessonStepSchema).min(1),

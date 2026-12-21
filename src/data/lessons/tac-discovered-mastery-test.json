@@ -1,0 +1,414 @@
+{
+  "lessonId": "tac-discovered-mastery-test",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-discovered",
+  "lessonKind": "mastery_assessment",
+  "hideThemeLabel": true,
+  "title": "ディスカバードアタック総合確認テスト",
+  "titleEn": "Discovered Attack Mastery Assessment",
+  "description": "未見問題7問のプールから5問を出題します。ヒント・解答表示なし初回正答率80%以上＋必須目標クリアで認定されます。",
+  "objectives": [
+    "ディスカバードチェック・ダブルチェックをヒントなしで見抜ける",
+    "白番・黒番の両方で決定的な開き攻撃を放てる",
+    "開き攻撃の成立条件と防御原則を正しく判断できる"
+  ],
+  "learningObjectives": [
+    {
+      "objectiveId": "obj-dcm-att",
+      "label": "開き攻撃・ダブルチェック",
+      "required": true,
+      "requiredSkillTags": [
+        "discovered.check.attack",
+        "discovered.double_check.attack"
+      ],
+      "minAccuracy": 50
+    },
+    {
+      "objectiveId": "obj-dcm-def",
+      "label": "成立条件と防御",
+      "required": true,
+      "requiredSkillTags": [
+        "discovered.condition.validity",
+        "discovered.defense.prevention"
+      ],
+      "minAccuracy": 50
+    }
+  ],
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "difficultyFactors": {
+    "prerequisites": 3,
+    "recognition": 4,
+    "candidates": 4,
+    "defense": 4,
+    "combination": 4,
+    "evaluation": 4
+  },
+  "prerequisites": [],
+  "tags": [
+    "tactics",
+    "discovered",
+    "assessment"
+  ],
+  "skillTags": [
+    "discovered.attack.basic",
+    "discovered.check.attack",
+    "discovered.double_check.attack",
+    "discovered.condition.validity",
+    "discovered.defense.prevention"
+  ],
+  "assessmentConfig": {
+    "passThresholdPercent": 80,
+    "drawCount": 5,
+    "disallowHints": true,
+    "disallowReveal": true,
+    "hideThemeLabel": true,
+    "targetCourseId": "course-tactics-discovered",
+    "poolGroups": [
+      {
+        "groupId": "chk",
+        "label": "チェック・二重",
+        "drawCount": 2,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "att",
+        "label": "実戦・黒番",
+        "drawCount": 2,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "def",
+        "label": "条件・防御",
+        "drawCount": 1,
+        "requiredMinCorrect": 0
+      }
+    ]
+  },
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-dcm-notice",
+      "title": "ディスカバード確認テストの注意事項",
+      "body": "未見7問のプールから5問を出題します。\n\n・ヒント・解答表示・やり直し・スキップはできません。\n・各問題は初回回答で確定します。\n・初回正答率80%以上（4/5以上）＋必須目標クリアで認定されます。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": false,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-dcm-chk-1",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "chk",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r3k2r/pppb1pp1/2q4p/3pN3/3P4/8/PPP2PPP/R2QR1K1 w - - 0 21",
+      "orientation": "w",
+      "instruction": "白番：最も大きな戦果を挙げる一手を指してください。",
+      "explanation": "1. Nxc6+! でディスカバードチェックをかけながら黒クイーンを獲得します。",
+      "acceptedMoves": [
+        "e5c6"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "c6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "discovered"
+      ],
+      "skillTags": [
+        "discovered.check.attack"
+      ]
+    },
+    {
+      "questionId": "q-dcm-chk-2",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "chk",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q1rk1/ppp3pp/2np1n2/3Np3/2B1P3/P7/1PP2PPP/R2Q1RK1 w - - 0 25",
+      "orientation": "w",
+      "instruction": "白番：相手の陣形を一撃で崩す最善手を指してください。",
+      "explanation": "1. Nxf6+! のダブルチェックで圧倒的な優位を奪います。",
+      "acceptedMoves": [
+        "d5f6"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "discovered",
+        "double-check"
+      ],
+      "skillTags": [
+        "discovered.double_check.attack"
+      ]
+    },
+    {
+      "questionId": "q-dcm-chk-3",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "chk",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r3k2r/ppp2pp1/6qp/3pN3/3P4/8/PPP2PPP/R2QR1K1 w - - 0 21",
+      "orientation": "w",
+      "instruction": "白番：決定的な一撃を指してください。",
+      "explanation": "1. Nxg6+! で e1 ルークのチェックを開きつつ黒クイーンを奪取します。",
+      "acceptedMoves": [
+        "e5g6"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "g6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "discovered"
+      ],
+      "skillTags": [
+        "discovered.check.attack"
+      ]
+    },
+    {
+      "questionId": "q-dcm-att-1",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "att",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "3q1rk1/ppprbpp1/4p2p/8/2BnP3/2N5/PPPQ1PPP/R4RK1 b - - 0 25",
+      "orientation": "b",
+      "instruction": "黒番：一気に勝負を決める一手を指してください。",
+      "explanation": "1... Nf3+! でディスカバードチェックをかけつつ白クイーン d2 を奪取します。",
+      "acceptedMoves": [
+        "d4f3"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "discovered",
+        "black"
+      ],
+      "skillTags": [
+        "discovered.check.attack"
+      ]
+    },
+    {
+      "questionId": "q-dcm-att-2",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "att",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q1rk1/ppp1bpp1/2n1p2p/3B4/8/4PN2/PPQ2PPP/3R1RK1 w - - 0 25",
+      "orientation": "w",
+      "instruction": "白番：最も大きな戦果を挙げる一手を指してください。",
+      "explanation": "1. Bxc6! で黒ナイトを取りつつ d 筋の圧力を一気に高めます。",
+      "acceptedMoves": [
+        "d5c6"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d5",
+          "to": "c6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "discovered"
+      ],
+      "skillTags": [
+        "discovered.attack.basic"
+      ]
+    },
+    {
+      "questionId": "q-dcm-def-1",
+      "role": "check",
+      "type": "multiple-choice",
+      "poolGroup": "def",
+      "stepPhase": "mastery",
+      "questionPurpose": "judge-validity",
+      "fen": "r2qk2r/ppp2pp1/4N2p/3p4/8/8/PPP2PPP/R2QR1K1 w - - 0 21",
+      "orientation": "w",
+      "instruction": "ダブルチェックが「合駒で防げない」理由として正しいものはどれですか？",
+      "explanation": "チェックをかけている駒が2つあるため、片方のラインを遮ったり片方を取ったりしても、もう一方のチェックが残ったままになるからです。",
+      "options": [
+        {
+          "id": "a",
+          "label": "2方向から同時にチェックがかかっているため、キング移動以外の応手ではチェックが消えない"
+        },
+        {
+          "id": "b",
+          "label": "ダブルチェックのときは相手のポーンが動かせないルールだから"
+        },
+        {
+          "id": "c",
+          "label": "必ずルークとクイーンの2枚で行うから"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "discovered",
+        "double-check"
+      ],
+      "skillTags": [
+        "discovered.double_check.attack"
+      ]
+    },
+    {
+      "questionId": "q-dcm-def-2",
+      "role": "check",
+      "type": "multiple-choice",
+      "poolGroup": "def",
+      "stepPhase": "mastery",
+      "questionPurpose": "judge-validity",
+      "fen": "r2q1rk1/ppp1bppp/2n1p3/3B4/3P4/4PN2/PPQ2PPP/3R1RK1 b - - 0 24",
+      "orientation": "b",
+      "instruction": "相手の開き攻撃を未然に防ぐために最も効果的な習慣はどれですか？",
+      "explanation": "自分のキングやクイーンと一直線に向かい合う相手の遠距離駒を常に確認し、危険な並びを早めに外すのが最大の予防策です。",
+      "options": [
+        {
+          "id": "a",
+          "label": "自分のキングやクイーンと同一ライン上に相手のR・B・Qがいないか毎ターン確認する"
+        },
+        {
+          "id": "b",
+          "label": "常にキャスリングしないまま中央で戦う"
+        },
+        {
+          "id": "c",
+          "label": "相手のナイトが動いたあとだけ盤面を確認する"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "discovered",
+        "defense"
+      ],
+      "skillTags": [
+        "discovered.defense.prevention"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-dcm-notice"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcm-chk-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcm-chk-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcm-chk-3"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcm-att-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcm-att-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcm-def-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcm-def-2"
+    }
+  ],
+  "relatedLessons": [
+    "tac-discovered-basics",
+    "tac-discovered-defense"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

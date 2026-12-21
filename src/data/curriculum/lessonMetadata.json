@@ -1,0 +1,2030 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "lessonId": "tac-fork-basics",
+      "fileName": "tac-fork-basics.json",
+      "contentVersion": 4,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "フォークの基本原理",
+      "titleEn": "Fork Principles",
+      "description": "1つの駒で2つ以上の標的を同時に攻撃する「フォーク」がなぜ決定的な駒得を生むのかを、解説・実演・実践を交互に繰り返して基礎から実戦2手まで学びます。",
+      "objectives": [
+        "1つの駒で2つ以上を同時攻撃する意味を説明できる",
+        "単なる複数攻撃と有効なフォークの違いを見分けられる",
+        "基礎・全駒実戦・黒番・2手誘い出しの局面でフォークを実行できる"
+      ],
+      "difficulty": "beginner",
+      "difficultyLevel": 1,
+      "prerequisites": [],
+      "tags": [
+        "tactics",
+        "fork",
+        "knight",
+        "queen"
+      ],
+      "skillTags": [
+        "fork.principle.double_attack",
+        "fork.knight.attack",
+        "fork.pawn.center"
+      ],
+      "stepCount": 3,
+      "questionCount": 5,
+      "playlistCount": 8,
+      "questionTypes": [
+        "single-move",
+        "multiple-choice",
+        "sequence"
+      ],
+      "courseId": "course-tactics-fork",
+      "chapterId": "ch-tactics",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+        "reviewedAt": "2026-12-20"
+      }
+    },
+    {
+      "lessonId": "tac-fork-knight",
+      "fileName": "tac-fork-knight.json",
+      "contentVersion": 2,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "ナイトフォーク",
+      "titleEn": "Knight Forks",
+      "description": "チェスで最も見落としやすいナイトのL字フォークを、同色マスの性質・ファミリーフォーク・非チェック両取り・黒番視点の4段階で習得します。",
+      "objectives": [
+        "同色マスに並ぶ2駒がナイトフォークの標的になる規則を理解する",
+        "キングとクイーン（ロイヤルフォーク）を白番・黒番で見抜ける",
+        "チェックを伴わないクイーン・ルークの両取りを発見できる"
+      ],
+      "difficulty": "beginner",
+      "difficultyLevel": 2,
+      "prerequisites": [
+        "tac-fork-basics"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "knight"
+      ],
+      "skillTags": [
+        "fork.knight.attack",
+        "fork.knight.royal",
+        "fork.knight.no_check"
+      ],
+      "stepCount": 3,
+      "questionCount": 6,
+      "playlistCount": 9,
+      "questionTypes": [
+        "single-move",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-fork",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+        "reviewedAt": "2026-12-20"
+      },
+      "invalidatedQuestions": [
+        {
+          "questionId": "q-nf-4-nocheck-qr",
+          "minValidVersion": 2,
+          "reason": "旧版は白がクイーン損の偏った局面だったため均等局面へ差し替え",
+          "skillTags": [
+            "fork.knight.no_check",
+            "fork.knight.attack"
+          ]
+        },
+        {
+          "questionId": "q-nf-5-f7-royal",
+          "minValidVersion": 2,
+          "reason": "旧版は Rxd8 による直接クイーン獲得が存在したため、フォークが唯一解の局面へ差し替え",
+          "skillTags": [
+            "fork.knight.royal",
+            "fork.knight.attack"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-pawn",
+      "fileName": "tac-fork-pawn.json",
+      "contentVersion": 2,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "ポーンフォーク",
+      "titleEn": "Pawn Forks",
+      "description": "最も価値の低い駒であるポーンが、前進1手でマイナーピース2つを脅かす強力なポーンフォークのパターンと成立条件を学びます。",
+      "objectives": [
+        "ポーンの斜め前進攻撃で発生する両取りパターンを認識する",
+        "中央突き（e5 / d5 / d4 / e4）のポーンフォークを白番・黒番で決められる",
+        "ポーンが守られているか・取り返されないかの条件を確認できる"
+      ],
+      "difficulty": "beginner",
+      "difficultyLevel": 2,
+      "prerequisites": [
+        "tac-fork-basics"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "pawn"
+      ],
+      "skillTags": [
+        "fork.pawn.attack",
+        "fork.pawn.center"
+      ],
+      "stepCount": 3,
+      "questionCount": 5,
+      "playlistCount": 8,
+      "questionTypes": [
+        "single-move",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-fork",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+        "reviewedAt": "2026-12-20"
+      },
+      "invalidatedQuestions": [
+        {
+          "questionId": "q-pf-3-d5-nb",
+          "minValidVersion": 2,
+          "reason": "旧版は白が既に駒得で別手も勝勢だったため、均等局面へ修正",
+          "skillTags": [
+            "fork.pawn.attack",
+            "fork.pawn.center"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-other-pieces",
+      "fileName": "tac-fork-other-pieces.json",
+      "contentVersion": 2,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "クイーン・その他の駒によるフォーク",
+      "titleEn": "Queen, Bishop, Rook & King Forks",
+      "description": "ナイトやポーンだけでなく、クイーン・ビショップ・ルーク・キングが引き起こすフォークの特徴を解説・実演・実践の交互サイクルで学びます。",
+      "objectives": [
+        "クイーンの広い攻撃範囲（斜めチェック＋横/縦の浮き駒）を活用できる",
+        "ビショップの斜線・ルークの直線フォークを見抜ける",
+        "終盤でキングが2つの無防備な駒を同時に攻める手筋を使える"
+      ],
+      "difficulty": "beginner",
+      "difficultyLevel": 2,
+      "prerequisites": [
+        "tac-fork-basics"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "queen",
+        "bishop",
+        "rook",
+        "king"
+      ],
+      "skillTags": [
+        "fork.queen.attack",
+        "fork.bishop.attack",
+        "fork.rook.attack",
+        "fork.king.attack"
+      ],
+      "stepCount": 4,
+      "questionCount": 6,
+      "playlistCount": 10,
+      "questionTypes": [
+        "single-move",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-fork",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+        "reviewedAt": "2026-12-20"
+      },
+      "invalidatedQuestions": [
+        {
+          "questionId": "q-op-2-queen-d8",
+          "minValidVersion": 2,
+          "reason": "旧版は事前大優勢局面だったため、フォークが唯一の逆転・決定打になる均等局面へ修正",
+          "skillTags": [
+            "fork.queen.attack"
+          ]
+        },
+        {
+          "questionId": "q-op-3-bishop-fork",
+          "minValidVersion": 2,
+          "reason": "旧版はフォークではなく単なる駒取りだったため、真のビショップフォーク局面へ差し替え",
+          "skillTags": [
+            "fork.bishop.attack"
+          ]
+        },
+        {
+          "questionId": "q-op-4-rook-fork",
+          "minValidVersion": 2,
+          "reason": "旧版は Rxb5 の直接獲得が可能だったため、フォークのみ成立する局面へ差し替え",
+          "skillTags": [
+            "fork.rook.attack"
+          ]
+        },
+        {
+          "questionId": "q-op-5-king-fork",
+          "minValidVersion": 2,
+          "reason": "旧版は 40... Ne6+ でフォークが回避される不備局面だったため差し替え",
+          "skillTags": [
+            "fork.king.attack"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-conditions",
+      "fileName": "tac-fork-conditions.json",
+      "contentVersion": 2,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "フォークの成立条件（成功例と失敗例）",
+      "titleEn": "Conditions for a Valid Fork",
+      "description": "「両取りの形」があっても成立しない偽フォーク（取られる・守られる・逆チェック・同時防御・自キングの危険）を、成功例と失敗例の比較で習得します。",
+      "objectives": [
+        "フォークを仕掛ける前に移動先の安全と標的の守りを確認できる",
+        "逆チェック（中間手）や同時防御による不成立例を見抜ける",
+        "成功例と失敗例を見分けて正しい候補手を選べる"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "tac-fork-knight",
+        "tac-fork-pawn",
+        "tac-fork-other-pieces"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "conditions"
+      ],
+      "skillTags": [
+        "fork.condition.validity",
+        "fork.condition.false_positive",
+        "fork.condition.counter_check"
+      ],
+      "stepCount": 3,
+      "questionCount": 6,
+      "playlistCount": 9,
+      "questionTypes": [
+        "multiple-choice",
+        "single-move"
+      ],
+      "courseId": "course-tactics-fork",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+        "reviewedAt": "2026-12-20"
+      },
+      "invalidatedQuestions": [
+        {
+          "questionId": "q-cond-4-execute-safe-fork",
+          "minValidVersion": 2,
+          "reason": "旧版は白ビショップ欠損の偏った局面だったため均等局面へ修正",
+          "skillTags": [
+            "fork.condition.validity",
+            "fork.knight.royal"
+          ]
+        },
+        {
+          "questionId": "q-cond-5-find-safe-target",
+          "minValidVersion": 2,
+          "reason": "旧版は最善手 14. Re1 や 14. Nc3 の合理別解が未登録だったため追加",
+          "skillTags": [
+            "fork.condition.validity",
+            "fork.condition.false_positive"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-preparation",
+      "fileName": "tac-fork-preparation.json",
+      "contentVersion": 2,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "フォークの準備（機会を自ら作る）",
+      "titleEn": "Preparing a Fork",
+      "description": "すぐにはフォークできない局面から、中継マスへの移動や盤面開放で次手のフォーク脅威を自ら作り出す考え方を2手手順で習得します。",
+      "objectives": [
+        "フォーク可能なマスへ至る1手前の「中継マス」を見つけられる",
+        "次の手でフォークと別脅威を両立する準備手を指せる",
+        "相手が自然に応じたらフォークを決める2手手順を実行できる"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "tac-fork-conditions"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "preparation",
+        "sequence"
+      ],
+      "skillTags": [
+        "fork.setup.preparation",
+        "fork.knight.attack",
+        "fork.pawn.center"
+      ],
+      "stepCount": 3,
+      "questionCount": 5,
+      "playlistCount": 8,
+      "questionTypes": [
+        "single-move",
+        "multiple-choice",
+        "sequence"
+      ],
+      "courseId": "course-tactics-fork",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+        "reviewedAt": "2026-12-20"
+      },
+      "invalidatedQuestions": [
+        {
+          "questionId": "q-prep-1-nb5-c7",
+          "minValidVersion": 2,
+          "reason": "旧版は白ビショップ損、前案は Qxd6 直接交換があったため、d5 前哨準備が最善の均等局面へ差し替え",
+          "skillTags": [
+            "fork.setup.preparation",
+            "fork.knight.attack"
+          ]
+        },
+        {
+          "questionId": "q-prep-4-black-trick-seq",
+          "minValidVersion": 2,
+          "reason": "旧版は相手が 21. Kg2 で回避可能な不合理応手を含んでいたため、完全強制2手誘導へ差し替え",
+          "skillTags": [
+            "fork.setup.preparation",
+            "fork.pawn.center"
+          ]
+        },
+        {
+          "questionId": "q-prep-5-knight-threat-e7",
+          "minValidVersion": 2,
+          "reason": "旧版は事前 +556cp 圧勝局面だったため均等局面へ差し替え",
+          "skillTags": [
+            "fork.setup.preparation",
+            "fork.knight.royal"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-decoy",
+      "fileName": "tac-fork-decoy.json",
+      "contentVersion": 2,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "誘導によるフォーク（複数手コンビネーション）",
+      "titleEn": "Forcing Forks with Decoys & Sacrifices",
+      "description": "チェック・駒交換・駒犠牲を使って相手のキングや大駒をフォークの標的マスへ強制的に引きずり込む2〜3手のコンビネーションを学びます。",
+      "objectives": [
+        "チェックによる強制移動で相手のキングをフォークの射程に誘導できる",
+        "大駒の犠牲からロイヤルフォークへつなぐ手順を読み切れる",
+        "守備駒をそらしてフォークを成立させることができる"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [
+        "tac-fork-preparation"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "decoy",
+        "sacrifice",
+        "sequence"
+      ],
+      "skillTags": [
+        "fork.setup.decoy",
+        "fork.setup.deflection",
+        "fork.setup.sacrifice"
+      ],
+      "stepCount": 3,
+      "questionCount": 6,
+      "playlistCount": 9,
+      "questionTypes": [
+        "sequence",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-fork",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+        "reviewedAt": "2026-12-20"
+      },
+      "invalidatedQuestions": [
+        {
+          "questionId": "q-decoy-3-deflect-queen",
+          "minValidVersion": 2,
+          "reason": "旧版は相手応手 20... Qxe8 が不合理だったため、完全強制の2手誘導へ差し替え",
+          "skillTags": [
+            "fork.setup.decoy",
+            "fork.setup.sacrifice",
+            "fork.knight.royal"
+          ]
+        },
+        {
+          "questionId": "q-decoy-5-nxd8-black",
+          "minValidVersion": 2,
+          "reason": "旧版は相手が Kg2 で回避可能な不合理応手を含んでいたため、完全強制2手誘導へ差し替え",
+          "skillTags": [
+            "fork.setup.decoy",
+            "fork.setup.sacrifice",
+            "fork.knight.royal"
+          ]
+        },
+        {
+          "questionId": "q-decoy-6-sac-check-f6",
+          "minValidVersion": 2,
+          "reason": "旧版は手順前後でも成立し解説と矛盾していたため、順序必須の完全強制2手誘導へ差し替え",
+          "skillTags": [
+            "fork.setup.decoy",
+            "fork.setup.deflection",
+            "fork.knight.attack"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-predict",
+      "fileName": "tac-fork-predict.json",
+      "contentVersion": 2,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "相手のフォークを予測する",
+      "titleEn": "Predicting Opponent Forks",
+      "description": "自分の着手前に相手の狙いを見抜き、危険な同色マス配置やナイト・クイーン・ポーンの侵入脅威を予測する力を鍛えます。",
+      "objectives": [
+        "相手のナイト・ポーン・クイーンが次に狙うフォーク手を予測できる",
+        "自分の候補手がフォークを許すブランダーにならないか事前確認できる",
+        "危険な駒配置（同色マス・守備不在）を素早く発見できる"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "tac-fork-conditions"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "defense",
+        "predict"
+      ],
+      "skillTags": [
+        "fork.defense.recognition",
+        "fork.knight.attack",
+        "fork.pawn.center"
+      ],
+      "stepCount": 2,
+      "questionCount": 5,
+      "playlistCount": 7,
+      "questionTypes": [
+        "predict",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-fork",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+        "reviewedAt": "2026-12-20"
+      },
+      "invalidatedQuestions": [
+        {
+          "questionId": "q-pred-2-c7-white",
+          "minValidVersion": 2,
+          "reason": "旧版の ...Qg6 は Qxg2 反撃があり脅威が曖昧だったため、反撃のない ...Qh5 局面へ差し替え",
+          "skillTags": [
+            "fork.defense.recognition",
+            "fork.knight.attack"
+          ]
+        },
+        {
+          "questionId": "q-pred-5-rook-threat",
+          "minValidVersion": 2,
+          "reason": "旧版は Rxb5 の直接獲得が可能だったため、フォークのみ成立する局面へ差し替え",
+          "skillTags": [
+            "fork.defense.recognition",
+            "fork.rook.attack"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-defense",
+      "fileName": "tac-fork-defense.json",
+      "contentVersion": 2,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "フォークへの防御と被害最小化",
+      "titleEn": "Defending Against Forks",
+      "description": "フォークを食らう前に防ぐ3原則（攻撃駒の排除・標的配置の解消・侵入マスの支配）と、成立後の被害最小化・カウンターアタックを学びます。",
+      "objectives": [
+        "フォーク成立前に合理的な防御手を選べる",
+        "複数の防御手段（移動・守り・排除）を使い分けられる",
+        "避けられないフォーク後も被害を最小化する応手を選べる"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "tac-fork-predict"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "defense"
+      ],
+      "skillTags": [
+        "fork.defense.prevention",
+        "fork.defense.mitigation",
+        "fork.defense.counterattack"
+      ],
+      "stepCount": 2,
+      "questionCount": 6,
+      "playlistCount": 8,
+      "questionTypes": [
+        "single-move",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-fork",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+        "reviewedAt": "2026-12-20"
+      },
+      "invalidatedQuestions": [
+        {
+          "questionId": "q-def-1-qxd4-prevent",
+          "minValidVersion": 2,
+          "reason": "旧版は白がクイーン丸得の偏った局面だったため均等局面へ修正",
+          "skillTags": [
+            "fork.defense.prevention"
+          ]
+        },
+        {
+          "questionId": "q-def-2-protect-c7",
+          "minValidVersion": 2,
+          "reason": "旧版は駒割り不均衡かつ悪手（Rd8/Kd7/Kd8）が正解に含まれていたため O-O-O と Rc8 に修正",
+          "skillTags": [
+            "fork.defense.prevention"
+          ]
+        },
+        {
+          "questionId": "q-def-3-break-alignment",
+          "minValidVersion": 2,
+          "reason": "旧版は悪手 b8c6 が正解に含まれ、最善手 d8d5 等が未登録だったため修正",
+          "skillTags": [
+            "fork.defense.prevention"
+          ]
+        },
+        {
+          "questionId": "q-def-4-mitigate-loss",
+          "minValidVersion": 2,
+          "reason": "旧版は白クイーン欠損の非現実的局面かつ合理別解が不完全だったため修正",
+          "skillTags": [
+            "fork.defense.mitigation",
+            "fork.defense.counterattack"
+          ]
+        },
+        {
+          "questionId": "q-def-6-prevent-e5-pawn",
+          "minValidVersion": 2,
+          "reason": "旧版はタダ捨て悪手（f6d5 / d6f4）が正解に含まれていたため除去し均等局面へ修正",
+          "skillTags": [
+            "fork.defense.prevention",
+            "fork.pawn.center"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-practical",
+      "fileName": "tac-fork-practical.json",
+      "contentVersion": 2,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "実戦応用（戦術名なしの総合判断）",
+      "titleEn": "Practical Decisions (No Theme Hint)",
+      "description": "問題文に「フォーク」「防御」などのヒントを出さず、実戦局面から攻撃・誘導・防御・非フォーク最善手を見分ける総合判断トレーニングです。",
+      "objectives": [
+        "戦術名がない局面からフォークチャンスを自力で見抜ける",
+        "フォークを狙うべきでない局面で冷静に別の最善手・防御手を選べる",
+        "白番・黒番を問わず実戦の判断力を適用できる"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [
+        "tac-fork-decoy",
+        "tac-fork-defense"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "practical"
+      ],
+      "skillTags": [
+        "fork.practical.choice",
+        "fork.condition.false_positive",
+        "fork.defense.prevention"
+      ],
+      "stepCount": 2,
+      "questionCount": 7,
+      "playlistCount": 9,
+      "questionTypes": [
+        "single-move",
+        "sequence"
+      ],
+      "courseId": "course-tactics-fork",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+        "reviewedAt": "2026-12-20"
+      },
+      "invalidatedQuestions": [
+        {
+          "questionId": "q-prac-3-mate-not-fork",
+          "minValidVersion": 2,
+          "reason": "旧版はメイト以外にも +440cp 勝勢の別手があったため、即メイトが唯一解になる局面へシャープ化",
+          "skillTags": [
+            "fork.practical.choice",
+            "fork.condition.false_positive"
+          ]
+        },
+        {
+          "questionId": "q-prac-4-defense-decision",
+          "minValidVersion": 2,
+          "reason": "旧版は白クイーン丸得の偏った局面だったため均等寄り実戦判断局面へ修正",
+          "skillTags": [
+            "fork.practical.choice",
+            "fork.defense.prevention"
+          ]
+        },
+        {
+          "questionId": "q-prac-6-black-seq-trick",
+          "minValidVersion": 2,
+          "reason": "旧版は相手が Kg2 で回避可能かつ execute-tactic 指定だったため、find-best-move の完全強制局面へ差し替え",
+          "skillTags": [
+            "fork.practical.choice",
+            "fork.pawn.center"
+          ]
+        },
+        {
+          "questionId": "q-prac-7-nonfork-develop",
+          "minValidVersion": 2,
+          "reason": "旧版は合理的な展開別解（d1e2 等）が未登録だったため追加",
+          "skillTags": [
+            "fork.practical.choice",
+            "fork.condition.false_positive"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-mastery-test",
+      "fileName": "tac-fork-mastery-test.json",
+      "contentVersion": 2,
+      "categoryId": "cat-tactics",
+      "lessonKind": "mastery_assessment",
+      "title": "フォーク総合習得確認テスト",
+      "titleEn": "Fork Mastery Assessment",
+      "description": "未見局面16問のプールから毎回8問を出題します（再受験時は未見問題を優先）。ヒント・解答表示なし初回正答率80%以上＋必須目標クリアで「習得確認済み」認定されます。",
+      "objectives": [
+        "直接的な両取りをヒントなしで見抜ける",
+        "複数手の準備・誘導を実行できる",
+        "成否・偽戦術を正確に判断できる",
+        "相手の脅威を予測・防御できる",
+        "戦術名のない実戦局面で最善の判断ができる"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [],
+      "tags": [
+        "tactics",
+        "fork",
+        "assessment"
+      ],
+      "skillTags": [
+        "fork.principle.double_attack",
+        "fork.knight.attack",
+        "fork.pawn.attack",
+        "fork.queen.attack",
+        "fork.rook.attack",
+        "fork.king.attack",
+        "fork.condition.validity",
+        "fork.condition.false_positive",
+        "fork.setup.preparation",
+        "fork.setup.decoy",
+        "fork.defense.recognition",
+        "fork.defense.prevention",
+        "fork.practical.choice"
+      ],
+      "stepCount": 1,
+      "questionCount": 16,
+      "playlistCount": 17,
+      "questionTypes": [
+        "single-move",
+        "sequence",
+        "multiple-choice",
+        "predict"
+      ],
+      "courseId": "course-tactics-fork",
+      "assessmentDrawCount": 8,
+      "assessmentPassThresholdPercent": 80,
+      "targetCourseId": "course-tactics-fork",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM depth 12 MultiPV=5 + 直接駒取り・終盤飽和・相手応手厳格検証済み (要確認警告 0)",
+        "reviewedAt": "2026-12-20"
+      },
+      "invalidatedQuestions": [
+        {
+          "questionId": "q-fm-att-4",
+          "minValidVersion": 2,
+          "reason": "旧版は Rxh4 で直接ビショップを取れるにもかかわらず Re4+ を強制する不合理な問題だったため差し替え",
+          "skillTags": [
+            "fork.rook.attack",
+            "fork.king.attack"
+          ]
+        },
+        {
+          "questionId": "q-fm-seq-1",
+          "minValidVersion": 2,
+          "reason": "旧版は通常レッスンと同一FENかつ execute-tactic 指定だったため完全未見局面へ差し替え",
+          "skillTags": [
+            "fork.setup.decoy",
+            "fork.knight.royal"
+          ]
+        },
+        {
+          "questionId": "q-fm-seq-2",
+          "minValidVersion": 2,
+          "reason": "旧版は通常レッスンと同型かつ同等展開手が多数ある局面だったため、唯一解の未見誘導局面へ差し替え",
+          "skillTags": [
+            "fork.setup.preparation",
+            "fork.pawn.center"
+          ]
+        },
+        {
+          "questionId": "q-fm-seq-3",
+          "minValidVersion": 2,
+          "reason": "旧版は相手が Kg2 で回避可能な不合理応手を含んでいたため完全強制未見局面へ差し替え",
+          "skillTags": [
+            "fork.setup.preparation",
+            "fork.pawn.center"
+          ]
+        },
+        {
+          "questionId": "q-fm-seq-4",
+          "minValidVersion": 2,
+          "reason": "旧版は通常レッスンと近接かつ execute-tactic 指定だったため完全未見の強制手順へ差し替え",
+          "skillTags": [
+            "fork.setup.decoy",
+            "fork.setup.preparation"
+          ]
+        },
+        {
+          "questionId": "q-fm-val-1",
+          "minValidVersion": 2,
+          "reason": "旧版は通常レッスンと同一FENだったため完全未見局面へ差し替え",
+          "skillTags": [
+            "fork.condition.validity",
+            "fork.condition.false_positive"
+          ]
+        },
+        {
+          "questionId": "q-fm-val-2",
+          "minValidVersion": 2,
+          "reason": "旧版は未見性が弱かったため、ポーンの支え欠如を見抜く完全未見局面へ差し替え",
+          "skillTags": [
+            "fork.condition.false_positive",
+            "fork.condition.validity"
+          ]
+        },
+        {
+          "questionId": "q-fm-def-1",
+          "minValidVersion": 2,
+          "reason": "旧版は白大優勢で同等防御手が複数未登録かつ解説文が未清書だったため差し替え",
+          "skillTags": [
+            "fork.defense.prevention"
+          ]
+        },
+        {
+          "questionId": "q-fm-def-2",
+          "minValidVersion": 2,
+          "reason": "旧版は合理別解 O-O (e8g8) が未登録だったため追加",
+          "skillTags": [
+            "fork.defense.prevention"
+          ]
+        },
+        {
+          "questionId": "q-fm-def-4",
+          "minValidVersion": 2,
+          "reason": "旧版はタダ捨て悪手（d6f4）が正解に含まれていたため除去し均等未見局面へ差し替え",
+          "skillTags": [
+            "fork.defense.prevention"
+          ]
+        },
+        {
+          "questionId": "q-fm-prac-1",
+          "minValidVersion": 2,
+          "reason": "旧版は通常レッスンと同一FENだったため完全未見局面へ差し替え",
+          "skillTags": [
+            "fork.practical.choice",
+            "fork.queen.attack"
+          ]
+        },
+        {
+          "questionId": "q-fm-prac-2",
+          "minValidVersion": 2,
+          "reason": "旧版は通常レッスンと同一FENかつ相手反撃でフォーク不成立だったため、非フォーク即メイト未見局面へ差し替え",
+          "skillTags": [
+            "fork.practical.choice",
+            "fork.king.attack"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-adv-3move",
+      "fileName": "tac-fork-adv-3move.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "3手先のフォークを作る（逆算思考）",
+      "titleEn": "Building 3-Move Forks",
+      "description": "現時点では成立していないフォークを、最終局面から逆算してユーザー3手（5プライ）の手順で組み立てる力を鍛えます。",
+      "objectives": [
+        "フォークが成立する目標マスと相手の弱点配置から逆算できる",
+        "チェックや交換の強制手をつないで3手先（5プライ）のフォークを決める",
+        "白番だけでなく黒番からも3手手順を正確に読み切れる"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [
+        "tac-fork-mastery-test"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "multimove",
+        "sequence"
+      ],
+      "skillTags": [
+        "fork.advanced.multimove",
+        "fork.setup.decoy"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "sequence"
+      ],
+      "courseId": "course-tactics-fork-advanced",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-fork-adv-remove-defender",
+      "fileName": "tac-fork-adv-remove-defender.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "守備駒の除去・犠牲と誘導フォーク",
+      "titleEn": "Deflection, Sacrifice & 3-Move Forks",
+      "description": "ルークやクイーンを2連続で交換・犠牲にして相手キングをフォーク射程に引きずり込み、3手目でフォークを完成させる技術を習得します。",
+      "objectives": [
+        "重駒の連続交換誘導から3手目（5プライ目）でK+Rフォークを決められる",
+        "白番・黒番・左右反転した配置でも同じ誘導構造を見抜ける",
+        "1手目の交換を急ぐべきか、守備駒の配置を先に確かめるべきか判断できる"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [
+        "tac-fork-adv-3move"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "sacrifice",
+        "decoy",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.remove_defender",
+        "fork.advanced.sacrifice_decoy",
+        "fork.advanced.multimove"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "sequence",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-fork-advanced",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-fork-adv-combination",
+      "fileName": "tac-fork-adv-combination.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "複合戦術から繋ぐフォーク",
+      "titleEn": "Combined Tactics Leading to Forks",
+      "description": "ピン・バックランク・開き攻撃とフォークを組み合わせた Lv.5 の複合コンビネーションを、実戦に近い局面で読み切ります。",
+      "objectives": [
+        "ピンされたポーンを逆手にとって3手先のロイヤルフォークを成立させられる",
+        "左右対称や異なるファイル配置・黒番でも複合戦術を即座に見抜ける",
+        "最終的な駒得まで正確に評価して判断できる"
+      ],
+      "difficulty": "master",
+      "difficultyLevel": 5,
+      "prerequisites": [
+        "tac-fork-adv-remove-defender"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "combination",
+        "pin",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.combination",
+        "fork.advanced.multimove"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "sequence",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-fork-advanced",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-fork-adv-branches",
+      "fileName": "tac-fork-adv-branches.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "相手の応手分岐を考慮した計算",
+      "titleEn": "Calculating Opponent Defenses & Branches",
+      "description": "相手が最善を尽くして複数通りの応手を選んできた場合でも、すべての分岐で優位を保てるかを検証する計算力と、フォークを狙うべきでない局面判断を鍛えます。",
+      "objectives": [
+        "2通り以上の有力応手分岐をそれぞれ最後まで読み切れる",
+        "「取る／逃げる」の分岐に応じて適切な決定打を選び分けられる",
+        "フォークに飛びつくべきでない局面で安全な善手を選べる"
+      ],
+      "difficulty": "master",
+      "difficultyLevel": 5,
+      "prerequisites": [
+        "tac-fork-adv-combination"
+      ],
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "branches",
+        "judgement"
+      ],
+      "skillTags": [
+        "fork.advanced.branches",
+        "fork.practical.choice"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "sequence",
+        "single-move"
+      ],
+      "courseId": "course-tactics-fork-advanced",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-fork-adv-mastery",
+      "fileName": "tac-fork-adv-mastery.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "mastery_assessment",
+      "title": "フォーク発展 習得確認テスト",
+      "titleEn": "Advanced Fork Mastery Assessment",
+      "description": "基礎コースとは独立して管理される発展確認テストです。未見問題7問のプールから5問を出題します（初回正答率80%以上＋必須目標クリアで認定）。",
+      "objectives": [
+        "3手先（5プライ）の交換誘導フォークをヒントなしで見抜ける",
+        "ピン・過負荷と絡む複合手順を白番・黒番で読み切れる",
+        "戦術が存在しない局面で単純かつ合理的な善手を選べる"
+      ],
+      "difficulty": "master",
+      "difficultyLevel": 5,
+      "prerequisites": [],
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "assessment"
+      ],
+      "skillTags": [
+        "fork.advanced.multimove",
+        "fork.advanced.remove_defender",
+        "fork.advanced.combination",
+        "fork.advanced.branches",
+        "fork.practical.choice"
+      ],
+      "stepCount": 1,
+      "questionCount": 7,
+      "playlistCount": 8,
+      "questionTypes": [
+        "sequence",
+        "single-move",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-fork-advanced",
+      "hideThemeLabel": true,
+      "assessmentDrawCount": 5,
+      "assessmentPassThresholdPercent": 80,
+      "targetCourseId": "course-tactics-fork-advanced",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-pin-basics",
+      "fileName": "tac-pin-basics.json",
+      "contentVersion": 4,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "ピンの基本解説",
+      "titleEn": "Pin Basics",
+      "description": "相手の駒を動けなくする「ピン（釘付け）」の仕組みを、基礎（必要駒のみ）から全駒の実戦問題まで3段階で学びます。",
+      "objectives": [
+        "絶対ピン（キングへのピン）の仕組みを理解する",
+        "必要な駒だけの基礎局面と、全駒の実戦局面の両方からピンを見抜ける",
+        "ルークやビショップで実戦のピンを決められる"
+      ],
+      "difficulty": "beginner",
+      "difficultyLevel": 1,
+      "prerequisites": [],
+      "tags": [
+        "tactics",
+        "pin"
+      ],
+      "skillTags": [
+        "pin.absolute.attack"
+      ],
+      "stepCount": 1,
+      "questionCount": 3,
+      "playlistCount": 4,
+      "questionTypes": [
+        "single-move",
+        "sequence"
+      ],
+      "courseId": "course-tactics-pin",
+      "chapterId": "ch-tactics",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      },
+      "invalidatedQuestions": [
+        {
+          "questionId": "q-pin-ex3-bishop",
+          "minValidVersion": 2,
+          "reason": "旧局面は事前素材差が大きく他の優勢手が存在したため、均衡局面での2手誘い出しピンへ改善",
+          "skillTags": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-pin-types-conditions",
+      "fileName": "tac-pin-types-conditions.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "絶対ピン・相対ピンと成立条件",
+      "titleEn": "Absolute Pins, Relative Pins & Validity",
+      "description": "後ろにキングがある「絶対ピン」とクイーン等がある「相対ピン」の違い、そしてピンが成立する条件・しない条件を比較しながら学びます。",
+      "objectives": [
+        "絶対ピンと相対ピンの決定的な違いを説明できる",
+        "実戦の開いた縦列から白番・黒番ともに絶対ピンを決められる",
+        "相対ピンされた駒でも動かして反撃できる「偽ピン」を見抜ける"
+      ],
+      "difficulty": "beginner",
+      "difficultyLevel": 2,
+      "prerequisites": [
+        "tac-pin-basics"
+      ],
+      "tags": [
+        "tactics",
+        "pin",
+        "conditions"
+      ],
+      "skillTags": [
+        "pin.absolute.attack",
+        "pin.relative.attack",
+        "pin.condition.validity",
+        "pin.condition.false_positive"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "single-move",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-pin",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-pin-exploit-combo",
+      "fileName": "tac-pin-exploit-combo.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "ピンへの集中攻撃と複合手順",
+      "titleEn": "Exploiting Pins & Combinations",
+      "description": "ピンされた駒にさらに攻撃を重ねる「PP on the Pinned Piece」と、他の戦術と組み合わせた複数手のコンビネーションを学びます。",
+      "objectives": [
+        "ピンされた駒へ価値の低い駒（ポーン）で圧力を加えて崩せる",
+        "絶対ピンとフォーク・誘導を組み合わせた3手手順を読み切れる",
+        "相手の応手分岐にも対応して確実に優位を築ける"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [
+        "tac-pin-types-conditions"
+      ],
+      "tags": [
+        "tactics",
+        "pin",
+        "combo",
+        "sequence"
+      ],
+      "skillTags": [
+        "pin.exploit.pressure",
+        "pin.setup.combination"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "multiple-choice",
+        "single-move",
+        "sequence"
+      ],
+      "courseId": "course-tactics-pin",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-pin-defense",
+      "fileName": "tac-pin-defense.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "ピンの予測と防御・解除",
+      "titleEn": "Defending & Breaking Pins",
+      "description": "相手からピンを仕掛けられたとき、あるいは仕掛けられる前に、キングの退避・合駒・反撃で冷静にピンを外す技術を学びます。",
+      "objectives": [
+        "相手のピンによる狙いを事前に認識できる",
+        "キングをラインから外す・合駒する・反撃する等の対処を選び分けられる",
+        "ピンを悪用しようとした相手に的確な防御手・反撃手を指せる"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "tac-pin-exploit-combo"
+      ],
+      "tags": [
+        "tactics",
+        "pin",
+        "defense"
+      ],
+      "skillTags": [
+        "pin.defense.recognition",
+        "pin.defense.prevention"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "multiple-choice",
+        "single-move",
+        "predict"
+      ],
+      "courseId": "course-tactics-pin",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-pin-mastery-test",
+      "fileName": "tac-pin-mastery-test.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "mastery_assessment",
+      "title": "ピン総合習得確認テスト",
+      "titleEn": "Pin Mastery Assessment",
+      "description": "未見問題7問のプールから5問を出題します。ヒント・解答表示なし初回正答率80%以上＋必須目標クリアで認定されます。",
+      "objectives": [
+        "絶対ピン・相対ピンをヒントなしで見抜ける",
+        "ピンを活かした複合手順・追撃を白番・黒番で実行できる",
+        "ピンの脅威と防御方法を正確に判断できる"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [],
+      "tags": [
+        "tactics",
+        "pin",
+        "assessment"
+      ],
+      "skillTags": [
+        "pin.absolute.attack",
+        "pin.relative.attack",
+        "pin.condition.validity",
+        "pin.setup.combination",
+        "pin.defense.prevention"
+      ],
+      "stepCount": 1,
+      "questionCount": 7,
+      "playlistCount": 8,
+      "questionTypes": [
+        "single-move",
+        "sequence",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-pin",
+      "hideThemeLabel": true,
+      "assessmentDrawCount": 5,
+      "assessmentPassThresholdPercent": 80,
+      "targetCourseId": "course-tactics-pin",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-multi-move-combo",
+      "fileName": "tac-multi-move-combo.json",
+      "contentVersion": 2,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "複数手の戦術問題",
+      "titleEn": "Multi-Move Tactical Combination",
+      "description": "相手の守備駒の性質を見抜き、犠牲や連続チェックを交えた複数手のコンビネーションでチェックメイトを決める実戦問題を学びます。",
+      "objectives": [
+        "バックランク（最終段）の弱点を見抜ける",
+        "守備駒を誘い出して壊す2手メイトを指せる",
+        "実践形式でキングとクイーンの連携メイトを決められる"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "tac-fork-basics",
+        "tac-pin-basics"
+      ],
+      "tags": [
+        "tactics",
+        "combination",
+        "back-rank"
+      ],
+      "skillTags": [
+        "tactics.back_rank.mate"
+      ],
+      "stepCount": 1,
+      "questionCount": 3,
+      "playlistCount": 4,
+      "questionTypes": [
+        "sequence",
+        "practice"
+      ],
+      "courseId": "course-tactics-combo",
+      "chapterId": "ch-tactics",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": false,
+        "aiReviewed": true,
+        "humanReviewed": false
+      }
+    },
+    {
+      "lessonId": "tac-skewer-basics",
+      "fileName": "tac-skewer-basics.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "スキュア（串刺し）の基本原理",
+      "titleEn": "Skewer Basics",
+      "description": "「価値の高い駒が手前、価値の低い駒が後ろ」に並んだラインを貫き、手前の駒が逃げたところで背後の駒を奪うスキュアの仕組みを学びます。",
+      "objectives": [
+        "ピンとスキュアの決定的な並び順の違いを説明できる",
+        "絶対スキュア（キング→大駒）を横列・縦列で決められる",
+        "黒番でもスキュアを見抜いてルークやクイーンを奪える"
+      ],
+      "difficulty": "beginner",
+      "difficultyLevel": 2,
+      "prerequisites": [
+        "tac-pin-basics"
+      ],
+      "tags": [
+        "tactics",
+        "skewer"
+      ],
+      "skillTags": [
+        "skewer.absolute.attack",
+        "skewer.relative.attack"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "single-move",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-skewer",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-skewer-setup",
+      "fileName": "tac-skewer-setup.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "相対スキュア・誘導と実戦応用",
+      "titleEn": "Relative Skewers & Practical Setups",
+      "description": "実戦のミドルゲームで発生する相対スキュア、キングを直線へ誘導する複数手手順、偽スキュアを見分ける成立条件を学びます。",
+      "objectives": [
+        "相手キングをバックランクから押し出すなど、複数手の串刺し・追撃を読み切れる",
+        "クイーンやルーク同士の睨み合いから決定的な駒得を奪える",
+        "背後の駒を守られたり反撃されたりする不成立形を見抜ける"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [
+        "tac-skewer-basics"
+      ],
+      "tags": [
+        "tactics",
+        "skewer",
+        "setup",
+        "sequence"
+      ],
+      "skillTags": [
+        "skewer.relative.attack",
+        "skewer.setup.decoy",
+        "skewer.condition.validity",
+        "skewer.condition.false_positive"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "single-move",
+        "sequence",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-skewer",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-skewer-defense",
+      "fileName": "tac-skewer-defense.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "スキュアの予測と防御",
+      "titleEn": "Defending Against Skewers",
+      "description": "特に終盤で致命傷になりやすいスキュアの並びを未然に防ぎ、危険なラインを外す判断力を養います。",
+      "objectives": [
+        "キングと大駒が同一ランク・ファイル・斜線に並ぶ危険を察知できる",
+        "スキュアを受ける前にラインを外す・背後の駒を守る判断ができる",
+        "相手が狙う串刺しラインを予測して安全な応手を選べる"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "tac-skewer-setup"
+      ],
+      "tags": [
+        "tactics",
+        "skewer",
+        "defense"
+      ],
+      "skillTags": [
+        "skewer.defense.prevention",
+        "skewer.practical.choice"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "predict",
+        "multiple-choice",
+        "single-move"
+      ],
+      "courseId": "course-tactics-skewer",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-skewer-mastery-test",
+      "fileName": "tac-skewer-mastery-test.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "mastery_assessment",
+      "title": "スキュア総合習得確認テスト",
+      "titleEn": "Skewer Mastery Assessment",
+      "description": "未見問題7問のプールから5問を出題します。ヒント・解答表示なし初回正答率80%以上＋必須目標クリアで認定されます。",
+      "objectives": [
+        "絶対・相対スキュアをヒントなしで見抜ける",
+        "チェック後の回収まで正確に完遂できる",
+        "スキュアの成立条件と防御原則を正しく判断できる"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [],
+      "tags": [
+        "tactics",
+        "skewer",
+        "assessment"
+      ],
+      "skillTags": [
+        "skewer.absolute.attack",
+        "skewer.relative.attack",
+        "skewer.condition.validity",
+        "skewer.defense.prevention"
+      ],
+      "stepCount": 1,
+      "questionCount": 7,
+      "playlistCount": 8,
+      "questionTypes": [
+        "sequence",
+        "single-move",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-skewer",
+      "hideThemeLabel": true,
+      "assessmentDrawCount": 5,
+      "assessmentPassThresholdPercent": 80,
+      "targetCourseId": "course-tactics-skewer",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-discovered-basics",
+      "fileName": "tac-discovered-basics.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "ディスカバードアタックとディスカバードチェック",
+      "titleEn": "Discovered Attacks & Checks",
+      "description": "手前の駒をどかすことで後ろの駒の利きを開き、相手が一度に対応できない二重の脅威を生み出す開き攻撃の仕組みを学びます。",
+      "objectives": [
+        "開き攻撃（ディスカバードアタック）の仕組みを理解する",
+        "ディスカバードチェックを使って自由な駒でクイーンを獲得できる",
+        "非チェックの開き攻撃とチェック付きの開き攻撃を使い分けられる"
+      ],
+      "difficulty": "beginner",
+      "difficultyLevel": 2,
+      "prerequisites": [
+        "tac-fork-basics"
+      ],
+      "tags": [
+        "tactics",
+        "discovered"
+      ],
+      "skillTags": [
+        "discovered.attack.basic",
+        "discovered.check.attack"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "single-move",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-discovered",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-discovered-conditions-combo",
+      "fileName": "tac-discovered-conditions-combo.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "ダブルチェック・成立条件と応用",
+      "titleEn": "Double Checks & Validity",
+      "description": "相手に合駒も捕獲も許さない最強戦術「ダブルチェック」と、黒番の開き攻撃、さらに不成立になる偽の開き攻撃を学びます。",
+      "objectives": [
+        "ダブルチェックに対して相手の唯一の合法手が「キング移動」だけだと理解する",
+        "黒番でも開き攻撃を見抜いて決定打を放てる",
+        "開いた先が防がれる「偽の開き攻撃」を見極められる"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [
+        "tac-discovered-basics"
+      ],
+      "tags": [
+        "tactics",
+        "discovered",
+        "double-check",
+        "conditions"
+      ],
+      "skillTags": [
+        "discovered.double_check.attack",
+        "discovered.condition.validity",
+        "discovered.condition.false_positive",
+        "discovered.setup.combination"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "multiple-choice",
+        "single-move"
+      ],
+      "courseId": "course-tactics-discovered",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-discovered-defense",
+      "fileName": "tac-discovered-defense.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "開き攻撃の予測と防御",
+      "titleEn": "Defending Against Discovered Attacks",
+      "description": "相手の駒が自分のキングやクイーンと「向かい合っている危険な並び」を察知し、開き攻撃を受ける前に未然に解除する防御力を鍛えます。",
+      "objectives": [
+        "間にある駒がどいたときの脅威（バッテリー）を事前に予測できる",
+        "キングやクイーンをラインから外して開き攻撃を無効化できる",
+        "逆に相手の緩手を咎めて開き攻撃を決める判断ができる"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "tac-discovered-conditions-combo"
+      ],
+      "tags": [
+        "tactics",
+        "discovered",
+        "defense"
+      ],
+      "skillTags": [
+        "discovered.defense.prevention",
+        "discovered.practical.choice"
+      ],
+      "stepCount": 2,
+      "questionCount": 4,
+      "playlistCount": 6,
+      "questionTypes": [
+        "predict",
+        "multiple-choice",
+        "single-move"
+      ],
+      "courseId": "course-tactics-discovered",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-discovered-mastery-test",
+      "fileName": "tac-discovered-mastery-test.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "mastery_assessment",
+      "title": "ディスカバードアタック総合確認テスト",
+      "titleEn": "Discovered Attack Mastery Assessment",
+      "description": "未見問題7問のプールから5問を出題します。ヒント・解答表示なし初回正答率80%以上＋必須目標クリアで認定されます。",
+      "objectives": [
+        "ディスカバードチェック・ダブルチェックをヒントなしで見抜ける",
+        "白番・黒番の両方で決定的な開き攻撃を放てる",
+        "開き攻撃の成立条件と防御原則を正しく判断できる"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [],
+      "tags": [
+        "tactics",
+        "discovered",
+        "assessment"
+      ],
+      "skillTags": [
+        "discovered.attack.basic",
+        "discovered.check.attack",
+        "discovered.double_check.attack",
+        "discovered.condition.validity",
+        "discovered.defense.prevention"
+      ],
+      "stepCount": 1,
+      "questionCount": 7,
+      "playlistCount": 8,
+      "questionTypes": [
+        "single-move",
+        "multiple-choice"
+      ],
+      "courseId": "course-tactics-discovered",
+      "hideThemeLabel": true,
+      "assessmentDrawCount": 5,
+      "assessmentPassThresholdPercent": 80,
+      "targetCourseId": "course-tactics-discovered",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-mixed-intermediate",
+      "fileName": "tac-mixed-intermediate.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "実戦混合トレーニング（中級）",
+      "titleEn": "Mixed Tactics Training (Intermediate)",
+      "description": "手筋名を伏せた状態で、攻撃・反撃・そして「派手な手筋がない局面の単純な駒取り」までを実戦と同じ感覚で判断します。",
+      "objectives": [
+        "戦術名のヒントなしで局面から最適な手筋を見つけ出せる",
+        "守備・反撃が最善となる局面を冷静に判断できる",
+        "複雑な手筋が不要な局面で単純かつ確実な駒取りを選べる"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "tac-fork-basics",
+        "tac-pin-basics",
+        "tac-skewer-basics",
+        "tac-discovered-basics"
+      ],
+      "tags": [
+        "tactics",
+        "mixed",
+        "practical"
+      ],
+      "skillTags": [
+        "mixed.tactics.selection",
+        "mixed.tactics.defense",
+        "mixed.tactics.no_tactic"
+      ],
+      "stepCount": 1,
+      "questionCount": 6,
+      "playlistCount": 7,
+      "questionTypes": [
+        "single-move"
+      ],
+      "courseId": "course-tactics-mixed",
+      "hideThemeLabel": true,
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-mixed-advanced",
+      "fileName": "tac-mixed-advanced.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "実戦混合トレーニング（上級・複数手）",
+      "titleEn": "Mixed Tactics Training (Advanced)",
+      "description": "戦術名を伏せたまま、3手先（5プライ）の連続手順・複数応手分岐・そして戦術なしの冷静な判断までを織り交ぜた上級トレーニングです。",
+      "objectives": [
+        "手がかりなしで3手先（5プライ）の決定的な連続手順を読み切れる",
+        "相手の有力な2分岐応手すべてに正しく応対できる",
+        "複雑な局面でも単純かつ安全な駒取りを正しく選択できる"
+      ],
+      "difficulty": "master",
+      "difficultyLevel": 5,
+      "prerequisites": [
+        "tac-mixed-intermediate",
+        "tac-fork-adv-mastery"
+      ],
+      "tags": [
+        "tactics",
+        "mixed",
+        "advanced",
+        "3move"
+      ],
+      "skillTags": [
+        "mixed.tactics.combination",
+        "mixed.tactics.selection",
+        "mixed.tactics.no_tactic"
+      ],
+      "stepCount": 1,
+      "questionCount": 6,
+      "playlistCount": 7,
+      "questionTypes": [
+        "sequence",
+        "single-move"
+      ],
+      "courseId": "course-tactics-mixed",
+      "hideThemeLabel": true,
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "tac-mixed-mastery-test",
+      "fileName": "tac-mixed-mastery-test.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "mastery_assessment",
+      "title": "戦術混合 総合習得確認テスト",
+      "titleEn": "Mixed Tactics Mastery Assessment",
+      "description": "フォーク・ピン・スキュア・開き攻撃・戦術なしの6問すべてを戦術名非表示で出題します（初回正答率80%以上で認定）。",
+      "objectives": [
+        "戦術名なしで4種の戦術を正確に判別・実行できる",
+        "3手先（5プライ）の連続手順をヒントなしで完遂できる",
+        "戦術が存在しない局面で単純な駒取り・安全手を選択できる"
+      ],
+      "difficulty": "master",
+      "difficultyLevel": 5,
+      "prerequisites": [],
+      "tags": [
+        "tactics",
+        "mixed",
+        "assessment"
+      ],
+      "skillTags": [
+        "mixed.tactics.selection",
+        "mixed.tactics.combination",
+        "mixed.tactics.defense",
+        "mixed.tactics.no_tactic"
+      ],
+      "stepCount": 1,
+      "questionCount": 6,
+      "playlistCount": 7,
+      "questionTypes": [
+        "sequence",
+        "single-move"
+      ],
+      "courseId": "course-tactics-mixed",
+      "hideThemeLabel": true,
+      "assessmentDrawCount": 6,
+      "assessmentPassThresholdPercent": 80,
+      "targetCourseId": "course-tactics-mixed",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": true,
+        "aiReviewed": true,
+        "humanReviewed": false,
+        "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+        "reviewedAt": "2026-12-22"
+      }
+    },
+    {
+      "lessonId": "opn-italian-intro",
+      "fileName": "opn-italian-intro.json",
+      "contentVersion": 2,
+      "categoryId": "cat-openings",
+      "lessonKind": "standard",
+      "title": "オープニングの手順再現（イタリアンゲーム入門）",
+      "titleEn": "Italian Game Introduction",
+      "description": "代表的なオープニング「イタリアンゲーム」の基本手順から、黒の2通りの応手（f7攻防とジオコ・ピアノ）まで順を追って学びます。",
+      "objectives": [
+        "イタリアンゲームの基本3手を順番に再現できる",
+        "黒の3... Nf6に対する4. Ng5の狙いと防御手4... d5を理解する",
+        "ジオコ・ピアノ（3... Bc5）の形を理解し、展開方針を自由に試せる"
+      ],
+      "difficulty": "beginner",
+      "difficultyLevel": 1,
+      "prerequisites": [],
+      "tags": [
+        "opening",
+        "italian-game",
+        "giuoco-piano"
+      ],
+      "skillTags": [
+        "opening.italian.main.white",
+        "opening.italian.giuoco_piano.black",
+        "opening.principles.development"
+      ],
+      "stepCount": 3,
+      "questionCount": 3,
+      "playlistCount": 6,
+      "questionTypes": [
+        "sequence",
+        "predict",
+        "free-study"
+      ],
+      "courseId": "course-opn-principles",
+      "chapterId": "ch-openings",
+      "side": "both",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": false,
+        "aiReviewed": true,
+        "humanReviewed": false
+      }
+    },
+    {
+      "lessonId": "str-multi-solution-choices",
+      "fileName": "str-multi-solution-choices.json",
+      "contentVersion": 1,
+      "categoryId": "cat-strategy",
+      "lessonKind": "standard",
+      "title": "正解が複数存在する局面問題",
+      "titleEn": "Multiple Valid Solutions",
+      "description": "チェスでは唯一の最善手だけでなく、同じ戦略目標を満たす複数の好手や手順前後が存在します。3つの実戦例題で柔軟な判断力を養います。",
+      "objectives": [
+        "中央支配と駒展開につながる複数の初手から自分の手を選べる",
+        "手順前後（トランスポジション）でも同じ目標局面を作れる",
+        "1. e4 e5 の局面から複数の自然な展開手を選べる"
+      ],
+      "difficulty": "beginner",
+      "difficultyLevel": 2,
+      "prerequisites": [],
+      "tags": [
+        "strategy",
+        "opening-principles",
+        "multi-solution"
+      ],
+      "skillTags": [
+        "strategy.choice.multi_solution"
+      ],
+      "stepCount": 1,
+      "questionCount": 3,
+      "playlistCount": 4,
+      "questionTypes": [
+        "single-move",
+        "sequence"
+      ],
+      "courseId": "course-str-evaluation",
+      "chapterId": "ch-opening-principles",
+      "verification": {
+        "ruleVerified": true,
+        "engineVerified": false,
+        "aiReviewed": true,
+        "humanReviewed": false
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { getLessonById } from '@/data/lessonRepository';
+import { loadLessonByIdFromFs } from './helpers/loadAllLessonsNode';
 import {
   evaluateMasteryAssessment,
   selectAssessmentQuestions,
@@ -36,7 +36,7 @@ describe('習得確認テストエンジン (masteryEvaluator + assessmentMode)'
   });
 
   it('全履歴（全受験履歴＋questionHistory）を参照して未見問題を優先抽出し、不足時は既出補完を明示識別する', async () => {
-    const lesson = getLessonById('tac-fork-mastery-test')!;
+    const lesson = loadLessonByIdFromFs('tac-fork-mastery-test');
 
     // 1回目: 未見16問から8問抽出
     const pick1 = selectAssessmentQuestions(lesson, new Set(), () => 0.1);
@@ -136,7 +136,7 @@ describe('習得確認テストエンジン (masteryEvaluator + assessmentMode)'
   });
 
   it('確認テスト中はヒント・解答表示・やり直し・スキップが無効で、初回誤答後は確定し途中再開でも問題セットを維持する', () => {
-    const lesson = getLessonById('tac-fork-mastery-test')!;
+    const lesson = loadLessonByIdFromFs('tac-fork-mastery-test');
     const picked = selectAssessmentQuestions(lesson, new Set(), () => 0);
 
     let state = createFreshLessonSession(lesson, 1000, {
@@ -177,7 +177,7 @@ describe('習得確認テストエンジン (masteryEvaluator + assessmentMode)'
   });
 
   it('全問正解なら合格 (passed: true)、1問誤答以下・基準未達なら不合格で弱点レッスンを返す', () => {
-    const lesson = getLessonById('tac-fork-mastery-test')!;
+    const lesson = loadLessonByIdFromFs('tac-fork-mastery-test');
     const picked = selectAssessmentQuestions(lesson, new Set(), () => 0);
 
     // 合格シミュレーション（全8問初回正解）

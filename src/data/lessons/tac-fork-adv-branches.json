@@ -1,0 +1,445 @@
+{
+  "lessonId": "tac-fork-adv-branches",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork-advanced",
+  "lessonKind": "standard",
+  "difficulty": "master",
+  "difficultyLevel": 5,
+  "difficultyFactors": {
+    "prerequisites": 4,
+    "recognition": 5,
+    "candidates": 5,
+    "defense": 5,
+    "combination": 5,
+    "evaluation": 5
+  },
+  "prerequisites": [
+    "tac-fork-adv-combination"
+  ],
+  "title": "相手の応手分岐を考慮した計算",
+  "titleEn": "Calculating Opponent Defenses & Branches",
+  "description": "相手が最善を尽くして複数通りの応手を選んできた場合でも、すべての分岐で優位を保てるかを検証する計算力と、フォークを狙うべきでない局面判断を鍛えます。",
+  "objectives": [
+    "2通り以上の有力応手分岐をそれぞれ最後まで読み切れる",
+    "「取る／逃げる」の分岐に応じて適切な決定打を選び分けられる",
+    "フォークに飛びつくべきでない局面で安全な善手を選べる"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "advanced",
+    "branches",
+    "judgement"
+  ],
+  "skillTags": [
+    "fork.advanced.branches",
+    "fork.practical.choice"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-fab-1",
+      "title": "「相手がこう返したら？」を2分岐以上で確認する",
+      "body": "実戦では相手が都合よく取り返してくれるとは限りません。チェックや脅威を放ったあと、「取り返す分岐」と「キングで逃げる分岐」のそれぞれに確実な返し手があるかを、着手前に頭の中で確認する習慣をつけましょう。",
+      "fen": "2r2rk1/ppqb1ppp/2n1p3/3p1N2/3P4/4P3/PPQ1BPPP/2R2RK1 w - - 0 25",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "f5",
+          "to": "e7",
+          "color": "green"
+        },
+        {
+          "from": "c2",
+          "to": "c7",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c6",
+          "type": "attack"
+        },
+        {
+          "square": "c8",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [
+        "f5e7",
+        "c6e7",
+        "c2c7"
+      ],
+      "demoMoveComments": {
+        "1": "1. Ne7+! 分岐A: 1... Nxe7 には…",
+        "2": "c6 ナイトが離れて c7 クイーンが無防備に！",
+        "3": "2. Qxc7 でクイーン獲得。分岐B: 1... Kh8 なら 2. Nxc8 でルーク得です！"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-fab-2",
+      "title": "派手な戦術がないときは「冷静な駒取り・安全手」",
+      "body": "フォークの形が浮かばないのに無理やり駒を犠牲にしてはいけません。次の問題群では、複数応手の分岐計算に加えて「戦術ではなく最もシンプルな善手」を見抜く判断問題にも挑戦します。",
+      "fen": "r2q1rk1/ppp2ppp/4p3/3p4/1b1P4/2NB4/PPPQ1PPP/R3R1K1 w - - 0 18",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-fab-1-overload-branch",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "2r2rk1/ppqb1ppp/2n1p3/3p1N2/3P4/4P3/PPQ1BPPP/2R2RK1 w - - 0 25",
+      "orientation": "w",
+      "shortInstruction": "白番：2つの有力応手（取る・逃げる）を読み切ろう",
+      "instruction": "白番：1手目のチェックに対して、黒には「取る」と「逃げる」の2つの応手があります。どちらが返ってきても正確に決定打を決めてください。",
+      "explanation": "1. Ne7+! が c6 ナイトの過負荷と c8 ルークを突く両取りです。1... Nxe7 には 2. Qxc7、1... Kh8 には 2. Nxc8 でいずれの分岐でも大優勢です。",
+      "solutionLines": [
+        {
+          "move": "f5e7",
+          "comment": "1. Ne7+! 相手は「取る」か「逃げる」か選ばされます。",
+          "replies": [
+            {
+              "move": "c6e7",
+              "comment": "分岐1（取る）: 1... Nxe7 で c7 が無防備になりました！",
+              "next": [
+                {
+                  "move": "c2c7",
+                  "comment": "完璧！2. Qxc7 でクイーン獲得です。"
+                }
+              ]
+            },
+            {
+              "move": "g8h8",
+              "comment": "分岐2（逃げる）: 1... Kh8 でした。ルークを捕獲しましょう。",
+              "next": [
+                {
+                  "move": "e7c8",
+                  "comment": "完璧！2. Nxc8 でルーク獲得です。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {
+        "level1": "c6 の黒ナイトと c8 の黒ルーク、c7 の黒クイーンの守備関係に注目してください。",
+        "level2": "f5 ナイトで e7 にチェックをかけてみましょう。",
+        "level3": "1. Ne7+ (f5→e7) → Nxe7 なら 2. Qxc7、Kh8 なら 2. Nxc8。"
+      },
+      "feedback": {
+        "correct": "素晴らしい！両方の分岐を読み切って正確に仕留めました。",
+        "incorrect": "e7 チェックに対して黒がどう応じるか2通りとも確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f5",
+          "to": "e7",
+          "color": "green"
+        },
+        {
+          "from": "c2",
+          "to": "c7",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "branches"
+      ],
+      "skillTags": [
+        "fork.advanced.branches",
+        "fork.advanced.combination"
+      ]
+    },
+    {
+      "questionId": "q-fab-2-pin-branch",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "r2q2k1/pp3ppp/2n5/3N4/3P2Q1/8/PP3PPP/4R1K1 w - - 0 25",
+      "orientation": "w",
+      "shortInstruction": "白番3手（5プライ）：逃げ場2分岐まで読み切ろう",
+      "instruction": "白番（3手）：黒キングが e8 への強制誘導のあと f8 か h8 のどちらへ逃げても、確実に仕留め切ってください。",
+      "explanation": "1. Re8+! Qxe8 2. Nf6+! に対して 2... Kf8 でも 2... Kh8 でも 3. Nxe8 でクイーンを獲得できます。",
+      "solutionLines": [
+        {
+          "move": "e1e8",
+          "comment": "1. Re8+! まず誘導チェック！",
+          "replies": [
+            {
+              "move": "d8e8",
+              "comment": "1... Qxe8 が強制です。ピン利用のフォークを！",
+              "next": [
+                {
+                  "move": "d5f6",
+                  "comment": "2. Nf6+! 相手キングの逃げ場は2箇所あります。",
+                  "replies": [
+                    {
+                      "move": "g8f8",
+                      "comment": "分岐1: 2... Kf8 でした。仕上げを！",
+                      "next": [
+                        {
+                          "move": "f6e8",
+                          "comment": "完璧！3. Nxe8 でクイーン獲得です。"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g8h8",
+                      "comment": "分岐2: 2... Kh8 でした。仕上げを！",
+                      "next": [
+                        {
+                          "move": "f6e8",
+                          "comment": "完璧！3. Nxe8 でクイーン獲得です。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {
+        "level1": "g7 のピンを活かして 3 手先を読み切りましょう。",
+        "level2": "1. Re8+! から始めます。",
+        "level3": "1. Re8+ → Qxe8 → 2. Nf6+ → Kf8/Kh8 → 3. Nxe8。"
+      },
+      "feedback": {
+        "correct": "正確です！逃げ場の両分岐を確認して完遂できました。",
+        "incorrect": "e8 誘導→f6 チェックの3手手順を確認してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        },
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "branches",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.branches",
+        "fork.advanced.multimove"
+      ]
+    },
+    {
+      "questionId": "q-fab-3-black-branch",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "4r1k1/pp3ppp/8/6q1/3n4/2N5/PP3PPP/R2Q2K1 b - - 0 25",
+      "orientation": "b",
+      "shortInstruction": "黒番3手（5プライ）：白キングの退避分岐を確認して決めよう",
+      "instruction": "黒番（3手）：e1 への誘導後の白キング退避2分岐（Kf1 / Kh1）を見込んで最後まで決めてください。",
+      "explanation": "1... Re1+! 2. Qxe1 Nf3+!（g2 ピン）で 3. Kf1 でも 3. Kh1 でも 3... Nxe1 でクイーンを獲得できます。",
+      "solutionLines": [
+        {
+          "move": "e8e1",
+          "comment": "1... Re1+! 白クイーンを誘導しました！",
+          "replies": [
+            {
+              "move": "d1e1",
+              "comment": "2. Qxe1 が強制です。決め手をどうぞ！",
+              "next": [
+                {
+                  "move": "d4f3",
+                  "comment": "2... Nf3+! 白キングの逃げ場を確認してください。",
+                  "replies": [
+                    {
+                      "move": "g1f1",
+                      "comment": "分岐1: 3. Kf1 でした。捕獲しましょう！",
+                      "next": [
+                        {
+                          "move": "f3e1",
+                          "comment": "完璧！3... Nxe1 で逆転勝ちです。"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g1h1",
+                      "comment": "分岐2: 3. Kh1 でした。捕獲しましょう！",
+                      "next": [
+                        {
+                          "move": "f3e1",
+                          "comment": "完璧！3... Nxe1 で逆転勝ちです。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {
+        "level1": "g2 ポーンは黒クイーン g5 の直線上に釘付けになっています。",
+        "level2": "1... Re1+! から入ってください。",
+        "level3": "1... Re1+ → Qxe1 → 2... Nf3+ → Kf1/Kh1 → 3... Nxe1。"
+      },
+      "feedback": {
+        "correct": "見事です！黒番でも逃げ場の両分岐まで読み切れました。",
+        "incorrect": "e1 誘導→f3 フォークの 3 手手順を読みましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e8",
+          "to": "e1",
+          "color": "blue"
+        },
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "black",
+        "branches",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.branches",
+        "fork.advanced.multimove"
+      ]
+    },
+    {
+      "questionId": "q-fab-4-no-fork-cap",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "practical",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q1rk1/ppp2ppp/4pn2/2bp4/1n1P4/2NB1N2/PPPQ1PPP/R3R1K1 w - - 0 18",
+      "orientation": "w",
+      "shortInstruction": "実戦判断：フォークにこだわらず最も合理的な一手を指そう",
+      "instruction": "白番：派手な両取りはありませんが、黒の駒の配置に隙があります。最も確実に素材得できる合理的な一手を指してください。",
+      "explanation": "1. dxc5! で単純に無防備な黒ビショップを獲得できます。難しい戦術がなくても「守られていない駒を安全に取る」のが実戦で最重要です。",
+      "acceptedMoves": [
+        "d4c5"
+      ],
+      "hints": {
+        "level1": "まず CCT（チェック・キャプチャー・脅威）のうち「守りのない駒を取れる手」がないか調べましょう。",
+        "level2": "d4 のポーンが斜めに攻撃している黒の大駒を見てください。",
+        "level3": "dxc5 (d4→c5) を指してください。"
+      },
+      "feedback": {
+        "correct": "冷静な判断です！フォークがなくても単純な駒取りで確実に勝てます。",
+        "incorrect": "複雑な手順の前に、今すぐ安全に取れる相手の駒がないか確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "c5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "c5",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "practical",
+        "no-tactic"
+      ],
+      "skillTags": [
+        "fork.practical.choice",
+        "mixed.tactics.no_tactic"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-fab-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-fab-1-overload-branch"
+    },
+    {
+      "kind": "question",
+      "id": "q-fab-2-pin-branch"
+    },
+    {
+      "kind": "question",
+      "id": "q-fab-3-black-branch"
+    },
+    {
+      "kind": "step",
+      "id": "step-fab-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-fab-4-no-fork-cap"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-adv-combination",
+    "tac-fork-adv-mastery"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

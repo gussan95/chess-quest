@@ -168,6 +168,198 @@
       "label": "複数正解の戦略判断",
       "description": "目的を満たす複数の合理的手と手順前後の理解。",
       "categoryId": "cat-strategy"
+    },
+    {
+      "tagId": "fork.advanced.multimove",
+      "label": "3手先以上のフォーク構想",
+      "description": "現時点では成立していないフォークを数手先の最終局面から逆算して作る力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.advanced.remove_defender",
+      "label": "守備駒除去からのフォーク",
+      "description": "フォーク地点や標的を守る駒を除去・交換してから両取りを決める戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.advanced.sacrifice_decoy",
+      "label": "駒犠牲・キング誘導フォーク",
+      "description": "駒犠牲によって相手キングや大駒を誘導し、決定的なフォークへ結びつける手筋。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.advanced.combination",
+      "label": "複合戦術とフォーク",
+      "description": "ピン・ディスカバード・メイト脅威とフォークを組み合わせたコンビネーション。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "fork.advanced.branches",
+      "label": "応手分岐の計算（フォーク）",
+      "description": "相手の有力な複数応手をそれぞれ読み切り、どの分岐でも優位を確保する計算力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "pin.relative.attack",
+      "label": "相対ピンによる攻撃",
+      "description": "クイーンなど価値の高い駒を背後にした駒を釘付けにする戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "pin.condition.validity",
+      "label": "ピンの成立条件",
+      "description": "ピンされている駒が守られているか・解除されないかを見極める力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "pin.condition.false_positive",
+      "label": "偽ピンの見極め",
+      "description": "相対ピンの駒が動いてメイトや反撃を返されないか確認する力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "pin.exploit.pressure",
+      "label": "ピンへの集中攻撃",
+      "description": "釘付けにされた駒へポーンや小駒で圧力を重ねて決定打を作る戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "pin.setup.combination",
+      "label": "ピンを伴う複合手順",
+      "description": "誘導や守備駒除去を組み合わせて決定的なピンを成立させる手筋。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "pin.defense.recognition",
+      "label": "相手ピンの脅威予測",
+      "description": "相手のピンによる圧力や致命的な崩れを事前に見抜く力。",
+      "categoryId": "cat-defense"
+    },
+    {
+      "tagId": "pin.defense.prevention",
+      "label": "ピンの防御と解除",
+      "description": "合駒・キング退避・カウンターピン等でピンを安全に解消する技術。",
+      "categoryId": "cat-defense"
+    },
+    {
+      "tagId": "pin.practical.choice",
+      "label": "実戦でのピン判断",
+      "description": "戦術名のない実戦局面でピンを活用・回避・防御する判断力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "skewer.absolute.attack",
+      "label": "絶対スキュア（キング串刺し）",
+      "description": "チェックでキングを退かせ、背後の大駒を獲得する串刺し戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "skewer.relative.attack",
+      "label": "相対スキュア（大駒串刺し）",
+      "description": "クイーンやルークを狙って逃げさせ、背後の駒を獲得する戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "skewer.condition.validity",
+      "label": "スキュアの成立条件",
+      "description": "攻撃駒の安全・合駒の有無・背後の駒の守りから成否を見抜く力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "skewer.condition.false_positive",
+      "label": "偽スキュアの見極め",
+      "description": "前面の駒が反撃したり背後を守りながら逃げられる形を見抜く力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "skewer.setup.decoy",
+      "label": "誘導・準備によるスキュア",
+      "description": "チェックや駒交換で相手の大駒をライン上へ誘導して串刺しにする手筋。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "skewer.defense.prevention",
+      "label": "スキュアの防御と回避",
+      "description": "直線・斜線の並びを避け、背後の駒を守る・合駒等で被害を防ぐ力。",
+      "categoryId": "cat-defense"
+    },
+    {
+      "tagId": "skewer.practical.choice",
+      "label": "実戦でのスキュア判断",
+      "description": "戦術名のない局面でスキュアの実行・回避を見分ける判断力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "discovered.attack.basic",
+      "label": "ディスカバードアタック",
+      "description": "前の駒を動かすことで背後の駒の利きを開く開き攻撃。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "discovered.check.attack",
+      "label": "ディスカバードチェック",
+      "description": "開き攻撃で相手キングにチェックをかけ、動く駒で自由に戦果を挙げる戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "discovered.double_check.attack",
+      "label": "ダブルチェック",
+      "description": "2つの駒が同時にチェックをかけ、キング移動しか許さない強力な戦術。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "discovered.condition.validity",
+      "label": "開き攻撃の成立条件",
+      "description": "移動する駒が確実に脅威を作れるか、ライン遮断や反撃がないか判断する力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "discovered.condition.false_positive",
+      "label": "偽の開き攻撃の見極め",
+      "description": "開いた先が守られている・チェックが返される等の不成立形を見抜く力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "discovered.setup.combination",
+      "label": "バッテリー準備と複合開き攻撃",
+      "description": "駒を重ねて開き攻撃の形を作り、複数手の誘導で決定打を放つ手筋。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "discovered.defense.prevention",
+      "label": "開き攻撃の予測と防御",
+      "description": "向かい合うラインの危険を察知し、事前に外す・遮断して防ぐ力。",
+      "categoryId": "cat-defense"
+    },
+    {
+      "tagId": "discovered.practical.choice",
+      "label": "実戦での開き攻撃判断",
+      "description": "戦術名のない局面で開き攻撃を活かす・防ぐ判断力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "mixed.tactics.selection",
+      "label": "混合戦術の識別と判断",
+      "description": "戦術名の手がかりなしで最適な手筋を見つけ出す実戦判断力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "mixed.tactics.combination",
+      "label": "複数戦術コンビネーション",
+      "description": "フォーク・ピン・スキュア・開き攻撃を組み合わせた計算力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "mixed.tactics.defense",
+      "label": "戦術脅威の防御判断",
+      "description": "相手の戦術的な狙いを見抜き、正確に受け切る防御力。",
+      "categoryId": "cat-defense"
+    },
+    {
+      "tagId": "mixed.tactics.no_tactic",
+      "label": "戦術なし・基本善手の判断",
+      "description": "派手な戦術に飛びつかず、単純な駒取りや安全手を選ぶ冷静な判断力。",
+      "categoryId": "cat-tactics"
     }
   ]
 }

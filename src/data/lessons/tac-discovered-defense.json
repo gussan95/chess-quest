@@ -1,0 +1,357 @@
+{
+  "lessonId": "tac-discovered-defense",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-discovered",
+  "lessonKind": "standard",
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "difficultyFactors": {
+    "prerequisites": 2,
+    "recognition": 3,
+    "candidates": 3,
+    "defense": 4,
+    "combination": 2,
+    "evaluation": 3
+  },
+  "prerequisites": [
+    "tac-discovered-conditions-combo"
+  ],
+  "title": "開き攻撃の予測と防御",
+  "titleEn": "Defending Against Discovered Attacks",
+  "description": "相手の駒が自分のキングやクイーンと「向かい合っている危険な並び」を察知し、開き攻撃を受ける前に未然に解除する防御力を鍛えます。",
+  "objectives": [
+    "間にある駒がどいたときの脅威（バッテリー）を事前に予測できる",
+    "キングやクイーンをラインから外して開き攻撃を無効化できる",
+    "逆に相手の緩手を咎めて開き攻撃を決める判断ができる"
+  ],
+  "tags": [
+    "tactics",
+    "discovered",
+    "defense"
+  ],
+  "skillTags": [
+    "discovered.defense.prevention",
+    "discovered.practical.choice"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-dcd-1",
+      "title": "「今は遮られているから安心」が最大の落とし穴",
+      "body": "自分のキングやクイーンが相手のルーク・ビショップと一直線に並んでいれば、間に自分の駒や相手の駒が1つあっても安全ではありません。相手の駒が1回動くだけで「開きチェック」が炸裂してしまいます。",
+      "fen": "r3k2r/ppp2ppp/6q1/3pN3/3P4/8/PPP2PPP/R2QR1K1 w - - 0 20",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "e5",
+          "to": "g6",
+          "color": "green"
+        },
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "g6",
+          "type": "attack"
+        },
+        {
+          "square": "e8",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-dcd-2",
+      "title": "危険ラインの早期解消：キャスリングと退避",
+      "body": "最も確実な予防は「自分のキング・クイーンを相手の直線上から先に外す」ことです。特に e ファイルや d ファイルが開きかけているときは、1手遅れると致命傷になります。",
+      "fen": "3q1rk1/ppprbppp/4p3/8/2BnP3/2N5/PPPQ1PPP/R4RK1 w - - 0 24",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d7",
+          "to": "d2",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "d2",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-dcd-1-predict",
+      "role": "check",
+      "type": "predict",
+      "answerMode": "choice",
+      "stepPhase": "defense",
+      "questionPurpose": "understand-threat",
+      "fen": "3q1rk1/ppprbppp/4p3/8/2BnP3/2N5/PPPQ1PPP/R4RK1 w - - 0 24",
+      "orientation": "w",
+      "instruction": "白番で無関係な端のポーン（a3 など）を指してしまうと、黒のどんな決定打を受けますか？",
+      "explanation": "d4 の黒ナイトが動くだけで d7 ルークが d2 の白クイーンに襲いかかります。特に 1... Nf3+! がディスカバードチェックとなり、クイーンを失います。",
+      "options": [
+        {
+          "id": "a",
+          "label": "1... Nf3+! のディスカバードチェックで d2 の白クイーンを取られる"
+        },
+        {
+          "id": "b",
+          "label": "1... Bc5 によるビショップフォークを受ける"
+        },
+        {
+          "id": "c",
+          "label": "1... f5 によるポーンブレイクを受ける"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "d ファイル上の d2 クイーン、d4 ナイト、d7 ルークの並びを見てください。"
+      },
+      "feedback": {
+        "correct": "鋭い予測です！今は遮られていても1手先で崩壊します。",
+        "incorrect": "d ファイルで向かい合っている駒を確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "red"
+        },
+        {
+          "from": "d7",
+          "to": "d2",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "d2",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "defense",
+        "predict"
+      ],
+      "skillTags": [
+        "discovered.defense.prevention"
+      ]
+    },
+    {
+      "questionId": "q-dcd-2-prevent-choice",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "defense",
+      "questionPurpose": "choose-reasonable",
+      "fen": "r3k2r/ppp2ppp/6q1/3pN3/3P4/8/PPP2PPP/R2QR1K1 b - - 0 20",
+      "orientation": "b",
+      "instruction": "黒が「1. Nxg6+!（ディスカバードチェック＋クイーン取り）」を防ぐための最も基本的な思考はどれですか？",
+      "explanation": "「相手の e1 ルークと自分の e8 キングが向かい合っている」ことと「g6 クイーンがナイト射程にある」ことの両方を察知し、クイーン退避やキング移動で危険な並びを解消します。",
+      "options": [
+        {
+          "id": "a",
+          "label": "対向する直線（e 筋）からキングを外すか、狙われるクイーンを安全なマスへ退避する"
+        },
+        {
+          "id": "b",
+          "label": "端のポーンを進めて攻撃の準備をする"
+        },
+        {
+          "id": "c",
+          "label": "e5 のナイトに攻撃を足さず放置する"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "開きチェックは「直線上の並び」＋「動いた先の獲物」で成立します。"
+      },
+      "feedback": {
+        "correct": "正確です！常に「向かい合っている危険なライン」を警戒しましょう。",
+        "incorrect": "並びと標的のどちらかを解消する選択肢を選びましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "defense",
+        "concept"
+      ],
+      "skillTags": [
+        "discovered.defense.prevention"
+      ]
+    },
+    {
+      "questionId": "q-dcd-3-punish",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "defense",
+      "questionPurpose": "find-best-move",
+      "fen": "r3k2r/ppp2ppp/6q1/3pN3/3P4/8/PPP2PPP/R2QR1K1 w - - 0 20",
+      "orientation": "w",
+      "shortInstruction": "白番：防御を怠った黒陣をディスカバードチェックで咎めよう",
+      "instruction": "白番：黒が e 筋の危険な並びとクイーンの位置を放置しました。最も決定的な一手を指してください。",
+      "explanation": "1. Nxg6+! で e1 ルークのチェックを開きつつ黒クイーン g6 を丸ごと獲得できます。",
+      "acceptedMoves": [
+        "e5g6"
+      ],
+      "hints": {
+        "level1": "e1 ルークのラインを塞いでいる自分のナイトに注目してください。",
+        "level2": "そのナイトで黒クイーンを奪いながらチェックを開きましょう。",
+        "level3": "Nxg6+ (e5→g6)。"
+      },
+      "feedback": {
+        "correct": "的確！放置された開きチェックの隙を逃さず決めました。",
+        "incorrect": "e5 ナイトで取れる最も大きな獲物を確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "g6",
+          "color": "green"
+        },
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "g6",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "practical"
+      ],
+      "skillTags": [
+        "discovered.practical.choice"
+      ]
+    },
+    {
+      "questionId": "q-dcd-4-check-habit",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "defense",
+      "questionPurpose": "choose-reasonable",
+      "fen": "r2q1rk1/ppp3pp/2np1n2/3Np3/2B1P3/8/PPP2PPP/R2Q1RK1 b - - 0 24",
+      "orientation": "b",
+      "instruction": "実戦で相手のディスカバードアタックを未然に防ぐために、毎ターン確認すべき「チェック癖」として最も有効なものはどれですか？",
+      "explanation": "自分のキングやクイーンと「同じ縦列・横列・斜線」に相手の遠距離駒（R/B/Q）がいないかを確認する習慣があれば、ほとんどの開き攻撃を事前に察知できます。",
+      "options": [
+        {
+          "id": "a",
+          "label": "自分のキングやクイーンと一直線に向かい合っている相手のR・B・Qがないか確認する"
+        },
+        {
+          "id": "b",
+          "label": "相手のポーンの数だけを数える"
+        },
+        {
+          "id": "c",
+          "label": "自分のナイトが盤面の中央にいるかだけを見る"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "開き攻撃は必ず「遠距離駒の直線」から発生します。"
+      },
+      "feedback": {
+        "correct": "その通りです！この 1 秒のスキャンだけで実戦のうっかり負けを大幅に減らせます。",
+        "incorrect": "背後に潜む「遠距離駒」の位置を常に意識しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "defense",
+        "concept"
+      ],
+      "skillTags": [
+        "discovered.defense.prevention"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-dcd-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcd-1-predict"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcd-2-prevent-choice"
+    },
+    {
+      "kind": "step",
+      "id": "step-dcd-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcd-3-punish"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcd-4-check-habit"
+    }
+  ],
+  "relatedLessons": [
+    "tac-discovered-conditions-combo",
+    "tac-discovered-mastery-test"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

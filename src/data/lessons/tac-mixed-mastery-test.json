@@ -1,0 +1,415 @@
+{
+  "lessonId": "tac-mixed-mastery-test",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-mixed",
+  "lessonKind": "mastery_assessment",
+  "hideThemeLabel": true,
+  "title": "戦術混合 総合習得確認テスト",
+  "titleEn": "Mixed Tactics Mastery Assessment",
+  "description": "フォーク・ピン・スキュア・開き攻撃・戦術なしの6問すべてを戦術名非表示で出題します（初回正答率80%以上で認定）。",
+  "objectives": [
+    "戦術名なしで4種の戦術を正確に判別・実行できる",
+    "3手先（5プライ）の連続手順をヒントなしで完遂できる",
+    "戦術が存在しない局面で単純な駒取り・安全手を選択できる"
+  ],
+  "learningObjectives": [
+    {
+      "objectiveId": "obj-mixm-sel",
+      "label": "戦術識別と連続手順",
+      "required": true,
+      "requiredSkillTags": [
+        "mixed.tactics.selection",
+        "mixed.tactics.combination"
+      ],
+      "minAccuracy": 50
+    },
+    {
+      "objectiveId": "obj-mixm-jud",
+      "label": "防御・戦術なし判断",
+      "required": true,
+      "requiredSkillTags": [
+        "mixed.tactics.no_tactic"
+      ],
+      "minAccuracy": 50
+    }
+  ],
+  "difficulty": "master",
+  "difficultyLevel": 5,
+  "difficultyFactors": {
+    "prerequisites": 4,
+    "recognition": 5,
+    "candidates": 5,
+    "defense": 5,
+    "combination": 5,
+    "evaluation": 5
+  },
+  "prerequisites": [],
+  "tags": [
+    "tactics",
+    "mixed",
+    "assessment"
+  ],
+  "skillTags": [
+    "mixed.tactics.selection",
+    "mixed.tactics.combination",
+    "mixed.tactics.defense",
+    "mixed.tactics.no_tactic"
+  ],
+  "assessmentConfig": {
+    "passThresholdPercent": 80,
+    "drawCount": 6,
+    "disallowHints": true,
+    "disallowReveal": true,
+    "hideThemeLabel": true,
+    "targetCourseId": "course-tactics-mixed",
+    "poolGroups": [
+      {
+        "groupId": "tactical",
+        "label": "戦術実行",
+        "drawCount": 5,
+        "requiredMinCorrect": 3
+      },
+      {
+        "groupId": "judge",
+        "label": "総合判断",
+        "drawCount": 1,
+        "requiredMinCorrect": 0
+      }
+    ]
+  },
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-mixm-notice",
+      "title": "戦術混合 確認テストの注意事項",
+      "body": "全6問とも戦術名は非表示です。\n\n・ヒント・解答表示・やり直し・スキップはできません。\n・各問題は初回回答で確定します。\n・初回正答率80%以上（5/6以上）＋必須目標クリアで認定されます。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": false,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-mixm-1-3m-w",
+      "role": "application",
+      "type": "sequence",
+      "poolGroup": "tactical",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "3rk2r/ppq2pp1/7p/4N3/8/8/PP1R1PPP/3Q2K1 w - - 0 30",
+      "orientation": "w",
+      "instruction": "白番：最も大きな戦果を挙げる連続手順を指してください。",
+      "explanation": "1. Rxd8+! Qxd8 2. Qxd8+! Kxd8 3. Nxf7+!（2連交換誘導→K+Rフォーク）でルークを獲得します。",
+      "solutionLines": [
+        {
+          "move": "d2d8",
+          "replies": [
+            {
+              "move": "c7d8",
+              "next": [
+                {
+                  "move": "d1d8",
+                  "replies": [
+                    {
+                      "move": "e8d8",
+                      "next": [
+                        {
+                          "move": "e5f7"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "f7",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "mixed"
+      ],
+      "skillTags": [
+        "mixed.tactics.combination"
+      ]
+    },
+    {
+      "questionId": "q-mixm-2-pin-b",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "tactical",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q1rk1/1pp2ppp/p1n5/8/4Q3/2N5/PPP2PPP/R3K2R b - - 0 18",
+      "orientation": "b",
+      "instruction": "黒番：一気に優位を確定させる一手を指してください。",
+      "explanation": "1... Rfe8!（絶対ピン）で e4 の白クイーンを e1 キングに釘付けにします。",
+      "acceptedMoves": [
+        "f8e8"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f8",
+          "to": "e8",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "mixed",
+        "black"
+      ],
+      "skillTags": [
+        "mixed.tactics.selection"
+      ]
+    },
+    {
+      "questionId": "q-mixm-3-sk-w",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "tactical",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "8/6p1/5p2/4k2r/8/8/R4PP1/6K1 w - - 0 28",
+      "orientation": "w",
+      "instruction": "白番：最も大きな戦果を挙げる一手を指してください。",
+      "explanation": "1. Ra5+!（絶対スキュア）で e5 キングを退かせて h5 ルークを獲得します。",
+      "acceptedMoves": [
+        "a2a5"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "a2",
+          "to": "a5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "mixed"
+      ],
+      "skillTags": [
+        "mixed.tactics.selection"
+      ]
+    },
+    {
+      "questionId": "q-mixm-4-dc-w",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "tactical",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r3k2r/ppp2pp1/6qp/3pN3/3P4/P7/1PP2PPP/R2QR1K1 w - - 0 23",
+      "orientation": "w",
+      "instruction": "白番：決定的な一撃を指してください。",
+      "explanation": "1. Nxg6+!（ディスカバードチェック）で e1 ルークのチェックを開きつつ黒クイーンを獲得します。",
+      "acceptedMoves": [
+        "e5g6"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "g6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "mixed"
+      ],
+      "skillTags": [
+        "mixed.tactics.selection"
+      ]
+    },
+    {
+      "questionId": "q-mixm-5-combo-b",
+      "role": "application",
+      "type": "sequence",
+      "poolGroup": "tactical",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "4r1k1/1pp2ppp/p7/6q1/3n4/2NP4/PPP2PPP/R2Q2K1 b - - 0 28",
+      "orientation": "b",
+      "instruction": "黒番：最も大きな戦果を挙げる連続手順を指してください。",
+      "explanation": "1... Re1+! 2. Qxe1 Nf3+!（g2 ピン＋ロイヤルフォーク）→ 3... Nxe1 でクイーンを獲得します。",
+      "solutionLines": [
+        {
+          "move": "e8e1",
+          "replies": [
+            {
+              "move": "d1e1",
+              "next": [
+                {
+                  "move": "d4f3",
+                  "replies": [
+                    {
+                      "move": "g1f1",
+                      "next": [
+                        {
+                          "move": "f3e1"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g1h1",
+                      "next": [
+                        {
+                          "move": "f3e1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e8",
+          "to": "e1",
+          "color": "blue"
+        },
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "mixed",
+        "black"
+      ],
+      "skillTags": [
+        "mixed.tactics.combination"
+      ]
+    },
+    {
+      "questionId": "q-mixm-6-notactic",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "judge",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q1rk1/ppp2ppp/4pn2/2bp4/1n1P4/P1NB1N2/1PPQ1PPP/R3R1K1 w - - 0 21",
+      "orientation": "w",
+      "instruction": "白番：最も合理的で確実な一手を指してください。",
+      "explanation": "1. dxc5!（戦術なし・単純駒取り）で無防備な黒ビショップを獲得できます。",
+      "acceptedMoves": [
+        "d4c5"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "c5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "c5",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "mixed",
+        "no-tactic"
+      ],
+      "skillTags": [
+        "mixed.tactics.no_tactic"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-mixm-notice"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixm-1-3m-w"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixm-2-pin-b"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixm-3-sk-w"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixm-4-dc-w"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixm-5-combo-b"
+    },
+    {
+      "kind": "question",
+      "id": "q-mixm-6-notactic"
+    }
+  ],
+  "relatedLessons": [
+    "tac-mixed-advanced",
+    "tac-fork-adv-mastery"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

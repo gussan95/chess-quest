@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
-  getAllLessons,
+  getAllLessonMetadata,
   getRawCurriculumData,
-  getRawLessonDataList,
   getRawSkillTagData,
 } from '@/data/lessonRepository';
+import {
+  loadRawLessonsFromFs,
+  loadValidatedLessonsFromFs,
+} from './helpers/loadAllLessonsNode';
 import { INITIAL_FEN } from '@/engine/chessRules';
 import {
   validateLessonCollection,
@@ -242,18 +245,21 @@ describe('教材データ自動検証器 (lessonValidator)', () => {
     expect(codes).toContain('ASSESSMENT_DUPLICATE_COURSE_FEN');
   });
 
-  it('収録されている全15教材（フォーク正式11本＋既存4本）・カリキュラムv2・スキルタグがエラー0で検証を通過する', () => {
-    const rawLessons = getRawLessonDataList();
+  it('収録されている全教材・カリキュラムv2・スキルタグ・lessonMetadata.json が同期かつエラー0で検証を通過する', () => {
+    const rawLessons = loadRawLessonsFromFs();
     const rawCurriculum = getRawCurriculumData();
     const rawSkillTags = getRawSkillTagData();
 
-    expect(rawLessons.length).toBeGreaterThanOrEqual(15);
+    expect(rawLessons.length).toBeGreaterThanOrEqual(35);
     const res = validateLessonCollection(rawLessons, rawCurriculum, rawSkillTags);
     expect(res.issues.filter((i) => i.severity === 'error')).toEqual([]);
     expect(res.ok).toBe(true);
 
-    const loaded = getAllLessons();
-    expect(loaded.slice(0, 11).map((l) => l.lessonId)).toEqual([
+    const loaded = loadValidatedLessonsFromFs();
+    const forkIds = loaded
+      .filter((l) => l.courseId === 'course-tactics-fork')
+      .map((l) => l.lessonId);
+    expect(forkIds).toEqual([
       'tac-fork-basics',
       'tac-fork-knight',
       'tac-fork-pawn',
@@ -266,7 +272,17 @@ describe('教材データ自動検証器 (lessonValidator)', () => {
       'tac-fork-practical',
       'tac-fork-mastery-test',
     ]);
-    // ステージ3E前のため humanReviewed はすべて false
+
+    // lessonMetadata.json が全教材 JSON と完全同期していること
+    const metadataList = getAllLessonMetadata();
+    expect(metadataList.map((m) => m.lessonId)).toEqual(loaded.map((l) => l.lessonId));
+    for (let i = 0; i < loaded.length; i++) {
+      expect(metadataList[i].contentVersion).toBe(loaded[i].contentVersion);
+      expect(metadataList[i].questionCount).toBe(loaded[i].questions.length);
+      expect(metadataList[i].stepCount).toBe(loaded[i].steps.length);
+    }
+
+    // humanReviewed はすべて false（人間レビュー未実施）
     for (const l of loaded) {
       expect(l.verification?.humanReviewed).toBe(false);
     }

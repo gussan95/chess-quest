@@ -1,0 +1,371 @@
+{
+  "lessonId": "tac-pin-types-conditions",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-pin",
+  "lessonKind": "standard",
+  "difficulty": "beginner",
+  "difficultyLevel": 2,
+  "difficultyFactors": {
+    "prerequisites": 1,
+    "recognition": 2,
+    "candidates": 2,
+    "defense": 2,
+    "combination": 2,
+    "evaluation": 2
+  },
+  "prerequisites": [
+    "tac-pin-basics"
+  ],
+  "title": "絶対ピン・相対ピンと成立条件",
+  "titleEn": "Absolute Pins, Relative Pins & Validity",
+  "description": "後ろにキングがある「絶対ピン」とクイーン等がある「相対ピン」の違い、そしてピンが成立する条件・しない条件を比較しながら学びます。",
+  "objectives": [
+    "絶対ピンと相対ピンの決定的な違いを説明できる",
+    "実戦の開いた縦列から白番・黒番ともに絶対ピンを決められる",
+    "相対ピンされた駒でも動かして反撃できる「偽ピン」を見抜ける"
+  ],
+  "tags": [
+    "tactics",
+    "pin",
+    "conditions"
+  ],
+  "skillTags": [
+    "pin.absolute.attack",
+    "pin.relative.attack",
+    "pin.condition.validity",
+    "pin.condition.false_positive"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-pintc-1",
+      "title": "絶対ピン（動けない）と相対ピン（動くと損）",
+      "body": "背後にキングがいるピンはルール上絶対に動かせない「絶対ピン」です。一方、背後にクイーンやルークがあるピンは「相対ピン」と呼ばれ、ルール上は動くことができます。だからこそ相対ピンでは「動いてチェックやメイトを返されないか」の確認が必須です。",
+      "fen": "r3k2r/ppp2ppp/2n5/4q3/8/2N5/PPP2PPP/R2Q1RK1 w - - 0 15",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "f1",
+          "to": "e1",
+          "color": "green"
+        },
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e5",
+          "type": "attack"
+        },
+        {
+          "square": "e8",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [
+        "f1e1"
+      ],
+      "demoMoveComments": {
+        "1": "1. Re1! e5 クイーンが e8 キングに絶対ピンされます。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-pintc-2",
+      "title": "ピンが決まる条件：合駒・逆チェックがないこと",
+      "body": "一見ピンできたように見えても、相手が「合駒でラインを切る」「ピンした駒を取る」「チェックを返す」のいずれかで外せる場合は不成立です。黒番の視点でも開いた縦列のピンを見抜いて実践しましょう。",
+      "fen": "r2q1rk1/ppp2ppp/2n5/8/4Q3/2N5/PPP2PPP/R3K2R b - - 0 15",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "f8",
+          "to": "e8",
+          "color": "green"
+        },
+        {
+          "from": "e8",
+          "to": "e1",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e4",
+          "type": "attack"
+        },
+        {
+          "square": "e1",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [
+        "f8e8"
+      ],
+      "demoMoveComments": {
+        "1": "1... Rfe8! e4 クイーンが e1 キングに絶対ピンされます。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-pintc-1-abs-rook",
+      "role": "check",
+      "type": "single-move",
+      "stepPhase": "guided",
+      "questionPurpose": "execute-tactic",
+      "fen": "r3k2r/ppp2ppp/2n5/4q3/8/2N5/PPP2PPP/R2Q1RK1 w - - 0 15",
+      "orientation": "w",
+      "shortInstruction": "白番：開いた縦列から黒クイーンをキングに絶対ピンしよう",
+      "instruction": "白番：e5 の黒クイーンと e8 の黒キングが同じ縦列に並んでいます。ルークを動かして絶対ピンを決めてください。",
+      "explanation": "1. Re1! で e5 クイーンを e8 キングに絶対ピンできます。黒はクイーンを逃がせず、1... Qxe1+? には 2. Qxe1+ で決定的な優位になります。",
+      "acceptedMoves": [
+        "f1e1"
+      ],
+      "hints": {
+        "level1": "e ファイル上の e5 クイーンと e8 キングを結ぶ直線にルークを回しましょう。",
+        "level2": "f1 のルークを e1 へ動かしてください。",
+        "level3": "Re1 (f1→e1)。"
+      },
+      "feedback": {
+        "correct": "正解！1. Re1! で絶対ピンを決めました。",
+        "incorrect": "e5 のクイーンと e8 のキングを縦に貫く手を探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f1",
+          "to": "e1",
+          "color": "green"
+        },
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "e5",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "pin",
+        "absolute"
+      ],
+      "skillTags": [
+        "pin.absolute.attack"
+      ]
+    },
+    {
+      "questionId": "q-pintc-2-abs-choice",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "check",
+      "questionPurpose": "judge-validity",
+      "fen": "4k3/8/8/3b4/8/2N5/4q3/4R1K1 b - - 0 30",
+      "orientation": "b",
+      "instruction": "相対ピン（後ろがクイーン）と絶対ピン（後ろがキング）の最も重要な実戦上の違いはどれですか？",
+      "explanation": "相対ピンはルール上ピンされた駒を動かせるため、相手が「チェック」や「メイトの脅威」を返しながら離れる（例：逆襲でクイーン以上に得をする）ことがあります。必ず「動かした先のチェック」を確認してください。",
+      "options": [
+        {
+          "id": "a",
+          "label": "相対ピンでは、ピンされた駒がチェックやメイトを返しながら動いて逆転される危険がある",
+          "explanation": "正解です！相対ピン＝絶対動けない、と思い込むと手痛い逆襲を受けます。"
+        },
+        {
+          "id": "b",
+          "label": "絶対ピンは斜線だけで起き、相対ピンは縦横だけで起きる",
+          "explanation": "方向ではなく「後ろにあるのがキングかそれ以外か」で区別します。"
+        },
+        {
+          "id": "c",
+          "label": "相対ピンのほうが常に駒得が大きい",
+          "explanation": "背後がキングの絶対ピンの方が逃げ道が制限され強力になりやすいです。"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "ルール上「その駒を動かすことが違法になるかどうか」を考えてみてください。"
+      },
+      "feedback": {
+        "correct": "正確です！これが実戦で最も注意すべき「偽ピン」の落とし穴です。",
+        "incorrect": "「後ろにキングがあるかどうか」と「ルール上動けるかどうか」の違いを整理しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "pin",
+        "concept"
+      ],
+      "skillTags": [
+        "pin.relative.attack",
+        "pin.condition.false_positive"
+      ]
+    },
+    {
+      "questionId": "q-pintc-3-bishop-abs",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "r4rk1/ppp1bppp/4q3/3n4/8/1B1P1N2/PPP2PPP/R2Q1RK1 w - - 0 20",
+      "orientation": "w",
+      "shortInstruction": "白番：斜線ピンと縦列攻撃を組み合わせて優位を奪おう",
+      "instruction": "白番：b3 のビショップが d5 の黒ナイトを g8 キングへピンしています。この状況を活かして最も強力な一手を指してください。",
+      "explanation": "1. Re1! で e6 の黒クイーンを攻撃しつつ e7 ビショップへの圧力を重ね、ピンされた d5 ナイトの崩れも引き起こします。",
+      "acceptedMoves": [
+        "f1e1"
+      ],
+      "hints": {
+        "level1": "d5 のナイトは b3 ビショップで g8 キングにピンされています。",
+        "level2": "f1 のルークを e1 へ展開して e ファイル上の黒クイーンを追い詰めましょう。",
+        "level3": "Re1 (f1→e1)。"
+      },
+      "feedback": {
+        "correct": "好手！斜線ピンで動きを封じつつ e 筋から決定的な圧力をかけました。",
+        "incorrect": "b3-g8 のピンを活かしつつ、黒クイーン e6 を狙う手を探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f1",
+          "to": "e1",
+          "color": "green"
+        },
+        {
+          "from": "b3",
+          "to": "g8",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "d5",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "pin",
+        "bishop"
+      ],
+      "skillTags": [
+        "pin.condition.validity",
+        "pin.relative.attack"
+      ]
+    },
+    {
+      "questionId": "q-pintc-4-black-pin",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "r2q1rk1/ppp2ppp/2n5/8/4Q3/2N5/PPP2PPP/R3K2R b - - 0 15",
+      "orientation": "b",
+      "shortInstruction": "黒番：白クイーンを e1 キングに絶対ピンしよう",
+      "instruction": "黒番：e4 の白クイーンと e1 の白キングが同じ縦列に並んでいます。黒ルークで絶対ピンを決めてください。",
+      "explanation": "1... Rfe8! で e4 の白クイーンを e1 キングに絶対ピンできます。e8 は a8 ルークが守っているため 2. Qxe8+? Rxe8 で黒のクイーン得です。",
+      "acceptedMoves": [
+        "f8e8"
+      ],
+      "hints": {
+        "level1": "e4 の白クイーンと e1 の白キングが e ファイルに並んでいます。",
+        "level2": "f8 のルークを e8 へ移動させましょう（a8 ルークが背後を守っています）。",
+        "level3": "Rfe8 (f8→e8)。"
+      },
+      "feedback": {
+        "correct": "見事！黒番からも開いた e 筋の絶対ピンを決めました。",
+        "incorrect": "e4 クイーンと e1 キングを結ぶ縦列にルークを回しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f8",
+          "to": "e8",
+          "color": "green"
+        },
+        {
+          "from": "e8",
+          "to": "e1",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "e4",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "pin",
+        "black"
+      ],
+      "skillTags": [
+        "pin.absolute.attack"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-pintc-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-pintc-1-abs-rook"
+    },
+    {
+      "kind": "step",
+      "id": "step-pintc-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-pintc-2-abs-choice"
+    },
+    {
+      "kind": "question",
+      "id": "q-pintc-3-bishop-abs"
+    },
+    {
+      "kind": "question",
+      "id": "q-pintc-4-black-pin"
+    }
+  ],
+  "relatedLessons": [
+    "tac-pin-basics",
+    "tac-pin-exploit-combo"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

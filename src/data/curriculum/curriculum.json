@@ -90,24 +90,55 @@
           "transpositionPositionKeys": []
         },
         {
+          "courseId": "course-tactics-fork-advanced",
+          "title": "フォーク発展コース（上級・計算力強化）",
+          "titleEn": "Advanced Fork Course",
+          "description": "3手先（5プライ）以上の準備・守備駒除去・駒犠牲誘導・複合戦術・複数応手分岐を実戦に近い局面で鍛える発展コースです。基礎コースとは独立して習得認定されます。",
+          "status": "published",
+          "difficultyRange": [4, 5],
+          "parentCourseId": "course-tactics-fork",
+          "prerequisites": ["course-tactics-fork"],
+          "skillTags": [
+            "fork.advanced.multimove",
+            "fork.advanced.remove_defender",
+            "fork.advanced.sacrifice_decoy",
+            "fork.advanced.combination",
+            "fork.advanced.branches"
+          ],
+          "masteryAssessmentLessonId": "tac-fork-adv-mastery",
+          "lessons": [
+            { "lessonId": "tac-fork-adv-3move", "status": "published", "difficultyLevel": 4, "isMasteryTest": false },
+            { "lessonId": "tac-fork-adv-remove-defender", "status": "published", "difficultyLevel": 4, "isMasteryTest": false },
+            { "lessonId": "tac-fork-adv-combination", "status": "published", "difficultyLevel": 5, "isMasteryTest": false },
+            { "lessonId": "tac-fork-adv-branches", "status": "published", "difficultyLevel": 5, "isMasteryTest": false },
+            { "lessonId": "tac-fork-adv-mastery", "status": "published", "difficultyLevel": 5, "isMasteryTest": true }
+          ],
+          "transpositionPositionKeys": []
+        },
+        {
           "courseId": "course-tactics-pin",
           "title": "ピン習得コース",
           "titleEn": "Pin Mastery Course",
-          "description": "絶対ピン・相対ピン・ピンを活かした攻撃と対処を学びます（現在導入レッスンのみ公開・Stage 3F 以降で拡充予定）。",
-          "status": "beta",
-          "difficultyRange": [1, 4],
+          "description": "絶対ピン・相対ピン・成立条件・集中攻撃・複合手順・防御・確認テストまで体系的に習得します。",
+          "status": "published",
+          "difficultyRange": [1, 5],
           "prerequisites": [],
-          "skillTags": ["pin.absolute.attack"],
+          "skillTags": [
+            "pin.absolute.attack",
+            "pin.relative.attack",
+            "pin.condition.validity",
+            "pin.exploit.pressure",
+            "pin.setup.combination",
+            "pin.defense.prevention",
+            "pin.practical.choice"
+          ],
+          "masteryAssessmentLessonId": "tac-pin-mastery-test",
           "lessons": [
             { "lessonId": "tac-pin-basics", "status": "published", "difficultyLevel": 1, "isMasteryTest": false },
-            {
-              "lessonId": "tac-pin-relative-planned",
-              "status": "coming_soon",
-              "placeholderTitle": "相対ピンと集中攻撃",
-              "placeholderDescription": "Stage 3F 以降に追加予定の正式レッスンです。",
-              "difficultyLevel": 2,
-              "isMasteryTest": false
-            }
+            { "lessonId": "tac-pin-types-conditions", "status": "published", "difficultyLevel": 2, "isMasteryTest": false },
+            { "lessonId": "tac-pin-exploit-combo", "status": "published", "difficultyLevel": 4, "isMasteryTest": false },
+            { "lessonId": "tac-pin-defense", "status": "published", "difficultyLevel": 3, "isMasteryTest": false },
+            { "lessonId": "tac-pin-mastery-test", "status": "published", "difficultyLevel": 4, "isMasteryTest": true }
           ],
           "transpositionPositionKeys": []
         },
@@ -127,26 +158,80 @@
         },
         {
           "courseId": "course-tactics-skewer",
-          "title": "スキュア（串刺し）",
-          "titleEn": "Skewer",
-          "description": "価値の高い駒を狙って背後の駒を獲得する戦術を学びます。",
-          "status": "coming_soon",
-          "difficultyRange": [2, 3],
+          "title": "スキュア（串刺し）習得コース",
+          "titleEn": "Skewer Mastery Course",
+          "description": "価値の高い駒を狙って背後の駒を獲得するスキュアを、基本原理・成立条件・誘導手順・防御・確認テストまで体系的に習得します。",
+          "status": "published",
+          "difficultyRange": [2, 5],
           "prerequisites": ["course-tactics-pin"],
-          "skillTags": [],
-          "lessons": [],
+          "skillTags": [
+            "skewer.absolute.attack",
+            "skewer.relative.attack",
+            "skewer.condition.validity",
+            "skewer.setup.decoy",
+            "skewer.defense.prevention",
+            "skewer.practical.choice"
+          ],
+          "masteryAssessmentLessonId": "tac-skewer-mastery-test",
+          "lessons": [
+            { "lessonId": "tac-skewer-basics", "status": "published", "difficultyLevel": 2, "isMasteryTest": false },
+            { "lessonId": "tac-skewer-setup", "status": "published", "difficultyLevel": 4, "isMasteryTest": false },
+            { "lessonId": "tac-skewer-defense", "status": "published", "difficultyLevel": 3, "isMasteryTest": false },
+            { "lessonId": "tac-skewer-mastery-test", "status": "published", "difficultyLevel": 4, "isMasteryTest": true }
+          ],
           "transpositionPositionKeys": []
         },
         {
           "courseId": "course-tactics-discovered",
-          "title": "ディスカバードアタック＆ダブルチェック",
-          "titleEn": "Discovered Attacks",
-          "description": "駒をどかすことで隠れた利きを開く強力な戦術を学びます。",
-          "status": "coming_soon",
-          "difficultyRange": [2, 4],
+          "title": "ディスカバードアタック習得コース",
+          "titleEn": "Discovered Attacks Course",
+          "description": "駒をどかして隠れた利きを開く戦術を、基本原理・ディスカバードチェック／ダブルチェック・成立条件・複合手順・防御・確認テストまで体系的に習得します。",
+          "status": "published",
+          "difficultyRange": [2, 5],
           "prerequisites": ["course-tactics-fork"],
-          "skillTags": [],
-          "lessons": [],
+          "skillTags": [
+            "discovered.attack.basic",
+            "discovered.check.attack",
+            "discovered.double_check.attack",
+            "discovered.condition.validity",
+            "discovered.setup.combination",
+            "discovered.defense.prevention",
+            "discovered.practical.choice"
+          ],
+          "masteryAssessmentLessonId": "tac-discovered-mastery-test",
+          "lessons": [
+            { "lessonId": "tac-discovered-basics", "status": "published", "difficultyLevel": 2, "isMasteryTest": false },
+            { "lessonId": "tac-discovered-conditions-combo", "status": "published", "difficultyLevel": 4, "isMasteryTest": false },
+            { "lessonId": "tac-discovered-defense", "status": "published", "difficultyLevel": 3, "isMasteryTest": false },
+            { "lessonId": "tac-discovered-mastery-test", "status": "published", "difficultyLevel": 4, "isMasteryTest": true }
+          ],
+          "transpositionPositionKeys": []
+        },
+        {
+          "courseId": "course-tactics-mixed",
+          "title": "戦術混合トレーニング",
+          "titleEn": "Mixed Tactics Training",
+          "description": "フォーク・ピン・スキュア・ディスカバードアタック・防御・戦術なし（単純な駒取り／安全手）を戦術名を伏せて混合出題します。",
+          "status": "published",
+          "difficultyRange": [3, 5],
+          "prerequisites": [
+            "course-tactics-fork",
+            "course-tactics-pin",
+            "course-tactics-skewer",
+            "course-tactics-discovered"
+          ],
+          "skillTags": [
+            "mixed.tactics.selection",
+            "mixed.tactics.combination",
+            "mixed.tactics.defense",
+            "mixed.tactics.no_tactic"
+          ],
+          "masteryAssessmentLessonId": "tac-mixed-mastery-test",
+          "lessons": [
+            { "lessonId": "tac-mixed-intermediate", "status": "published", "difficultyLevel": 3, "isMasteryTest": false },
+            { "lessonId": "tac-mixed-advanced", "status": "published", "difficultyLevel": 5, "isMasteryTest": false },
+            { "lessonId": "tac-mixed-mastery-test", "status": "published", "difficultyLevel": 5, "isMasteryTest": true }
+          ],
           "transpositionPositionKeys": []
         },
         {

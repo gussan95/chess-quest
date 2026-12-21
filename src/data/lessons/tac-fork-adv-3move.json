@@ -1,0 +1,543 @@
+{
+  "lessonId": "tac-fork-adv-3move",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork-advanced",
+  "lessonKind": "standard",
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "difficultyFactors": {
+    "prerequisites": 4,
+    "recognition": 4,
+    "candidates": 4,
+    "defense": 4,
+    "combination": 5,
+    "evaluation": 4
+  },
+  "prerequisites": [
+    "tac-fork-mastery-test"
+  ],
+  "title": "3手先のフォークを作る（逆算思考）",
+  "titleEn": "Building 3-Move Forks",
+  "description": "現時点では成立していないフォークを、最終局面から逆算してユーザー3手（5プライ）の手順で組み立てる力を鍛えます。",
+  "objectives": [
+    "フォークが成立する目標マスと相手の弱点配置から逆算できる",
+    "チェックや交換の強制手をつないで3手先（5プライ）のフォークを決める",
+    "白番だけでなく黒番からも3手手順を正確に読み切れる"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "advanced",
+    "multimove",
+    "sequence"
+  ],
+  "skillTags": [
+    "fork.advanced.multimove",
+    "fork.setup.decoy"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-fa3m-concept",
+      "title": "最終局面から逆算する「3手思考」",
+      "body": "実戦では「今すぐフォークできる」局面はまれです。上級者は「もし相手のクイーンが e8 にあり、しかも g7 ポーンがピンされていたら 2. Nf6+ が決まるのに…」と最終形を想像し、そこへ強制的に導く 1 手目（例：1. Re8+!）を逆算します。\n\n「理解した」を押す前に、まず「盤面で動きを見る」で 3 手（5 プライ）の流れを確かめましょう。",
+      "fen": "r2q2k1/ppp2ppp/2np4/3N4/6Q1/8/PPP2PPP/4R1K1 w - - 0 25",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        },
+        {
+          "from": "g4",
+          "to": "g7",
+          "color": "red"
+        },
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "g7",
+          "type": "attack"
+        },
+        {
+          "square": "e8",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [
+        "e1e8",
+        "d8e8",
+        "d5f6",
+        "g8f8",
+        "f6e8"
+      ],
+      "demoMoveComments": {
+        "1": "1. Re8+! まずルークで黒クイーンを e8 へ強制誘導します。",
+        "2": "1... Qxe8 唯一の応手です。",
+        "3": "2. Nf6+! g7 ポーンは白クイーン g4 にピンされており取れません！",
+        "4": "2... Kf8 キングが逃げるしかありません。",
+        "5": "3. Nxe8 クイーンを獲得して大逆転です！"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-fa3m-bridge",
+      "title": "交換誘導でクイーンをフォーク射程へ運ぶ",
+      "body": "相手のクイーンを動かしたいときは、同じマスでの交換（ルーク交換など）が最も強力な強制手になります。交換に応じた直後、相手の駒の位置が「フォークされるマス」へ変わっていないかを常に確認しましょう。",
+      "fen": "2rq1rk1/pp3ppp/7p/3p1N2/3P4/1Q2P3/PP3PPP/2R2RK1 w - - 0 25",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "c1",
+          "to": "c8",
+          "color": "blue"
+        },
+        {
+          "from": "f5",
+          "to": "e7",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c8",
+          "type": "info"
+        },
+        {
+          "square": "g8",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "c1c8",
+        "d8c8",
+        "f5e7",
+        "g8h8",
+        "e7c8"
+      ],
+      "demoMoveComments": {
+        "1": "1. Rxc8! 黒クイーンを c8 へ引きずり込みます。",
+        "2": "1... Qxc8 取り返すとロイヤルフォークが待ち受けます。",
+        "3": "2. Ne7+! g8 キングと c8 クイーンを同時に攻撃！",
+        "4": "2... Kh8 キングが逃げます。",
+        "5": "3. Nxc8 クイーン獲得です。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-fa3m-1-pin-white",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "r2q2k1/ppp2ppp/2np4/3N4/6Q1/8/PPP2PPP/4R1K1 w - - 0 25",
+      "orientation": "w",
+      "shortInstruction": "3手先（5プライ）：強制誘導から決定的な両取りを決めよう",
+      "instruction": "白番（3手）：黒がポーン1つ得をしている局面です。着手前に3手先まで頭の中で読み切り、強制手順から決定的な両取りを成立させてください。",
+      "explanation": "1. Re8+! Qxe8 2. Nf6+! が見事な逆算コンビネーションです。g7 ポーンは白クイーン (g4) に絶対ピンされているため Nf6+ を取れません。続く 3. Nxe8 でクイーンを獲得できます。",
+      "solutionLines": [
+        {
+          "move": "e1e8",
+          "comment": "好手！1. Re8+! で黒クイーンを e8 へ誘導しました。次は？",
+          "replies": [
+            {
+              "move": "d8e8",
+              "comment": "1... Qxe8 が唯一の応手です。ここでピンを活かした一撃を！",
+              "next": [
+                {
+                  "move": "d5f6",
+                  "comment": "鮮やか！2. Nf6+! g7 は g4 クイーンにピンされています。",
+                  "replies": [
+                    {
+                      "move": "g8f8",
+                      "comment": "2... Kf8 へ逃げました。仕上げの捕獲を指してください。",
+                      "next": [
+                        {
+                          "move": "f6e8",
+                          "comment": "完璧！3. Nxe8 でクイーン獲得の大勝利です。"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g8h8",
+                      "comment": "2... Kh8 へ逃げました。仕上げの捕獲を指してください。",
+                      "next": [
+                        {
+                          "move": "f6e8",
+                          "comment": "完璧！3. Nxe8 でクイーン獲得の大勝利です。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {
+        "level1": "黒の g7 ポーンは白クイーン g4 の射線上にあり、実は自由に動けません。",
+        "level2": "e8 マスへ黒クイーンをおびき出せば、f6 からロイヤルフォークが決まります。",
+        "level3": "1. Re8+ (e1→e8) → Qxe8 → 2. Nf6+ (d5→f6) → キング退避 → 3. Nxe8 (f6→e8)。"
+      },
+      "feedback": {
+        "correct": "見事です！ピンと誘導を組み合わせて3手先のロイヤルフォークを作り出しました。",
+        "incorrect": "単発の攻めでは足りません。e1 ルークで強制チェックをかけ、相手のクイーンを e8 へ誘導する手順を読みましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        },
+        {
+          "from": "g4",
+          "to": "g7",
+          "color": "red"
+        },
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "g7",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "pin",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.multimove",
+        "fork.advanced.combination"
+      ]
+    },
+    {
+      "questionId": "q-fa3m-2-pin-black",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "4r1k1/ppp2ppp/8/6q1/3n4/2NP4/PPP2PPP/R2Q2K1 b - - 0 25",
+      "orientation": "b",
+      "shortInstruction": "黒番3手（5プライ）：守備構造の弱点から逆転手順を読もう",
+      "instruction": "黒番（3手）：素材的には黒が少し押されている局面です。白のキング周辺の構造をよく観察し、強制手順から決定的な両取りを決めてください。",
+      "explanation": "1... Re1+! 2. Qxe1 Nf3+! が白の g2 ポーンのピンを突く痛烈な 3 手手順です。2... Nf3+ は g2 ポーンが黒クイーン (g5) に絶対ピンされているため取られず、3... Nxe1 でクイーンを回収できます。",
+      "solutionLines": [
+        {
+          "move": "e8e1",
+          "comment": "痛烈！1... Re1+! で白クイーンを e1 へ引きずり出します。",
+          "replies": [
+            {
+              "move": "d1e1",
+              "comment": "2. Qxe1 は強制です。続く決め手を指してください！",
+              "next": [
+                {
+                  "move": "d4f3",
+                  "comment": "抜群！2... Nf3+! g2 ポーンは g5 クイーンにピンされています。",
+                  "replies": [
+                    {
+                      "move": "g1f1",
+                      "comment": "3. Kf1 と逃げました。クイーンを獲得しましょう。",
+                      "next": [
+                        {
+                          "move": "f3e1",
+                          "comment": "完璧！3... Nxe1 で逆転勝ちです。"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g1h1",
+                      "comment": "3. Kh1 と逃げました。クイーンを獲得しましょう。",
+                      "next": [
+                        {
+                          "move": "f3e1",
+                          "comment": "完璧！3... Nxe1 で逆転勝ちです。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {
+        "level1": "白の g2 ポーンは黒クイーン g5 の直線上にあり、キングの前に釘付けになっています。",
+        "level2": "e8 のルークで e1 へチェックをかけ、白クイーンが取り返した瞬間にナイトを f3 へ跳びます。",
+        "level3": "1... Re1+ (e8→e1) → Qxe1 → 2... Nf3+ (d4→f3) → Kf1/Kh1 → 3... Nxe1 (f3→e1)。"
+      },
+      "feedback": {
+        "correct": "完璧な黒番3手手順です！白番だけでなく黒番の視点でも同じ構造を見抜けました。",
+        "incorrect": "g2 のピンと e1 への誘導ルートを確認し、3手目のフォークまで一気に読み切りましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e8",
+          "to": "e1",
+          "color": "blue"
+        },
+        {
+          "from": "g5",
+          "to": "g2",
+          "color": "red"
+        },
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "g2",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "black",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.multimove",
+        "fork.advanced.combination"
+      ]
+    },
+    {
+      "questionId": "q-fa3m-3-c8-decoy",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "3q2kr/pp1r1ppp/8/8/4n3/1N6/PPQ2PPP/3RK2R b - - 0 28",
+      "orientation": "b",
+      "shortInstruction": "黒番3手（5プライ）：2連交換誘導からK+Rフォークを成立させよう",
+      "instruction": "黒番（3手）：d ファイルにルークとクイーンが並んでいます。白キングが e1 に残っている点を突き、2連続の交換で d1 へ引きずり込んでからフォークを成立させてください。",
+      "explanation": "1... Rxd1+! 2. Qxd1 Qxd1+! 3. Kxd1 Nxf2+! が完璧な 3 手（5 プライ）の交換誘導フォークです。3手目で d1 キングと h1 ルークを同時に攻撃し、丸ごとルーク得（大勢決定）となります。",
+      "solutionLines": [
+        {
+          "move": "d7d1",
+          "comment": "好手！1... Rxd1+! で白の d1 守備を揺さぶります。",
+          "replies": [
+            {
+              "move": "c2d1",
+              "comment": "2. Qxd1 と取り返してきました。続けてもう1回交換誘導を！",
+              "next": [
+                {
+                  "move": "d8d1",
+                  "comment": "完璧！2... Qxd1+! で白キングを d1 へ引きずり出します。",
+                  "replies": [
+                    {
+                      "move": "e1d1",
+                      "comment": "3. Kxd1 は強制です。ここで決定的なフォークを！",
+                      "next": [
+                        {
+                          "move": "e4f2",
+                          "comment": "鮮やか！3... Nxf2+! で d1 キングと h1 ルークの両取り成立！"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {
+        "level1": "白の h1 ルークと e1 キング、そして黒ナイト e4 が届く f2 マスの関係を見てみましょう。",
+        "level2": "d ファイルでルーク交換→クイーン交換と連続チェックをかけると、白キングが d1 に強制移動させられます。",
+        "level3": "1... Rxd1+ (d7→d1) → Qxd1 → 2... Qxd1+ (d8→d1) → Kxd1 → 3... Nxf2+ (e4→f2)。"
+      },
+      "feedback": {
+        "correct": "見事！3手目（5プライ目）で正真正銘のK+Rフォークを完成させました。",
+        "incorrect": "先にナイトを動かすと守られてしまいます。まず d ファイルで連続交換のチェックを仕掛けてください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d7",
+          "to": "d1",
+          "color": "blue"
+        },
+        {
+          "from": "d8",
+          "to": "d1",
+          "color": "blue"
+        },
+        {
+          "from": "e4",
+          "to": "f2",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "decoy",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.multimove",
+        "fork.setup.decoy"
+      ]
+    },
+    {
+      "questionId": "q-fa3m-4-left-pin",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "2r2rk1/ppqb1ppp/2n1p3/3p1N2/3P4/4P3/PPQ1BPPP/2R2RK1 w - - 0 25",
+      "orientation": "w",
+      "shortInstruction": "白番：守備と攻撃の急所を見抜いて優位を確定させよう",
+      "instruction": "白番：黒の c7 クイーンと c8 ルーク、そして e7 マス周辺の配置に注目し、決定的な両取りを決めてください。",
+      "explanation": "1. Ne7+! は g8 キングと c8 ルーク・c6 ナイトを絡めた痛烈な一撃です。1... Nxe7 には 2. Qxc7（Q取り）で勝ち、1... Kh8 には 2. Nxc8 でルークを獲得できます。",
+      "solutionLines": [
+        {
+          "move": "f5e7",
+          "comment": "好手！1. Ne7+! で黒陣の守備が崩壊します。",
+          "replies": [
+            {
+              "move": "c6e7",
+              "comment": "1... Nxe7 と守備駒 c6 ナイトが離れました。残された大駒を取ってください！",
+              "next": [
+                {
+                  "move": "c2c7",
+                  "comment": "完璧！2. Qxc7 でクイーン獲得です。"
+                }
+              ]
+            },
+            {
+              "move": "g8h8",
+              "comment": "1... Kh8 と逃げました。浮いているルークを捕獲しましょう。",
+              "next": [
+                {
+                  "move": "e7c8",
+                  "comment": "完璧！2. Nxc8 でルーク獲得です。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {
+        "level1": "c2 の白クイーンと c7 の黒クイーンが c ファイル越しに睨み合っています。間の守備駒はどれでしょう？",
+        "level2": "f5 ナイトを e7 に跳んでチェックをかけると、黒の c6 ナイトが過負荷になります。",
+        "level3": "1. Ne7+ (f5→e7) → Nxe7 なら 2. Qxc7、Kh8 なら 2. Nxc8。"
+      },
+      "feedback": {
+        "correct": "素晴らしい！過負荷とフォークの複合構造を一撃で崩しました。",
+        "incorrect": "e7 マスへ跳ぶチェックが黒の c6 ナイトと c8 ルークを同時にどう困らせるか読みましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f5",
+          "to": "e7",
+          "color": "green"
+        },
+        {
+          "from": "c2",
+          "to": "c7",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "c6",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "branches"
+      ],
+      "skillTags": [
+        "fork.advanced.multimove",
+        "fork.advanced.branches"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-fa3m-concept"
+    },
+    {
+      "kind": "question",
+      "id": "q-fa3m-1-pin-white"
+    },
+    {
+      "kind": "question",
+      "id": "q-fa3m-2-pin-black"
+    },
+    {
+      "kind": "step",
+      "id": "step-fa3m-bridge"
+    },
+    {
+      "kind": "question",
+      "id": "q-fa3m-3-c8-decoy"
+    },
+    {
+      "kind": "question",
+      "id": "q-fa3m-4-left-pin"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-decoy",
+    "tac-fork-adv-remove-defender"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

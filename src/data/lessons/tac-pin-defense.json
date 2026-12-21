@@ -1,0 +1,363 @@
+{
+  "lessonId": "tac-pin-defense",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-pin",
+  "lessonKind": "standard",
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "difficultyFactors": {
+    "prerequisites": 2,
+    "recognition": 3,
+    "candidates": 3,
+    "defense": 4,
+    "combination": 2,
+    "evaluation": 3
+  },
+  "prerequisites": [
+    "tac-pin-exploit-combo"
+  ],
+  "title": "ピンの予測と防御・解除",
+  "titleEn": "Defending & Breaking Pins",
+  "description": "相手からピンを仕掛けられたとき、あるいは仕掛けられる前に、キングの退避・合駒・反撃で冷静にピンを外す技術を学びます。",
+  "objectives": [
+    "相手のピンによる狙いを事前に認識できる",
+    "キングをラインから外す・合駒する・反撃する等の対処を選び分けられる",
+    "ピンを悪用しようとした相手に的確な防御手・反撃手を指せる"
+  ],
+  "tags": [
+    "tactics",
+    "pin",
+    "defense"
+  ],
+  "skillTags": [
+    "pin.defense.recognition",
+    "pin.defense.prevention"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-pindef-1",
+      "title": "ピンを外す 3 つの基本ルート",
+      "body": "ピンをされたら慌てず次の3つを確認します。\n1. 背後の駒（キングやクイーン）をラインから外す（Unpin）\n2. ラインに別の駒を差し込んで遮断する（合駒）\n3. 相手が集中攻撃してくる前に守備を足す・またはより強いチェックでカウンターを返す。",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 4",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "b5",
+          "to": "e8",
+          "color": "red"
+        },
+        {
+          "from": "a7",
+          "to": "a6",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c6",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-pindef-2",
+      "title": "キャスリングや反撃でピンを無効化する",
+      "body": "中央の e ファイルにキングが長く残っていると「Re1」による絶対ピンを浴びやすくなります。また「f7 がピンされているから」と思い込まず、キングを逃がす手や強烈なカウンター（...Qh4 等）も常に候補に入れましょう。",
+      "fen": "r2q1rk1/ppp2ppp/2n5/4b3/2B5/2N5/PPP2PPP/R2QR1K1 b - - 0 14",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "d8",
+          "to": "h4",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e5",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-pindef-1-choice",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "defense",
+      "questionPurpose": "understand-threat",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 5",
+      "orientation": "b",
+      "instruction": "ピンを予防・解消する手段として「誤っている（危険な）」対応はどれですか？",
+      "explanation": "ピンされた駒を背後に重要な駒があるまま不用意に外へ動かすと、背後の大駒を奪われます（絶対ピンの場合はそもそも非合法です）。まずは背後の駒の退避や合駒を検討しましょう。",
+      "options": [
+        {
+          "id": "a",
+          "label": "背後のクイーンを顧みずに相対ピンされた駒を動かして別のポーンを取る",
+          "explanation": "正解（これが危険な悪手）です。背後のクイーンをタダで失う典型的なミスです。"
+        },
+        {
+          "id": "b",
+          "label": "キャスリングやキング退避で背後のキングをラインから外す",
+          "explanation": "安全な解除手段の1つです。"
+        },
+        {
+          "id": "c",
+          "label": "ビショップやポーンを間に挟んで攻撃ラインを遮断する",
+          "explanation": "有効な合駒・解除手段の1つです。"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "相対ピンで絶対にやってはいけないミスはどれか考えてください。"
+      },
+      "feedback": {
+        "correct": "正確です！まずラインを外す・遮断することを優先しましょう。",
+        "incorrect": "「背後に大駒がある状態で前の駒を動かすリスク」を確認してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "pin",
+        "defense",
+        "concept"
+      ],
+      "skillTags": [
+        "pin.defense.recognition",
+        "pin.defense.prevention"
+      ]
+    },
+    {
+      "questionId": "q-pindef-2-move-b",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "defense",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q1rk1/ppp2ppp/2n5/4b3/2B5/2N5/PPP2PPP/R2QR1K1 b - - 0 14",
+      "orientation": "b",
+      "shortInstruction": "黒番：e 筋の攻撃に対して強力な反撃手を見つけよう",
+      "instruction": "黒番：白ルークが e1 から e5 の黒ビショップを狙っています。受け身にならず、白キング側を襲って逆転する最善手を指してください。",
+      "explanation": "1... Qh4!（d8→h4）で c4 ビショップと h2 メイト脅威を同時に狙う痛烈なカウンターアタックです。防戦に回るよりも相手への脅威でピンや圧力を打ち消せます。",
+      "acceptedMoves": [
+        "d8h4"
+      ],
+      "hints": {
+        "level1": "白の c4 ビショップと h2 マスの守備が同時に弱くなっています。",
+        "level2": "黒クイーンを h4 へ展開して両方を同時に狙いましょう。",
+        "level3": "Qh4 (d8→h4)。"
+      },
+      "feedback": {
+        "correct": "素晴らしいカウンター！ピンや圧力に対する最上級の返し技です。",
+        "incorrect": "e5 のビショップだけでなく、白陣の c4 と h2 への同時脅威を見てください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d8",
+          "to": "h4",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "h2",
+          "type": "attack"
+        },
+        {
+          "square": "c4",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "pin",
+        "defense",
+        "counter"
+      ],
+      "skillTags": [
+        "pin.defense.prevention"
+      ]
+    },
+    {
+      "questionId": "q-pindef-3-predict",
+      "role": "check",
+      "type": "predict",
+      "answerMode": "choice",
+      "stepPhase": "defense",
+      "questionPurpose": "understand-threat",
+      "fen": "r2qk2r/ppp2ppp/2n5/4p3/8/5N2/PPP2PPP/R2Q1RK1 b kq - 0 12",
+      "orientation": "b",
+      "instruction": "もし黒がこのままキングを e8 に放置して無関係な端のポーン（...a6）を突くと、白のどんな狙いが最も危険になりますか？",
+      "explanation": "e ファイルが開いているときにキングが e8 に残ると、白は 1. Re1 で縦列を制圧し、e 筋上の黒駒への絶対ピンや中央突破を狙ってきます。",
+      "options": [
+        {
+          "id": "a",
+          "label": "1. Re1 によって開いた e ファイルから e8 キングを狙う絶対ピン・圧力",
+          "explanation": "正解です！中央のキングを放置すると e 筋のピンを受けます。"
+        },
+        {
+          "id": "b",
+          "label": "1. Nh4 によるナイトフォーク",
+          "explanation": "h4 からの即座のフォークはありません。"
+        },
+        {
+          "id": "c",
+          "label": "1. a4 によるクイーンのトラッピング",
+          "explanation": "クイーンは d8 にいて安全です。"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "白の f1 ルークが次にどの縦列へ回りやすいか見てください。"
+      },
+      "feedback": {
+        "correct": "鋭い予測です！危険なファイルから早めにキングを逃がしましょう。",
+        "incorrect": "e ファイルの縦ラインに注目してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "f1",
+          "to": "e1",
+          "color": "red"
+        },
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "e8",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "pin",
+        "defense",
+        "predict"
+      ],
+      "skillTags": [
+        "pin.defense.recognition"
+      ]
+    },
+    {
+      "questionId": "q-pindef-4-escape",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "defense",
+      "questionPurpose": "choose-reasonable",
+      "fen": "r2q1rk1/ppp1bppp/4n3/8/3P4/2N5/PPP2PPP/R3R1K1 w - - 0 18",
+      "orientation": "w",
+      "instruction": "上の局面と逆に、自分が黒で「d5! のポーン追撃で絶対ピンされた e6 ナイトが取られそう」な時、最も優先すべき予防策はどれですか？",
+      "explanation": "ポーンで追撃される（PP on the Pinned Piece）前に、まず「キングを e 筋から外す（キャスリングや Kf8/Kd7）」「合駒を挟む」ことで絶対ピンそのものを早期に解除しておくのが鉄則です。",
+      "options": [
+        {
+          "id": "a",
+          "label": "追撃される前にキングを e 筋から逃がす・合駒をして絶対ピンを解除する",
+          "explanation": "正解です！ピンが解ければ、ポーンが来てもナイトが逃げられます。"
+        },
+        {
+          "id": "b",
+          "label": "端のポーンを進めて攻撃の準備をする",
+          "explanation": "その間に d5! で絶対ピンされたナイトをタダで失ってしまいます。"
+        },
+        {
+          "id": "c",
+          "label": "ピンされたナイトにさらに別の駒をくっつけるだけにする",
+          "explanation": "価値の低いポーンで襲われると、いくら守りを足しても素材損になりやすいです。"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "ピンを「解除（Unpin）」すると、相手のポーン追撃の効果はどう変わりますか？"
+      },
+      "feedback": {
+        "correct": "正確です！予防的な Unpin は中級者に必須の防御感覚です。",
+        "incorrect": "PP on the Pinned Piece を根本から防ぐ方法を考えましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "pin",
+        "defense",
+        "concept"
+      ],
+      "skillTags": [
+        "pin.defense.prevention"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-pindef-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-pindef-1-choice"
+    },
+    {
+      "kind": "question",
+      "id": "q-pindef-2-move-b"
+    },
+    {
+      "kind": "step",
+      "id": "step-pindef-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-pindef-3-predict"
+    },
+    {
+      "kind": "question",
+      "id": "q-pindef-4-escape"
+    }
+  ],
+  "relatedLessons": [
+    "tac-pin-exploit-combo",
+    "tac-pin-mastery-test"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

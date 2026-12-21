@@ -49,6 +49,28 @@
 - [x] 360×800 / 390×844 / 430×932 / PC 1280×800 での実ブラウザ確認（全項目で重なり面積 0・横スクロール 0・コンソールエラー 0）完了
 - [x] 停止地点：**Stage 3E（再実機確認待ち）**。Stage 3F および Phase 4 へは未着手。
 
+### Stage 3F 初回実装・厳格検証・公開（2026-12-22 / `v0.4.0`）
+- [x] Stage 3E 承認（`v0.3.2`）を受け、遅延読み込み基盤＋5コース（新規20レッスン＋既存 `tac-pin-basics` 修正＝21レッスン）を実装
+- [x] **教材の遅延読み込み基盤**:
+  - `scripts/generateLessonMetadata.mjs` により `src/data/curriculum/lessonMetadata.json`（35レッスン・本文/FEN/解説非含有）を自動生成し、`build` スクリプトへ組み込み
+  - `src/data/lessonRepository.ts` を `import.meta.glob('./lessons/*.json')`（`eager: false`）へ移行し、メモリキャッシュ・並列統合・失敗時非キャッシュ・テスト用ローダーオーバーライドを実装
+  - `LessonPage.tsx` に読み込み中（`lesson-loading`）・読み込み失敗＋再試行（`lesson-load-error`）UIを追加
+  - 初期 JS バンドルを `v0.3.2` の **`945.26 kB / gzip 263.91 kB`**（15レッスン）から **`831.31 kB / gzip 234.36 kB`**（35レッスン、全個別チャンク `7.48〜21.69 kB`）へ **-113.95 kB (-12.1%) / gzip -29.55 kB (-11.2%)** 削減
+- [x] **新規・改修5コース（計21レッスン・101問、既存 `course-tactics-fork` 11本・73問は無変更）**:
+  - `course-tactics-fork-advanced`（5レッスン・23問, Lv.4〜5, `parentCourseId: "course-tactics-fork"`, 独立習得認定）
+  - `course-tactics-pin`（`tac-pin-basics` v4改修含む5レッスン・22問, Lv.1〜4）
+  - `course-tactics-skewer`（4レッスン・19問, Lv.2〜4）
+  - `course-tactics-discovered`（4レッスン・19問, Lv.2〜4）
+  - `course-tactics-mixed`（3レッスン・18問, Lv.3〜5, 全レッスン `hideThemeLabel: true`・戦術なし判断問題含む）
+- [x] **検証スクリプト強化 & Stockfish 19 検証**:
+  - `scripts/verifyLessonsWithStockfish.mjs` に複数 `--prefix` / `--all`・難易度連動探索深度（`Lv.4: d=13`、`Lv.5` または 3手以上 `sequence`: `d=14`）・`branchResults` 集計・手数統計を追加
+  - 全 21 レッスンを Stockfish 19 厳格検証通過（警告 0 件、`engineVerified: true`、`humanReviewed: false` 維持）
+- [x] **テスト拡充 & 実ブラウザ確認**:
+  - `tests/lazyLessonLoading.test.tsx` 新設、`tests/academyCurriculum.test.ts`・`tests/lessonPlayer.test.tsx`・`tests/lessonValidation.test.ts` 拡充
+  - 全 14 テストファイル / 66 テスト合格、本番ビルド成功
+  - PC (1280×800) / モバイル (360×800, 390×844, 430×932) 実ブラウザ確認 Pass（横スクロール 0・盤面被覆 0・コンソールエラー 0・404 チャンクエラー 0）
+- [x] 停止地点：**Stage 3F 初回実装のユーザー実機確認待ち**。残り戦術コースおよび Phase 4 へは未着手。
+
 ## 今後のロードマップ
 - **Stage 3F**：ピン・スキュア・防御・戦略・エンドゲーム等への教材展開
 - **Phase 4**：オープニング・定跡・トラップ・分岐ツリー・レパートリー

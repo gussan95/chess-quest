@@ -1,0 +1,356 @@
+{
+  "lessonId": "tac-discovered-basics",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-discovered",
+  "lessonKind": "standard",
+  "difficulty": "beginner",
+  "difficultyLevel": 2,
+  "difficultyFactors": {
+    "prerequisites": 1,
+    "recognition": 2,
+    "candidates": 2,
+    "defense": 2,
+    "combination": 2,
+    "evaluation": 2
+  },
+  "prerequisites": [
+    "tac-fork-basics"
+  ],
+  "title": "ディスカバードアタックとディスカバードチェック",
+  "titleEn": "Discovered Attacks & Checks",
+  "description": "手前の駒をどかすことで後ろの駒の利きを開き、相手が一度に対応できない二重の脅威を生み出す開き攻撃の仕組みを学びます。",
+  "objectives": [
+    "開き攻撃（ディスカバードアタック）の仕組みを理解する",
+    "ディスカバードチェックを使って自由な駒でクイーンを獲得できる",
+    "非チェックの開き攻撃とチェック付きの開き攻撃を使い分けられる"
+  ],
+  "tags": [
+    "tactics",
+    "discovered"
+  ],
+  "skillTags": [
+    "discovered.attack.basic",
+    "discovered.check.attack"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-dcb-1",
+      "title": "1手で「2つの駒」が同時に襲いかかる",
+      "body": "自分の駒をどかすと、後ろで待っていたルーク・ビショップ・クイーンの利きが一気に開通します。特に開いた先が「相手キングへのチェック（ディスカバードチェック）」なら、相手はキング対応に追われるため、どかした駒で相手のクイーンやルークを自由に奪い取れます。",
+      "fen": "r3k2r/pppb1ppp/2q5/3pN3/3P4/8/PPP2PPP/R2QR1K1 w - - 0 20",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "e5",
+          "to": "c6",
+          "color": "green"
+        },
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c6",
+          "type": "attack"
+        },
+        {
+          "square": "e8",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [
+        "e5c6"
+      ],
+      "demoMoveComments": {
+        "1": "1. Nxc6+! e1 ルークのチェックが開きながら、ナイトで黒クイーン c6 を狙い撃ちます！"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-dcb-2",
+      "title": "チェックなしでも強力な開き攻撃",
+      "body": "相手キングがライン上になくても、どかした駒が別の脅威（クイーン取りやチェック）を作れば相手は片方しか防げません。斜線上のバッテリー（ビショップ＋ナイト等）も常に意識しましょう。",
+      "fen": "r2q1rk1/ppp3pp/2np1n2/3Np3/2B1P3/8/PPP2PPP/R2Q1RK1 w - - 0 24",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        },
+        {
+          "from": "c4",
+          "to": "g8",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "f6",
+          "type": "attack"
+        },
+        {
+          "square": "g8",
+          "type": "info"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-dcb-1-check-r",
+      "role": "check",
+      "type": "single-move",
+      "stepPhase": "guided",
+      "questionPurpose": "find-best-move",
+      "fen": "r3k2r/pppb1ppp/2q5/3pN3/3P4/8/PPP2PPP/R2QR1K1 w - - 0 20",
+      "orientation": "w",
+      "shortInstruction": "白番：ナイトを動かしてディスカバードチェック＋クイーン取りを決めよう",
+      "instruction": "白番：e1 ルークと e8 黒キングの間に白ナイト e5 が挟まっています。決定的なディスカバードチェックを指してください。",
+      "explanation": "1. Nxc6+! で e1 ルークのチェックを開きつつ黒クイーン c6 を奪取します。黒はキング対応が強制されるため、クイーンを丸ごと失います。",
+      "acceptedMoves": [
+        "e5c6"
+      ],
+      "hints": {
+        "level1": "e5 の白ナイトをどかすと、後ろの e1 ルークが e8 キングにチェックをかけます。",
+        "level2": "どかしたナイトで黒クイーンを取ってしまいましょう。",
+        "level3": "Nxc6+ (e5→c6)。"
+      },
+      "feedback": {
+        "correct": "正解！ディスカバードチェックで相手クイーンをタダ取りしました。",
+        "incorrect": "e5 ナイトをどかした時に一番価値の高い獲物を取れるマスを探しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "c6",
+          "color": "green"
+        },
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "c6",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "check"
+      ],
+      "skillTags": [
+        "discovered.check.attack"
+      ]
+    },
+    {
+      "questionId": "q-dcb-2-concept",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "check",
+      "questionPurpose": "judge-validity",
+      "fen": "r3k2r/pppb1ppp/2q5/3pN3/3P4/8/PPP2PPP/R2QR1K1 w - - 0 20",
+      "orientation": "w",
+      "instruction": "ディスカバードチェックが通常の開き攻撃よりも圧倒的に強力な最大の理由はどれですか？",
+      "explanation": "開いた側がチェックになるため、相手はチェックを解消するしかなく、「動いた駒がクイーン等を取っても取り返せない」状況を作り出せます。",
+      "options": [
+        {
+          "id": "a",
+          "label": "相手は開かれたチェックへの対応が強制されるため、動かした駒の自由度が極めて高い"
+        },
+        {
+          "id": "b",
+          "label": "常に2回連続で自分の手番が回ってくるルールだから"
+        },
+        {
+          "id": "c",
+          "label": "相手がチェックメイトにならなくても必ず引き分けになるから"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "チェックをかけられた相手が「できる手」の制限を考えてみてください。"
+      },
+      "feedback": {
+        "correct": "正確です！これが開きチェック最大の破壊力です。",
+        "incorrect": "チェックへの強制対応がもたらす利点を整理しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "concept"
+      ],
+      "skillTags": [
+        "discovered.check.attack",
+        "discovered.attack.basic"
+      ]
+    },
+    {
+      "questionId": "q-dcb-3-diag-check",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "r2q1rk1/ppp3pp/2np1n2/3Np3/2B1P3/8/PPP2PPP/R2Q1RK1 w - - 0 24",
+      "orientation": "w",
+      "shortInstruction": "白番：斜線のバッテリーを開放して黒陣を崩そう",
+      "instruction": "白番：c4 ビショップと g8 黒キングを結ぶ斜線上に白ナイト d5 がいます。最も強力な開き攻撃を指してください。",
+      "explanation": "1. Nxf6+! がダブルチェック（ビショップ c4＋ナイト f6）です！黒はキングを逃がすしかなく、白が圧倒的優勢を築きます。",
+      "acceptedMoves": [
+        "d5f6"
+      ],
+      "hints": {
+        "level1": "d5 ナイトをどかすと c4 ビショップの斜線が開いて g8 キングへチェックになります。",
+        "level2": "さらにナイト自身でもチェックか駒取りができるマスを選びましょう。",
+        "level3": "Nxf6+ (d5→f6)。"
+      },
+      "feedback": {
+        "correct": "見事！2つの駒が同時にチェックをかける強烈な一撃です。",
+        "incorrect": "c4-g8 斜線の開放と d5 ナイトの同時攻撃に注目しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        },
+        {
+          "from": "c4",
+          "to": "g8",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "f6",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "double-check"
+      ],
+      "skillTags": [
+        "discovered.attack.basic",
+        "discovered.double_check.attack"
+      ]
+    },
+    {
+      "questionId": "q-dcb-4-noncheck",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "r2q1rk1/ppp1bppp/2n1p3/3B4/3P4/4PN2/PPQ2PPP/3R1RK1 w - - 0 24",
+      "orientation": "w",
+      "shortInstruction": "白番：d 筋の開き攻撃で黒の駒構造を崩そう",
+      "instruction": "白番：d5 の白ビショップの後ろに d1 の白ルークが控えています。最も有力な一手を指してください。",
+      "explanation": "1. Bxc6! で黒のナイトを獲得しつつ、相手のポーン構造を大きく乱して明確な優勢を得ます（1... bxc6 2. Ne5 など強力）。",
+      "acceptedMoves": [
+        "d5c6"
+      ],
+      "hints": {
+        "level1": "d ファイル上の d5 ビショップと c6 ナイトの交換価値・その後の展開を見ましょう。",
+        "level2": "c6 のナイトをビショップで取りに行く手を計算してください。",
+        "level3": "Bxc6 (d5→c6)。"
+      },
+      "feedback": {
+        "correct": "的確！単純かつ実戦的な d 筋活用で優勢を広げました。",
+        "incorrect": "d5 ビショップの有力な交換先 c6 を確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d5",
+          "to": "c6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "c6",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "discovered",
+        "practical"
+      ],
+      "skillTags": [
+        "discovered.attack.basic"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-dcb-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcb-1-check-r"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcb-2-concept"
+    },
+    {
+      "kind": "step",
+      "id": "step-dcb-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcb-3-diag-check"
+    },
+    {
+      "kind": "question",
+      "id": "q-dcb-4-noncheck"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-basics",
+    "tac-discovered-conditions-combo"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

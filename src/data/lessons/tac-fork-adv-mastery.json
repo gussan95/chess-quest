@@ -1,0 +1,567 @@
+{
+  "lessonId": "tac-fork-adv-mastery",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork-advanced",
+  "lessonKind": "mastery_assessment",
+  "hideThemeLabel": true,
+  "title": "フォーク発展 習得確認テスト",
+  "titleEn": "Advanced Fork Mastery Assessment",
+  "description": "基礎コースとは独立して管理される発展確認テストです。未見問題7問のプールから5問を出題します（初回正答率80%以上＋必須目標クリアで認定）。",
+  "objectives": [
+    "3手先（5プライ）の交換誘導フォークをヒントなしで見抜ける",
+    "ピン・過負荷と絡む複合手順を白番・黒番で読み切れる",
+    "戦術が存在しない局面で単純かつ合理的な善手を選べる"
+  ],
+  "learningObjectives": [
+    {
+      "objectiveId": "obj-fam-3m",
+      "label": "3手先の誘導フォーク",
+      "required": true,
+      "requiredSkillTags": [
+        "fork.advanced.multimove",
+        "fork.advanced.remove_defender"
+      ],
+      "minAccuracy": 50
+    },
+    {
+      "objectiveId": "obj-fam-combo",
+      "label": "複合戦術と分岐計算",
+      "required": true,
+      "requiredSkillTags": [
+        "fork.advanced.combination",
+        "fork.advanced.branches"
+      ],
+      "minAccuracy": 50
+    }
+  ],
+  "difficulty": "master",
+  "difficultyLevel": 5,
+  "difficultyFactors": {
+    "prerequisites": 4,
+    "recognition": 5,
+    "candidates": 5,
+    "defense": 5,
+    "combination": 5,
+    "evaluation": 5
+  },
+  "prerequisites": [],
+  "tags": [
+    "tactics",
+    "fork",
+    "advanced",
+    "assessment"
+  ],
+  "skillTags": [
+    "fork.advanced.multimove",
+    "fork.advanced.remove_defender",
+    "fork.advanced.combination",
+    "fork.advanced.branches",
+    "fork.practical.choice"
+  ],
+  "assessmentConfig": {
+    "passThresholdPercent": 80,
+    "drawCount": 5,
+    "disallowHints": true,
+    "disallowReveal": true,
+    "hideThemeLabel": true,
+    "targetCourseId": "course-tactics-fork-advanced",
+    "poolGroups": [
+      {
+        "groupId": "seq3",
+        "label": "3手先誘導",
+        "drawCount": 2,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "combo",
+        "label": "複合・分岐",
+        "drawCount": 2,
+        "requiredMinCorrect": 1
+      },
+      {
+        "groupId": "judge",
+        "label": "総合判断",
+        "drawCount": 1,
+        "requiredMinCorrect": 0
+      }
+    ]
+  },
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-fam-notice",
+      "title": "発展習得確認テストの注意事項",
+      "body": "未見7問のプールから5問を出題します。基礎コースの認定とは完全に独立しています。\n\n・ヒント・解答表示・やり直し・スキップはできません。\n・各問題は初回回答で確定します。\n・初回正答率80%以上（4/5以上）＋必須目標クリアで認定されます。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "arrows": [],
+      "highlights": [],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": false,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-fam-seq-1",
+      "role": "application",
+      "type": "sequence",
+      "poolGroup": "seq3",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "3rk2r/ppq2ppp/8/4N3/8/7P/PP1R1PP1/3Q2K1 w - - 0 28",
+      "orientation": "w",
+      "instruction": "白番：最も確実に大きな優位を築く3手手順を指してください。",
+      "explanation": "1. Rxd8+! Qxd8 2. Qxd8+! Kxd8 3. Nxf7+! で d8 キングと h8 ルークを同時に攻撃します。",
+      "solutionLines": [
+        {
+          "move": "d2d8",
+          "replies": [
+            {
+              "move": "c7d8",
+              "next": [
+                {
+                  "move": "d1d8",
+                  "replies": [
+                    {
+                      "move": "e8d8",
+                      "next": [
+                        {
+                          "move": "e5f7"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "f7",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "advanced"
+      ],
+      "skillTags": [
+        "fork.advanced.multimove",
+        "fork.advanced.remove_defender"
+      ]
+    },
+    {
+      "questionId": "q-fam-seq-2",
+      "role": "application",
+      "type": "sequence",
+      "poolGroup": "seq3",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "3q2kr/pp1r1ppp/8/8/4n3/1N5P/PPQ2PP1/3RK2R b - - 0 28",
+      "orientation": "b",
+      "instruction": "黒番：一気に勝負を決める連続手順を指してください。",
+      "explanation": "1... Rxd1+! 2. Qxd1 Qxd1+! 3. Kxd1 Nxf2+! で d1 キングと h1 ルークを同時に攻撃する K+R フォークです。",
+      "solutionLines": [
+        {
+          "move": "d7d1",
+          "replies": [
+            {
+              "move": "c2d1",
+              "next": [
+                {
+                  "move": "d8d1",
+                  "replies": [
+                    {
+                      "move": "e1d1",
+                      "next": [
+                        {
+                          "move": "e4f2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e4",
+          "to": "f2",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "advanced",
+        "black"
+      ],
+      "skillTags": [
+        "fork.advanced.multimove",
+        "fork.advanced.sacrifice_decoy"
+      ]
+    },
+    {
+      "questionId": "q-fam-seq-3",
+      "role": "application",
+      "type": "sequence",
+      "poolGroup": "seq3",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "3rk2r/ppq2ppp/8/4N3/8/4P3/PP1R1PPP/3Q2K1 w - - 0 29",
+      "orientation": "w",
+      "instruction": "白番：黒キングの位置を突き、決定的な優位を奪う手順を指してください。",
+      "explanation": "1. Rxd8+! Qxd8 2. Qxd8+! Kxd8 3. Nxf7+! が最善の 3 手コンビネーションです。",
+      "solutionLines": [
+        {
+          "move": "d2d8",
+          "replies": [
+            {
+              "move": "c7d8",
+              "next": [
+                {
+                  "move": "d1d8",
+                  "replies": [
+                    {
+                      "move": "e8d8",
+                      "next": [
+                        {
+                          "move": "e5f7"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e5",
+          "to": "f7",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "advanced"
+      ],
+      "skillTags": [
+        "fork.advanced.multimove",
+        "fork.advanced.remove_defender"
+      ]
+    },
+    {
+      "questionId": "q-fam-combo-1",
+      "role": "application",
+      "type": "sequence",
+      "poolGroup": "combo",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q2k1/ppp2ppp/2n5/3N4/6Q1/P7/1PP2PPP/4R1K1 w - - 0 27",
+      "orientation": "w",
+      "instruction": "白番：相手の陣形の弱点を突く最善の連続手順を指してください。",
+      "explanation": "1. Re8+! Qxe8 2. Nf6+!（g7 は g4 クイーンにピン）→ 3. Nxe8 でクイーンを獲得します。",
+      "solutionLines": [
+        {
+          "move": "e1e8",
+          "replies": [
+            {
+              "move": "d8e8",
+              "next": [
+                {
+                  "move": "d5f6",
+                  "replies": [
+                    {
+                      "move": "g8f8",
+                      "next": [
+                        {
+                          "move": "f6e8"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g8h8",
+                      "next": [
+                        {
+                          "move": "f6e8"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        },
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "advanced",
+        "combination"
+      ],
+      "skillTags": [
+        "fork.advanced.combination",
+        "fork.advanced.branches"
+      ]
+    },
+    {
+      "questionId": "q-fam-combo-2",
+      "role": "application",
+      "type": "sequence",
+      "poolGroup": "combo",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "4r1k1/ppp2pp1/7p/6q1/3n4/2NP4/PPP2PPP/R2Q2K1 b - - 0 27",
+      "orientation": "b",
+      "instruction": "黒番：白の守備構造を崩す最善の連続手順を指してください。",
+      "explanation": "1... Re1+! 2. Qxe1 Nf3+!（g2 ピン）→ 3... Nxe1 でクイーンを獲得します。",
+      "solutionLines": [
+        {
+          "move": "e8e1",
+          "replies": [
+            {
+              "move": "d1e1",
+              "next": [
+                {
+                  "move": "d4f3",
+                  "replies": [
+                    {
+                      "move": "g1f1",
+                      "next": [
+                        {
+                          "move": "f3e1"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g1h1",
+                      "next": [
+                        {
+                          "move": "f3e1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "random",
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e8",
+          "to": "e1",
+          "color": "blue"
+        },
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "advanced",
+        "black",
+        "combination"
+      ],
+      "skillTags": [
+        "fork.advanced.combination",
+        "fork.advanced.branches"
+      ]
+    },
+    {
+      "questionId": "q-fam-judge-1",
+      "role": "application",
+      "type": "single-move",
+      "poolGroup": "judge",
+      "stepPhase": "mastery",
+      "questionPurpose": "find-best-move",
+      "fen": "r2q1rk1/1pp2ppp/p3pn2/2bp4/1n1P4/2NB1N2/PPPQ1PPP/R3R1K1 w - - 0 18",
+      "orientation": "w",
+      "instruction": "白番：派手な両取りを探しすぎず、最も合理的な一手を指してください。",
+      "explanation": "1. dxc5! で無防備な黒ビショップを単純かつ安全に獲得できます。戦術が存在しない局面で素直に駒得する判断力も重要です。",
+      "acceptedMoves": [
+        "d4c5"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "d4",
+          "to": "c5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "c5",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "advanced",
+        "practical"
+      ],
+      "skillTags": [
+        "fork.practical.choice"
+      ]
+    },
+    {
+      "questionId": "q-fam-judge-2",
+      "role": "check",
+      "type": "multiple-choice",
+      "poolGroup": "judge",
+      "stepPhase": "mastery",
+      "questionPurpose": "judge-validity",
+      "fen": "3rk2r/ppq2ppp/8/4N3/8/1P6/P2R1PPP/3Q2K1 w - - 0 29",
+      "orientation": "w",
+      "instruction": "3手先のフォークを計算するとき、最も最初に確認すべきことはどれですか？",
+      "explanation": "候補の1手目が本当に「強制手（チェック・交換・より大きな脅威）」になっているか、そして相手が取り返さずに逃げる分岐でも問題ないかを最初に検証します。",
+      "options": [
+        {
+          "id": "a",
+          "label": "各手順で相手の反撃や別の逃げ場（分岐）がないか、最終局面が本当にフォークとして安全に成立しているか"
+        },
+        {
+          "id": "b",
+          "label": "とりあえずナイトをチェックできるマスへ動かすこと"
+        },
+        {
+          "id": "c",
+          "label": "自分のキングの安全性は後回しにして良いこと"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {},
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "assessment",
+        "fork",
+        "advanced",
+        "concept"
+      ],
+      "skillTags": [
+        "fork.practical.choice"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-fam-notice"
+    },
+    {
+      "kind": "question",
+      "id": "q-fam-seq-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-fam-seq-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-fam-seq-3"
+    },
+    {
+      "kind": "question",
+      "id": "q-fam-combo-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-fam-combo-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-fam-judge-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-fam-judge-2"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-adv-3move",
+    "tac-fork-adv-branches"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

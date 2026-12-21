@@ -59,9 +59,9 @@ describe('アカデミー階層カリキュラム・進捗集計 (curriculumServ
     const { categories, overview } = resolveAcademyCategories(snap);
     expect(categories).toHaveLength(7);
 
-    // 公開15本（フォーク11 + 既存4）。準備中レッスンは分母に含めない
-    expect(overview.publishedLessonCount).toBe(15);
-    expect(overview.comingSoonLessonCount).toBeGreaterThanOrEqual(1);
+    // 公開35本（フォーク11 + 発展5 + ピン5 + スキュア4 + ディスカバード4 + 混合3 + サンプル3）。準備中コースは分母に含めない
+    expect(overview.publishedLessonCount).toBe(35);
+    expect(categories.reduce((acc, c) => acc + c.stats.comingSoonCourseCount, 0)).toBeGreaterThanOrEqual(1);
     expect(overview.masteredCount).toBe(1);
     expect(overview.reviewDueCount).toBe(1);
     // completedCount は mastered(1) + completed(1) + review_due(1) = 3
@@ -72,9 +72,40 @@ describe('アカデミー階層カリキュラム・進捗集計 (curriculumServ
     expect(actions.recommendedLesson?.metadata.lessonId).toBe('tac-fork-other-pieces');
   });
 
+  it('新規5コースが公開され、フォーク基礎と発展の習得認定が独立管理される', () => {
+    const snap = buildAcademyProgressSnapshot(
+      [makeProgress('tac-fork-mastery-test', 'mastered', 'completed')],
+      [],
+      [],
+      [],
+    );
+    const { categories } = resolveAcademyCategories(snap);
+    const tactics = categories.find((c) => c.category.categoryId === 'cat-tactics')!;
+    const byId = new Map(tactics.courses.map((c) => [c.course.courseId, c]));
+
+    for (const id of [
+      'course-tactics-fork',
+      'course-tactics-fork-advanced',
+      'course-tactics-pin',
+      'course-tactics-skewer',
+      'course-tactics-discovered',
+      'course-tactics-mixed',
+    ]) {
+      expect(byId.get(id)?.course.status).toBe('published');
+    }
+
+    const basic = byId.get('course-tactics-fork')!;
+    const adv = byId.get('course-tactics-fork-advanced')!;
+    expect(adv.course.parentCourseId).toBe('course-tactics-fork');
+    expect(basic.stats.masteredCount).toBe(1);
+    // 基礎の習得認定によって発展コースが勝手に習得済みにならないこと
+    expect(adv.stats.masteredCount).toBe(0);
+    expect(adv.stats.completedCount).toBe(0);
+  });
+
   it('スキルタグによる関連教材逆引き検索と軽量メタデータ境界が機能する', async () => {
     const allMeta = getAllLessonMetadata();
-    expect(allMeta.length).toBe(15);
+    expect(allMeta.length).toBe(35);
     expect('questions' in (allMeta[0] as unknown as Record<string, unknown>)).toBe(false);
 
     const loaded = await loadLessonById('tac-fork-basics');

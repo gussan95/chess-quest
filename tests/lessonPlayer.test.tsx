@@ -3,7 +3,8 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppLayout } from '@/components/Layout/AppLayout';
 import { LessonPlayer } from '@/components/LessonPlayer/LessonPlayer';
-import { getAllLessons, getLessonById } from '@/data/lessonRepository';
+import { getAllLessonMetadata } from '@/data/lessonRepository';
+import { loadLessonByIdFromFs } from './helpers/loadAllLessonsNode';
 import { AcademyPage } from '@/features/academy/AcademyPage';
 import { CoursePage } from '@/features/academy/CoursePage';
 import { LessonPage } from '@/features/academy/LessonPage';
@@ -17,7 +18,7 @@ import { enqueueWeaknessReview } from '@/storage/repositories/reviewQueueReposit
 import { upsertLessonProgress } from '@/storage/repositories/progressRepository';
 
 function renderPlayer(lessonId: string) {
-  const lesson = getLessonById(lessonId)!;
+  const lesson = loadLessonByIdFromFs(lessonId);
   return render(
     <SettingsProvider>
       <MemoryRouter>
@@ -148,7 +149,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
 
   it('途中スナップショットからトースト付きで問題途中状態を復元し、その他メニューから「最初から」リセットできる', async () => {
     await ensureDatabaseInitialized(db);
-    const lesson = getLessonById('tac-pin-basics')!;
+    const lesson = loadLessonByIdFromFs('tac-pin-basics');
 
     // 例題1 (index 1) で2回誤答＋ヒント1取得済みの状態を想定してレンダリング
     const { rerender, unmount } = render(
@@ -235,7 +236,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     expect(screen.getByLabelText('メニューを開く')).toBeInTheDocument();
 
     // ピンの基本解説を開く → 集中モードによりモバイルヘッダーと下部ナビは非表示になる
-    fireEvent.click(screen.getByRole('link', { name: /学習を始める/ }));
+    fireEvent.click(screen.getAllByRole('link', { name: /学習を始める/ })[0]);
 
     expect(
       await screen.findByRole('dialog', { name: 'ピン（釘付け）の仕組み' }),
@@ -334,7 +335,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     viewWithWeakness.unmount();
 
     // イタリアン・ゲーム入門が解説→実践の6ステップ構成でジオコ・ピアノ事前解説を含むこと
-    const italian = getLessonById('opn-italian-intro')!;
+    const italian = loadLessonByIdFromFs('opn-italian-intro');
     expect(italian.flow?.map((f) => f.id)).toEqual([
       'step-italian-overview',
       'q-italian-sequence',
@@ -393,7 +394,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     homeView.unmount();
 
     // 全15レッスンを完了済みにした状態では「すべてのレッスンを学習済みです！」となり、フォークに戻らない
-    for (const l of getAllLessons()) {
+    for (const l of getAllLessonMetadata()) {
       await upsertLessonProgress(
         {
           lessonId: l.lessonId,
@@ -427,7 +428,7 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     await ensureDatabaseInitialized(db);
 
     // 1. 単一選択（tac-fork-basics の q-fork-basics-why）
-    const base = getLessonById('tac-fork-basics')!;
+    const base = loadLessonByIdFromFs('tac-fork-basics');
     const singleLesson = {
       ...base,
       steps: [],
@@ -504,5 +505,29 @@ describe('共通レッスンプレイヤー UI (LessonPlayer)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'この選択で回答する' }));
     expect(await screen.findByRole('status')).toHaveTextContent(/移動先の安全性確認/);
     multiView.unmount();
+  });
+
+  it('hideThemeLabel が true の混合トレーニングでは未回答時に解説・詳細ボタンや戦術タグを隠し、回答後に解説を確認できる', async () => {
+    renderPlayer('tac-mixed-intermediate');
+
+    // 導入ステップを閉じて1問目 (q-mixi-1-w: 絶対ピン Re1) へ
+    expect(
+      screen.getByRole('dialog', {
+        name: '戦術名は出ません：CCT（チェック・キャプチャー・脅威）で読もう',
+      }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
+
+    // 未回答時は解説・詳細ボタンが非表示で、問題文にも戦術名（「ピン」「フォーク」等）が露出しない
+    expect(screen.queryByRole('button', { name: /^解説$/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /詳細/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/最も大きな優位を築ける一手を指してください/)).toBeInTheDocument();
+    expect(screen.queryByText(/絶対ピン/)).not.toBeInTheDocument();
+
+    // 正解 f1 -> e1 を指した後は解説が表示され、詳しい説明も確認できる
+    playTapMove('f1', 'e1', 31);
+    expect(await screen.findByText(/手筋名のヒントなしで最善手を発見しました/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /詳しく/ }));
+    expect(screen.getByText(/絶対ピンでき/)).toBeInTheDocument();
   });
 });

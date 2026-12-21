@@ -1,0 +1,513 @@
+{
+  "lessonId": "tac-fork-adv-combination",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-fork-advanced",
+  "lessonKind": "standard",
+  "difficulty": "master",
+  "difficultyLevel": 5,
+  "difficultyFactors": {
+    "prerequisites": 4,
+    "recognition": 5,
+    "candidates": 4,
+    "defense": 5,
+    "combination": 5,
+    "evaluation": 5
+  },
+  "prerequisites": [
+    "tac-fork-adv-remove-defender"
+  ],
+  "title": "複合戦術から繋ぐフォーク",
+  "titleEn": "Combined Tactics Leading to Forks",
+  "description": "ピン・バックランク・開き攻撃とフォークを組み合わせた Lv.5 の複合コンビネーションを、実戦に近い局面で読み切ります。",
+  "objectives": [
+    "ピンされたポーンを逆手にとって3手先のロイヤルフォークを成立させられる",
+    "左右対称や異なるファイル配置・黒番でも複合戦術を即座に見抜ける",
+    "最終的な駒得まで正確に評価して判断できる"
+  ],
+  "tags": [
+    "tactics",
+    "fork",
+    "advanced",
+    "combination",
+    "pin",
+    "3move"
+  ],
+  "skillTags": [
+    "fork.advanced.combination",
+    "fork.advanced.multimove"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-fac-1",
+      "title": "ピン＋バックランク＋フォークの三段連携",
+      "body": "「f6 に跳びたいのに g7 ポーンに取られる」ように見えても、味方のクイーンやルークで g7 ポーンをキングにピンできていれば、そのポーンは「存在しない」のと同じです。ピンと誘導とフォークは、実戦で最もよく連鎖する黄金のトリオです。",
+      "fen": "r2q2k1/ppp2ppp/2np4/3N4/6Q1/8/PPP2PPP/4R1K1 w - - 0 25",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        },
+        {
+          "from": "g4",
+          "to": "g7",
+          "color": "red"
+        },
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "g7",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [
+        "e1e8",
+        "d8e8",
+        "d5f6",
+        "g8f8",
+        "f6e8"
+      ],
+      "demoMoveComments": {
+        "1": "1. Re8+! バックランクに飛び込んでクイーンを誘導。",
+        "2": "1... Qxe8 唯一の応手です。",
+        "3": "2. Nf6+! ピンされている g7 は取れません！",
+        "4": "2... Kf8 退避するしかありません。",
+        "5": "3. Nxe8 クイーン獲得で決着です。"
+      },
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-fac-2",
+      "title": "守備駒を逆利用した3手コンビネーション",
+      "body": "相手の大駒が複数の守備を兼ねている（過負荷）と、チェックや交換の1手で必ずどちらか一方の守りが崩壊します。次に進む実戦問題で、黒番・白番の両方から複合戦術を読み切りましょう。",
+      "fen": "4r1k1/ppp2ppp/8/6q1/3n4/2NP4/PPP2PPP/R2Q1RK1 b - - 0 25",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "g5",
+          "to": "g2",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "g2",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-fac-1-mid-white-3m",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "r2q2k1/pp3ppp/2np4/3N4/3P2Q1/8/PP3PPP/4R1K1 w - - 0 25",
+      "orientation": "w",
+      "shortInstruction": "白番3手（5プライ）：ピン＋誘導＋ロイヤルフォークを決めよう",
+      "instruction": "白番（3手）：実戦に近い中終盤です。バックランクの弱点とピンを組み合わせて、3手先でクイーンを獲得する決定打を放ってください。",
+      "explanation": "1. Re8+! Qxe8 2. Nf6+! が g7 のピンを突く決定的な 3 手（5 プライ）コンビネーションです。キング退避後の 3. Nxe8 でクイーンを獲得できます。",
+      "solutionLines": [
+        {
+          "move": "e1e8",
+          "comment": "1. Re8+! で黒クイーンを e8 へ誘導しました！",
+          "replies": [
+            {
+              "move": "d8e8",
+              "comment": "1... Qxe8 強制です。ピンを突くチェックを指してください！",
+              "next": [
+                {
+                  "move": "d5f6",
+                  "comment": "鮮やか！2. Nf6+! g7 は g4 クイーンにピンされています。",
+                  "replies": [
+                    {
+                      "move": "g8f8",
+                      "comment": "2... Kf8 へ逃げました。仕上げを！",
+                      "next": [
+                        {
+                          "move": "f6e8",
+                          "comment": "完璧！3. Nxe8 でクイーン獲得です。"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g8h8",
+                      "comment": "2... Kh8 へ逃げました。仕上げを！",
+                      "next": [
+                        {
+                          "move": "f6e8",
+                          "comment": "完璧！3. Nxe8 でクイーン獲得です。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {
+        "level1": "g7 ポーンが本当に Nf6+ を取れるか、g ファイル全体を見て確認しましょう。",
+        "level2": "まず e1 ルークを e8 へ飛び込ませてみてください。",
+        "level3": "1. Re8+ (e1→e8) → Qxe8 → 2. Nf6+ (d5→f6) → Kf8/Kh8 → 3. Nxe8。"
+      },
+      "feedback": {
+        "correct": "見事な三段連携です！バックランク誘導→ピン→ロイヤルフォークを完全に読み切りました。",
+        "incorrect": "g ファイルのピンと e8 誘導の順序を頭の中で組み立ててみましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e1",
+          "to": "e8",
+          "color": "blue"
+        },
+        {
+          "from": "g4",
+          "to": "g7",
+          "color": "red"
+        },
+        {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "g7",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "combination",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.combination",
+        "fork.advanced.multimove"
+      ]
+    },
+    {
+      "questionId": "q-fac-2-mid-black-3m",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "4r1k1/ppp2ppp/8/6q1/3n4/2NP4/PPP2PPP/R2Q2K1 b - - 0 25",
+      "orientation": "b",
+      "shortInstruction": "黒番3手（5プライ）：大駒の残る中終盤で決定打を決めよう",
+      "instruction": "黒番（3手）：e ファイルと g ファイルが睨み合う中終盤です。3手先まで読み切って決定的な両取りを決めてください。",
+      "explanation": "1... Re1+! 2. Qxe1 Nf3+!（g2 は g5 クイーンにピンされて取れない）→ 3. Kf1/Kh1 Nxe1 でクイーンを奪取できます。",
+      "solutionLines": [
+        {
+          "move": "e8e1",
+          "comment": "1... Re1+! で白クイーンを e1 へ引きずり込みました！",
+          "replies": [
+            {
+              "move": "d1e1",
+              "comment": "2. Qxe1 は強制です。続けてフォークを！",
+              "next": [
+                {
+                  "move": "d4f3",
+                  "comment": "痛烈！2... Nf3+! で g1 キングと e1 クイーンを同時攻撃！",
+                  "replies": [
+                    {
+                      "move": "g1f1",
+                      "comment": "3. Kf1 へ逃げました。仕上げを！",
+                      "next": [
+                        {
+                          "move": "f3e1",
+                          "comment": "完璧！3... Nxe1 で大勝利です。"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g1h1",
+                      "comment": "3. Kh1 へ逃げました。仕上げを！",
+                      "next": [
+                        {
+                          "move": "f3e1",
+                          "comment": "完璧！3... Nxe1 で大勝利です。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {
+        "level1": "白の g2 ポーンは g5 の黒クイーンによってピンされています。",
+        "level2": "e8 のルークで e1 にチェックをかけてみてください。",
+        "level3": "1... Re1+ (e8→e1) → Qxe1 → 2... Nf3+ (d4→f3) → 3... Nxe1。"
+      },
+      "feedback": {
+        "correct": "素晴らしい！双方が大駒を多く残した実戦局面の黒番から見事に決着させました。",
+        "incorrect": "e1 へのルーク突入と g2 ピンを組み合わせて読みましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e8",
+          "to": "e1",
+          "color": "blue"
+        },
+        {
+          "from": "g5",
+          "to": "g2",
+          "color": "red"
+        },
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "g2",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "black",
+        "combination",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.combination",
+        "fork.advanced.multimove"
+      ]
+    },
+    {
+      "questionId": "q-fac-3-black-c-file",
+      "role": "application",
+      "type": "sequence",
+      "stepPhase": "application",
+      "questionPurpose": "execute-tactic",
+      "fen": "4r1k1/1pp2ppp/p7/6q1/3n4/2NP4/PPP2PPP/R2Q2K1 b - - 0 25",
+      "orientation": "b",
+      "shortInstruction": "黒番3手（5プライ）：ルークの突入とピン利用フォーク",
+      "instruction": "黒番（3手）：黒の a6 ポーンで守りつつ e ファイルが開いています。白の弱点を突く 3 手手順を指してください。",
+      "explanation": "1... Re1+! 2. Qxe1 Nf3+!（g2 ピン）でクイーンを獲得する決定打です。",
+      "solutionLines": [
+        {
+          "move": "e8e1",
+          "comment": "1... Re1+! 鮮やかに誘導しました！",
+          "replies": [
+            {
+              "move": "d1e1",
+              "comment": "2. Qxe1 が強制です。決め手をどうぞ！",
+              "next": [
+                {
+                  "move": "d4f3",
+                  "comment": "2... Nf3+! g2 は動けません！",
+                  "replies": [
+                    {
+                      "move": "g1f1",
+                      "comment": "3. Kf1 へ退避。クイーンを奪取しましょう。",
+                      "next": [
+                        {
+                          "move": "f3e1",
+                          "comment": "完璧！3... Nxe1 で勝負ありです。"
+                        }
+                      ]
+                    },
+                    {
+                      "move": "g1h1",
+                      "comment": "3. Kh1 へ退避。クイーンを奪取しましょう。",
+                      "next": [
+                        {
+                          "move": "f3e1",
+                          "comment": "完璧！3... Nxe1 で勝負ありです。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "hints": {
+        "level1": "g ファイルの絶対ピンが隠れています。",
+        "level2": "まず e8 ルークで e1 に飛び込みましょう。",
+        "level3": "1... Re1+ → Qxe1 → 2... Nf3+ → 3... Nxe1。"
+      },
+      "feedback": {
+        "correct": "正確です！同じ原理でも周囲の配置が変わった局面で即座に適用できました。",
+        "incorrect": "e ファイルへの誘導と g2 のピンを確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "e8",
+          "to": "e1",
+          "color": "blue"
+        },
+        {
+          "from": "d4",
+          "to": "f3",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "g2",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "black",
+        "3move"
+      ],
+      "skillTags": [
+        "fork.advanced.combination",
+        "fork.advanced.multimove"
+      ]
+    },
+    {
+      "questionId": "q-fac-4-concept-combo",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "check",
+      "questionPurpose": "understand-threat",
+      "fen": "r2q2k1/pp3ppp/2np4/3N4/3P2Q1/8/PP3PPP/4R1K1 w - - 0 25",
+      "orientation": "w",
+      "instruction": "1. Re8+! Qxe8 2. Nf6+! の場面で、白クイーンが g4 ではなく e2 にいた場合、何が起きますか？",
+      "explanation": "白クイーンが g4 から外れていると g7 ポーンの絶対ピンが消えるため、2. Nf6+?? が 2... gxf6（あるいは単に gxf6 でナイト損）されてしまい、コンビネーション全体が不成立になります。",
+      "options": [
+        {
+          "id": "a",
+          "label": "g7 ポーンのピンが消えるため、2. Nf6+?? が gxf6 と取られて失敗する",
+          "explanation": "正解です！ピンがフォークの安全性を保証しています。"
+        },
+        {
+          "id": "b",
+          "label": "同じように 3. Nxe8 でクイーンを獲得できる",
+          "explanation": "g7 ポーンが自由に動けるため、2. Nf6+ でナイトを取られてしまいます。"
+        },
+        {
+          "id": "c",
+          "label": "1. Re8+ 自体が非合法手になる",
+          "explanation": "Re8+ 自体は合法ですが、2手目のフォークが成立しなくなります。"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "f6 のマスを攻撃している黒のポーンがあるか確認しましょう。"
+      },
+      "feedback": {
+        "correct": "完璧な理解です！複合戦術では「どの駒がどの条件を支えているか」の把握が鍵です。",
+        "incorrect": "g7 ポーンが動けるかどうかを比較してみてください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "g4",
+          "to": "g7",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "g7",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "fork",
+        "advanced",
+        "concept"
+      ],
+      "skillTags": [
+        "fork.advanced.combination",
+        "fork.condition.false_positive"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-fac-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-fac-1-mid-white-3m"
+    },
+    {
+      "kind": "question",
+      "id": "q-fac-4-concept-combo"
+    },
+    {
+      "kind": "step",
+      "id": "step-fac-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-fac-2-mid-black-3m"
+    },
+    {
+      "kind": "question",
+      "id": "q-fac-3-black-c-file"
+    }
+  ],
+  "relatedLessons": [
+    "tac-fork-adv-remove-defender",
+    "tac-fork-adv-branches"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

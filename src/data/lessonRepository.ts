@@ -10,7 +10,12 @@ import {
   type SkillTagDefinition,
 } from './schemas';
 
-const lessonModules = import.meta.glob('./lessons/*.json', { eager: true });
+/**
+ * 教材本体 JSON は eager: false の動的 import() で個別チャンクへ分離する。
+ * 初期バンドルには軽量インデックス (lessonMetadata.json) のみを含める。
+ */
+const lessonLoaders = import.meta.glob('./lessons/*.json');
+const lessonMetadataModules = import.meta.glob('./curriculum/lessonMetadata.json', { eager: true });
 const curriculumModules = import.meta.glob('./curriculum/curriculum.json', { eager: true });
 const skillTagModules = import.meta.glob('./curriculum/skillTags.json', { eager: true });
 
@@ -21,12 +26,20 @@ function unwrapJsonModule(mod: unknown): unknown {
   return mod;
 }
 
+export interface InvalidatedQuestionMetadata {
+  questionId: string;
+  minValidVersion: number;
+  reason: string;
+  skillTags: string[];
+}
+
 /**
- * 一覧表示・進捗集計・推奨算出に必要な軽量レッスンメタデータ。
- * steps / questions 本文を含まず、将来的な動的 import() 分割へのリポジトリ境界を提供する。
+ * 一覧表示・進捗集計・推奨算出・無効評価判定に必要な軽量レッスンメタデータ。
+ * steps / questions の本文・FEN・ヒント・解説は一切含めない。
  */
 export interface LessonMetadata {
   lessonId: string;
+  fileName?: string;
   contentVersion: number;
   categoryId: string;
   courseId?: string;
@@ -42,6 +55,7 @@ export interface LessonMetadata {
   tags: string[];
   skillTags: string[];
   side?: 'w' | 'b' | 'both';
+  hideThemeLabel?: boolean;
   stepCount: number;
   questionCount: number;
   playlistCount: number;
@@ -50,6 +64,12 @@ export interface LessonMetadata {
   assessmentPassThresholdPercent?: number;
   targetCourseId?: string;
   verification?: Lesson['verification'];
+  invalidatedQuestions?: InvalidatedQuestionMetadata[];
+}
+
+export interface LessonMetadataManifest {
+  schemaVersion: number;
+  lessons: LessonMetadata[];
 }
 
 export function deriveDifficultyLevel(lesson: Lesson): DifficultyLevel {
@@ -66,49 +86,19 @@ export function deriveDifficultyLevel(lesson: Lesson): DifficultyLevel {
   }
 }
 
-function toLessonMetadata(lesson: Lesson): LessonMetadata {
-  const playlistCount =
-    lesson.flow && lesson.flow.length > 0
-      ? lesson.flow.length
-      : lesson.steps.length + lesson.questions.length;
-  return {
-    lessonId: lesson.lessonId,
-    contentVersion: lesson.contentVersion,
-    categoryId: lesson.categoryId,
-    courseId: lesson.courseId,
-    chapterId: lesson.chapterId,
-    lessonKind: lesson.lessonKind ?? 'standard',
-    title: lesson.title,
-    titleEn: lesson.titleEn,
-    description: lesson.description,
-    objectives: lesson.objectives,
-    difficulty: lesson.difficulty,
-    difficultyLevel: deriveDifficultyLevel(lesson),
-    prerequisites: lesson.prerequisites,
-    tags: lesson.tags,
-    skillTags: lesson.skillTags ?? [],
-    side: lesson.side,
-    stepCount: lesson.steps.length,
-    questionCount: lesson.questions.length,
-    playlistCount,
-    questionTypes: Array.from(new Set(lesson.questions.map((q) => q.type))),
-    assessmentDrawCount: lesson.assessmentConfig?.drawCount,
-    assessmentPassThresholdPercent: lesson.assessmentConfig?.passThresholdPercent,
-    targetCourseId: lesson.assessmentConfig?.targetCourseId,
-    verification: lesson.verification,
-  };
-}
-
-let cachedLessons: Lesson[] | null = null;
 let cachedMetadata: LessonMetadata[] | null = null;
 let cachedCurriculum: CurriculumManifestV2 | null = null;
 let cachedSkillTags: SkillTagDefinition[] | null = null;
 let cachedSkillTagMap: Map<string, SkillTagDefinition> | null = null;
 
-export function getRawLessonDataList(): unknown[] {
-  return Object.entries(lessonModules)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([, mod]) => unwrapJsonModule(mod));
+const loadedLessonCache = new Map<string, Lesson>();
+const inflightLoads = new Map<string, Promise<Lesson | undefined>>();
+
+export type LessonLoaderOverride = (lessonId: string) => Promise<unknown>;
+let lessonLoaderOverride: LessonLoaderOverride | null = null;
+
+export function setLessonLoaderOverrideForTest(fn: LessonLoaderOverride | null): void {
+  lessonLoaderOverride = fn;
 }
 
 export function getRawCurriculumData(): unknown | undefined {
@@ -121,31 +111,32 @@ export function getRawSkillTagData(): unknown | undefined {
   return first ? unwrapJsonModule(first) : undefined;
 }
 
+export function getRawLessonMetadataData(): unknown | undefined {
+  const first = Object.values(lessonMetadataModules)[0];
+  return first ? unwrapJsonModule(first) : undefined;
+}
+
 /**
  * テストや動的リロード用のキャッシュクリア
  */
 export function clearLessonRepositoryCache(): void {
-  cachedLessons = null;
   cachedMetadata = null;
   cachedCurriculum = null;
   cachedSkillTags = null;
   cachedSkillTagMap = null;
+  loadedLessonCache.clear();
+  inflightLoads.clear();
 }
 
 /**
- * src/data/lessons/*.json からすべての有効な教材を自動読み込みする。
- * カリキュラム v2 (courses) / v1 (chapters) どちらでも表示順を尊重する。
+ * 一覧画面・推奨算出・進捗集計向けの軽量メタデータ一覧を同期返却する。
+ * 教材本体の JSON チャンクは一切読み込まない。
  */
-export function getAllLessons(): Lesson[] {
-  if (cachedLessons) return cachedLessons;
+export function getAllLessonMetadata(): LessonMetadata[] {
+  if (cachedMetadata) return cachedMetadata;
 
-  const list: Lesson[] = [];
-  for (const raw of getRawLessonDataList()) {
-    const parsed = LessonSchema.safeParse(raw);
-    if (parsed.success) {
-      list.push(parsed.data);
-    }
-  }
+  const raw = getRawLessonMetadataData() as LessonMetadataManifest | undefined;
+  const list: LessonMetadata[] = Array.isArray(raw?.lessons) ? [...raw.lessons] : [];
 
   const curriculum = getCurriculumManifest();
   if (curriculum) {
@@ -165,17 +156,7 @@ export function getAllLessons(): Lesson[] {
     });
   }
 
-  cachedLessons = list;
-  return list;
-}
-
-/**
- * 一覧画面向けの軽量メタデータ一覧を返す。
- * 将来数百レッスンへ拡張する際、ここを軽量インデックスJSON読込へ差し替えられる。
- */
-export function getAllLessonMetadata(): LessonMetadata[] {
-  if (cachedMetadata) return cachedMetadata;
-  cachedMetadata = getAllLessons().map(toLessonMetadata);
+  cachedMetadata = list;
   return cachedMetadata;
 }
 
@@ -183,15 +164,74 @@ export function getLessonMetadataById(lessonId: string): LessonMetadata | undefi
   return getAllLessonMetadata().find((m) => m.lessonId === lessonId);
 }
 
-export function getLessonById(lessonId: string): Lesson | undefined {
-  return getAllLessons().find((l) => l.lessonId === lessonId);
+function resolveLessonLoader(lessonId: string): (() => Promise<unknown>) | undefined {
+  const meta = getLessonMetadataById(lessonId);
+  if (meta?.fileName) {
+    const byMeta = lessonLoaders[`./lessons/${meta.fileName}`];
+    if (byMeta) return byMeta;
+  }
+  const byId = lessonLoaders[`./lessons/${lessonId}.json`];
+  if (byId) return byId;
+  return undefined;
+}
+
+export function hasLessonEntry(lessonId: string): boolean {
+  if (lessonLoaderOverride) return true;
+  return Boolean(resolveLessonLoader(lessonId));
+}
+
+export interface LoadLessonOptions {
+  forceReload?: boolean;
 }
 
 /**
- * 将来の遅延読み込み（動的 import）移行を見据えた非同期レッスンローダー境界。
+ * 対象レッスンの教材本体 JSON を動的 import() でオンデマンド読み込みする。
+ * - メモリキャッシュおよび並列重複リクエスト統合を備える。
+ * - 通信エラーやスキーマ検証エラー時はキャッシュせず例外をスローする（UI 側で再試行可能）。
  */
-export async function loadLessonById(lessonId: string): Promise<Lesson | undefined> {
-  return getLessonById(lessonId);
+export async function loadLessonById(
+  lessonId: string,
+  options: LoadLessonOptions = {},
+): Promise<Lesson | undefined> {
+  if (!options.forceReload) {
+    const cached = loadedLessonCache.get(lessonId);
+    if (cached) return cached;
+
+    const inflight = inflightLoads.get(lessonId);
+    if (inflight) return inflight;
+  } else {
+    loadedLessonCache.delete(lessonId);
+    inflightLoads.delete(lessonId);
+  }
+
+  const runLoad = async (): Promise<Lesson | undefined> => {
+    let rawMod: unknown;
+    if (lessonLoaderOverride) {
+      rawMod = await lessonLoaderOverride(lessonId);
+      if (rawMod === undefined) return undefined;
+    } else {
+      const loader = resolveLessonLoader(lessonId);
+      if (!loader) return undefined;
+      rawMod = await loader();
+    }
+
+    const raw = unwrapJsonModule(rawMod);
+    const parsed = LessonSchema.safeParse(raw);
+    if (!parsed.success) {
+      throw new Error(`教材データ "${lessonId}" の検証に失敗しました: ${parsed.error.message}`);
+    }
+    loadedLessonCache.set(lessonId, parsed.data);
+    return parsed.data;
+  };
+
+  const promise = runLoad().finally(() => {
+    if (inflightLoads.get(lessonId) === promise) {
+      inflightLoads.delete(lessonId);
+    }
+  });
+
+  inflightLoads.set(lessonId, promise);
+  return promise;
 }
 
 export function getCurriculumManifest(): CurriculumManifestV2 | null {

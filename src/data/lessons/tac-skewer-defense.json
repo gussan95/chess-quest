@@ -1,0 +1,352 @@
+{
+  "lessonId": "tac-skewer-defense",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-skewer",
+  "lessonKind": "standard",
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "difficultyFactors": {
+    "prerequisites": 2,
+    "recognition": 3,
+    "candidates": 3,
+    "defense": 4,
+    "combination": 2,
+    "evaluation": 3
+  },
+  "prerequisites": [
+    "tac-skewer-setup"
+  ],
+  "title": "スキュアの予測と防御",
+  "titleEn": "Defending Against Skewers",
+  "description": "特に終盤で致命傷になりやすいスキュアの並びを未然に防ぎ、危険なラインを外す判断力を養います。",
+  "objectives": [
+    "キングと大駒が同一ランク・ファイル・斜線に並ぶ危険を察知できる",
+    "スキュアを受ける前にラインを外す・背後の駒を守る判断ができる",
+    "相手が狙う串刺しラインを予測して安全な応手を選べる"
+  ],
+  "tags": [
+    "tactics",
+    "skewer",
+    "defense"
+  ],
+  "skillTags": [
+    "skewer.defense.prevention",
+    "skewer.practical.choice"
+  ],
+  "verification": {
+    "ruleVerified": true,
+    "engineVerified": true,
+    "aiReviewed": true,
+    "humanReviewed": false,
+    "engineNotes": "Stockfish 19 WASM 厳格検証通過（警告0件）",
+    "reviewedAt": "2026-12-22"
+  },
+  "steps": [
+    {
+      "stepId": "step-skd-1",
+      "title": "終盤の最大の罠：「キングとルークを同じ列に並べない」",
+      "body": "終盤ではキングを中央へ働かせるのが基本ですが、無意識に自分のルークやクイーンと「同じ横列・縦列・斜線」に置いてしまうと、1手のチェックで丸ごと奪われてしまいます。",
+      "fen": "8/6pp/5p2/4k2r/8/8/R4PPP/6K1 b - - 0 24",
+      "orientation": "b",
+      "arrows": [
+        {
+          "from": "a2",
+          "to": "a5",
+          "color": "red"
+        },
+        {
+          "from": "a5",
+          "to": "h5",
+          "color": "red"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e5",
+          "type": "attack"
+        },
+        {
+          "square": "h5",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    },
+    {
+      "stepId": "step-skd-2",
+      "title": "すでに狙われたら「後ろの駒を守りながら逃げる」",
+      "body": "どうしてもスキュアを避けられなかった時は、手前の駒を「背後の駒を守るマス」へ動かせるか、あるいは別の駒でラインを遮断できないか最後まで粘り強く確認しましょう。",
+      "fen": "5rk1/ppp2ppp/r7/1q5Q/8/8/PP3PPP/R4RK1 w - - 0 24",
+      "orientation": "w",
+      "arrows": [
+        {
+          "from": "h5",
+          "to": "b5",
+          "color": "green"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "b5",
+          "type": "attack"
+        }
+      ],
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "allowFreeExplore": true,
+      "hints": {}
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-skd-1-predict",
+      "role": "check",
+      "type": "predict",
+      "answerMode": "choice",
+      "stepPhase": "defense",
+      "questionPurpose": "understand-threat",
+      "fen": "8/6pp/5p2/4k2r/8/8/R4PPP/6K1 b - - 0 24",
+      "orientation": "b",
+      "instruction": "黒番で無関係な手（例：...f5）を指してしまうと、白のどんな決定打を受けますか？",
+      "explanation": "黒キング(e5)と黒ルーク(h5)が同じ5段目に並んでいるため、白は 1. Ra5+! で絶対スキュアを決め、次の手で h5 のルークを丸ごと獲得します。",
+      "options": [
+        {
+          "id": "a",
+          "label": "1. Ra5+! による絶対スキュアで h5 ルークを奪われる"
+        },
+        {
+          "id": "b",
+          "label": "1. Ra8 によるバックランクメイトを受ける"
+        },
+        {
+          "id": "c",
+          "label": "1. f4+ によるポーンフォークを受ける"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "白の a2 ルークが次にどの横列へ上がってくるか想像しましょう。"
+      },
+      "feedback": {
+        "correct": "鋭い予測です！5段目の危険な並びにすぐ気づけました。",
+        "incorrect": "e5 キングと h5 ルークの位置関係に注目してください。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "a2",
+          "to": "a5",
+          "color": "red"
+        },
+        {
+          "from": "a5",
+          "to": "h5",
+          "color": "red"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "h5",
+          "type": "attack"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "defense",
+        "predict"
+      ],
+      "skillTags": [
+        "skewer.defense.prevention"
+      ]
+    },
+    {
+      "questionId": "q-skd-2-prevent-choice",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "defense",
+      "questionPurpose": "choose-reasonable",
+      "fen": "8/6pp/5p2/4k2r/8/8/R4PPP/6K1 b - - 0 24",
+      "orientation": "b",
+      "instruction": "1. Ra5+! の絶対スキュアを未然に防ぐために、黒が選ぶべき最も確実な方針はどれですか？",
+      "explanation": "キングまたはルークのどちらかを 5 段目から外す（例：...Kd6, ...Ke6, ...Rg5 等）ことで、スキュアの一直線構造を完全に解消できます。",
+      "options": [
+        {
+          "id": "a",
+          "label": "キングまたはルークを5段目から外して直線上の並びを解消する"
+        },
+        {
+          "id": "b",
+          "label": "g7 のポーンを g6 に突いてキングの逃げ道を作る"
+        },
+        {
+          "id": "c",
+          "label": "h5 ルークを守らずに f6 のポーンを f5 へ進める"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "スキュアが成立する大前提は「直線上の並び」です。"
+      },
+      "feedback": {
+        "correct": "正確です！まずラインを外す意識があれば終盤のうっかり負けを激減できます。",
+        "incorrect": "「直線に並んでいるから狙われる」という根本原因を取り除きましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "defense",
+        "concept"
+      ],
+      "skillTags": [
+        "skewer.defense.prevention"
+      ]
+    },
+    {
+      "questionId": "q-skd-3-punish-queen",
+      "role": "application",
+      "type": "single-move",
+      "stepPhase": "defense",
+      "questionPurpose": "find-best-move",
+      "fen": "5rk1/ppp2ppp/r7/1q5Q/8/8/PP3PPP/R4RK1 w - - 0 24",
+      "orientation": "w",
+      "shortInstruction": "白番：黒の不用意な大駒配置の隙を突いて一撃を決めよう",
+      "instruction": "白番：黒クイーン(b5)の守りが消えています。最も確実かつ決定的な一手を指してください。",
+      "explanation": "1. Qxb5! で無防備な黒クイーンを直接獲得できます。派手な戦術に気を取られず、相手の浮き駒を確実に咎める観察力も大切です。",
+      "acceptedMoves": [
+        "h5b5"
+      ],
+      "hints": {
+        "level1": "5段目の横ラインを端から端まで見てください。",
+        "level2": "b5 の黒クイーンは誰からも守られていません。",
+        "level3": "Qxb5 (h5→b5)。"
+      },
+      "feedback": {
+        "correct": "的確！浮いている大駒を見逃さず一気に勝負を決めました。",
+        "incorrect": "5段目上の白クイーン h5 から見える相手の大駒を確認しましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [
+        {
+          "from": "h5",
+          "to": "b5",
+          "color": "green"
+        }
+      ],
+      "explanationHighlights": [
+        {
+          "square": "b5",
+          "type": "correct"
+        }
+      ],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "practical"
+      ],
+      "skillTags": [
+        "skewer.practical.choice"
+      ]
+    },
+    {
+      "questionId": "q-skd-4-mitigate",
+      "role": "check",
+      "type": "multiple-choice",
+      "stepPhase": "defense",
+      "questionPurpose": "choose-reasonable",
+      "fen": "8/5ppp/8/4k2q/8/8/5PPP/3Q2K1 b - - 0 24",
+      "orientation": "b",
+      "instruction": "もしスキュアで手前の大駒がチェックされてしまった時、最初に検討すべき「粘り方」はどれですか？",
+      "explanation": "キングで逃げるときは「背後のルーク・クイーンに近づいて守れるマス」がないか、または「斜線・縦横を遮断する合駒」がないかを最初に調べます。",
+      "options": [
+        {
+          "id": "a",
+          "label": "背後の駒を守れるマスへ退避するか、ラインを遮る合駒や逆チェックを検討する"
+        },
+        {
+          "id": "b",
+          "label": "後ろの駒とは逆の端へキングを逃がす"
+        },
+        {
+          "id": "c",
+          "label": "何も考えず投了してしまう"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "hints": {
+        "level1": "手前の駒が逃げたあとに「後ろの駒を守りきれるか」を考えましょう。"
+      },
+      "feedback": {
+        "correct": "その通りです！最後まで守りの選択肢を探す姿勢が勝率を大きく高めます。",
+        "incorrect": "逃げた後の「背後の駒の安全」を守る方法を選びましょう。"
+      },
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "tactics",
+        "skewer",
+        "defense",
+        "concept"
+      ],
+      "skillTags": [
+        "skewer.defense.prevention"
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "step-skd-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-skd-1-predict"
+    },
+    {
+      "kind": "question",
+      "id": "q-skd-2-prevent-choice"
+    },
+    {
+      "kind": "step",
+      "id": "step-skd-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-skd-3-punish-queen"
+    },
+    {
+      "kind": "question",
+      "id": "q-skd-4-mitigate"
+    }
+  ],
+  "relatedLessons": [
+    "tac-skewer-setup",
+    "tac-skewer-mastery-test"
+  ],
+  "sources": [
+    "Chess Quest Stage 3F Curriculum"
+  ]
+}

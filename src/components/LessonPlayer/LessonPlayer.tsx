@@ -87,7 +87,7 @@ import { LessonSummary } from './LessonSummary';
 interface LessonPlayerProps {
   lesson: Lesson;
   initialSnapshot: LessonSessionSnapshot | null;
-  nextLesson: Lesson | null;
+  nextLesson: { lessonId: string; title: string } | null;
   backPath?: string;
   courseId?: string;
   assessmentDrawnQuestionIds?: string[];
@@ -152,6 +152,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   const persistenceQueueRef = useRef<SessionPersistenceQueue>(new SessionPersistenceQueue(db));
   const moreMenuRef = useRef<HTMLDivElement>(null);
   const isAssessmentMode = lesson.lessonKind === 'mastery_assessment';
+  const isThemeHidden = Boolean(lesson.hideThemeLabel || lesson.assessmentConfig?.hideThemeLabel);
 
   const initialRestored = useMemo(
     () =>
@@ -625,10 +626,20 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           currentItem.step.acceptedRequiredMoves.length > 0),
     );
 
-  // ポップアップ表示判定（確認テストの問題中はテーマ・解説漏れ防止のため非表示）
+  // ポップアップ表示判定（確認テスト・テーマ非露出問題の問題中はテーマ・解説漏れ防止のため未回答時は非表示）
+  const isCurrentQuestionResolved =
+    session.answerState === 'solved' ||
+    session.answerState === 'revealed' ||
+    session.answerState === 'skipped';
+  const hideUnresolvedDetails =
+    (isAssessmentMode || isThemeHidden) &&
+    currentItem.kind === 'question' &&
+    !isCurrentQuestionResolved;
+
   const showStepOverlay =
     overlaySlides.length > 0 &&
     !(isAssessmentMode && currentItem.kind === 'question') &&
+    !hideUnresolvedDetails &&
     (manualOverlayOpen ||
       (currentItem.kind === 'step' && !stepOverlayDismissed && !isInspectingDemo && !freeTimeline));
 
@@ -981,7 +992,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               </div>
 
               <div className="flex items-center gap-1 shrink-0">
-                {question && detailQuestion && !isAssessmentMode && (
+                {question && detailQuestion && !isAssessmentMode && !hideUnresolvedDetails && (
                   <button
                     type="button"
                     onClick={() => openOverlayAtSlide(overlaySlides.length - 1)}
@@ -1553,7 +1564,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                       </button>
                     )}
 
-                    {overlaySlides.length > 0 && (
+                    {overlaySlides.length > 0 && !hideUnresolvedDetails && (
                       <button
                         type="button"
                         aria-label="解説を表示"

@@ -1,0 +1,3777 @@
+{
+  "generatedAt": "2026-12-21T16:55:58.709Z",
+  "engine": "stockfish-19-lite-single (WASM)",
+  "baseDepth": 12,
+  "multiPv": 5,
+  "summary": {
+    "lessonCount": 33,
+    "totalQuestions": 177,
+    "checkedQuestions": 137,
+    "skippedQuestions": 40,
+    "totalWarnings": 7,
+    "multiBranchQuestions": 22,
+    "verifiedReplyEdges": 95,
+    "failedReplyEdges": 0,
+    "byDifficulty": {
+      "Lv.2": 29,
+      "Lv.4": 70,
+      "Lv.3": 43,
+      "Lv.5": 27,
+      "Lv.1": 8
+    },
+    "byCourse": {
+      "course-tactics-discovered": 19,
+      "course-tactics-fork-advanced": 23,
+      "course-tactics-fork": 73,
+      "course-tactics-mixed": 18,
+      "course-tactics-combo": 3,
+      "course-tactics-pin": 22,
+      "course-tactics-skewer": 19
+    },
+    "byUserMoveCount": {
+      "1": 90,
+      "2": 23,
+      "3": 24
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "tac-discovered-basics",
+      "courseId": "course-tactics-discovered",
+      "difficultyLevel": 2,
+      "title": "ディスカバードアタックとディスカバードチェック",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-dcb-1-check-r",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e5c6"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-dcb-2-concept",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-dcb-3-diag-check",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5f6"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-dcb-4-noncheck",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5c6"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-discovered-conditions-combo",
+      "courseId": "course-tactics-discovered",
+      "difficultyLevel": 4,
+      "title": "ダブルチェック・成立条件と応用",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-dcc-1-dbl-rule",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-dcc-2-black-att",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4f3"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-dcc-3-noncheck-p",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5c6"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-dcc-4-false-pos",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-discovered-defense",
+      "courseId": "course-tactics-discovered",
+      "difficultyLevel": 3,
+      "title": "開き攻撃の予測と防御",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-dcd-1-predict",
+          "type": "predict",
+          "purpose": "understand-threat",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-dcd-2-prevent-choice",
+          "type": "multiple-choice",
+          "purpose": "choose-reasonable",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-dcd-3-punish",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e5g6"
+          ],
+          "materialBefore": 3,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-dcd-4-check-habit",
+          "type": "multiple-choice",
+          "purpose": "choose-reasonable",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "difficultyLevel": 4,
+      "title": "ディスカバードアタック総合確認テスト",
+      "questionCount": 7,
+      "questions": [
+        {
+          "questionId": "q-dcm-chk-1",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e5c6"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-dcm-chk-2",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5f6"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-dcm-chk-3",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e5g6"
+          ],
+          "materialBefore": 3,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-dcm-att-1",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4f3"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-dcm-att-2",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5c6"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-dcm-def-1",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-dcm-def-2",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-adv-3move",
+      "courseId": "course-tactics-fork-advanced",
+      "difficultyLevel": 4,
+      "title": "3手先のフォークを作る（逆算思考）",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-fa3m-1-pin-white",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e1e8"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-fa3m-1-pin-white->e1e8",
+              "reply": "d8e8",
+              "score": "-203cp",
+              "bestReply": "d8e8",
+              "bestScore": "-203cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-fa3m-1-pin-white->e1e8->d8e8->d5f6",
+              "reply": "g8f8",
+              "score": "-278cp",
+              "bestReply": "g8f8",
+              "bestScore": "-203cp",
+              "dropCp": 75,
+              "ok": true
+            },
+            {
+              "at": "q-fa3m-1-pin-white->e1e8->d8e8->d5f6",
+              "reply": "g8h8",
+              "score": "-245cp",
+              "bestReply": "g8f8",
+              "bestScore": "-203cp",
+              "dropCp": 42,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d8e8 (drop=0cp vs d8e8)",
+            "応手妥当: g8f8 (drop=75cp vs g8f8)",
+            "応手妥当: g8h8 (drop=42cp vs g8f8)"
+          ]
+        },
+        {
+          "questionId": "q-fa3m-2-pin-black",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e8e1"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-fa3m-2-pin-black->e8e1",
+              "reply": "d1e1",
+              "score": "-294cp",
+              "bestReply": "d1e1",
+              "bestScore": "-294cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-fa3m-2-pin-black->e8e1->d1e1->d4f3",
+              "reply": "g1f1",
+              "score": "-190cp",
+              "bestReply": "g1f1",
+              "bestScore": "-175cp",
+              "dropCp": 15,
+              "ok": true
+            },
+            {
+              "at": "q-fa3m-2-pin-black->e8e1->d1e1->d4f3",
+              "reply": "g1h1",
+              "score": "-268cp",
+              "bestReply": "g1f1",
+              "bestScore": "-175cp",
+              "dropCp": 93,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d1e1 (drop=0cp vs d1e1)",
+            "応手妥当: g1f1 (drop=15cp vs g1f1)",
+            "応手妥当: g1h1 (drop=93cp vs g1f1)"
+          ]
+        },
+        {
+          "questionId": "q-fa3m-3-c8-decoy",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d7d1"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-fa3m-3-c8-decoy->d7d1",
+              "reply": "c2d1",
+              "score": "-559cp",
+              "bestReply": "c2d1",
+              "bestScore": "-544cp",
+              "dropCp": 15,
+              "ok": true
+            },
+            {
+              "at": "q-fa3m-3-c8-decoy->d7d1->c2d1->d8d1",
+              "reply": "e1d1",
+              "score": "-521cp",
+              "bestReply": "e1d1",
+              "bestScore": "-521cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c2d1 (drop=15cp vs c2d1)",
+            "応手妥当: e1d1 (drop=0cp vs e1d1)"
+          ]
+        },
+        {
+          "questionId": "q-fa3m-4-left-pin",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "f5e7"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-fa3m-4-left-pin->f5e7",
+              "reply": "c6e7",
+              "score": "-525cp",
+              "bestReply": "c6e7",
+              "bestScore": "-497cp",
+              "dropCp": 28,
+              "ok": true
+            },
+            {
+              "at": "q-fa3m-4-left-pin->f5e7",
+              "reply": "g8h8",
+              "score": "-542cp",
+              "bestReply": "c6e7",
+              "bestScore": "-497cp",
+              "dropCp": 45,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c6e7 (drop=28cp vs c6e7)",
+            "応手妥当: g8h8 (drop=45cp vs c6e7)"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-adv-branches",
+      "courseId": "course-tactics-fork-advanced",
+      "difficultyLevel": 5,
+      "title": "相手の応手分岐を考慮した計算",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-fab-1-overload-branch",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "f5e7"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-fab-1-overload-branch->f5e7",
+              "reply": "c6e7",
+              "score": "-572cp",
+              "bestReply": "c6e7",
+              "bestScore": "-489cp",
+              "dropCp": 83,
+              "ok": true
+            },
+            {
+              "at": "q-fab-1-overload-branch->f5e7",
+              "reply": "g8h8",
+              "score": "-507cp",
+              "bestReply": "c6e7",
+              "bestScore": "-489cp",
+              "dropCp": 18,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c6e7 (drop=83cp vs c6e7)",
+            "応手妥当: g8h8 (drop=18cp vs c6e7)"
+          ]
+        },
+        {
+          "questionId": "q-fab-2-pin-branch",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e1e8"
+          ],
+          "materialBefore": 1,
+          "branches": [
+            {
+              "at": "q-fab-2-pin-branch->e1e8",
+              "reply": "d8e8",
+              "score": "-436cp",
+              "bestReply": "d8e8",
+              "bestScore": "-436cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-fab-2-pin-branch->e1e8->d8e8->d5f6",
+              "reply": "g8f8",
+              "score": "-482cp",
+              "bestReply": "g8f8",
+              "bestScore": "-536cp",
+              "dropCp": -54,
+              "ok": true
+            },
+            {
+              "at": "q-fab-2-pin-branch->e1e8->d8e8->d5f6",
+              "reply": "g8h8",
+              "score": "-481cp",
+              "bestReply": "g8f8",
+              "bestScore": "-536cp",
+              "dropCp": -55,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d8e8 (drop=0cp vs d8e8)",
+            "応手妥当: g8f8 (drop=-54cp vs g8f8)",
+            "応手妥当: g8h8 (drop=-55cp vs g8f8)"
+          ]
+        },
+        {
+          "questionId": "q-fab-3-black-branch",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e8e1"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-fab-3-black-branch->e8e1",
+              "reply": "d1e1",
+              "score": "-267cp",
+              "bestReply": "d1e1",
+              "bestScore": "-267cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-fab-3-black-branch->e8e1->d1e1->d4f3",
+              "reply": "g1f1",
+              "score": "-301cp",
+              "bestReply": "g1h1",
+              "bestScore": "-259cp",
+              "dropCp": 42,
+              "ok": true
+            },
+            {
+              "at": "q-fab-3-black-branch->e8e1->d1e1->d4f3",
+              "reply": "g1h1",
+              "score": "-306cp",
+              "bestReply": "g1h1",
+              "bestScore": "-259cp",
+              "dropCp": 47,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d1e1 (drop=0cp vs d1e1)",
+            "応手妥当: g1f1 (drop=42cp vs g1h1)",
+            "応手妥当: g1h1 (drop=47cp vs g1h1)"
+          ]
+        },
+        {
+          "questionId": "q-fab-4-no-fork-cap",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4c5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-adv-combination",
+      "courseId": "course-tactics-fork-advanced",
+      "difficultyLevel": 5,
+      "title": "複合戦術から繋ぐフォーク",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-fac-1-mid-white-3m",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e1e8"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-fac-1-mid-white-3m->e1e8",
+              "reply": "d8e8",
+              "score": "-455cp",
+              "bestReply": "d8e8",
+              "bestScore": "-455cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-fac-1-mid-white-3m->e1e8->d8e8->d5f6",
+              "reply": "g8f8",
+              "score": "-360cp",
+              "bestReply": "g8f8",
+              "bestScore": "-458cp",
+              "dropCp": -98,
+              "ok": true
+            },
+            {
+              "at": "q-fac-1-mid-white-3m->e1e8->d8e8->d5f6",
+              "reply": "g8h8",
+              "score": "-465cp",
+              "bestReply": "g8f8",
+              "bestScore": "-458cp",
+              "dropCp": 7,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d8e8 (drop=0cp vs d8e8)",
+            "応手妥当: g8f8 (drop=-98cp vs g8f8)",
+            "応手妥当: g8h8 (drop=7cp vs g8f8)"
+          ]
+        },
+        {
+          "questionId": "q-fac-2-mid-black-3m",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e8e1"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-fac-2-mid-black-3m->e8e1",
+              "reply": "d1e1",
+              "score": "-294cp",
+              "bestReply": "d1e1",
+              "bestScore": "-294cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-fac-2-mid-black-3m->e8e1->d1e1->d4f3",
+              "reply": "g1f1",
+              "score": "-190cp",
+              "bestReply": "g1f1",
+              "bestScore": "-175cp",
+              "dropCp": 15,
+              "ok": true
+            },
+            {
+              "at": "q-fac-2-mid-black-3m->e8e1->d1e1->d4f3",
+              "reply": "g1h1",
+              "score": "-268cp",
+              "bestReply": "g1f1",
+              "bestScore": "-175cp",
+              "dropCp": 93,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d1e1 (drop=0cp vs d1e1)",
+            "応手妥当: g1f1 (drop=15cp vs g1f1)",
+            "応手妥当: g1h1 (drop=93cp vs g1f1)"
+          ]
+        },
+        {
+          "questionId": "q-fac-3-black-c-file",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e8e1"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-fac-3-black-c-file->e8e1",
+              "reply": "d1e1",
+              "score": "-197cp",
+              "bestReply": "d1e1",
+              "bestScore": "-197cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-fac-3-black-c-file->e8e1->d1e1->d4f3",
+              "reply": "g1f1",
+              "score": "-183cp",
+              "bestReply": "g1f1",
+              "bestScore": "-187cp",
+              "dropCp": -4,
+              "ok": true
+            },
+            {
+              "at": "q-fac-3-black-c-file->e8e1->d1e1->d4f3",
+              "reply": "g1h1",
+              "score": "-283cp",
+              "bestReply": "g1f1",
+              "bestScore": "-187cp",
+              "dropCp": 96,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d1e1 (drop=0cp vs d1e1)",
+            "応手妥当: g1f1 (drop=-4cp vs g1f1)",
+            "応手妥当: g1h1 (drop=96cp vs g1f1)"
+          ]
+        },
+        {
+          "questionId": "q-fac-4-concept-combo",
+          "type": "multiple-choice",
+          "purpose": "understand-threat",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "difficultyLevel": 5,
+      "title": "フォーク発展 習得確認テスト",
+      "questionCount": 7,
+      "questions": [
+        {
+          "questionId": "q-fam-seq-1",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d2d8"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-fam-seq-1->d2d8",
+              "reply": "c7d8",
+              "score": "-460cp",
+              "bestReply": "c7d8",
+              "bestScore": "-468cp",
+              "dropCp": -8,
+              "ok": true
+            },
+            {
+              "at": "q-fam-seq-1->d2d8->c7d8->d1d8",
+              "reply": "e8d8",
+              "score": "-447cp",
+              "bestReply": "e8d8",
+              "bestScore": "-447cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c7d8 (drop=-8cp vs c7d8)",
+            "応手妥当: e8d8 (drop=0cp vs e8d8)"
+          ]
+        },
+        {
+          "questionId": "q-fam-seq-2",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d7d1"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-fam-seq-2->d7d1",
+              "reply": "c2d1",
+              "score": "-625cp",
+              "bestReply": "c2d1",
+              "bestScore": "-647cp",
+              "dropCp": -22,
+              "ok": true
+            },
+            {
+              "at": "q-fam-seq-2->d7d1->c2d1->d8d1",
+              "reply": "e1d1",
+              "score": "-599cp",
+              "bestReply": "e1d1",
+              "bestScore": "-599cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c2d1 (drop=-22cp vs c2d1)",
+            "応手妥当: e1d1 (drop=0cp vs e1d1)"
+          ]
+        },
+        {
+          "questionId": "q-fam-seq-3",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d2d8"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-fam-seq-3->d2d8",
+              "reply": "c7d8",
+              "score": "-497cp",
+              "bestReply": "c7d8",
+              "bestScore": "-489cp",
+              "dropCp": 8,
+              "ok": true
+            },
+            {
+              "at": "q-fam-seq-3->d2d8->c7d8->d1d8",
+              "reply": "e8d8",
+              "score": "-440cp",
+              "bestReply": "e8d8",
+              "bestScore": "-440cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c7d8 (drop=8cp vs c7d8)",
+            "応手妥当: e8d8 (drop=0cp vs e8d8)"
+          ]
+        },
+        {
+          "questionId": "q-fam-combo-1",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e1e8"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-fam-combo-1->e1e8",
+              "reply": "d8e8",
+              "score": "-380cp",
+              "bestReply": "d8e8",
+              "bestScore": "-380cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-fam-combo-1->e1e8->d8e8->d5f6",
+              "reply": "g8f8",
+              "score": "-362cp",
+              "bestReply": "g8f8",
+              "bestScore": "-406cp",
+              "dropCp": -44,
+              "ok": true
+            },
+            {
+              "at": "q-fam-combo-1->e1e8->d8e8->d5f6",
+              "reply": "g8h8",
+              "score": "-425cp",
+              "bestReply": "g8f8",
+              "bestScore": "-406cp",
+              "dropCp": 19,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d8e8 (drop=0cp vs d8e8)",
+            "応手妥当: g8f8 (drop=-44cp vs g8f8)",
+            "応手妥当: g8h8 (drop=19cp vs g8f8)"
+          ]
+        },
+        {
+          "questionId": "q-fam-combo-2",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e8e1"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-fam-combo-2->e8e1",
+              "reply": "d1e1",
+              "score": "-425cp",
+              "bestReply": "d1e1",
+              "bestScore": "-425cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-fam-combo-2->e8e1->d1e1->d4f3",
+              "reply": "g1f1",
+              "score": "-453cp",
+              "bestReply": "g1f1",
+              "bestScore": "-430cp",
+              "dropCp": 23,
+              "ok": true
+            },
+            {
+              "at": "q-fam-combo-2->e8e1->d1e1->d4f3",
+              "reply": "g1h1",
+              "score": "-532cp",
+              "bestReply": "g1f1",
+              "bestScore": "-430cp",
+              "dropCp": 102,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d1e1 (drop=0cp vs d1e1)",
+            "応手妥当: g1f1 (drop=23cp vs g1f1)",
+            "応手妥当: g1h1 (drop=102cp vs g1f1)"
+          ]
+        },
+        {
+          "questionId": "q-fam-judge-1",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4c5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fam-judge-2",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-adv-remove-defender",
+      "courseId": "course-tactics-fork-advanced",
+      "difficultyLevel": 4,
+      "title": "守備駒の除去・犠牲と誘導フォーク",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-fard-1-white-3m",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d2d8"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-fard-1-white-3m->d2d8",
+              "reply": "c7d8",
+              "score": "-436cp",
+              "bestReply": "c7d8",
+              "bestScore": "-448cp",
+              "dropCp": -12,
+              "ok": true
+            },
+            {
+              "at": "q-fard-1-white-3m->d2d8->c7d8->d1d8",
+              "reply": "e8d8",
+              "score": "-427cp",
+              "bestReply": "e8d8",
+              "bestScore": "-427cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c7d8 (drop=-12cp vs c7d8)",
+            "応手妥当: e8d8 (drop=0cp vs e8d8)"
+          ]
+        },
+        {
+          "questionId": "q-fard-2-black-3m",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d7d1"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-fard-2-black-3m->d7d1",
+              "reply": "c2d1",
+              "score": "-439cp",
+              "bestReply": "c2d1",
+              "bestScore": "-454cp",
+              "dropCp": -15,
+              "ok": true
+            },
+            {
+              "at": "q-fard-2-black-3m->d7d1->c2d1->d8d1",
+              "reply": "e1d1",
+              "score": "-412cp",
+              "bestReply": "e1d1",
+              "bestScore": "-412cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c2d1 (drop=-15cp vs c2d1)",
+            "応手妥当: e1d1 (drop=0cp vs e1d1)"
+          ]
+        },
+        {
+          "questionId": "q-fard-3-why-wait",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-fard-4-mirror-e-file",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d2d8"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-fard-4-mirror-e-file->d2d8",
+              "reply": "c7d8",
+              "score": "-374cp",
+              "bestReply": "c7d8",
+              "bestScore": "-454cp",
+              "dropCp": -80,
+              "ok": true
+            },
+            {
+              "at": "q-fard-4-mirror-e-file->d2d8->c7d8->d1d8",
+              "reply": "e8d8",
+              "score": "-340cp",
+              "bestReply": "e8d8",
+              "bestScore": "-340cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c7d8 (drop=-80cp vs c7d8)",
+            "応手妥当: e8d8 (drop=0cp vs e8d8)"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-basics",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 1,
+      "title": "フォークの基本原理",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": "q-fork-ex1-rook",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5c7"
+          ],
+          "materialBefore": -2,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fork-basics-why",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-fork-ex2-royal",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5c7"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fork-basics-black-rook",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4c2"
+          ],
+          "materialBefore": -2,
+          "branches": [],
+          "warnings": [],
+          "infos": [
+            "4駒理論引き分け基礎（d4c2=-8cp）の横並び評価を許容"
+          ]
+        },
+        {
+          "questionId": "q-fork-ex3-queen",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f3e5"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-fork-ex3-queen->f3e5",
+              "reply": "c6e5",
+              "score": "-75cp",
+              "bestReply": "c6e5",
+              "bestScore": "-73cp",
+              "dropCp": 2,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c6e5 (drop=2cp vs c6e5)"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-conditions",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 3,
+      "title": "フォークの成立条件（成功例と失敗例）",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-cond-1-protected-fork",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-cond-2-countercheck-trap",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-cond-3-avoid-fake-fork",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-cond-4-execute-safe-fork",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5c7"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-cond-5-find-safe-target",
+          "type": "single-move",
+          "purpose": "choose-reasonable",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5e3",
+            "d5f4",
+            "f1e1",
+            "d5c3"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-cond-6-black-false-check",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-decoy",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 4,
+      "title": "誘導によるフォーク（複数手コンビネーション）",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-decoy-1-qxd8-nf7",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d1d8"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-decoy-1-qxd8-nf7->d1d8",
+              "reply": "e8d8",
+              "score": "-459cp",
+              "bestReply": "e8d8",
+              "bestScore": "-459cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e8d8 (drop=0cp vs e8d8)"
+          ]
+        },
+        {
+          "questionId": "q-decoy-2-why-order",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-decoy-3-deflect-queen",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c1c8"
+          ],
+          "materialBefore": -7,
+          "branches": [
+            {
+              "at": "q-decoy-3-deflect-queen->c1c8",
+              "reply": "d8c8",
+              "score": "-472cp",
+              "bestReply": "d8c8",
+              "bestScore": "-460cp",
+              "dropCp": 12,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d8c8 (drop=12cp vs d8c8)"
+          ]
+        },
+        {
+          "questionId": "q-decoy-4-rxe8-ne7",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f1f8"
+          ],
+          "materialBefore": -6,
+          "branches": [
+            {
+              "at": "q-decoy-4-rxe8-ne7->f1f8",
+              "reply": "g8f8",
+              "score": "-102cp",
+              "bestReply": "g8f8",
+              "bestScore": "-102cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: g8f8 (drop=0cp vs g8f8)"
+          ]
+        },
+        {
+          "questionId": "q-decoy-5-nxd8-black",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c8c1"
+          ],
+          "materialBefore": -6,
+          "branches": [
+            {
+              "at": "q-decoy-5-nxd8-black->c8c1",
+              "reply": "d2c1",
+              "score": "-509cp",
+              "bestReply": "d2c1",
+              "bestScore": "-509cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d2c1 (drop=0cp vs d2c1)"
+          ]
+        },
+        {
+          "questionId": "q-decoy-6-sac-check-f6",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d1d8"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-decoy-6-sac-check-f6->d1d8",
+              "reply": "e8d8",
+              "score": "-482cp",
+              "bestReply": "e8d8",
+              "bestScore": "-481cp",
+              "dropCp": 1,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e8d8 (drop=1cp vs e8d8)"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-defense",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 3,
+      "title": "フォークへの防御と被害最小化",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-def-1-qxd4-prevent",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c3d4"
+          ],
+          "materialBefore": -3,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-def-2-protect-c7",
+          "type": "single-move",
+          "purpose": "choose-reasonable",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e8c8",
+            "a8c8"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-def-3-break-alignment",
+          "type": "single-move",
+          "purpose": "choose-reasonable",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8d5",
+            "e4f6",
+            "c7c6",
+            "c8f5",
+            "b8d7",
+            "e4d6"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-def-4-mitigate-loss",
+          "type": "single-move",
+          "purpose": "choose-reasonable",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e6c8",
+            "e6c6",
+            "e6e5",
+            "e6f6"
+          ],
+          "materialBefore": -4,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-def-5-counter-check-choice",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-def-6-prevent-e5-pawn",
+          "type": "single-move",
+          "purpose": "choose-reasonable",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d6b4",
+            "d6e7",
+            "f6d7",
+            "f6e8"
+          ],
+          "materialBefore": 1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-knight",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 2,
+      "title": "ナイトフォーク",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-nf-1-royal",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5e7"
+          ],
+          "materialBefore": -6,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-nf-2-same-color-why",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-nf-3-practical-family",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5e7"
+          ],
+          "materialBefore": -5,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-nf-4-nocheck-qr",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5c7"
+          ],
+          "materialBefore": 1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-nf-5-f7-royal",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e5f7"
+          ],
+          "materialBefore": -5,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-nf-6-black-royal",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4e2"
+          ],
+          "materialBefore": -6,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 4,
+      "title": "フォーク総合習得確認テスト",
+      "questionCount": 16,
+      "questions": [
+        {
+          "questionId": "q-fm-att-1",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5e7"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-att-2",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e4e5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-att-3",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f4e2"
+          ],
+          "materialBefore": -7,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-att-4",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8d4"
+          ],
+          "materialBefore": -2,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-seq-1",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f1f8"
+          ],
+          "materialBefore": 1,
+          "branches": [
+            {
+              "at": "q-fm-seq-1->f1f8",
+              "reply": "g8f8",
+              "score": "-1094cp",
+              "bestReply": "g8f8",
+              "bestScore": "-1094cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: g8f8 (drop=0cp vs g8f8)"
+          ]
+        },
+        {
+          "questionId": "q-fm-seq-2",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d1d8"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-fm-seq-2->d1d8",
+              "reply": "e8d8",
+              "score": "-370cp",
+              "bestReply": "e8d8",
+              "bestScore": "-370cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e8d8 (drop=0cp vs e8d8)"
+          ]
+        },
+        {
+          "questionId": "q-fm-seq-3",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8d1"
+          ],
+          "materialBefore": -3,
+          "branches": [
+            {
+              "at": "q-fm-seq-3->d8d1",
+              "reply": "e1d1",
+              "score": "-174cp",
+              "bestReply": "e1d1",
+              "bestScore": "-174cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e1d1 (drop=0cp vs e1d1)"
+          ]
+        },
+        {
+          "questionId": "q-fm-seq-4",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8d1"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-fm-seq-4->d8d1",
+              "reply": "e1d1",
+              "score": "-721cp",
+              "bestReply": "e1d1",
+              "bestScore": "-743cp",
+              "dropCp": -22,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e1d1 (drop=-22cp vs e1d1)"
+          ]
+        },
+        {
+          "questionId": "q-fm-val-1",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-fm-val-2",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-fm-def-1",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e3f4"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-def-2",
+          "type": "single-move",
+          "purpose": "choose-reasonable",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e8c8",
+            "a8c8",
+            "e8d7",
+            "e8d8",
+            "e8g8"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-def-3",
+          "type": "predict",
+          "purpose": "understand-threat",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f4e2"
+          ],
+          "materialBefore": -6,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-def-4",
+          "type": "single-move",
+          "purpose": "choose-reasonable",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d6b4",
+            "d6e7",
+            "f6d7",
+            "f6e8"
+          ],
+          "materialBefore": -2,
+          "branches": [],
+          "warnings": [
+            {
+              "code": "UNACCEPTED_CHECK_ALTERNATIVE",
+              "message": "q-fm-def-4: 未登録のチェック手 d6h2 (-622cp) が有力です（正解 d6b4: -561cp）"
+            },
+            {
+              "code": "UNACCEPTED_EQUIVALENT_MOVE",
+              "message": "q-fm-def-4: choose-reasonable で最善同等手 f6g4 (-620cp) が未登録です（最善 d6b4: -561cp）"
+            }
+          ],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-prac-1",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e4f6"
+          ],
+          "materialBefore": 1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-prac-2",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e1e8"
+          ],
+          "materialBefore": -3,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-other-pieces",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 2,
+      "title": "クイーン・その他の駒によるフォーク",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-op-1-queen-qa4",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d1a4"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-op-2-queen-d8",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d1d5"
+          ],
+          "materialBefore": -5,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-op-3-bishop-fork",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f1c4"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-op-4-rook-fork",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e1e5"
+          ],
+          "materialBefore": -3,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-op-5-king-fork",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c3d4"
+          ],
+          "materialBefore": -4,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-op-6-compare-choice",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-pawn",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 2,
+      "title": "ポーンフォーク",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": "q-pf-1-center-e5",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e4e5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pf-2-support-check",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-pf-3-d5-nb",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4d5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pf-4-wing-c5",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c4c5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pf-5-black-e4",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e5e4"
+          ],
+          "materialBefore": -2,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-practical",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 4,
+      "title": "実戦応用（戦術名なしの総合判断）",
+      "questionCount": 7,
+      "questions": [
+        {
+          "questionId": "q-prac-1-white-decision",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5e7"
+          ],
+          "materialBefore": -5,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-prac-2-black-decision",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e8e4"
+          ],
+          "materialBefore": -6,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-prac-3-mate-not-fork",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d1d8"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-prac-4-defense-decision",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e3e7"
+          ],
+          "materialBefore": -3,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-prac-5-seq-combo",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d1d8"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-prac-5-seq-combo->d1d8",
+              "reply": "e8d8",
+              "score": "-459cp",
+              "bestReply": "e8d8",
+              "bestScore": "-459cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e8d8 (drop=0cp vs e8d8)"
+          ]
+        },
+        {
+          "questionId": "q-prac-6-black-seq-trick",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c8c1"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-prac-6-black-seq-trick->c8c1",
+              "reply": "e1c1",
+              "score": "-494cp",
+              "bestReply": "e1c1",
+              "bestScore": "-481cp",
+              "dropCp": 13,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e1c1 (drop=13cp vs e1c1)"
+          ]
+        },
+        {
+          "questionId": "q-prac-7-nonfork-develop",
+          "type": "single-move",
+          "purpose": "choose-reasonable",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d2d3",
+            "e1g1",
+            "b1c3",
+            "f3g5",
+            "d2d4",
+            "d1e2",
+            "c2c3"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-predict",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 3,
+      "title": "相手のフォークを予測する",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": "q-pred-1-ne2",
+          "type": "predict",
+          "purpose": "understand-threat",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4e2"
+          ],
+          "materialBefore": -6,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pred-2-c7-white",
+          "type": "predict",
+          "purpose": "understand-threat",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5c7"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pred-3-pawn-e5",
+          "type": "predict",
+          "purpose": "understand-threat",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e4e5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pred-4-blunder-check",
+          "type": "multiple-choice",
+          "purpose": "understand-threat",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-pred-5-rook-threat",
+          "type": "predict",
+          "purpose": "understand-threat",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f1f4"
+          ],
+          "materialBefore": -3,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-preparation",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 3,
+      "title": "フォークの準備（機会を自ら作る）",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": "q-prep-1-nb5-c7",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c3d5"
+          ],
+          "materialBefore": 1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-prep-2-why-reverse",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-prep-3-center-trick-seq",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f3e5"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-prep-3-center-trick-seq->f3e5",
+              "reply": "c6e5",
+              "score": "-7cp",
+              "bestReply": "c6e5",
+              "bestScore": "3cp",
+              "dropCp": 10,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c6e5 (drop=10cp vs c6e5)"
+          ]
+        },
+        {
+          "questionId": "q-prep-4-black-trick-seq",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8d1"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-prep-4-black-trick-seq->d8d1",
+              "reply": "e1d1",
+              "score": "-391cp",
+              "bestReply": "e1d1",
+              "bestScore": "-413cp",
+              "dropCp": -22,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e1d1 (drop=-22cp vs e1d1)"
+          ]
+        },
+        {
+          "questionId": "q-prep-5-knight-threat-e7",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c3d5"
+          ],
+          "materialBefore": 1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "difficultyLevel": 5,
+      "title": "実戦混合トレーニング（上級・複数手）",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-mixa-1-w3m",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e1e8"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-mixa-1-w3m->e1e8",
+              "reply": "d8e8",
+              "score": "-371cp",
+              "bestReply": "d8e8",
+              "bestScore": "-395cp",
+              "dropCp": -24,
+              "ok": true
+            },
+            {
+              "at": "q-mixa-1-w3m->e1e8->d8e8->d5f6",
+              "reply": "g8f8",
+              "score": "-383cp",
+              "bestReply": "g8f8",
+              "bestScore": "-379cp",
+              "dropCp": 4,
+              "ok": true
+            },
+            {
+              "at": "q-mixa-1-w3m->e1e8->d8e8->d5f6",
+              "reply": "g8h8",
+              "score": "-404cp",
+              "bestReply": "g8f8",
+              "bestScore": "-379cp",
+              "dropCp": 25,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d8e8 (drop=-24cp vs d8e8)",
+            "応手妥当: g8f8 (drop=4cp vs g8f8)",
+            "応手妥当: g8h8 (drop=25cp vs g8f8)"
+          ]
+        },
+        {
+          "questionId": "q-mixa-2-b3m",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d7d1"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-mixa-2-b3m->d7d1",
+              "reply": "c2d1",
+              "score": "-581cp",
+              "bestReply": "c2d1",
+              "bestScore": "-641cp",
+              "dropCp": -60,
+              "ok": true
+            },
+            {
+              "at": "q-mixa-2-b3m->d7d1->c2d1->d8d1",
+              "reply": "e1d1",
+              "score": "-575cp",
+              "bestReply": "e1d1",
+              "bestScore": "-575cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c2d1 (drop=-60cp vs c2d1)",
+            "応手妥当: e1d1 (drop=0cp vs e1d1)"
+          ]
+        },
+        {
+          "questionId": "q-mixa-3-branch",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "f5e7"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-mixa-3-branch->f5e7",
+              "reply": "c6e7",
+              "score": "-501cp",
+              "bestReply": "g8h8",
+              "bestScore": "-455cp",
+              "dropCp": 46,
+              "ok": true
+            },
+            {
+              "at": "q-mixa-3-branch->f5e7",
+              "reply": "g8h8",
+              "score": "-522cp",
+              "bestReply": "g8h8",
+              "bestScore": "-455cp",
+              "dropCp": 67,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c6e7 (drop=46cp vs g8h8)",
+            "応手妥当: g8h8 (drop=67cp vs g8h8)"
+          ]
+        },
+        {
+          "questionId": "q-mixa-4-sk2m",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "b2b5"
+          ],
+          "materialBefore": 1,
+          "branches": [
+            {
+              "at": "q-mixa-4-sk2m->b2b5",
+              "reply": "e5e6",
+              "score": "-699cp",
+              "bestReply": "e5d4",
+              "bestScore": "-755cp",
+              "dropCp": -56,
+              "ok": true
+            },
+            {
+              "at": "q-mixa-4-sk2m->b2b5",
+              "reply": "e5d6",
+              "score": "-685cp",
+              "bestReply": "e5d4",
+              "bestScore": "-755cp",
+              "dropCp": -70,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e5e6 (drop=-56cp vs e5d4)",
+            "応手妥当: e5d6 (drop=-70cp vs e5d4)"
+          ]
+        },
+        {
+          "questionId": "q-mixa-5-b-disc",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4f3"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-mixa-6-notactic",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4c5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "difficultyLevel": 3,
+      "title": "実戦混合トレーニング（中級）",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-mixi-1-w",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f1e1"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-mixi-2-b",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "a7a4"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-mixi-3-w",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e5c6"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-mixi-4-b-def",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8h4"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-mixi-5-w-notactic",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4c5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-mixi-6-b-w",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4d5"
+          ],
+          "materialBefore": 1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "difficultyLevel": 5,
+      "title": "戦術混合 総合習得確認テスト",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-mixm-1-3m-w",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d2d8"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-mixm-1-3m-w->d2d8",
+              "reply": "c7d8",
+              "score": "-437cp",
+              "bestReply": "c7d8",
+              "bestScore": "-551cp",
+              "dropCp": -114,
+              "ok": true
+            },
+            {
+              "at": "q-mixm-1-3m-w->d2d8->c7d8->d1d8",
+              "reply": "e8d8",
+              "score": "-522cp",
+              "bestReply": "e8d8",
+              "bestScore": "-522cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c7d8 (drop=-114cp vs c7d8)",
+            "応手妥当: e8d8 (drop=0cp vs e8d8)"
+          ]
+        },
+        {
+          "questionId": "q-mixm-2-pin-b",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f8e8"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-mixm-3-sk-w",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "a2a5"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-mixm-4-dc-w",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e5g6"
+          ],
+          "materialBefore": 3,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-mixm-5-combo-b",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e8e1"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-mixm-5-combo-b->e8e1",
+              "reply": "d1e1",
+              "score": "-197cp",
+              "bestReply": "d1e1",
+              "bestScore": "-197cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-mixm-5-combo-b->e8e1->d1e1->d4f3",
+              "reply": "g1f1",
+              "score": "-183cp",
+              "bestReply": "g1f1",
+              "bestScore": "-187cp",
+              "dropCp": -4,
+              "ok": true
+            },
+            {
+              "at": "q-mixm-5-combo-b->e8e1->d1e1->d4f3",
+              "reply": "g1h1",
+              "score": "-283cp",
+              "bestReply": "g1f1",
+              "bestScore": "-187cp",
+              "dropCp": 96,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d1e1 (drop=0cp vs d1e1)",
+            "応手妥当: g1f1 (drop=-4cp vs g1f1)",
+            "応手妥当: g1h1 (drop=96cp vs g1f1)"
+          ]
+        },
+        {
+          "questionId": "q-mixm-6-notactic",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4c5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-multi-move-combo",
+      "courseId": "course-tactics-combo",
+      "difficultyLevel": 3,
+      "title": "複数手の戦術問題",
+      "questionCount": 3,
+      "questions": [
+        {
+          "questionId": "q-combo-backrank-tree",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 2,
+          "acceptedMoves": [
+            "c1c8",
+            "a6a8"
+          ],
+          "materialBefore": 5,
+          "branches": [
+            {
+              "at": "q-combo-backrank-tree->c1c8",
+              "reply": "d7c8",
+              "score": "M-1",
+              "bestReply": "d7c8",
+              "bestScore": "M-1",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-combo-backrank-tree->c1c8",
+              "reply": "d7e8",
+              "score": "M-1",
+              "bestReply": "d7c8",
+              "bestScore": "M-1",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-combo-backrank-tree->a6a8",
+              "reply": "d7e8",
+              "score": "M-1",
+              "bestReply": "d7c8",
+              "bestScore": "M-1",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-combo-backrank-tree->a6a8",
+              "reply": "d7c8",
+              "score": "M-1",
+              "bestReply": "d7c8",
+              "bestScore": "M-1",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [
+            {
+              "code": "ALREADY_WINNING_WITHOUT_TACTIC",
+              "message": "q-combo-backrank-tree: 戦術以外の候補手もすべて +400cp 以上の事前大優勢です（a6c8:M2, a6d3:899cp, c1e1:699cp）"
+            },
+            {
+              "code": "ALREADY_WINNING_WITHOUT_TACTIC",
+              "message": "q-combo-backrank-tree->c1c8->d7e8: 戦術以外の候補手もすべて +400cp 以上の事前大優勢です（g2g3:1184cp, f2f3:1155cp, f2f4:1099cp）"
+            },
+            {
+              "code": "ALREADY_WINNING_WITHOUT_TACTIC",
+              "message": "q-combo-backrank-tree->a6a8->d7e8: 戦術以外の候補手もすべて +400cp 以上の事前大優勢です（c1c8:1109cp, a8d5:717cp, a8c8:717cp）"
+            },
+            {
+              "code": "ALREADY_WINNING_WITHOUT_TACTIC",
+              "message": "q-combo-backrank-tree->a6a8->d7c8: 戦術以外の候補手もすべて +400cp 以上の事前大優勢です（c1a1:716cp, a8c6:690cp, a8a1:660cp）"
+            }
+          ],
+          "infos": [
+            "応手妥当: d7c8 (drop=0cp vs d7c8)",
+            "応手妥当: d7e8 (drop=0cp vs d7c8)",
+            "応手妥当: d7e8 (drop=0cp vs d7c8)",
+            "応手妥当: d7c8 (drop=0cp vs d7c8)"
+          ]
+        },
+        {
+          "questionId": "q-combo-queen-sac-mate",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e2e8"
+          ],
+          "materialBefore": 4,
+          "branches": [
+            {
+              "at": "q-combo-queen-sac-mate->e2e8",
+              "reply": "d8e8",
+              "score": "M-1",
+              "bestReply": "d8e8",
+              "bestScore": "M-1",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [
+            {
+              "code": "ALREADY_WINNING_WITHOUT_TACTIC",
+              "message": "q-combo-queen-sac-mate: 戦術以外の候補手もすべて +400cp 以上の事前大優勢です（e2f1:446cp, e1d1:431cp, e2d2:403cp）"
+            }
+          ],
+          "infos": [
+            "応手妥当: d8e8 (drop=0cp vs d8e8)"
+          ]
+        },
+        {
+          "questionId": "q-combo-practice-mate",
+          "type": "practice",
+          "purpose": "execute-tactic",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-pin-basics",
+      "courseId": "course-tactics-pin",
+      "difficultyLevel": 1,
+      "title": "ピンの基本解説",
+      "questionCount": 3,
+      "questions": [
+        {
+          "questionId": "q-pin-ex1-rook",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "b2e2"
+          ],
+          "materialBefore": -4,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pin-ex2-pressure",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f1e1"
+          ],
+          "materialBefore": -2,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pin-ex3-bishop",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e1e5"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-pin-ex3-bishop->e1e5",
+              "reply": "f6e5",
+              "score": "-492cp",
+              "bestReply": "f6e5",
+              "bestScore": "-520cp",
+              "dropCp": -28,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: f6e5 (drop=-28cp vs f6e5)"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-pin-defense",
+      "courseId": "course-tactics-pin",
+      "difficultyLevel": 3,
+      "title": "ピンの予測と防御・解除",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-pindef-1-choice",
+          "type": "multiple-choice",
+          "purpose": "understand-threat",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-pindef-2-move-b",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8h4"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pindef-3-predict",
+          "type": "predict",
+          "purpose": "understand-threat",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-pindef-4-escape",
+          "type": "multiple-choice",
+          "purpose": "choose-reasonable",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-pin-exploit-combo",
+      "courseId": "course-tactics-pin",
+      "difficultyLevel": 4,
+      "title": "ピンへの集中攻撃と複合手順",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-pinex-4-choice-pp",
+          "type": "multiple-choice",
+          "purpose": "choose-reasonable",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-pinex-1-abs-diag",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4d5"
+          ],
+          "materialBefore": 1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pinex-2-seq-w",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e1e8"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-pinex-2-seq-w->e1e8",
+              "reply": "d8e8",
+              "score": "-455cp",
+              "bestReply": "d8e8",
+              "bestScore": "-455cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-pinex-2-seq-w->e1e8->d8e8->d5f6",
+              "reply": "g8f8",
+              "score": "-360cp",
+              "bestReply": "g8f8",
+              "bestScore": "-458cp",
+              "dropCp": -98,
+              "ok": true
+            },
+            {
+              "at": "q-pinex-2-seq-w->e1e8->d8e8->d5f6",
+              "reply": "g8h8",
+              "score": "-465cp",
+              "bestReply": "g8f8",
+              "bestScore": "-458cp",
+              "dropCp": 7,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d8e8 (drop=0cp vs d8e8)",
+            "応手妥当: g8f8 (drop=-98cp vs g8f8)",
+            "応手妥当: g8h8 (drop=7cp vs g8f8)"
+          ]
+        },
+        {
+          "questionId": "q-pinex-3-seq-b",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e8e1"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-pinex-3-seq-b->e8e1",
+              "reply": "d1e1",
+              "score": "-267cp",
+              "bestReply": "d1e1",
+              "bestScore": "-267cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-pinex-3-seq-b->e8e1->d1e1->d4f3",
+              "reply": "g1f1",
+              "score": "-301cp",
+              "bestReply": "g1h1",
+              "bestScore": "-259cp",
+              "dropCp": 42,
+              "ok": true
+            },
+            {
+              "at": "q-pinex-3-seq-b->e8e1->d1e1->d4f3",
+              "reply": "g1h1",
+              "score": "-306cp",
+              "bestReply": "g1h1",
+              "bestScore": "-259cp",
+              "dropCp": 47,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d1e1 (drop=0cp vs d1e1)",
+            "応手妥当: g1f1 (drop=42cp vs g1h1)",
+            "応手妥当: g1h1 (drop=47cp vs g1h1)"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "difficultyLevel": 4,
+      "title": "ピン総合習得確認テスト",
+      "questionCount": 7,
+      "questions": [
+        {
+          "questionId": "q-pm-att-1",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f1e1"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pm-att-2",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f8e8"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pm-att-3",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4d5"
+          ],
+          "materialBefore": 1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pm-combo-1",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e1e8"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-pm-combo-1->e1e8",
+              "reply": "d8e8",
+              "score": "-380cp",
+              "bestReply": "d8e8",
+              "bestScore": "-380cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-pm-combo-1->e1e8->d8e8->d5f6",
+              "reply": "g8f8",
+              "score": "-362cp",
+              "bestReply": "g8f8",
+              "bestScore": "-406cp",
+              "dropCp": -44,
+              "ok": true
+            },
+            {
+              "at": "q-pm-combo-1->e1e8->d8e8->d5f6",
+              "reply": "g8h8",
+              "score": "-425cp",
+              "bestReply": "g8f8",
+              "bestScore": "-406cp",
+              "dropCp": 19,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d8e8 (drop=0cp vs d8e8)",
+            "応手妥当: g8f8 (drop=-44cp vs g8f8)",
+            "応手妥当: g8h8 (drop=19cp vs g8f8)"
+          ]
+        },
+        {
+          "questionId": "q-pm-combo-2",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "e8e1"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-pm-combo-2->e8e1",
+              "reply": "d1e1",
+              "score": "-460cp",
+              "bestReply": "d1e1",
+              "bestScore": "-460cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-pm-combo-2->e8e1->d1e1->d4f3",
+              "reply": "g1f1",
+              "score": "-462cp",
+              "bestReply": "g1f1",
+              "bestScore": "-487cp",
+              "dropCp": -25,
+              "ok": true
+            },
+            {
+              "at": "q-pm-combo-2->e8e1->d1e1->d4f3",
+              "reply": "g1h1",
+              "score": "-497cp",
+              "bestReply": "g1f1",
+              "bestScore": "-487cp",
+              "dropCp": 10,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d1e1 (drop=0cp vs d1e1)",
+            "応手妥当: g1f1 (drop=-25cp vs g1f1)",
+            "応手妥当: g1h1 (drop=10cp vs g1f1)"
+          ]
+        },
+        {
+          "questionId": "q-pm-def-1",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-pm-def-2",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-pin-types-conditions",
+      "courseId": "course-tactics-pin",
+      "difficultyLevel": 2,
+      "title": "絶対ピン・相対ピンと成立条件",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-pintc-1-abs-rook",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f1e1"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pintc-2-abs-choice",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-pintc-3-bishop-abs",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f1e1"
+          ],
+          "materialBefore": 1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-pintc-4-black-pin",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f8e8"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-skewer-basics",
+      "courseId": "course-tactics-skewer",
+      "difficultyLevel": 2,
+      "title": "スキュア（串刺し）の基本原理",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-skb-1-rook-abs",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "a2a5"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-skb-2-diff-choice",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-skb-3-black-rook",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "a7a4"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-skb-4-queen-end",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d1h5"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-skewer-defense",
+      "courseId": "course-tactics-skewer",
+      "difficultyLevel": 3,
+      "title": "スキュアの予測と防御",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-skd-1-predict",
+          "type": "predict",
+          "purpose": "understand-threat",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-skd-2-prevent-choice",
+          "type": "multiple-choice",
+          "purpose": "choose-reasonable",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-skd-3-punish-queen",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "h5b5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-skd-4-mitigate",
+          "type": "multiple-choice",
+          "purpose": "choose-reasonable",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "difficultyLevel": 4,
+      "title": "スキュア総合習得確認テスト",
+      "questionCount": 7,
+      "questions": [
+        {
+          "questionId": "q-skm-abs-1",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "a2a5"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-skm-abs-1->a2a5",
+              "reply": "e5e6",
+              "score": "-613cp",
+              "bestReply": "e5e4",
+              "bestScore": "-606cp",
+              "dropCp": 7,
+              "ok": true
+            },
+            {
+              "at": "q-skm-abs-1->a2a5",
+              "reply": "e5d6",
+              "score": "-612cp",
+              "bestReply": "e5e4",
+              "bestScore": "-606cp",
+              "dropCp": 6,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e5e6 (drop=7cp vs e5e4)",
+            "応手妥当: e5d6 (drop=6cp vs e5e4)"
+          ]
+        },
+        {
+          "questionId": "q-skm-abs-2",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "a7a4"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-skm-abs-3",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c1c4"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-skm-rel-1",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d1d6"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-skm-rel-2",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "b2c2"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-skm-def-1",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-skm-def-2",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-skewer-setup",
+      "courseId": "course-tactics-skewer",
+      "difficultyLevel": 4,
+      "title": "相対スキュア・誘導と実戦応用",
+      "questionCount": 4,
+      "questions": [
+        {
+          "questionId": "q-sks-1-rel-qr",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d1d6"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-sks-2-lure-seq",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 1,
+          "acceptedMoves": [
+            "a2a5"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-sks-2-lure-seq->a2a5",
+              "reply": "e5e6",
+              "score": "-670cp",
+              "bestReply": "e5e4",
+              "bestScore": "-649cp",
+              "dropCp": 21,
+              "ok": true
+            },
+            {
+              "at": "q-sks-2-lure-seq->a2a5",
+              "reply": "e5d6",
+              "score": "-685cp",
+              "bestReply": "e5e4",
+              "bestScore": "-649cp",
+              "dropCp": 36,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e5e6 (drop=21cp vs e5e4)",
+            "応手妥当: e5d6 (drop=36cp vs e5e4)"
+          ]
+        },
+        {
+          "questionId": "q-sks-3-black-r2",
+          "type": "single-move",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 13,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "b2c2"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-sks-4-false-choice",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    }
+  ]
+}
