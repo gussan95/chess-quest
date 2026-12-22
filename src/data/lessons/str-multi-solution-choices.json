@@ -7,7 +7,9 @@
   "chapterId": "ch-opening-principles",
   "lessonKind": "standard",
   "difficultyLevel": 2,
-  "skillTags": ["strategy.choice.multi_solution"],
+  "skillTags": [
+    "strategy.choice.multi_solution"
+  ],
   "verification": {
     "ruleVerified": true,
     "engineVerified": false,
@@ -24,7 +26,11 @@
   ],
   "difficulty": "beginner",
   "prerequisites": [],
-  "tags": ["strategy", "opening-principles", "multi-solution"],
+  "tags": [
+    "strategy",
+    "opening-principles",
+    "multi-solution"
+  ],
   "steps": [
     {
       "stepId": "step-multi-intro",
@@ -33,14 +39,36 @@
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "orientation": "w",
       "arrows": [
-        { "from": "e2", "to": "e4", "color": "green" },
-        { "from": "d2", "to": "d4", "color": "blue" },
-        { "from": "c2", "to": "c4", "color": "amber" },
-        { "from": "g1", "to": "f3", "color": "cyan" }
+        {
+          "from": "e2",
+          "to": "e4",
+          "color": "green"
+        },
+        {
+          "from": "d2",
+          "to": "d4",
+          "color": "blue"
+        },
+        {
+          "from": "c2",
+          "to": "c4",
+          "color": "amber"
+        },
+        {
+          "from": "g1",
+          "to": "f3",
+          "color": "cyan"
+        }
       ],
       "highlights": [
-        { "square": "d4", "type": "info" },
-        { "square": "e4", "type": "info" }
+        {
+          "square": "d4",
+          "type": "info"
+        },
+        {
+          "square": "e4",
+          "type": "info"
+        }
       ],
       "demoMoves": [],
       "demoMoveComments": {},
@@ -58,7 +86,12 @@
       "shortInstruction": "中央に効く代表的な初手を1つ指そう",
       "instruction": "例題1：白の初手として、中央の支配とスムーズな駒の展開につながる代表的な4つの好手（1. e4 / 1. d4 / 1. c4 / 1. Nf3）のいずれかを指してください。",
       "explanation": "1. e4, 1. d4, 1. c4, 1. Nf3 はいずれも中央マス（d4・e4・d5・e5）に影響力を持ち、現代チェスの4大初手として広く使われています。",
-      "acceptedMoves": ["e2e4", "d2d4", "c2c4", "g1f3"],
+      "acceptedMoves": [
+        "e2e4",
+        "d2d4",
+        "c2c4",
+        "g1f3"
+      ],
       "moveComments": {
         "e2e4": "1. e4：オープンゲームへと導く最も積極的な初手です。",
         "d2d4": "1. d4：中央をしっかり固める堅実な初手です。",
@@ -73,9 +106,15 @@
         "correct": "素晴らしい初手です！",
         "incorrect": "端のポーンや目的の薄い手ではなく、中央に影響を与える代表的な初手を選びましょう。",
         "mistakeTags": {
-          "a2a3": ["passive-edge-move"],
-          "h2h3": ["passive-edge-move"],
-          "f2f3": ["weakened-king-diagonal"]
+          "a2a3": [
+            "passive-edge-move"
+          ],
+          "h2h3": [
+            "passive-edge-move"
+          ],
+          "f2f3": [
+            "weakened-king-diagonal"
+          ]
         }
       },
       "arrows": [],
@@ -83,7 +122,24 @@
       "explanationArrows": [],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["opening-principles", "multi-solution"]
+      "tags": [
+        "opening-principles",
+        "multi-solution"
+      ],
+      "patternId": "pat-opening-004",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening"
+      ],
+      "knowledgeIds": [
+        "k-tac-opening-004"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-multi-transposition",
@@ -143,7 +199,25 @@
       "explanationArrows": [],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["strategy", "transposition", "multi-solution"]
+      "tags": [
+        "strategy",
+        "transposition",
+        "multi-solution"
+      ],
+      "patternId": "pat-opening-005",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "opening"
+      ],
+      "knowledgeIds": [
+        "k-tac-opening-005"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-multi-develop-move",
@@ -154,7 +228,12 @@
       "shortInstruction": "序盤の原則に沿う自然な展開手を指そう",
       "instruction": "例題3：1. e4 e5 の局面です。マイナーピースの展開や中央への働きかけとして自然な好手（2. Nf3 / 2. Nc3 / 2. Bc4 / 2. d4）のいずれかを指してください。",
       "explanation": "序盤では中央の支配とマイナーピース（ナイト・ビショップ）の展開を優先します。2. Nf3（e5攻撃）、2. Bc4（f7狙い）、2. Nc3（中央補助）、2. d4（中央争い）はいずれも有力な実戦手です。",
-      "acceptedMoves": ["g1f3", "b1c3", "f1c4", "d2d4"],
+      "acceptedMoves": [
+        "g1f3",
+        "b1c3",
+        "f1c4",
+        "d2d4"
+      ],
       "moveComments": {
         "g1f3": "2. Nf3：最も標準的な手。e5 ポーンを攻撃しながらナイトを展開します。",
         "b1c3": "2. Nc3：ウィーンゲーム。中央の d5 や e4 を堅実に支えます。",
@@ -169,9 +248,15 @@
         "correct": "良い展開手です！盤面が伸び伸びと広がりました。",
         "incorrect": "序盤の原則（中央支配・駒の展開）に沿う自然な手を指してみましょう。",
         "mistakeTags": {
-          "a2a3": ["passive-edge-move"],
-          "h2h3": ["passive-edge-move"],
-          "d1h5": ["premature-queen-development"]
+          "a2a3": [
+            "passive-edge-move"
+          ],
+          "h2h3": [
+            "passive-edge-move"
+          ],
+          "d1h5": [
+            "premature-queen-development"
+          ]
         }
       },
       "arrows": [],
@@ -179,9 +264,30 @@
       "explanationArrows": [],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["opening-principles", "multi-solution"]
+      "tags": [
+        "opening-principles",
+        "multi-solution"
+      ],
+      "patternId": "pat-opening-006",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening"
+      ],
+      "knowledgeIds": [
+        "k-tac-opening-006"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
-  "relatedLessons": ["opn-italian-intro"],
-  "sources": ["Chess Quest Sample Curriculum"]
+  "relatedLessons": [
+    "opn-italian-intro"
+  ],
+  "sources": [
+    "Chess Quest Sample Curriculum"
+  ]
 }

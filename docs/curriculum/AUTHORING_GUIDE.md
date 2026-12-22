@@ -66,14 +66,30 @@
 4. **事前大優勢チェック (`ALREADY_WINNING_WITHOUT_TACTIC`)**: 無関係な手でも既に `+400cp` 以上の圧勝局面でないこと。
 5. **複数手（`sequence`）の再帰検証**: 各相手応手が最善応手から 120cp 以内であること（`IRRATIONAL_OPPONENT_REPLY`）、および 2 手目以降の全プレイヤー手にも上記 1〜3 を再帰適用すること。
 
-## 5. 4軸検証ステータス（`verification`）
+## 5. 5軸＋レガシー検証ステータス（`verification`）
 
 実施していない検証を絶対に `true` にしないでください。
 
-- `ruleVerified`: `npm run validate:lessons` 通過（FEN・合法手・ID・循環参照・タグ・実戦目的禁止・未見重複禁止）
+- `schemaValidated` / `ruleVerified`: `npm run validate:lessons` 通過（FEN・合法手・ID・循環参照・タグ・実戦目的禁止・未見重複禁止）
 - `engineVerified`: `npm run verify:stockfish` による Stockfish 19 強化検証通過（警告 0 件）
-- `aiReviewed`: 解説・教育効果・別解網羅の AI レビュー済み
+- `sourceVerified`: 外部定跡資料や Lichess Open Puzzle DB（CC0 1.0）等の出典・ライセンス・データ形式変換を確認済み
+- `educationalReviewed` / `aiReviewed`: 解説・教育効果・別解網羅・同型排除の AI レビュー済み
 - `humanReviewed`: ユーザー実機学習による確認・承認済み（承認前は `false`）
+
+## 5.1 改定難易度基準（Phase 3R 以降・ユーザー着手回数）
+
+| Level | 内容 |
+|---|---|
+| Lv.1 | 基本原理・単純な戦術 |
+| Lv.2 | 1〜2 手の戦術・成立条件 |
+| Lv.3 | 3〜4 手の複合戦術 |
+| Lv.4 | 5〜6 手の計算・複合戦術（最低 9 プライ） |
+| Lv.5 | 7〜10 手程度の計算・複雑な応手分岐 |
+
+- 単なる意味のない駒回収で手数を水増ししない。
+- 各問題に `patternId`（戦術構造識別子）、`variantId`（同一構造内バリアント）、`requiredCalculationMoves`、`tacticalMotifs`、`knowledgeIds`、`sourceMetadata` を付与する。
+- 白黒反転・左右ミラー・同一手順の複製は同一 `patternId` とし、新規習得確認テストでは同型問題を独立未見問題としてカウントしない。
+- Lichess Open Puzzle DB（CC0 1.0）を利用する際は、`FEN` に対する **`Moves[0]` が相手側の導入手（`initialOpponentMove`）** であり、`Moves[1]` 以降がプレイヤー回答手順である点を厳守する。
 
 ## 6. 不適切問題修正時のデータ保護手順（履歴保持＋無効評価の区別）
 

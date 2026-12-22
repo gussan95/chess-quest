@@ -210,7 +210,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は白ビショップ損、前案は Qxd6 直接交換があったため、d5 前哨準備が最善の均等局面へ差し替え"
+      "invalidationNote": "旧版は白ビショップ損、前案は Qxd6 直接交換があったため、d5 前哨準備が最善の均等局面へ差し替え",
+      "patternId": "pat-fork-069",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-069"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-prep-2-why-reverse",
@@ -271,7 +285,21 @@
         "tactics",
         "fork",
         "concept"
-      ]
+      ],
+      "patternId": "pat-fork-070",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-070"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-prep-3-center-trick-seq",
@@ -336,7 +364,21 @@
         "fork",
         "preparation",
         "sequence"
-      ]
+      ],
+      "patternId": "pat-fork-027",
+      "variantId": "v2",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-027"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-prep-4-black-trick-seq",
@@ -410,7 +452,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は相手が 21. Kg2 で回避可能な不合理応手を含んでいたため、完全強制2手誘導へ差し替え"
+      "invalidationNote": "旧版は相手が 21. Kg2 で回避可能な不合理応手を含んでいたため、完全強制2手誘導へ差し替え",
+      "patternId": "pat-fork-033",
+      "variantId": "v7",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-033"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-prep-5-knight-threat-e7",
@@ -457,7 +513,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は事前 +556cp 圧勝局面だったため均等局面へ差し替え"
+      "invalidationNote": "旧版は事前 +556cp 圧勝局面だったため均等局面へ差し替え",
+      "patternId": "pat-fork-069",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-069"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

@@ -1,0 +1,2464 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "knowledgeId": "k-opn-pln-it-pianissimo",
+      "knowledgeType": "opening-plan",
+      "label": "3...Bc5 の局面から、まず 4.d3 で堅実に",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "opn-it-pp-d3c3",
+        "opn-it-pp-trans"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-it-ppw-1",
+        "q-it-ppw-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-opn-pos-it-3bc4",
+      "knowledgeType": "opening-position",
+      "label": "白番でイタリアンゲームの基本導入（1.e4 e5 2",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "opn-it-intro-line",
+        "opn-it-defend-e5"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-it-prin-1",
+        "q-it-prin-3"
+      ]
+    },
+    {
+      "knowledgeId": "k-opn-pos-it-3bc5",
+      "knowledgeType": "opening-position",
+      "label": "イタリアン・ゲーム (pos-it-3bc5)",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-opn-pos-it-root",
+      "knowledgeType": "opening-position",
+      "label": "イタリアン・ゲーム (pos-it-root)",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-opn-rsn-it-bc4",
+      "knowledgeType": "opening-reason",
+      "label": "着手の目的を選択",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "opn-it-bc4-reason"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-it-prin-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-opn-rsn-it-c3",
+      "knowledgeType": "opening-reason",
+      "label": "3...Bc5 の局面から、ジオコ・ピアノの中央突破",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "opn-it-gpw-center",
+        "opn-it-gpw-reason"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-it-gpw-1",
+        "q-it-gpw-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-opn-rsn-it-d3",
+      "knowledgeType": "opening-reason",
+      "label": "イタリアン・ゲーム: d3",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-opn-var-it-gp-b",
+      "knowledgeType": "opening-variation",
+      "label": "白の 3.Bc4 に対して黒番で 3...Bc5、続",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-giuoco-piano-b"
+      ],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "opn-it-gpb-setup",
+        "opn-it-gpb-bb4"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-it-gpb-1",
+        "q-it-gpb-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-opn-var-it-gp-w",
+      "knowledgeType": "opening-variation",
+      "label": "イタリアン・ゲーム: ジオコ・ピアノ（白番：4.c3 & 5.d4）",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-giuoco-piano-w"
+      ],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-opn-var-it-pianissimo",
+      "knowledgeType": "opening-variation",
+      "label": "イタリアン・ゲーム: ジオコ・ピアニッシモ（手順前後合流あり）",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-pianissimo-w"
+      ],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-opn-var-it-principles",
+      "knowledgeType": "opening-variation",
+      "label": "イタリアン・ゲーム: イタリアンゲームの基本原理",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-principles"
+      ],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-opn-var-it-sidelines",
+      "knowledgeType": "opening-variation",
+      "label": "着手の目的を選択",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-sidelines"
+      ],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "opn-it-sd-h6"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-it-sd-3"
+      ]
+    },
+    {
+      "knowledgeId": "k-opn-var-it-two-knights",
+      "knowledgeType": "opening-variation",
+      "label": "イタリアン・ゲーム: ツーナイツディフェンス（4.Ng5 / 4.d4）",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-two-knights"
+      ],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-tac-calc-00iqd",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番・5手先の最善手順",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-00iQD"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-cmb-5"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-00iwt",
+      "knowledgeType": "tactic-pattern",
+      "label": "自分手と相手応手を予測（4手）",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-00iWt"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-prd-4"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-00ldc",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番・5手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-00ldC"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-sac-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-00m5h",
+      "knowledgeType": "tactic-pattern",
+      "label": "自分手と相手応手を予測（4手）",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-00m5H"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-prd-6"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-00ul7",
+      "knowledgeType": "tactic-pattern",
+      "label": "自分手と相手応手を予測（4手）",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-00uL7"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-prd-5"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-01h66",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番・6手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-01H66"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-mst-6"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-01kkd",
+      "knowledgeType": "tactic-pattern",
+      "label": "自分手と相手応手を予測（4手）",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-01kKD"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-prd-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-02wy1",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番・5手先の最善手順",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-02wY1"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-cmb-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-03nyl",
+      "knowledgeType": "tactic-pattern",
+      "label": "自分手と相手応手を予測（4手）",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-03NYL"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-prd-3"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-03yfb",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番・5手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-03YFB"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-sac-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-04tw5",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番・5手先の最善手順",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-04tW5"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-cmb-4"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-04tyq",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番・5手先の最善手順",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-04tyQ"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-cmb-3"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-051yj",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番・5手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-051YJ"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-sac-3"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-05393",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番・5手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-05393"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-sac-4"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-05sxp",
+      "knowledgeType": "tactic-pattern",
+      "label": "自分手と相手応手を予測（4手）",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-05Sxp"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-prd-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-07r2h",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番・5手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-07R2h"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-mst-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-08eme",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番・5手先の最善手順",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-08EmE"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-cmb-6"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-09cl6",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番・5手先の最善手順",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-09cL6"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-cmb-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-0cyaa",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番・5手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-0CYaa"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-sac-5"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-0dj7f",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番・6手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-0Dj7f"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-mst-4"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-0ewep",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番・5手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-0EWEp"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-sac-6"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-0klmr",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番・6手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-0KlmR"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-mst-5"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-1enay",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番・5手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-1ENAY"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-mst-3"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-calc-1ghkj",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番・5手先を計算",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "lichess-calc-1ghkj"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-calc-mst-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-defensivemove-074",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番：白の圧力に対する最善の反撃・対応を指してください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-defensivemove-074"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-mixi-4-b-def",
+        "q-pindef-2-move-b",
+        "q-skb-4-queen-end"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-discoveredattack-007",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：ナイトを動かしてディスカバードチェック＋クイーン取りを決めよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-discoveredattack-007"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-dcb-1-check-r",
+        "q-dcb-3-diag-check",
+        "q-dcc-2-black-att",
+        "q-dcm-chk-1",
+        "q-dcm-chk-2",
+        "q-dcm-att-1",
+        "q-mixa-5-b-disc",
+        "q-mixi-3-w"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-discoveredattack-008",
+      "knowledgeType": "tactic-pattern",
+      "label": "ディスカバードチェックが通常の開き攻撃よりも圧倒的に強力な最大の理由はどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-discoveredattack-008"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-dcb-2-concept"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-discoveredattack-009",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：d 筋の開き攻撃で黒の駒構造を崩そう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-discoveredattack-009"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-dcb-4-noncheck",
+        "q-dcc-3-noncheck-p",
+        "q-dcm-att-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-discoveredattack-010",
+      "knowledgeType": "tactic-pattern",
+      "label": "ダブルチェックを受けた側がルール上取れる唯一の防御手段はどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-discoveredattack-010"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-dcc-1-dbl-rule"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-discoveredattack-011",
+      "knowledgeType": "tactic-pattern",
+      "label": "開き攻撃を放つ前に「不成立になる偽の開き攻撃」を見抜く最重要チェック項目はどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-discoveredattack-011"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-dcc-4-false-pos"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-discoveredattack-012",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番で無関係な端のポーン（a3 など）を指してしまうと、黒のどんな決定打を受けますか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-discoveredattack-012"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-dcd-1-predict"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-discoveredattack-013",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒が「1. Nxg6+!（ディスカバードチェック＋クイーン取り）」を防ぐための最も基本的な思考は",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-discoveredattack-013"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-dcd-2-prevent-choice"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-discoveredattack-014",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：防御を怠った黒陣をディスカバードチェックで咎めよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-discoveredattack-014"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-dcd-3-punish",
+        "q-dcm-chk-3",
+        "q-mixm-4-dc-w"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-discoveredattack-015",
+      "knowledgeType": "tactic-pattern",
+      "label": "実戦で相手のディスカバードアタックを未然に防ぐために、毎ターン確認すべき「チェック癖」として最も",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-discoveredattack-015"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-dcd-4-check-habit"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-discoveredattack-016",
+      "knowledgeType": "tactic-pattern",
+      "label": "ダブルチェックが「合駒で防げない」理由として正しいものはどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-discoveredattack-016"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-dcm-def-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-discoveredattack-017",
+      "knowledgeType": "tactic-pattern",
+      "label": "相手の開き攻撃を未然に防ぐために最も効果的な習慣はどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-discoveredattack-017"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-dcm-def-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-018",
+      "knowledgeType": "tactic-pattern",
+      "label": "3手先（5プライ）：強制誘導から決定的な両取りを決めよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-018"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fa3m-1-pin-white",
+        "q-fa3m-2-pin-black",
+        "q-fab-2-pin-branch",
+        "q-fab-3-black-branch",
+        "q-fac-1-mid-white-3m",
+        "q-fac-2-mid-black-3m",
+        "q-fac-3-black-c-file",
+        "q-fam-combo-1",
+        "q-fam-combo-2",
+        "q-mixa-1-w3m",
+        "q-mixm-5-combo-b",
+        "q-pinex-2-seq-w",
+        "q-pinex-3-seq-b",
+        "q-pm-combo-1",
+        "q-pm-combo-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-019",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番3手（5プライ）：2連交換誘導からK+Rフォークを成立させよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-019"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fa3m-3-c8-decoy",
+        "q-fam-seq-1",
+        "q-fam-seq-2",
+        "q-fam-seq-3",
+        "q-fard-1-white-3m",
+        "q-fard-2-black-3m",
+        "q-fard-4-mirror-e-file",
+        "q-mixa-2-b3m",
+        "q-mixm-1-3m-w"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-020",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：守備と攻撃の急所を見抜いて優位を確定させよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-020"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fa3m-4-left-pin",
+        "q-fab-1-overload-branch",
+        "q-mixa-3-branch"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-021",
+      "knowledgeType": "tactic-pattern",
+      "label": "実戦判断：フォークにこだわらず最も合理的な一手を指そう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-021"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fab-4-no-fork-cap",
+        "q-fam-judge-1",
+        "q-mixa-6-notactic",
+        "q-mixi-5-w-notactic",
+        "q-mixm-6-notactic"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-022",
+      "knowledgeType": "tactic-pattern",
+      "label": "1. Re8+! Qxe8 2. Nf6+! の場面で、白クイーンが g4 ではなく e2 にい",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-022"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fac-4-concept-combo"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-023",
+      "knowledgeType": "tactic-pattern",
+      "label": "3手先のフォークを計算するとき、最も最初に確認すべきことはどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-023"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fam-judge-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-024",
+      "knowledgeType": "tactic-pattern",
+      "label": "例題1と同じ局面で、1手目にいきなり 1. Nxf7+?? と指さずに 1. Rxd8+! から",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-024"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fard-3-why-wait"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-025",
+      "knowledgeType": "tactic-pattern",
+      "label": "Lv.1 基礎：ナイトでキングとルークをフォークしよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-025"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fork-ex1-rook",
+        "q-fork-ex2-royal",
+        "q-fork-basics-black-rook",
+        "q-cond-4-execute-safe-fork",
+        "q-nf-4-nocheck-qr",
+        "q-nf-5-f7-royal"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-026",
+      "knowledgeType": "tactic-pattern",
+      "label": "この局面で 1. Nc7+ が有効でない理由を選ぼう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-026"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fork-basics-why"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-027",
+      "knowledgeType": "tactic-pattern",
+      "label": "Lv.3 実戦応用（2手）：誘い出しからフォークを決める手順",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-027"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fork-ex3-queen",
+        "q-prep-3-center-trick-seq"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-028",
+      "knowledgeType": "tactic-pattern",
+      "label": "偽フォークか成立フォークか判別しよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-028"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-cond-1-protected-fork"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-029",
+      "knowledgeType": "tactic-pattern",
+      "label": "20. Nc7 に対する黒の反撃を考えよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-029"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-cond-2-countercheck-trap"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-030",
+      "knowledgeType": "tactic-pattern",
+      "label": "12. Nxc7+ が有効か失敗か判断しよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-030"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-cond-3-avoid-fake-fork"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-031",
+      "knowledgeType": "tactic-pattern",
+      "label": "偽フォークに注意して最善手を選ぼう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-031"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-cond-5-find-safe-target"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-032",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番：16... Ne2+ が成立するか判別しよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-032"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-cond-6-black-false-check"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-033",
+      "knowledgeType": "tactic-pattern",
+      "label": "2手：クイーン交換でキングを誘導してフォーク",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-033"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-decoy-1-qxd8-nf7",
+        "q-decoy-6-sac-check-f6",
+        "q-fm-seq-2",
+        "q-fm-seq-3",
+        "q-fm-seq-4",
+        "q-prac-5-seq-combo",
+        "q-prep-4-black-trick-seq"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-034",
+      "knowledgeType": "tactic-pattern",
+      "label": "誘導の狙いを正しく説明している選択肢を選ぼう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-034"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-decoy-2-why-order"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-035",
+      "knowledgeType": "tactic-pattern",
+      "label": "2手：ルーク交換でクイーンを誘って Ne7+！",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-035"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-decoy-3-deflect-queen"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-036",
+      "knowledgeType": "tactic-pattern",
+      "label": "2手：ルーク交換でキングを f8 へ誘って Nd7+！",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-036"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-decoy-4-rxe8-ne7",
+        "q-fm-seq-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-037",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番2手：バックランク交換で誘って Ne2+！",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-037"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-decoy-5-nxd8-black"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-038",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒の 16... Ne2+ を防ぐ最強の一手を指そう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-038"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-def-1-qxd4-prevent",
+        "q-op-5-king-fork"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-039",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番：次手の Nxc7+ フォークを防ごう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-039"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-def-2-protect-c7"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-040",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番：白の Qa4+ フォークを未然に防ごう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-040"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-def-3-break-alignment"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-041",
+      "knowledgeType": "tactic-pattern",
+      "label": "フォーク成立後：クイーンを逃がしつつ反撃・被害最小化",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-041"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-def-4-mitigate-loss"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-042",
+      "knowledgeType": "tactic-pattern",
+      "label": "フォーク防御の優先順位を選ぼう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-042"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-def-5-counter-check-choice"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-043",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番：白の 9. e5 ポーンフォークを未然に防ごう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-043"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-def-6-prevent-e5-pawn",
+        "q-fm-def-4"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-044",
+      "knowledgeType": "tactic-pattern",
+      "label": "同色マスのキングとクイーンをフォークしよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-044"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-nf-1-royal",
+        "q-nf-3-practical-family",
+        "q-nf-6-black-royal",
+        "q-fm-att-1",
+        "q-prac-1-white-decision"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-045",
+      "knowledgeType": "tactic-pattern",
+      "label": "ナイトフォークが成立しやすい配置の法則を選ぼう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-045"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-nf-2-same-color-why"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-046",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：最も強い一手を指してください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-046"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fm-att-2",
+        "q-pf-1-center-e5",
+        "q-pf-3-d5-nb",
+        "q-pf-5-black-e4",
+        "q-mixi-6-b-w",
+        "q-pinex-1-abs-diag",
+        "q-pm-att-3"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-047",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番：最も強い一手を指してください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-047"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fm-att-3"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-048",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番：最も強い一手を指してください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-048"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fm-att-4",
+        "q-op-2-queen-d8",
+        "q-op-4-rook-fork",
+        "q-prac-2-black-decision"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-049",
+      "knowledgeType": "tactic-pattern",
+      "label": "14. Nxc7+ の成否を判断してください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-049"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fm-val-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-050",
+      "knowledgeType": "tactic-pattern",
+      "label": "9. e5 の成否を判断してください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-050"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fm-val-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-051",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：相手の狙いを防ぐ最善手を指してください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-051"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fm-def-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-052",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番：白の次の脅威を防いでください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-052"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fm-def-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-053",
+      "knowledgeType": "tactic-pattern",
+      "label": "予測：黒番なら次に狙ってくる決定打は？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-053"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fm-def-3"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-054",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：実戦での最善手を指してください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-054"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fm-prac-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-055",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：実戦での最も決定的な一手は？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-055"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-fm-prac-2",
+        "q-prac-3-mate-not-fork"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-056",
+      "knowledgeType": "tactic-pattern",
+      "label": "クイーンでチェック＋無防備ナイトを両取り",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-056"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-op-1-queen-qa4"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-057",
+      "knowledgeType": "tactic-pattern",
+      "label": "ビショップで黒キング(g8)とルーク(b3)をフォーク",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-057"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-op-3-bishop-fork"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-058",
+      "knowledgeType": "tactic-pattern",
+      "label": "各駒のフォーク特性の違いを選ぼう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-058"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-op-6-compare-choice"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-059",
+      "knowledgeType": "tactic-pattern",
+      "label": "c4-c5 のポーンフォークが成立するか判断しよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-059"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pf-2-support-check"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-060",
+      "knowledgeType": "tactic-pattern",
+      "label": "c5 のポーンフォークを実行しよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-060"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pf-4-wing-c5"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-061",
+      "knowledgeType": "tactic-pattern",
+      "label": "実戦判断：白番で確実に優位を得る手は？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-061"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-prac-4-defense-decision"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-062",
+      "knowledgeType": "tactic-pattern",
+      "label": "実戦判断（黒番2手）：2手先の決定打を見抜こう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-062"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-prac-6-black-seq-trick"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-063",
+      "knowledgeType": "tactic-pattern",
+      "label": "実戦判断：フォークがない局面で堅実に指そう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-063"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-prac-7-nonfork-develop"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-064",
+      "knowledgeType": "tactic-pattern",
+      "label": "予測：黒番なら次にどのフォークを指してくる？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-064"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pred-1-ne2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-065",
+      "knowledgeType": "tactic-pattern",
+      "label": "予測：黒クイーンが離れた隙に白が狙う手は？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-065"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pred-2-c7-white"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-066",
+      "knowledgeType": "tactic-pattern",
+      "label": "予測：黒視点で警戒すべき白のポーン突きは？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-066"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pred-3-pawn-e5"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-067",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒が陥ったフォークの直接原因を選ぼう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-067"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pred-4-blunder-check"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-068",
+      "knowledgeType": "tactic-pattern",
+      "label": "予測：黒番視点で避けたい白ルークのフォークは？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-068"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pred-5-rook-threat"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-069",
+      "knowledgeType": "tactic-pattern",
+      "label": "e7 攻撃＋次手 Nxc7+ を脅かす中継手 Nd5！",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-069"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-prep-1-nb5-c7",
+        "q-prep-5-knight-threat-e7"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-fork-070",
+      "knowledgeType": "tactic-pattern",
+      "label": "フォークの準備手を探す際の効率的な考え方を選ぼう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-fork-070"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-prep-2-why-reverse"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-opening-001",
+      "knowledgeType": "tactic-pattern",
+      "label": "イタリアンゲームの基本3手（e4→Nf3→Bc4）を指そう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-opening-001"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-italian-sequence"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-opening-002",
+      "knowledgeType": "tactic-pattern",
+      "label": "f7の斜線を遮る黒の防御手を予測して指そう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-opening-002"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-italian-predict-defense"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-opening-003",
+      "knowledgeType": "tactic-pattern",
+      "label": "ジオコ・ピアノ局面から変化を自由に試そう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-opening-003"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-italian-free-study"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-opening-004",
+      "knowledgeType": "tactic-pattern",
+      "label": "中央に効く代表的な初手を1つ指そう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-opening-004"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-multi-first-move"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-opening-005",
+      "knowledgeType": "tactic-pattern",
+      "label": "d4とc4を両方進める手順を指そう（順不同）",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-opening-005"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-multi-transposition"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-opening-006",
+      "knowledgeType": "tactic-pattern",
+      "label": "序盤の原則に沿う自然な展開手を指そう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-opening-006"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-multi-develop-move"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-pin-078",
+      "knowledgeType": "tactic-pattern",
+      "label": "Lv.1 基礎：ルークでクイーンをキングに絶対ピンしよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-pin-078"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pin-ex1-rook"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-pin-079",
+      "knowledgeType": "tactic-pattern",
+      "label": "Lv.3 実戦応用（2手）：強制チェック誘導から絶対ピンを決める手順",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-pin-079"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pin-ex3-bishop"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-pin-080",
+      "knowledgeType": "tactic-pattern",
+      "label": "ピンを予防・解消する手段として「誤っている（危険な）」対応はどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-pin-080"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pindef-1-choice"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-pin-081",
+      "knowledgeType": "tactic-pattern",
+      "label": "もし黒がこのままキングを e8 に放置して無関係な端のポーン（...a6）を突くと、白のどんな狙",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-pin-081"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pindef-3-predict"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-pin-082",
+      "knowledgeType": "tactic-pattern",
+      "label": "上の局面と逆に、自分が黒で「d5! のポーン追撃で絶対ピンされた e6 ナイトが取られそう」な時",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-pin-082"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pindef-4-escape"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-pin-083",
+      "knowledgeType": "tactic-pattern",
+      "label": "相手のナイトが自分のキングの前に絶対ピンされているとき、最も効果的な追い討ちの基本原則はどれです",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-pin-083"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pinex-4-choice-pp"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-pin-084",
+      "knowledgeType": "tactic-pattern",
+      "label": "「ピンされている駒」への対処として、最も基本的な3原則の組み合わせはどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-pin-084"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pm-def-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-pin-085",
+      "knowledgeType": "tactic-pattern",
+      "label": "1. Re1! と指す前に、必ず確認すべき最重要事項はどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-pin-085"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pm-def-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-pin-086",
+      "knowledgeType": "tactic-pattern",
+      "label": "相対ピン（後ろがクイーン）と絶対ピン（後ろがキング）の最も重要な実戦上の違いはどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-pin-086"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-pintc-2-abs-choice"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-sacrifice-076",
+      "knowledgeType": "tactic-pattern",
+      "label": "クイーン犠牲からの2手メイトを決めよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-sacrifice-076"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-combo-queen-sac-mate"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-087",
+      "knowledgeType": "tactic-pattern",
+      "label": "「ピン」と「スキュア」の最も分かりやすい見分け方はどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-087"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-skb-2-diff-choice"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-088",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番で無関係な手（例：...f5）を指してしまうと、白のどんな決定打を受けますか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-088"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-skd-1-predict"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-089",
+      "knowledgeType": "tactic-pattern",
+      "label": "1. Ra5+! の絶対スキュアを未然に防ぐために、黒が選ぶべき最も確実な方針はどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-089"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-skd-2-prevent-choice"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-090",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：黒の不用意な大駒配置の隙を突いて一撃を決めよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-090"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-skd-3-punish-queen"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-091",
+      "knowledgeType": "tactic-pattern",
+      "label": "もしスキュアで手前の大駒がチェックされてしまった時、最初に検討すべき「粘り方」はどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-091"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-skd-4-mitigate"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-092",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：最も大きな戦果を挙げる2手手順を指してください。",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-092"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-skm-abs-1",
+        "q-sks-2-lure-seq"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-093",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：黒のキングの危険な位置を突き、決定的な一手を指してください。",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-093"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-skm-abs-3"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-094",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：最善の一手を指してください。",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-094"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-skm-rel-1",
+        "q-sks-1-rel-qr"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-095",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番：最も大きな戦果を挙げる一手を指してください。",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-095"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-skm-rel-2",
+        "q-sks-3-black-r2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-096",
+      "knowledgeType": "tactic-pattern",
+      "label": "スキュアが成立しない「偽スキュア」の代表例はどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-096"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-skm-def-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-097",
+      "knowledgeType": "tactic-pattern",
+      "label": "終盤でスキュア被害を最小限に抑えるための最も基本的な心がけはどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-097"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-skm-def-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-skewer-098",
+      "knowledgeType": "tactic-pattern",
+      "label": "一見スキュアに見える手を指す前に、「偽スキュア」を防ぐために確認すべき最重要条件はどれですか？",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-skewer-098"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-sks-4-false-choice"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-tacticsgeneral-071",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：終盤の決定打を最後まで完遂してください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-tacticsgeneral-071"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-mixa-4-sk2m"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-tacticsgeneral-072",
+      "knowledgeType": "tactic-pattern",
+      "label": "白番：最も合理的な最善手を指してください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-tacticsgeneral-072"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-mixi-1-w",
+        "q-mixm-2-pin-b",
+        "q-pin-ex2-pressure",
+        "q-pm-att-1",
+        "q-pm-att-2",
+        "q-pintc-1-abs-rook",
+        "q-pintc-3-bishop-abs",
+        "q-pintc-4-black-pin"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-tacticsgeneral-073",
+      "knowledgeType": "tactic-pattern",
+      "label": "黒番：一気に勝負を決める一手を指してください",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-tacticsgeneral-073"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-mixi-2-b",
+        "q-mixm-3-sk-w",
+        "q-skb-1-rook-abs",
+        "q-skb-3-black-rook",
+        "q-skm-abs-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-tacticsgeneral-075",
+      "knowledgeType": "tactic-pattern",
+      "label": "バックランクを破る2手メイトを決めよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-tacticsgeneral-075"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-combo-backrank-tree"
+      ]
+    },
+    {
+      "knowledgeId": "k-tac-tacticsgeneral-077",
+      "knowledgeType": "tactic-pattern",
+      "label": "3手以内に黒キングをチェックメイトしよう",
+      "relatedOpeningIds": [],
+      "relatedVariationIds": [],
+      "relatedTrapIds": [],
+      "relatedPatternIds": [
+        "pat-tacticsgeneral-077"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-combo-practice-mate"
+      ]
+    },
+    {
+      "knowledgeId": "k-trap-cnd-bs",
+      "knowledgeType": "trap-condition",
+      "label": "ブラックバーン・シリング・ギャンビット",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-sidelines"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-blackburne-shilling"
+      ],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-trap-def-bs",
+      "knowledgeType": "trap-defense",
+      "label": "黒が 3...Nd4?!（ブラックバーン・シリングの",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-sidelines"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-blackburne-shilling"
+      ],
+      "relatedPatternIds": [
+        "opn-it-sd-bs"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-it-sd-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-trap-def-fl",
+      "knowledgeType": "trap-defense",
+      "label": "白が 4.Ng5 d5 5.exd5 と指しました。",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-two-knights"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-fried-liver"
+      ],
+      "relatedPatternIds": [
+        "opn-it-tn-na5"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-it-tn-1"
+      ]
+    },
+    {
+      "knowledgeId": "k-trap-def-gr",
+      "knowledgeType": "trap-defense",
+      "label": "グレコ・アタック（中央突破の罠）",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-giuoco-piano-w"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-greco-attack"
+      ],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-trap-def-tkc",
+      "knowledgeType": "trap-defense",
+      "label": "ツーナイツ・中央ピン反撃（4.d4 系統）",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-two-knights"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-two-knights-center"
+      ],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-trap-def-tx",
+      "knowledgeType": "trap-defense",
+      "label": "黒がトラクスラー（4...Bc5!?）でカウンターを",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-two-knights"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-traxler"
+      ],
+      "relatedPatternIds": [
+        "opn-it-sd-tx"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-it-sd-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-trap-set-fl",
+      "knowledgeType": "trap-setup",
+      "label": "フライドリバー・アタック",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-two-knights"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-fried-liver"
+      ],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-trap-set-gr",
+      "knowledgeType": "trap-setup",
+      "label": "グレコ・アタック（中央突破の罠）",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-giuoco-piano-w"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-greco-attack"
+      ],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    },
+    {
+      "knowledgeId": "k-trap-set-tkc",
+      "knowledgeType": "trap-setup",
+      "label": "相手が 4...exd4 と取りました。白番で素早く",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-two-knights"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-two-knights-center"
+      ],
+      "relatedPatternIds": [
+        "opn-it-tn-re1"
+      ],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": [
+        "q-it-tn-2"
+      ]
+    },
+    {
+      "knowledgeId": "k-trap-set-tx",
+      "knowledgeType": "trap-setup",
+      "label": "トラクスラー・カウンターアタック",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-two-knights"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-traxler"
+      ],
+      "relatedPatternIds": [],
+      "prerequisiteIds": [],
+      "contentVersion": 1,
+      "linkedQuestionIds": []
+    }
+  ]
+}

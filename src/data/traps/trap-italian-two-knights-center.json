@@ -1,0 +1,119 @@
+{
+  "trapId": "trap-italian-two-knights-center",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "nameJa": "ツーナイツ・中央ピン反撃（4.d4 系統）",
+  "nameEn": "Two Knights Center Pin Trap",
+  "aliases": [
+    "4.d4 exd4 5.O-O Nxe4 6.Re1"
+  ],
+  "summary": "ツーナイツ 4.d4 exd4 5.O-O で黒が 5...Nxe4? と取った際、6.Re1! で e ファイルを制圧し、ナイトとキングのピンで一気に優位を築く健全な定跡戦術です。",
+  "relatedOpeningIds": [
+    "opn-italian"
+  ],
+  "relatedVariationIds": [
+    "var-it-two-knights"
+  ],
+  "relatedLessonIds": [
+    "opn-italian-two-knights"
+  ],
+  "side": "w",
+  "startingPositionId": "pos-it-4d4",
+  "startingFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+  "mechanismExplanation": "e4 ポーンを取らせた後に 6.Re1! と回すと、黒の e4 ナイトはキングへの絶対ピンで動けなくなります。黒が 6...d5 と支えても 7.Bxd5! Qxd5 8.Nc3 でクイーンとピンを活かして駒を取り返しつつ圧倒します。",
+  "setupLines": [
+    {
+      "lineId": "line-tkc-setup",
+      "label": "中央開放の仕掛け（4.d4 exd4 5.O-O）",
+      "description": "安全にキャスリングを済ませて e ファイルをいつでも開ける状態を作ります。",
+      "startFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+      "movesUci": [
+        "e5d4",
+        "e1g1",
+        "f6e4",
+        "f1e1"
+      ],
+      "moveComments": {
+        "2": "5.O-O — 素早くキャスリングし、e1 をルーク用に空ける。",
+        "4": "6.Re1! — e4 ナイトを絶対ピンに捉える。"
+      }
+    }
+  ],
+  "triggerConditions": [
+    "黒が e4 を取った",
+    "黒キングがまだ e8 に留まっている"
+  ],
+  "baitMoves": [
+    "e1g1"
+  ],
+  "opponentMistakes": [
+    {
+      "uci": "f6e4",
+      "san": "Nxe4",
+      "reason": "6.Re1! で絶対ピンを受け、7.Bxd5! から 8.Nc3 の猛攻を招きます。"
+    }
+  ],
+  "punishmentLines": [
+    {
+      "lineId": "line-tkc-punish",
+      "label": "ピンを活かした回収（6.Re1 d5 7.Bxd5!）",
+      "description": "7.Bxd5 Qxd5 8.Nc3 でクイーンを攻撃しつつ、e4 ナイトはピンで取れません。",
+      "startFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+      "movesUci": [
+        "e5d4",
+        "e1g1",
+        "f6e4",
+        "f1e1",
+        "d7d5",
+        "c4d5",
+        "d8d5",
+        "b1c3"
+      ],
+      "moveComments": {
+        "6": "7.Bxd5! — ピンされた e4 ナイトを見据えた強烈な一撃。",
+        "8": "8.Nc3! — クイーン攻撃と e4 ナイトへの圧力集中（マックス・ランゲ系統の好形）。"
+      },
+      "evalNote": "白が明確に優勢"
+    }
+  ],
+  "correctDefenses": [
+    {
+      "lineId": "line-tkc-def",
+      "label": "黒の堅実な選択（5...Bc5 / 5...d6）",
+      "description": "5...Nxe4 を急がず、5...Bc5 で展開を進めるか 5...d6 で堅実に中央を支えれば、激しいピンを避けられます。",
+      "startFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+      "movesUci": [
+        "e5d4",
+        "e1g1",
+        "f8c5"
+      ],
+      "moveComments": {
+        "3": "5...Bc5 — キングの安全を優先する堅実な対応（マックス・ランゲ攻撃に合流可能）。"
+      },
+      "evalNote": "互角の鋭い展開"
+    }
+  ],
+  "fallbackPlans": [
+    "黒が 5...Bc5 と指した場合は 6.e5 d5! のマックス・ランゲ／中央攻撃を続けるか、6.c3 で安全に中央を争う"
+  ],
+  "tacticalMotifs": [
+    "pin",
+    "discovered-attack",
+    "fork"
+  ],
+  "riskClassification": "sound",
+  "riskExplanation": "4.d4 と 5.O-O はリスクが低く展開にも優れる健全な定跡であり、黒が 5...Nxe4 を避けても白は互角以上のポジションを築けます。",
+  "difficultyLevel": 3,
+  "knowledgeIds": [
+    "k-trap-set-tkc",
+    "k-trap-def-tkc"
+  ],
+  "verificationMetadata": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "notes": "chess.js で全手順合法性を検証済み。人間レビュー未実施。"
+  }
+}

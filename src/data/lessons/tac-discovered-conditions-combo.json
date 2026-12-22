@@ -158,7 +158,22 @@
       ],
       "skillTags": [
         "discovered.double_check.attack"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-010",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "double-check"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-010"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcc-2-black-att",
@@ -213,7 +228,22 @@
       "skillTags": [
         "discovered.check.attack",
         "discovered.setup.combination"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-007",
+      "variantId": "v3",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "double-check"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-007"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcc-3-noncheck-p",
@@ -267,7 +297,22 @@
       "skillTags": [
         "discovered.attack.basic",
         "discovered.condition.validity"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-009",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "double-check"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-009"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcc-4-false-pos",
@@ -317,7 +362,22 @@
       "skillTags": [
         "discovered.condition.validity",
         "discovered.condition.false_positive"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-011",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "double-check"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-011"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

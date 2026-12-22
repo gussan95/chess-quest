@@ -8,7 +8,11 @@
   "lessonKind": "standard",
   "difficultyLevel": 1,
   "side": "both",
-  "skillTags": ["opening.italian.main.white", "opening.italian.giuoco_piano.black", "opening.principles.development"],
+  "skillTags": [
+    "opening.italian.main.white",
+    "opening.italian.giuoco_piano.black",
+    "opening.principles.development"
+  ],
   "verification": {
     "ruleVerified": true,
     "engineVerified": false,
@@ -25,7 +29,11 @@
   ],
   "difficulty": "beginner",
   "prerequisites": [],
-  "tags": ["opening", "italian-game", "giuoco-piano"],
+  "tags": [
+    "opening",
+    "italian-game",
+    "giuoco-piano"
+  ],
   "steps": [
     {
       "stepId": "step-italian-overview",
@@ -34,13 +42,30 @@
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "orientation": "w",
       "arrows": [
-        { "from": "f1", "to": "c4", "color": "green" },
-        { "from": "c4", "to": "f7", "color": "amber" }
+        {
+          "from": "f1",
+          "to": "c4",
+          "color": "green"
+        },
+        {
+          "from": "c4",
+          "to": "f7",
+          "color": "amber"
+        }
       ],
       "highlights": [
-        { "square": "f7", "type": "attack" }
+        {
+          "square": "f7",
+          "type": "attack"
+        }
       ],
-      "demoMoves": ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"],
+      "demoMoves": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4"
+      ],
       "demoMoveComments": {
         "1": "1. e4：中央を支配し、ビショップとクイーンの道を開けます。",
         "2": "1... e5：黒も中央に対抗します。",
@@ -58,13 +83,26 @@
       "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
       "orientation": "w",
       "arrows": [
-        { "from": "f3", "to": "g5", "color": "green" },
-        { "from": "c4", "to": "f7", "color": "red" }
+        {
+          "from": "f3",
+          "to": "g5",
+          "color": "green"
+        },
+        {
+          "from": "c4",
+          "to": "f7",
+          "color": "red"
+        }
       ],
       "highlights": [
-        { "square": "f7", "type": "attack" }
+        {
+          "square": "f7",
+          "type": "attack"
+        }
       ],
-      "demoMoves": ["f3g5"],
+      "demoMoves": [
+        "f3g5"
+      ],
       "demoMoveComments": {
         "1": "4. Ng5! ナイトとビショップの2枚で f7 を狙います。次で黒の防御手を指してみましょう。"
       },
@@ -78,14 +116,32 @@
       "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
       "orientation": "w",
       "arrows": [
-        { "from": "c2", "to": "c3", "color": "green" },
-        { "from": "e1", "to": "g1", "color": "blue" }
+        {
+          "from": "c2",
+          "to": "c3",
+          "color": "green"
+        },
+        {
+          "from": "e1",
+          "to": "g1",
+          "color": "blue"
+        }
       ],
       "highlights": [
-        { "square": "c5", "type": "info" },
-        { "square": "d4", "type": "info" }
+        {
+          "square": "c5",
+          "type": "info"
+        },
+        {
+          "square": "d4",
+          "type": "info"
+        }
       ],
-      "demoMoves": ["c2c3", "g8f6", "d2d4"],
+      "demoMoves": [
+        "c2c3",
+        "g8f6",
+        "d2d4"
+      ],
       "demoMoveComments": {
         "1": "4. c3：次に d4 を突く準備を整えます。",
         "2": "4... Nf6：黒もナイトを展開して e4 を狙います。",
@@ -147,15 +203,41 @@
           "f1b5": "3. Bb5 は「ルイ・ロペス」と呼ばれる別の定跡です。ここでは c4 へ展開するイタリアンゲームを指しましょう。"
         },
         "mistakeTags": {
-          "f1b5": ["confused-italian-with-ruy-lopez"]
+          "f1b5": [
+            "confused-italian-with-ruy-lopez"
+          ]
         }
       },
       "arrows": [],
       "highlights": [],
-      "explanationArrows": [{ "from": "c4", "to": "f7", "color": "green" }],
+      "explanationArrows": [
+        {
+          "from": "c4",
+          "to": "f7",
+          "color": "green"
+        }
+      ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["opening", "italian-game", "sequence"]
+      "tags": [
+        "opening",
+        "italian-game",
+        "sequence"
+      ],
+      "patternId": "pat-opening-001",
+      "variantId": "v1",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "opening"
+      ],
+      "knowledgeIds": [
+        "k-tac-opening-001"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-italian-predict-defense",
@@ -167,7 +249,9 @@
       "instruction": "例題2：白が 4. Ng5 と仕掛けて f7 を2つの駒で狙いました。黒が f7 への斜線を遮断して反撃する定跡の防御手（黒番）を盤上で指してください。",
       "explanation": "4. Ng5 に対して黒は 4... d5! と突くことで、c4 ビショップの f7 への効きを遮断するのが正しい防御手順です。",
       "answerMode": "move",
-      "acceptedMoves": ["d7d5"],
+      "acceptedMoves": [
+        "d7d5"
+      ],
       "hints": {
         "level1": "c4 のビショップが f7 を見ている斜線をポーンで遮断します。",
         "level2": "d7 のポーンに注目してください。",
@@ -177,18 +261,57 @@
         "correct": "正解！4... d5 が c4 ビショップの効きを遮る重要な防御手です。",
         "incorrect": "そのままでは Nxf7 でフォークされてしまいます。ビショップの斜線を遮る手を探しましょう。",
         "mistakeTags": {
-          "f8c5": ["missed-f7-fork-threat"]
+          "f8c5": [
+            "missed-f7-fork-threat"
+          ]
         }
       },
       "arrows": [
-        { "from": "c4", "to": "f7", "color": "red" },
-        { "from": "g5", "to": "f7", "color": "red" }
+        {
+          "from": "c4",
+          "to": "f7",
+          "color": "red"
+        },
+        {
+          "from": "g5",
+          "to": "f7",
+          "color": "red"
+        }
       ],
-      "highlights": [{ "square": "f7", "type": "attack" }],
-      "explanationArrows": [{ "from": "d7", "to": "d5", "color": "green" }],
+      "highlights": [
+        {
+          "square": "f7",
+          "type": "attack"
+        }
+      ],
+      "explanationArrows": [
+        {
+          "from": "d7",
+          "to": "d5",
+          "color": "green"
+        }
+      ],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["opening", "italian-game", "predict"]
+      "tags": [
+        "opening",
+        "italian-game",
+        "predict"
+      ],
+      "patternId": "pat-opening-002",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening"
+      ],
+      "knowledgeIds": [
+        "k-tac-opening-002"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-italian-free-study",
@@ -200,8 +323,16 @@
       "instruction": "例題3（自由研究）：学んだジオコ・ピアノ局面 (3... Bc5) から、白の代表的な指し方を自由に動かして試してみましょう（例：4. c3 から d4、4. O-O など）。",
       "explanation": "ジオコ・ピアノでは 4. c3 から d4 を突いて強い中央を作る手や、4. O-O の堅実な展開など複数の選択肢があります。",
       "suggestedLines": [
-        ["c2c3", "g8f6", "d2d4"],
-        ["e1g1", "g8f6", "d2d3"]
+        [
+          "c2c3",
+          "g8f6",
+          "d2d4"
+        ],
+        [
+          "e1g1",
+          "g8f6",
+          "d2d3"
+        ]
       ],
       "hints": {},
       "arrows": [],
@@ -209,17 +340,57 @@
       "explanationArrows": [],
       "explanationHighlights": [],
       "allowSkip": true,
-      "tags": ["opening", "italian-game", "free-study"]
+      "tags": [
+        "opening",
+        "italian-game",
+        "free-study"
+      ],
+      "patternId": "pat-opening-003",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening"
+      ],
+      "knowledgeIds": [
+        "k-tac-opening-003"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [
-    { "kind": "step", "id": "step-italian-overview" },
-    { "kind": "question", "id": "q-italian-sequence" },
-    { "kind": "step", "id": "step-italian-f7-attack" },
-    { "kind": "question", "id": "q-italian-predict-defense" },
-    { "kind": "step", "id": "step-italian-giuoco-piano" },
-    { "kind": "question", "id": "q-italian-free-study" }
+    {
+      "kind": "step",
+      "id": "step-italian-overview"
+    },
+    {
+      "kind": "question",
+      "id": "q-italian-sequence"
+    },
+    {
+      "kind": "step",
+      "id": "step-italian-f7-attack"
+    },
+    {
+      "kind": "question",
+      "id": "q-italian-predict-defense"
+    },
+    {
+      "kind": "step",
+      "id": "step-italian-giuoco-piano"
+    },
+    {
+      "kind": "question",
+      "id": "q-italian-free-study"
+    }
   ],
-  "relatedLessons": ["str-multi-solution-choices"],
-  "sources": ["Chess Quest Sample Curriculum"]
+  "relatedLessons": [
+    "str-multi-solution-choices"
+  ],
+  "sources": [
+    "Chess Quest Sample Curriculum"
+  ]
 }

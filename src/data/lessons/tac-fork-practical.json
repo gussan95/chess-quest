@@ -118,7 +118,21 @@
       "tags": [
         "practical",
         "no-theme"
-      ]
+      ],
+      "patternId": "pat-fork-044",
+      "variantId": "v5",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-044"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-prac-2-black-decision",
@@ -154,7 +168,21 @@
         "practical",
         "no-theme",
         "black"
-      ]
+      ],
+      "patternId": "pat-fork-048",
+      "variantId": "v4",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-048"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-prac-3-mate-not-fork",
@@ -199,7 +227,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版はメイト以外にも +440cp 勝勢の別手があったため、即メイトが唯一解になる局面へシャープ化"
+      "invalidationNote": "旧版はメイト以外にも +440cp 勝勢の別手があったため、即メイトが唯一解になる局面へシャープ化",
+      "patternId": "pat-fork-055",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "no-tactic"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-055"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-prac-4-defense-decision",
@@ -243,7 +286,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は白クイーン丸得の偏った局面だったため均等寄り実戦判断局面へ修正"
+      "invalidationNote": "旧版は白クイーン丸得の偏った局面だったため均等寄り実戦判断局面へ修正",
+      "patternId": "pat-fork-061",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-061"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-prac-5-seq-combo",
@@ -306,7 +364,22 @@
         "practical",
         "no-theme",
         "sequence"
-      ]
+      ],
+      "patternId": "pat-fork-033",
+      "variantId": "v6",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork",
+        "attraction"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-033"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-prac-6-black-seq-trick",
@@ -378,7 +451,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は相手が Kg2 で回避可能かつ execute-tactic 指定だったため、find-best-move の完全強制局面へ差し替え"
+      "invalidationNote": "旧版は相手が Kg2 で回避可能かつ execute-tactic 指定だったため、find-best-move の完全強制局面へ差し替え",
+      "patternId": "pat-fork-062",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-062"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-prac-7-nonfork-develop",
@@ -423,7 +510,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は合理的な展開別解（d1e2 等）が未登録だったため追加"
+      "invalidationNote": "旧版は合理的な展開別解（d1e2 等）が未登録だったため追加",
+      "patternId": "pat-fork-063",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "no-tactic"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-063"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

@@ -207,7 +207,21 @@
         "fork",
         "pawn",
         "center"
-      ]
+      ],
+      "patternId": "pat-fork-046",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-046"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pf-2-support-check",
@@ -264,7 +278,21 @@
         "fork",
         "pawn",
         "concept"
-      ]
+      ],
+      "patternId": "pat-fork-059",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-059"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pf-3-d5-nb",
@@ -322,7 +350,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は白が既に駒得で別手も勝勢だったため、均等局面へ修正"
+      "invalidationNote": "旧版は白が既に駒得で別手も勝勢だったため、均等局面へ修正",
+      "patternId": "pat-fork-046",
+      "variantId": "v3",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-046"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pf-4-wing-c5",
@@ -371,7 +413,21 @@
         "fork",
         "pawn",
         "wing"
-      ]
+      ],
+      "patternId": "pat-fork-060",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-060"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pf-5-black-e4",
@@ -421,7 +477,21 @@
         "fork",
         "pawn",
         "black"
-      ]
+      ],
+      "patternId": "pat-fork-046",
+      "variantId": "v4",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-046"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

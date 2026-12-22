@@ -1,0 +1,129 @@
+{
+  "trapId": "trap-italian-fried-liver",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "nameJa": "フライドリバー・アタック",
+  "nameEn": "Fried Liver Attack",
+  "aliases": [
+    "フェガテロ・アタック",
+    "Fegatello Attack"
+  ],
+  "summary": "ツーナイツディフェンスで 5...Nxd5?! と取り返した黒に対し、6.Nxf7! のナイト犠牲で黒キングを中央へ引きずり出す有名な戦術です。",
+  "relatedOpeningIds": [
+    "opn-italian"
+  ],
+  "relatedVariationIds": [
+    "var-it-two-knights"
+  ],
+  "relatedLessonIds": [
+    "opn-italian-two-knights",
+    "opn-italian-traps-sidelines"
+  ],
+  "side": "w",
+  "startingPositionId": "pos-it-5exd5",
+  "startingFen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+  "mechanismExplanation": "f7 を守る黒の力が不十分な局面で、6.Nxf7! と犠牲を払ってキングを f7 に引き出します。続く 7.Qf3+ がキングと d5 ナイトの同時攻撃（フォーク）となり、黒キングは中央で激しい攻撃に晒されます。",
+  "setupLines": [
+    {
+      "lineId": "line-fl-setup",
+      "label": "基本の仕掛け（4.Ng5 d5 5.exd5）",
+      "description": "ビショップとナイトで f7 を攻撃し、遮断の d5 を取った局面です。",
+      "startFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "movesUci": [
+        "f3g5",
+        "d7d5",
+        "e4d5"
+      ],
+      "moveComments": {
+        "1": "4.Ng5 — f7 への集中攻撃。",
+        "2": "4...d5 — 斜線を遮断。",
+        "3": "5.exd5 — ここで 5...Nxd5?! を誘う。"
+      }
+    }
+  ],
+  "triggerConditions": [
+    "黒が 5...Nxd5?! とナイトで取り返す",
+    "白の c4 ビショップと f3 クイーンが d5 と f7 を同時に睨む"
+  ],
+  "baitMoves": [
+    "e4d5"
+  ],
+  "opponentMistakes": [
+    {
+      "uci": "f6d5",
+      "san": "Nxd5",
+      "reason": "6.Nxf7! Kxf7 7.Qf3+ で強烈な中央攻撃を浴びます。"
+    }
+  ],
+  "punishmentLines": [
+    {
+      "lineId": "line-fl-punish",
+      "label": "ナイト犠牲の決行（6.Nxf7!）",
+      "description": "6.Nxf7! から 7.Qf3+ で d5 ナイトへ集中砲火を浴びせます。",
+      "startFen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+      "movesUci": [
+        "f6d5",
+        "g5f7",
+        "e8f7",
+        "d1f3",
+        "f7e6",
+        "b1c3"
+      ],
+      "moveComments": {
+        "2": "6.Nxf7! — 象徴的なナイト犠牲。",
+        "4": "7.Qf3+ — キングと d5 ナイトのフォーク。",
+        "6": "8.Nc3 — ピンされた d5 ナイトへさらに圧力を追加。"
+      },
+      "evalNote": "白の攻撃が非常に強力"
+    }
+  ],
+  "correctDefenses": [
+    {
+      "lineId": "line-fl-def",
+      "label": "黒の健全防御（5...Na5!）",
+      "description": "d5 をすぐ取り返さず、5...Na5! と c4 ビショップを追い返せば、ポーン犠牲の代償に優れた展開と反撃を得られます（ポレリオ防御）。",
+      "startFen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+      "movesUci": [
+        "c6a5",
+        "c4b5",
+        "c7c6",
+        "d5c6",
+        "b7c6",
+        "b5e2",
+        "h7h6",
+        "g5f3",
+        "e5e4"
+      ],
+      "moveComments": {
+        "1": "5...Na5! — フライドリバーを完全に回避する主力手。",
+        "3": "6...c6 — さらにテンポを得て展開を加速。",
+        "9": "9...e4 — ナイトを追い返して空間を確保。"
+      },
+      "evalNote": "互角〜黒の活発なカウンター"
+    }
+  ],
+  "fallbackPlans": [
+    "黒が 5...Na5! と回避した場合は 6.Bb5+ c6 7.dxc6 bxc6 8.Be2 で堅実にポーンを保持する",
+    "実戦で確実な攻防を望むなら 4.d3 の堅実ルートもある"
+  ],
+  "tacticalMotifs": [
+    "sacrifice",
+    "fork",
+    "pin"
+  ],
+  "riskClassification": "mistake-dependent",
+  "riskExplanation": "黒が 5...Nxd5?! と誤った場合のみフライドリバーが成立します。黒に 5...Na5! を知られていても白は 6.Bb5+ で互角に戦えますが、罠そのものは相手のミスに依存します。",
+  "difficultyLevel": 3,
+  "knowledgeIds": [
+    "k-trap-set-fl",
+    "k-trap-def-fl"
+  ],
+  "verificationMetadata": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "notes": "chess.js で全手順合法性を検証済み。人間レビュー未実施。"
+  }
+}

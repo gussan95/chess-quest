@@ -1,5 +1,5 @@
 import type { BoardArrow, SquareHighlight } from '@/components/ChessBoard/types';
-import type { PlayerMoveNode } from '@/data/schemas';
+import type { OpponentReplyBranch, PlayerMoveNode } from '@/data/schemas';
 import type { Square, UciMove } from '@/engine/chessRules/types';
 
 export type QuestionAnswerInput =
@@ -31,6 +31,10 @@ export interface QuestionEvaluationContext {
   userMoveCount: number;
   /** Type B で現在アクティブな候補ノード配列 */
   currentSequenceNodes?: PlayerMoveNode[];
+  /** predict-line モードで相手応手の予測入力を待っているか */
+  predictExpectingOpponent?: boolean;
+  /** predict-line モードで照合対象となる相手応手分岐候補 */
+  pendingReplyBranches?: OpponentReplyBranch[];
   /** Type B / G で既に確定・キャッシュ済みの相手応手（再開時の再抽選防止） */
   resolvedRepliesCache?: Record<string, UciMove>;
   /** テスト容易性のための乱数生成器（デフォルト Math.random） */
@@ -51,6 +55,8 @@ export interface QuestionEvaluationResult {
   countsAsAttempt: boolean;
   /** Type B 進行後の次候補ノード群 */
   nextSequenceNodes?: PlayerMoveNode[];
+  /** predict-line モードでユーザーに予測入力を求める相手応手候補 */
+  pendingReplyBranches?: OpponentReplyBranch[];
   /** 確定した応手のキャッシュ追記用エントリ（再開時の再抽選防止） */
   resolvedReplyEntry?: { key: string; moveUci: UciMove };
 }

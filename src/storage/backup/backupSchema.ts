@@ -215,6 +215,36 @@ export const RepertoireBackupSchema = z.object({
   recommendedMoves: z.array(z.string()),
   note: z.string(),
   isFavorite: z.boolean(),
+  repertoireName: z.string().optional(),
+  openingId: z.string().optional(),
+  variationId: z.string().optional(),
+  targetLineUci: z.array(z.string()).optional(),
+  updatedAt: IsoDateTimeSchema,
+});
+
+export const KnowledgeProgressBackupSchema = z.object({
+  knowledgeId: z.string().min(1),
+  knowledgeType: z.enum([
+    'opening-position',
+    'opening-variation',
+    'opening-reason',
+    'opening-plan',
+    'trap-setup',
+    'trap-condition',
+    'trap-defense',
+    'tactic-pattern',
+    'pawn-structure',
+    'endgame-principle',
+  ]),
+  learningState: z.enum(['unstarted', 'learning', 'review', 'mastered']),
+  firstLearnedAt: IsoDateTimeSchema.nullable(),
+  lastReviewedAt: IsoDateTimeSchema.nullable(),
+  nextReviewAt: IsoDateTimeSchema.nullable(),
+  reviewCount: z.number().int().min(0),
+  lapseCount: z.number().int().min(0),
+  stability: z.number().min(0),
+  difficulty: z.number().min(1).max(10),
+  schedulerVersion: z.string().min(1),
   updatedAt: IsoDateTimeSchema,
 });
 
@@ -233,7 +263,7 @@ export const AppSettingsBackupSchema = z.object({
 
 export const BackupEnvelopeSchema = z.object({
   app: z.literal('chess-quest'),
-  backupFormatVersion: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  backupFormatVersion: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
   dbSchemaVersion: z.number().int().min(1),
   exportedAt: IsoDateTimeSchema,
   tables: z.object({
@@ -242,6 +272,7 @@ export const BackupEnvelopeSchema = z.object({
     questionAttempts: z.array(QuestionAttemptBackupSchema).optional().default([]),
     lessonSessions: z.array(LessonSessionBackupSchema).optional().default([]),
     masteryAssessments: z.array(MasteryAssessmentBackupSchema).optional().default([]),
+    knowledgeProgress: z.array(KnowledgeProgressBackupSchema).optional().default([]),
     reviewQueue: z.array(ReviewQueueBackupSchema),
     games: z.array(GameBackupSchema),
     analyses: z.array(AnalysisBackupSchema),

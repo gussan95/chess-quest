@@ -1,0 +1,1727 @@
+{
+  "generatedAt": "2026-12-22T10:58:59.927Z",
+  "totalLessons": 45,
+  "totalQuestions": 221,
+  "assignedPatternCount": 136,
+  "unassignedPatternQuestions": 0,
+  "symmetricBoardDuplicateClusterCount": 33,
+  "symmetricBoardDuplicateExcessCount": 45,
+  "moveSignatureDuplicateClusterCount": 24,
+  "moveSignatureDuplicateExcessCount": 85,
+  "byRequiredUserMoves": {
+    "1": 143,
+    "2": 27,
+    "3": 27,
+    "4": 6,
+    "5": 15,
+    "6": 3
+  },
+  "symmetricBoardDuplicates": [
+    {
+      "canonicalBoard": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R",
+      "count": 2,
+      "items": [
+        "opn-italian-giuoco-piano-b:q-it-gpb-1",
+        "opn-italian-principles:q-it-prin-2"
+      ]
+    },
+    {
+      "canonicalBoard": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R",
+      "count": 3,
+      "items": [
+        "opn-italian-giuoco-piano-w:q-it-gpw-1",
+        "opn-italian-intro:q-italian-free-study",
+        "opn-italian-pianissimo-w:q-it-ppw-1"
+      ]
+    },
+    {
+      "canonicalBoard": "rnbkqbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBKQBNR",
+      "count": 4,
+      "items": [
+        "opn-italian-intro:q-italian-sequence",
+        "opn-italian-principles:q-it-prin-1",
+        "str-multi-solution-choices:q-multi-first-move",
+        "str-multi-solution-choices:q-multi-transposition"
+      ]
+    },
+    {
+      "canonicalBoard": "1k1rq2r/ppp2ppp/8/4p3/3nP3/5Q2/PPP1BPPP/R2K3R",
+      "count": 2,
+      "items": [
+        "tac-discovered-basics:q-dcb-1-check-r",
+        "tac-discovered-basics:q-dcb-2-concept"
+      ]
+    },
+    {
+      "canonicalBoard": "1kr1q2r/pp3ppp/2n1pn2/3pN3/3P1B2/8/PPP2PPP/1KR1Q2R",
+      "count": 2,
+      "items": [
+        "tac-discovered-basics:q-dcb-3-diag-check",
+        "tac-discovered-defense:q-dcd-4-check-habit"
+      ]
+    },
+    {
+      "canonicalBoard": "1kr1q2r/pppb1ppp/3p1n2/4B3/4P3/2NP4/PPP2QPP/1KR1R3",
+      "count": 2,
+      "items": [
+        "tac-discovered-basics:q-dcb-4-noncheck",
+        "tac-discovered-mastery-test:q-dcm-def-2"
+      ]
+    },
+    {
+      "canonicalBoard": "1kr1q3/pppbrppp/3p4/8/3PnB2/5N2/PPP1QPPP/1KR4R",
+      "count": 2,
+      "items": [
+        "tac-discovered-conditions-combo:q-dcc-2-black-att",
+        "tac-discovered-defense:q-dcd-1-predict"
+      ]
+    },
+    {
+      "canonicalBoard": "1kr1q2r/pppb1ppp/3p1n2/4B3/8/2NP4/PPP2QPP/1KR1R3",
+      "count": 2,
+      "items": [
+        "tac-discovered-conditions-combo:q-dcc-3-noncheck-p",
+        "tac-discovered-conditions-combo:q-dcc-4-false-pos"
+      ]
+    },
+    {
+      "canonicalBoard": "1k1rq2r/ppp2ppp/8/4p3/3nP3/1Q6/PPP2PPP/R2K3R",
+      "count": 2,
+      "items": [
+        "tac-discovered-defense:q-dcd-2-prevent-choice",
+        "tac-discovered-defense:q-dcd-3-punish"
+      ]
+    },
+    {
+      "canonicalBoard": "1k1r4/ppp2ppp/8/1q6/4n3/4PN2/PPP2PPP/1K2Q2R",
+      "count": 3,
+      "items": [
+        "tac-fork-adv-3move:q-fa3m-1-pin-white",
+        "tac-fork-adv-3move:q-fa3m-2-pin-black",
+        "tac-fork-adv-combination:q-fac-2-mid-black-3m"
+      ]
+    },
+    {
+      "canonicalBoard": "1kr2r2/ppp1bqpp/3p1n2/2N1p3/4P3/3P4/PPPB1QPP/1KR2R2",
+      "count": 2,
+      "items": [
+        "tac-fork-adv-3move:q-fa3m-4-left-pin",
+        "tac-fork-adv-branches:q-fab-1-overload-branch"
+      ]
+    },
+    {
+      "canonicalBoard": "1k1r4/ppp3pp/8/1q6/4n3/5N2/PPP3PP/1K2Q2R",
+      "count": 2,
+      "items": [
+        "tac-fork-adv-branches:q-fab-3-black-branch",
+        "tac-pin-exploit-combo:q-pinex-3-seq-b"
+      ]
+    },
+    {
+      "canonicalBoard": "1k1r4/ppp3pp/8/1q2p3/4n3/4PN2/PPP3PP/1K2Q2R",
+      "count": 3,
+      "items": [
+        "tac-fork-adv-combination:q-fac-1-mid-white-3m",
+        "tac-fork-adv-combination:q-fac-4-concept-combo",
+        "tac-pin-exploit-combo:q-pinex-2-seq-w"
+      ]
+    },
+    {
+      "canonicalBoard": "1k1r4/ppp2pp1/7p/1q6/4n3/4PN2/PPP2PPP/1K2Q2R",
+      "count": 2,
+      "items": [
+        "tac-fork-adv-combination:q-fac-3-black-c-file",
+        "tac-mixed-mastery-test:q-mixm-5-combo-b"
+      ]
+    },
+    {
+      "canonicalBoard": "1k1r4/ppp2pp1/7p/1q6/4n3/5N2/PPP2PPP/1K2Q2R",
+      "count": 2,
+      "items": [
+        "tac-fork-adv-mastery:q-fam-combo-1",
+        "tac-pin-mastery-test:q-pm-combo-1"
+      ]
+    },
+    {
+      "canonicalBoard": "1k2q3/ppp1r1pp/8/8/3n4/8/PPP2QPP/R2KR3",
+      "count": 3,
+      "items": [
+        "tac-fork-adv-remove-defender:q-fard-1-white-3m",
+        "tac-fork-adv-remove-defender:q-fard-2-black-3m",
+        "tac-fork-adv-remove-defender:q-fard-3-why-wait"
+      ]
+    },
+    {
+      "canonicalBoard": "3k3r/8/8/4N3/8/8/8/3K4",
+      "count": 2,
+      "items": [
+        "tac-fork-basics:q-fork-ex1-rook",
+        "tac-fork-basics:q-fork-basics-black-rook"
+      ]
+    },
+    {
+      "canonicalBoard": "1k5r/ppp1qppp/8/8/4n3/3Q4/PPP3PP/1KB4R",
+      "count": 2,
+      "items": [
+        "tac-fork-conditions:q-cond-2-countercheck-trap",
+        "tac-fork-knight:q-nf-4-nocheck-qr"
+      ]
+    },
+    {
+      "canonicalBoard": "r2k3r/ppp2ppp/3b1n2/4N3/8/3B4/PPP2PPP/R2K3R",
+      "count": 2,
+      "items": [
+        "tac-fork-conditions:q-cond-3-avoid-fake-fork",
+        "tac-fork-conditions:q-cond-4-execute-safe-fork"
+      ]
+    },
+    {
+      "canonicalBoard": "1k2q3/ppp2ppp/8/8/3n4/8/PPP3PP/R2KQ3",
+      "count": 2,
+      "items": [
+        "tac-fork-decoy:q-decoy-1-qxd8-nf7",
+        "tac-fork-practical:q-prac-5-seq-combo"
+      ]
+    },
+    {
+      "canonicalBoard": "1k2qr2/ppp3pp/3p4/2N5/8/1P6/P1P3PP/1K3R2",
+      "count": 2,
+      "items": [
+        "tac-fork-decoy:q-decoy-2-why-order",
+        "tac-fork-decoy:q-decoy-3-deflect-queen"
+      ]
+    },
+    {
+      "canonicalBoard": "r2k3r/ppp2ppp/3b1n2/6N1/8/3B4/PPP2PPP/R2K3R",
+      "count": 2,
+      "items": [
+        "tac-fork-defense:q-def-2-protect-c7",
+        "tac-fork-defense:q-def-5-counter-check-choice"
+      ]
+    },
+    {
+      "canonicalBoard": "r1bkqbnr/pppp1ppp/8/4P3/3n4/8/PPP1P1PP/RNBKQBNR",
+      "count": 3,
+      "items": [
+        "tac-fork-defense:q-def-3-break-alignment",
+        "tac-fork-other-pieces:q-op-1-queen-qa4",
+        "tac-fork-predict:q-pred-4-blunder-check"
+      ]
+    },
+    {
+      "canonicalBoard": "1kr4r/ppp2ppp/8/8/4n3/5Q2/PPP3PP/1KR4R",
+      "count": 3,
+      "items": [
+        "tac-fork-knight:q-nf-2-same-color-why",
+        "tac-fork-knight:q-nf-3-practical-family",
+        "tac-fork-practical:q-prac-1-white-decision"
+      ]
+    },
+    {
+      "canonicalBoard": "1kr4r/ppp2ppp/5q2/4N3/8/8/PPP2PPP/1KR4R",
+      "count": 2,
+      "items": [
+        "tac-fork-knight:q-nf-6-black-royal",
+        "tac-fork-predict:q-pred-1-ne2"
+      ]
+    },
+    {
+      "canonicalBoard": "1k1r4/ppp5/8/8/K5N1/PP6/2P5/2R5",
+      "count": 2,
+      "items": [
+        "tac-fork-other-pieces:q-op-4-rook-fork",
+        "tac-fork-other-pieces:q-op-6-compare-choice"
+      ]
+    },
+    {
+      "canonicalBoard": "r1bqk2r/ppp2ppp/2n5/3pp3/8/3B1N2/PPP2PPP/R1BQK2R",
+      "count": 2,
+      "items": [
+        "tac-fork-pawn:q-pf-1-center-e5",
+        "tac-fork-predict:q-pred-3-pawn-e5"
+      ]
+    },
+    {
+      "canonicalBoard": "1kr1qb1r/ppp3pp/2n5/4pp2/8/4B1N1/PPP3PP/1KR1QB1R",
+      "count": 2,
+      "items": [
+        "tac-fork-pawn:q-pf-2-support-check",
+        "tac-fork-pawn:q-pf-4-wing-c5"
+      ]
+    },
+    {
+      "canonicalBoard": "1kr1q2r/ppp2ppp/2n1pn2/3p4/3P4/4QN2/PPPB1PPP/R2K3R",
+      "count": 2,
+      "items": [
+        "tac-fork-preparation:q-prep-1-nb5-c7",
+        "tac-fork-preparation:q-prep-2-why-reverse"
+      ]
+    },
+    {
+      "canonicalBoard": "1kr1q2r/ppp2ppp/5n2/8/3Q4/5N1P/PPP2PP1/R2K3R",
+      "count": 2,
+      "items": [
+        "tac-mixed-intermediate:q-mixi-1-w",
+        "tac-pin-mastery-test:q-pm-att-2"
+      ]
+    },
+    {
+      "canonicalBoard": "1kr1q2r/ppp2ppp/5n2/8/3Q4/5N2/PPP2PPP/R2K3R",
+      "count": 2,
+      "items": [
+        "tac-pin-types-conditions:q-pintc-1-abs-rook",
+        "tac-pin-types-conditions:q-pintc-4-black-pin"
+      ]
+    },
+    {
+      "canonicalBoard": "1k6/ppp4r/8/8/R2K4/2P5/PP6/8",
+      "count": 6,
+      "items": [
+        "tac-skewer-basics:q-skb-1-rook-abs",
+        "tac-skewer-basics:q-skb-2-diff-choice",
+        "tac-skewer-basics:q-skb-3-black-rook",
+        "tac-skewer-defense:q-skd-1-predict",
+        "tac-skewer-defense:q-skd-2-prevent-choice",
+        "tac-skewer-setup:q-sks-2-lure-seq"
+      ]
+    },
+    {
+      "canonicalBoard": "1k2q3/ppp5/8/8/Q2K4/8/PPP5/8",
+      "count": 2,
+      "items": [
+        "tac-skewer-basics:q-skb-4-queen-end",
+        "tac-skewer-defense:q-skd-4-mitigate"
+      ]
+    }
+  ],
+  "moveSignatureDuplicates": [
+    {
+      "moveSignature": "seq:d2d4>d7d5>b1c3>g8f6>c1f4",
+      "count": 2,
+      "items": [
+        "opn-italian-intro:q-italian-sequence",
+        "opn-italian-principles:q-it-prin-1"
+      ]
+    },
+    {
+      "moveSignature": "sm:d4f3",
+      "count": 8,
+      "items": [
+        "tac-discovered-basics:q-dcb-1-check-r",
+        "tac-discovered-basics:q-dcb-3-diag-check",
+        "tac-discovered-conditions-combo:q-dcc-2-black-att",
+        "tac-discovered-mastery-test:q-dcm-chk-1",
+        "tac-discovered-mastery-test:q-dcm-chk-2",
+        "tac-discovered-mastery-test:q-dcm-att-1",
+        "tac-mixed-advanced:q-mixa-5-b-disc",
+        "tac-mixed-intermediate:q-mixi-3-w"
+      ]
+    },
+    {
+      "moveSignature": "sm:d4c3",
+      "count": 3,
+      "items": [
+        "tac-discovered-basics:q-dcb-4-noncheck",
+        "tac-discovered-conditions-combo:q-dcc-3-noncheck-p",
+        "tac-discovered-mastery-test:q-dcm-att-2"
+      ]
+    },
+    {
+      "moveSignature": "sm:d4b3",
+      "count": 3,
+      "items": [
+        "tac-discovered-defense:q-dcd-3-punish",
+        "tac-discovered-mastery-test:q-dcm-chk-3",
+        "tac-mixed-mastery-test:q-mixm-4-dc-w"
+      ]
+    },
+    {
+      "moveSignature": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "count": 15,
+      "items": [
+        "tac-fork-adv-3move:q-fa3m-1-pin-white",
+        "tac-fork-adv-3move:q-fa3m-2-pin-black",
+        "tac-fork-adv-branches:q-fab-2-pin-branch",
+        "tac-fork-adv-branches:q-fab-3-black-branch",
+        "tac-fork-adv-combination:q-fac-1-mid-white-3m",
+        "tac-fork-adv-combination:q-fac-2-mid-black-3m",
+        "tac-fork-adv-combination:q-fac-3-black-c-file",
+        "tac-fork-adv-mastery:q-fam-combo-1",
+        "tac-fork-adv-mastery:q-fam-combo-2",
+        "tac-mixed-advanced:q-mixa-1-w3m",
+        "tac-mixed-mastery-test:q-mixm-5-combo-b",
+        "tac-pin-exploit-combo:q-pinex-2-seq-w",
+        "tac-pin-exploit-combo:q-pinex-3-seq-b",
+        "tac-pin-mastery-test:q-pm-combo-1",
+        "tac-pin-mastery-test:q-pm-combo-2"
+      ]
+    },
+    {
+      "moveSignature": "seq:d2d8>c7d8>d1d8>e8d8>e5f7",
+      "count": 9,
+      "items": [
+        "tac-fork-adv-3move:q-fa3m-3-c8-decoy",
+        "tac-fork-adv-mastery:q-fam-seq-1",
+        "tac-fork-adv-mastery:q-fam-seq-2",
+        "tac-fork-adv-mastery:q-fam-seq-3",
+        "tac-fork-adv-remove-defender:q-fard-1-white-3m",
+        "tac-fork-adv-remove-defender:q-fard-2-black-3m",
+        "tac-fork-adv-remove-defender:q-fard-4-mirror-e-file",
+        "tac-mixed-advanced:q-mixa-2-b3m",
+        "tac-mixed-mastery-test:q-mixm-1-3m-w"
+      ]
+    },
+    {
+      "moveSignature": "seq:c4d2>f3d2>f7f2",
+      "count": 3,
+      "items": [
+        "tac-fork-adv-3move:q-fa3m-4-left-pin",
+        "tac-fork-adv-branches:q-fab-1-overload-branch",
+        "tac-mixed-advanced:q-mixa-3-branch"
+      ]
+    },
+    {
+      "moveSignature": "sm:d4c5",
+      "count": 5,
+      "items": [
+        "tac-fork-adv-branches:q-fab-4-no-fork-cap",
+        "tac-fork-adv-mastery:q-fam-judge-1",
+        "tac-mixed-advanced:q-mixa-6-notactic",
+        "tac-mixed-intermediate:q-mixi-5-w-notactic",
+        "tac-mixed-mastery-test:q-mixm-6-notactic"
+      ]
+    },
+    {
+      "moveSignature": "sm:d4c2",
+      "count": 6,
+      "items": [
+        "tac-fork-basics:q-fork-ex1-rook",
+        "tac-fork-basics:q-fork-ex2-royal",
+        "tac-fork-basics:q-fork-basics-black-rook",
+        "tac-fork-conditions:q-cond-4-execute-safe-fork",
+        "tac-fork-knight:q-nf-4-nocheck-qr",
+        "tac-fork-knight:q-nf-5-f7-royal"
+      ]
+    },
+    {
+      "moveSignature": "seq:c3d5>f6d5>e2e4",
+      "count": 2,
+      "items": [
+        "tac-fork-basics:q-fork-ex3-queen",
+        "tac-fork-preparation:q-prep-3-center-trick-seq"
+      ]
+    },
+    {
+      "moveSignature": "seq:d1d8>e8d8>e5f7",
+      "count": 7,
+      "items": [
+        "tac-fork-decoy:q-decoy-1-qxd8-nf7",
+        "tac-fork-decoy:q-decoy-6-sac-check-f6",
+        "tac-fork-mastery-test:q-fm-seq-2",
+        "tac-fork-mastery-test:q-fm-seq-3",
+        "tac-fork-mastery-test:q-fm-seq-4",
+        "tac-fork-practical:q-prac-5-seq-combo",
+        "tac-fork-preparation:q-prep-4-black-trick-seq"
+      ]
+    },
+    {
+      "moveSignature": "seq:c1c8>b8c8>d5e7",
+      "count": 2,
+      "items": [
+        "tac-fork-decoy:q-decoy-4-rxe8-ne7",
+        "tac-fork-mastery-test:q-fm-seq-1"
+      ]
+    },
+    {
+      "moveSignature": "sm:c3d4",
+      "count": 2,
+      "items": [
+        "tac-fork-defense:q-def-1-qxd4-prevent",
+        "tac-fork-other-pieces:q-op-5-king-fork"
+      ]
+    },
+    {
+      "moveSignature": "sm:d4e2",
+      "count": 5,
+      "items": [
+        "tac-fork-knight:q-nf-1-royal",
+        "tac-fork-knight:q-nf-3-practical-family",
+        "tac-fork-knight:q-nf-6-black-royal",
+        "tac-fork-mastery-test:q-fm-att-1",
+        "tac-fork-practical:q-prac-1-white-decision"
+      ]
+    },
+    {
+      "moveSignature": "sm:d4d5",
+      "count": 7,
+      "items": [
+        "tac-fork-mastery-test:q-fm-att-2",
+        "tac-fork-pawn:q-pf-1-center-e5",
+        "tac-fork-pawn:q-pf-3-d5-nb",
+        "tac-fork-pawn:q-pf-5-black-e4",
+        "tac-mixed-intermediate:q-mixi-6-b-w",
+        "tac-pin-exploit-combo:q-pinex-1-abs-diag",
+        "tac-pin-mastery-test:q-pm-att-3"
+      ]
+    },
+    {
+      "moveSignature": "sm:d1d5",
+      "count": 4,
+      "items": [
+        "tac-fork-mastery-test:q-fm-att-4",
+        "tac-fork-other-pieces:q-op-2-queen-d8",
+        "tac-fork-other-pieces:q-op-4-rook-fork",
+        "tac-fork-practical:q-prac-2-black-decision"
+      ]
+    },
+    {
+      "moveSignature": "sm:d1d8",
+      "count": 2,
+      "items": [
+        "tac-fork-mastery-test:q-fm-prac-2",
+        "tac-fork-practical:q-prac-3-mate-not-fork"
+      ]
+    },
+    {
+      "moveSignature": "sm:c3d5",
+      "count": 2,
+      "items": [
+        "tac-fork-preparation:q-prep-1-nb5-c7",
+        "tac-fork-preparation:q-prep-5-knight-threat-e7"
+      ]
+    },
+    {
+      "moveSignature": "sm:c1d1",
+      "count": 8,
+      "items": [
+        "tac-mixed-intermediate:q-mixi-1-w",
+        "tac-mixed-mastery-test:q-mixm-2-pin-b",
+        "tac-pin-basics:q-pin-ex2-pressure",
+        "tac-pin-mastery-test:q-pm-att-1",
+        "tac-pin-mastery-test:q-pm-att-2",
+        "tac-pin-types-conditions:q-pintc-1-abs-rook",
+        "tac-pin-types-conditions:q-pintc-3-bishop-abs",
+        "tac-pin-types-conditions:q-pintc-4-black-pin"
+      ]
+    },
+    {
+      "moveSignature": "sm:a2a5",
+      "count": 5,
+      "items": [
+        "tac-mixed-intermediate:q-mixi-2-b",
+        "tac-mixed-mastery-test:q-mixm-3-sk-w",
+        "tac-skewer-basics:q-skb-1-rook-abs",
+        "tac-skewer-basics:q-skb-3-black-rook",
+        "tac-skewer-mastery-test:q-skm-abs-2"
+      ]
+    },
+    {
+      "moveSignature": "sm:d1h5",
+      "count": 3,
+      "items": [
+        "tac-mixed-intermediate:q-mixi-4-b-def",
+        "tac-pin-defense:q-pindef-2-move-b",
+        "tac-skewer-basics:q-skb-4-queen-end"
+      ]
+    },
+    {
+      "moveSignature": "seq:a2a5>e5e6>a5h5",
+      "count": 2,
+      "items": [
+        "tac-skewer-mastery-test:q-skm-abs-1",
+        "tac-skewer-setup:q-sks-2-lure-seq"
+      ]
+    },
+    {
+      "moveSignature": "sm:d1d6",
+      "count": 2,
+      "items": [
+        "tac-skewer-mastery-test:q-skm-rel-1",
+        "tac-skewer-setup:q-sks-1-rel-qr"
+      ]
+    },
+    {
+      "moveSignature": "sm:b2c2",
+      "count": 2,
+      "items": [
+        "tac-skewer-mastery-test:q-skm-rel-2",
+        "tac-skewer-setup:q-sks-3-black-r2"
+      ]
+    }
+  ],
+  "patternSummary": [
+    {
+      "patternId": "pat-fork-018",
+      "count": 15,
+      "uniqueLessons": 8,
+      "items": [
+        "tac-fork-adv-3move:q-fa3m-1-pin-white",
+        "tac-fork-adv-3move:q-fa3m-2-pin-black",
+        "tac-fork-adv-branches:q-fab-2-pin-branch",
+        "tac-fork-adv-branches:q-fab-3-black-branch",
+        "tac-fork-adv-combination:q-fac-1-mid-white-3m",
+        "tac-fork-adv-combination:q-fac-2-mid-black-3m",
+        "tac-fork-adv-combination:q-fac-3-black-c-file",
+        "tac-fork-adv-mastery:q-fam-combo-1",
+        "tac-fork-adv-mastery:q-fam-combo-2",
+        "tac-mixed-advanced:q-mixa-1-w3m",
+        "tac-mixed-mastery-test:q-mixm-5-combo-b",
+        "tac-pin-exploit-combo:q-pinex-2-seq-w",
+        "tac-pin-exploit-combo:q-pinex-3-seq-b",
+        "tac-pin-mastery-test:q-pm-combo-1",
+        "tac-pin-mastery-test:q-pm-combo-2"
+      ]
+    },
+    {
+      "patternId": "pat-fork-019",
+      "count": 9,
+      "uniqueLessons": 5,
+      "items": [
+        "tac-fork-adv-3move:q-fa3m-3-c8-decoy",
+        "tac-fork-adv-mastery:q-fam-seq-1",
+        "tac-fork-adv-mastery:q-fam-seq-2",
+        "tac-fork-adv-mastery:q-fam-seq-3",
+        "tac-fork-adv-remove-defender:q-fard-1-white-3m",
+        "tac-fork-adv-remove-defender:q-fard-2-black-3m",
+        "tac-fork-adv-remove-defender:q-fard-4-mirror-e-file",
+        "tac-mixed-advanced:q-mixa-2-b3m",
+        "tac-mixed-mastery-test:q-mixm-1-3m-w"
+      ]
+    },
+    {
+      "patternId": "pat-discoveredattack-007",
+      "count": 8,
+      "uniqueLessons": 5,
+      "items": [
+        "tac-discovered-basics:q-dcb-1-check-r",
+        "tac-discovered-basics:q-dcb-3-diag-check",
+        "tac-discovered-conditions-combo:q-dcc-2-black-att",
+        "tac-discovered-mastery-test:q-dcm-chk-1",
+        "tac-discovered-mastery-test:q-dcm-chk-2",
+        "tac-discovered-mastery-test:q-dcm-att-1",
+        "tac-mixed-advanced:q-mixa-5-b-disc",
+        "tac-mixed-intermediate:q-mixi-3-w"
+      ]
+    },
+    {
+      "patternId": "pat-tacticsgeneral-072",
+      "count": 8,
+      "uniqueLessons": 5,
+      "items": [
+        "tac-mixed-intermediate:q-mixi-1-w",
+        "tac-mixed-mastery-test:q-mixm-2-pin-b",
+        "tac-pin-basics:q-pin-ex2-pressure",
+        "tac-pin-mastery-test:q-pm-att-1",
+        "tac-pin-mastery-test:q-pm-att-2",
+        "tac-pin-types-conditions:q-pintc-1-abs-rook",
+        "tac-pin-types-conditions:q-pintc-3-bishop-abs",
+        "tac-pin-types-conditions:q-pintc-4-black-pin"
+      ]
+    },
+    {
+      "patternId": "pat-fork-033",
+      "count": 7,
+      "uniqueLessons": 4,
+      "items": [
+        "tac-fork-decoy:q-decoy-1-qxd8-nf7",
+        "tac-fork-decoy:q-decoy-6-sac-check-f6",
+        "tac-fork-mastery-test:q-fm-seq-2",
+        "tac-fork-mastery-test:q-fm-seq-3",
+        "tac-fork-mastery-test:q-fm-seq-4",
+        "tac-fork-practical:q-prac-5-seq-combo",
+        "tac-fork-preparation:q-prep-4-black-trick-seq"
+      ]
+    },
+    {
+      "patternId": "pat-fork-046",
+      "count": 7,
+      "uniqueLessons": 5,
+      "items": [
+        "tac-fork-mastery-test:q-fm-att-2",
+        "tac-fork-pawn:q-pf-1-center-e5",
+        "tac-fork-pawn:q-pf-3-d5-nb",
+        "tac-fork-pawn:q-pf-5-black-e4",
+        "tac-mixed-intermediate:q-mixi-6-b-w",
+        "tac-pin-exploit-combo:q-pinex-1-abs-diag",
+        "tac-pin-mastery-test:q-pm-att-3"
+      ]
+    },
+    {
+      "patternId": "pat-fork-025",
+      "count": 6,
+      "uniqueLessons": 3,
+      "items": [
+        "tac-fork-basics:q-fork-ex1-rook",
+        "tac-fork-basics:q-fork-ex2-royal",
+        "tac-fork-basics:q-fork-basics-black-rook",
+        "tac-fork-conditions:q-cond-4-execute-safe-fork",
+        "tac-fork-knight:q-nf-4-nocheck-qr",
+        "tac-fork-knight:q-nf-5-f7-royal"
+      ]
+    },
+    {
+      "patternId": "pat-fork-021",
+      "count": 5,
+      "uniqueLessons": 5,
+      "items": [
+        "tac-fork-adv-branches:q-fab-4-no-fork-cap",
+        "tac-fork-adv-mastery:q-fam-judge-1",
+        "tac-mixed-advanced:q-mixa-6-notactic",
+        "tac-mixed-intermediate:q-mixi-5-w-notactic",
+        "tac-mixed-mastery-test:q-mixm-6-notactic"
+      ]
+    },
+    {
+      "patternId": "pat-fork-044",
+      "count": 5,
+      "uniqueLessons": 3,
+      "items": [
+        "tac-fork-knight:q-nf-1-royal",
+        "tac-fork-knight:q-nf-3-practical-family",
+        "tac-fork-knight:q-nf-6-black-royal",
+        "tac-fork-mastery-test:q-fm-att-1",
+        "tac-fork-practical:q-prac-1-white-decision"
+      ]
+    },
+    {
+      "patternId": "pat-tacticsgeneral-073",
+      "count": 5,
+      "uniqueLessons": 4,
+      "items": [
+        "tac-mixed-intermediate:q-mixi-2-b",
+        "tac-mixed-mastery-test:q-mixm-3-sk-w",
+        "tac-skewer-basics:q-skb-1-rook-abs",
+        "tac-skewer-basics:q-skb-3-black-rook",
+        "tac-skewer-mastery-test:q-skm-abs-2"
+      ]
+    },
+    {
+      "patternId": "pat-fork-048",
+      "count": 4,
+      "uniqueLessons": 3,
+      "items": [
+        "tac-fork-mastery-test:q-fm-att-4",
+        "tac-fork-other-pieces:q-op-2-queen-d8",
+        "tac-fork-other-pieces:q-op-4-rook-fork",
+        "tac-fork-practical:q-prac-2-black-decision"
+      ]
+    },
+    {
+      "patternId": "pat-discoveredattack-009",
+      "count": 3,
+      "uniqueLessons": 3,
+      "items": [
+        "tac-discovered-basics:q-dcb-4-noncheck",
+        "tac-discovered-conditions-combo:q-dcc-3-noncheck-p",
+        "tac-discovered-mastery-test:q-dcm-att-2"
+      ]
+    },
+    {
+      "patternId": "pat-discoveredattack-014",
+      "count": 3,
+      "uniqueLessons": 3,
+      "items": [
+        "tac-discovered-defense:q-dcd-3-punish",
+        "tac-discovered-mastery-test:q-dcm-chk-3",
+        "tac-mixed-mastery-test:q-mixm-4-dc-w"
+      ]
+    },
+    {
+      "patternId": "pat-fork-020",
+      "count": 3,
+      "uniqueLessons": 3,
+      "items": [
+        "tac-fork-adv-3move:q-fa3m-4-left-pin",
+        "tac-fork-adv-branches:q-fab-1-overload-branch",
+        "tac-mixed-advanced:q-mixa-3-branch"
+      ]
+    },
+    {
+      "patternId": "pat-defensivemove-074",
+      "count": 3,
+      "uniqueLessons": 3,
+      "items": [
+        "tac-mixed-intermediate:q-mixi-4-b-def",
+        "tac-pin-defense:q-pindef-2-move-b",
+        "tac-skewer-basics:q-skb-4-queen-end"
+      ]
+    },
+    {
+      "patternId": "pat-fork-027",
+      "count": 2,
+      "uniqueLessons": 2,
+      "items": [
+        "tac-fork-basics:q-fork-ex3-queen",
+        "tac-fork-preparation:q-prep-3-center-trick-seq"
+      ]
+    },
+    {
+      "patternId": "pat-fork-036",
+      "count": 2,
+      "uniqueLessons": 2,
+      "items": [
+        "tac-fork-decoy:q-decoy-4-rxe8-ne7",
+        "tac-fork-mastery-test:q-fm-seq-1"
+      ]
+    },
+    {
+      "patternId": "pat-fork-038",
+      "count": 2,
+      "uniqueLessons": 2,
+      "items": [
+        "tac-fork-defense:q-def-1-qxd4-prevent",
+        "tac-fork-other-pieces:q-op-5-king-fork"
+      ]
+    },
+    {
+      "patternId": "pat-fork-043",
+      "count": 2,
+      "uniqueLessons": 2,
+      "items": [
+        "tac-fork-defense:q-def-6-prevent-e5-pawn",
+        "tac-fork-mastery-test:q-fm-def-4"
+      ]
+    },
+    {
+      "patternId": "pat-fork-055",
+      "count": 2,
+      "uniqueLessons": 2,
+      "items": [
+        "tac-fork-mastery-test:q-fm-prac-2",
+        "tac-fork-practical:q-prac-3-mate-not-fork"
+      ]
+    },
+    {
+      "patternId": "pat-fork-069",
+      "count": 2,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-preparation:q-prep-1-nb5-c7",
+        "tac-fork-preparation:q-prep-5-knight-threat-e7"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-092",
+      "count": 2,
+      "uniqueLessons": 2,
+      "items": [
+        "tac-skewer-mastery-test:q-skm-abs-1",
+        "tac-skewer-setup:q-sks-2-lure-seq"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-094",
+      "count": 2,
+      "uniqueLessons": 2,
+      "items": [
+        "tac-skewer-mastery-test:q-skm-rel-1",
+        "tac-skewer-setup:q-sks-1-rel-qr"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-095",
+      "count": 2,
+      "uniqueLessons": 2,
+      "items": [
+        "tac-skewer-mastery-test:q-skm-rel-2",
+        "tac-skewer-setup:q-sks-3-black-r2"
+      ]
+    },
+    {
+      "patternId": "opn-it-gpb-setup",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-giuoco-piano-b:q-it-gpb-1"
+      ]
+    },
+    {
+      "patternId": "opn-it-gpb-bb4",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-giuoco-piano-b:q-it-gpb-2"
+      ]
+    },
+    {
+      "patternId": "opn-it-gpw-center",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-giuoco-piano-w:q-it-gpw-1"
+      ]
+    },
+    {
+      "patternId": "opn-it-gpw-reason",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-giuoco-piano-w:q-it-gpw-2"
+      ]
+    },
+    {
+      "patternId": "pat-opening-001",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-intro:q-italian-sequence"
+      ]
+    },
+    {
+      "patternId": "pat-opening-002",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-intro:q-italian-predict-defense"
+      ]
+    },
+    {
+      "patternId": "pat-opening-003",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-intro:q-italian-free-study"
+      ]
+    },
+    {
+      "patternId": "opn-it-pp-d3c3",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-pianissimo-w:q-it-ppw-1"
+      ]
+    },
+    {
+      "patternId": "opn-it-pp-trans",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-pianissimo-w:q-it-ppw-2"
+      ]
+    },
+    {
+      "patternId": "opn-it-intro-line",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-principles:q-it-prin-1"
+      ]
+    },
+    {
+      "patternId": "opn-it-bc4-reason",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-principles:q-it-prin-2"
+      ]
+    },
+    {
+      "patternId": "opn-it-defend-e5",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-principles:q-it-prin-3"
+      ]
+    },
+    {
+      "patternId": "opn-it-sd-bs",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-traps-sidelines:q-it-sd-1"
+      ]
+    },
+    {
+      "patternId": "opn-it-sd-tx",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-traps-sidelines:q-it-sd-2"
+      ]
+    },
+    {
+      "patternId": "opn-it-sd-h6",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-traps-sidelines:q-it-sd-3"
+      ]
+    },
+    {
+      "patternId": "opn-it-tn-na5",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-two-knights:q-it-tn-1"
+      ]
+    },
+    {
+      "patternId": "opn-it-tn-re1",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "opn-italian-two-knights:q-it-tn-2"
+      ]
+    },
+    {
+      "patternId": "pat-opening-004",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "str-multi-solution-choices:q-multi-first-move"
+      ]
+    },
+    {
+      "patternId": "pat-opening-005",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "str-multi-solution-choices:q-multi-transposition"
+      ]
+    },
+    {
+      "patternId": "pat-opening-006",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "str-multi-solution-choices:q-multi-develop-move"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-09cL6",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-combo:q-calc-cmb-1"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-02wY1",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-combo:q-calc-cmb-2"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-04tyQ",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-combo:q-calc-cmb-3"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-04tW5",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-combo:q-calc-cmb-4"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-00iQD",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-combo:q-calc-cmb-5"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-08EmE",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-combo:q-calc-cmb-6"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-00ldC",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-sacrifice:q-calc-sac-1"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-03YFB",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-sacrifice:q-calc-sac-2"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-051YJ",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-sacrifice:q-calc-sac-3"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-05393",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-sacrifice:q-calc-sac-4"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-0CYaa",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-sacrifice:q-calc-sac-5"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-0EWEp",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-5move-sacrifice:q-calc-sac-6"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-1ghkj",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-mastery-test:q-calc-mst-1"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-07R2h",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-mastery-test:q-calc-mst-2"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-1ENAY",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-mastery-test:q-calc-mst-3"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-0Dj7f",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-mastery-test:q-calc-mst-4"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-0KlmR",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-mastery-test:q-calc-mst-5"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-01H66",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-mastery-test:q-calc-mst-6"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-05Sxp",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-predict-branches:q-calc-prd-1"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-01kKD",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-predict-branches:q-calc-prd-2"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-03NYL",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-predict-branches:q-calc-prd-3"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-00iWt",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-predict-branches:q-calc-prd-4"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-00uL7",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-predict-branches:q-calc-prd-5"
+      ]
+    },
+    {
+      "patternId": "lichess-calc-00m5H",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-calc-predict-branches:q-calc-prd-6"
+      ]
+    },
+    {
+      "patternId": "pat-discoveredattack-008",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-discovered-basics:q-dcb-2-concept"
+      ]
+    },
+    {
+      "patternId": "pat-discoveredattack-010",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-discovered-conditions-combo:q-dcc-1-dbl-rule"
+      ]
+    },
+    {
+      "patternId": "pat-discoveredattack-011",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-discovered-conditions-combo:q-dcc-4-false-pos"
+      ]
+    },
+    {
+      "patternId": "pat-discoveredattack-012",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-discovered-defense:q-dcd-1-predict"
+      ]
+    },
+    {
+      "patternId": "pat-discoveredattack-013",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-discovered-defense:q-dcd-2-prevent-choice"
+      ]
+    },
+    {
+      "patternId": "pat-discoveredattack-015",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-discovered-defense:q-dcd-4-check-habit"
+      ]
+    },
+    {
+      "patternId": "pat-discoveredattack-016",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-discovered-mastery-test:q-dcm-def-1"
+      ]
+    },
+    {
+      "patternId": "pat-discoveredattack-017",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-discovered-mastery-test:q-dcm-def-2"
+      ]
+    },
+    {
+      "patternId": "pat-fork-022",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-adv-combination:q-fac-4-concept-combo"
+      ]
+    },
+    {
+      "patternId": "pat-fork-023",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-adv-mastery:q-fam-judge-2"
+      ]
+    },
+    {
+      "patternId": "pat-fork-024",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-adv-remove-defender:q-fard-3-why-wait"
+      ]
+    },
+    {
+      "patternId": "pat-fork-026",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-basics:q-fork-basics-why"
+      ]
+    },
+    {
+      "patternId": "pat-fork-028",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-conditions:q-cond-1-protected-fork"
+      ]
+    },
+    {
+      "patternId": "pat-fork-029",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-conditions:q-cond-2-countercheck-trap"
+      ]
+    },
+    {
+      "patternId": "pat-fork-030",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-conditions:q-cond-3-avoid-fake-fork"
+      ]
+    },
+    {
+      "patternId": "pat-fork-031",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-conditions:q-cond-5-find-safe-target"
+      ]
+    },
+    {
+      "patternId": "pat-fork-032",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-conditions:q-cond-6-black-false-check"
+      ]
+    },
+    {
+      "patternId": "pat-fork-034",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-decoy:q-decoy-2-why-order"
+      ]
+    },
+    {
+      "patternId": "pat-fork-035",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-decoy:q-decoy-3-deflect-queen"
+      ]
+    },
+    {
+      "patternId": "pat-fork-037",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-decoy:q-decoy-5-nxd8-black"
+      ]
+    },
+    {
+      "patternId": "pat-fork-039",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-defense:q-def-2-protect-c7"
+      ]
+    },
+    {
+      "patternId": "pat-fork-040",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-defense:q-def-3-break-alignment"
+      ]
+    },
+    {
+      "patternId": "pat-fork-041",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-defense:q-def-4-mitigate-loss"
+      ]
+    },
+    {
+      "patternId": "pat-fork-042",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-defense:q-def-5-counter-check-choice"
+      ]
+    },
+    {
+      "patternId": "pat-fork-045",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-knight:q-nf-2-same-color-why"
+      ]
+    },
+    {
+      "patternId": "pat-fork-047",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-mastery-test:q-fm-att-3"
+      ]
+    },
+    {
+      "patternId": "pat-fork-049",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-mastery-test:q-fm-val-1"
+      ]
+    },
+    {
+      "patternId": "pat-fork-050",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-mastery-test:q-fm-val-2"
+      ]
+    },
+    {
+      "patternId": "pat-fork-051",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-mastery-test:q-fm-def-1"
+      ]
+    },
+    {
+      "patternId": "pat-fork-052",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-mastery-test:q-fm-def-2"
+      ]
+    },
+    {
+      "patternId": "pat-fork-053",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-mastery-test:q-fm-def-3"
+      ]
+    },
+    {
+      "patternId": "pat-fork-054",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-mastery-test:q-fm-prac-1"
+      ]
+    },
+    {
+      "patternId": "pat-fork-056",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-other-pieces:q-op-1-queen-qa4"
+      ]
+    },
+    {
+      "patternId": "pat-fork-057",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-other-pieces:q-op-3-bishop-fork"
+      ]
+    },
+    {
+      "patternId": "pat-fork-058",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-other-pieces:q-op-6-compare-choice"
+      ]
+    },
+    {
+      "patternId": "pat-fork-059",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-pawn:q-pf-2-support-check"
+      ]
+    },
+    {
+      "patternId": "pat-fork-060",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-pawn:q-pf-4-wing-c5"
+      ]
+    },
+    {
+      "patternId": "pat-fork-061",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-practical:q-prac-4-defense-decision"
+      ]
+    },
+    {
+      "patternId": "pat-fork-062",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-practical:q-prac-6-black-seq-trick"
+      ]
+    },
+    {
+      "patternId": "pat-fork-063",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-practical:q-prac-7-nonfork-develop"
+      ]
+    },
+    {
+      "patternId": "pat-fork-064",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-predict:q-pred-1-ne2"
+      ]
+    },
+    {
+      "patternId": "pat-fork-065",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-predict:q-pred-2-c7-white"
+      ]
+    },
+    {
+      "patternId": "pat-fork-066",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-predict:q-pred-3-pawn-e5"
+      ]
+    },
+    {
+      "patternId": "pat-fork-067",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-predict:q-pred-4-blunder-check"
+      ]
+    },
+    {
+      "patternId": "pat-fork-068",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-predict:q-pred-5-rook-threat"
+      ]
+    },
+    {
+      "patternId": "pat-fork-070",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-fork-preparation:q-prep-2-why-reverse"
+      ]
+    },
+    {
+      "patternId": "pat-tacticsgeneral-071",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-mixed-advanced:q-mixa-4-sk2m"
+      ]
+    },
+    {
+      "patternId": "pat-tacticsgeneral-075",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-multi-move-combo:q-combo-backrank-tree"
+      ]
+    },
+    {
+      "patternId": "pat-sacrifice-076",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-multi-move-combo:q-combo-queen-sac-mate"
+      ]
+    },
+    {
+      "patternId": "pat-tacticsgeneral-077",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-multi-move-combo:q-combo-practice-mate"
+      ]
+    },
+    {
+      "patternId": "pat-pin-078",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-pin-basics:q-pin-ex1-rook"
+      ]
+    },
+    {
+      "patternId": "pat-pin-079",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-pin-basics:q-pin-ex3-bishop"
+      ]
+    },
+    {
+      "patternId": "pat-pin-080",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-pin-defense:q-pindef-1-choice"
+      ]
+    },
+    {
+      "patternId": "pat-pin-081",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-pin-defense:q-pindef-3-predict"
+      ]
+    },
+    {
+      "patternId": "pat-pin-082",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-pin-defense:q-pindef-4-escape"
+      ]
+    },
+    {
+      "patternId": "pat-pin-083",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-pin-exploit-combo:q-pinex-4-choice-pp"
+      ]
+    },
+    {
+      "patternId": "pat-pin-084",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-pin-mastery-test:q-pm-def-1"
+      ]
+    },
+    {
+      "patternId": "pat-pin-085",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-pin-mastery-test:q-pm-def-2"
+      ]
+    },
+    {
+      "patternId": "pat-pin-086",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-pin-types-conditions:q-pintc-2-abs-choice"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-087",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-skewer-basics:q-skb-2-diff-choice"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-088",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-skewer-defense:q-skd-1-predict"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-089",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-skewer-defense:q-skd-2-prevent-choice"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-090",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-skewer-defense:q-skd-3-punish-queen"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-091",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-skewer-defense:q-skd-4-mitigate"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-093",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-skewer-mastery-test:q-skm-abs-3"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-096",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-skewer-mastery-test:q-skm-def-1"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-097",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-skewer-mastery-test:q-skm-def-2"
+      ]
+    },
+    {
+      "patternId": "pat-skewer-098",
+      "count": 1,
+      "uniqueLessons": 1,
+      "items": [
+        "tac-skewer-setup:q-sks-4-false-choice"
+      ]
+    }
+  ]
+}

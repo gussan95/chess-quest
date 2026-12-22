@@ -4,6 +4,7 @@ import type {
   AppMetaRecord,
   BookmarkRecord,
   GameRecord,
+  KnowledgeProgressRecord,
   LessonProgressRecord,
   LessonSessionSnapshot,
   MasteryAssessmentRecord,
@@ -15,7 +16,7 @@ import type {
 } from './types';
 
 export const DB_NAME = 'chess_quest_db';
-export const CURRENT_DB_SCHEMA_VERSION = 3;
+export const CURRENT_DB_SCHEMA_VERSION = 4;
 
 export class ChessQuestDB extends Dexie {
   appMeta!: Table<AppMetaRecord, string>;
@@ -24,6 +25,7 @@ export class ChessQuestDB extends Dexie {
   questionAttempts!: Table<QuestionAttemptRecord, number>;
   lessonSessions!: Table<LessonSessionSnapshot, string>;
   masteryAssessments!: Table<MasteryAssessmentRecord, string>;
+  knowledgeProgress!: Table<KnowledgeProgressRecord, string>;
   reviewQueue!: Table<ReviewQueueRecord, string>;
   games!: Table<GameRecord, string>;
   analyses!: Table<AnalysisRecord, string>;
@@ -94,6 +96,23 @@ export class ChessQuestDB extends Dexie {
       questionAttempts: '++id, &attemptKey, questionId, lessonId, sessionId, attemptedAt',
       lessonSessions: 'lessonId, updatedAt',
       masteryAssessments: 'assessmentId, scopeType, targetId, lessonId, passed, completedAt',
+      reviewQueue: 'reviewId, itemType, targetId, nextReviewAt',
+      games: 'gameId, source, externalGameId, playedAt, updatedAt',
+      analyses: 'gameId, analyzedAt',
+      bookmarks: 'bookmarkId, fen, createdAt',
+      repertoire: 'entryId, color, positionKey, updatedAt',
+      settings: 'key',
+    });
+
+    // Version 4 (Phase 4 / Stage 5準備): 知識単位の長期記憶定着テーブルを非破壊追加
+    this.version(4).stores({
+      appMeta: 'key',
+      lessonProgress: 'lessonId, status, nextReviewAt, updatedAt',
+      questionHistory: '++id, historyKey, questionId, lessonId, sessionId, answeredAt',
+      questionAttempts: '++id, &attemptKey, questionId, lessonId, sessionId, attemptedAt',
+      lessonSessions: 'lessonId, updatedAt',
+      masteryAssessments: 'assessmentId, scopeType, targetId, lessonId, passed, completedAt',
+      knowledgeProgress: 'knowledgeId, knowledgeType, learningState, nextReviewAt, updatedAt',
       reviewQueue: 'reviewId, itemType, targetId, nextReviewAt',
       games: 'gameId, source, externalGameId, playedAt, updatedAt',
       analyses: 'gameId, analyzedAt',

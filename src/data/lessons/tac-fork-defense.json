@@ -147,7 +147,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は白がクイーン丸得の偏った局面だったため均等局面へ修正"
+      "invalidationNote": "旧版は白がクイーン丸得の偏った局面だったため均等局面へ修正",
+      "patternId": "pat-fork-038",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-038"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-def-2-protect-c7",
@@ -194,7 +209,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は駒割り不均衡かつ悪手（Rd8/Kd7/Kd8）が正解に含まれていたため O-O-O と Rc8 に修正"
+      "invalidationNote": "旧版は駒割り不均衡かつ悪手（Rd8/Kd7/Kd8）が正解に含まれていたため O-O-O と Rc8 に修正",
+      "patternId": "pat-fork-039",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-039"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-def-3-break-alignment",
@@ -238,7 +268,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は悪手 b8c6 が正解に含まれ、最善手 d8d5 等が未登録だったため修正"
+      "invalidationNote": "旧版は悪手 b8c6 が正解に含まれ、最善手 d8d5 等が未登録だったため修正",
+      "patternId": "pat-fork-040",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-040"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-def-4-mitigate-loss",
@@ -289,7 +334,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は白クイーン欠損の非現実的局面かつ合理別解が不完全だったため修正"
+      "invalidationNote": "旧版は白クイーン欠損の非現実的局面かつ合理別解が不完全だったため修正",
+      "patternId": "pat-fork-041",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-041"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-def-5-counter-check-choice",
@@ -341,7 +401,22 @@
         "fork",
         "defense",
         "concept"
-      ]
+      ],
+      "patternId": "pat-fork-042",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-042"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-def-6-prevent-e5-pawn",
@@ -392,7 +467,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版はタダ捨て悪手（f6d5 / d6f4）が正解に含まれていたため除去し均等局面へ修正"
+      "invalidationNote": "旧版はタダ捨て悪手（f6d5 / d6f4）が正解に含まれていたため除去し均等局面へ修正",
+      "patternId": "pat-fork-043",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-043"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

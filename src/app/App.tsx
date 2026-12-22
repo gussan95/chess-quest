@@ -7,8 +7,12 @@ import { CoursePage } from '@/features/academy/CoursePage';
 import { LessonPage } from '@/features/academy/LessonPage';
 import { BoardLabPage } from '@/features/boardLab/BoardLabPage';
 import { HomePage } from '@/features/home/HomePage';
+import { OpeningDetailPage } from '@/features/openings/OpeningDetailPage';
+import { OpeningsPage } from '@/features/openings/OpeningsPage';
 import { UpcomingFeaturePage } from '@/features/placeholders/UpcomingFeaturePage';
 import { ProgressAndSettingsPage } from '@/features/progress/ProgressAndSettingsPage';
+import { TrapDetailPage } from '@/features/traps/TrapDetailPage';
+import { TrapsPage } from '@/features/traps/TrapsPage';
 import { AppUpdateProvider } from '@/hooks/useAppUpdate';
 import { SettingsProvider } from '@/hooks/useSettings';
 import { db } from '@/storage/database/db';
@@ -33,21 +37,10 @@ export const App: React.FC = () => {
             <Route path="/academy/category/:categoryId" element={<CategoryPage />} />
             <Route path="/academy/course/:courseId" element={<CoursePage />} />
             <Route path="/academy/lesson/:lessonId" element={<LessonPage />} />
-            <Route
-              path="/openings"
-              element={
-                <UpcomingFeaturePage
-                  title="オープニング"
-                  phase="Phase 4"
-                  description="定跡を丸暗記するのではなく、各着手の意図・典型的な中盤プラン・トラップ・トランスポジションを含めて学習します。"
-                  plannedItems={[
-                    '分岐ツリー表示とトランスポジション対応',
-                    '解説 / 暗記 / 分岐 / トラップ / 定跡外対応 / 実践モード',
-                    'マイレパートリー登録',
-                  ]}
-                />
-              }
-            />
+            <Route path="/openings" element={<OpeningsPage />} />
+            <Route path="/openings/:openingId" element={<OpeningDetailPage />} />
+            <Route path="/traps" element={<TrapsPage />} />
+            <Route path="/traps/:trapId" element={<TrapDetailPage />} />
             <Route
               path="/puzzles"
               element={

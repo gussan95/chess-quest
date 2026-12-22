@@ -1,0 +1,197 @@
+{
+  "lessonId": "opn-italian-giuoco-piano-b",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-openings",
+  "courseId": "course-opn-italian",
+  "lessonKind": "standard",
+  "title": "ジオコ・ピアノ（黒番：3...Bc5 & 反撃）",
+  "titleEn": "Giuoco Piano (Black)",
+  "description": "白のイタリアンゲームに対して黒番で 3...Bc5・4...Nf6・5...exd4・6...Bb4+ のカウンターを学びます。",
+  "objectives": [
+    "黒番でジオコ・ピアノの主力ラインと 6...Bb4+ の反撃を指せる。"
+  ],
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "prerequisites": [
+    "opn-italian-intro"
+  ],
+  "tags": [
+    "opening",
+    "italian"
+  ],
+  "skillTags": [
+    "opening.italian.giuoco_piano"
+  ],
+  "side": "b",
+  "steps": [
+    {
+      "stepId": "opn-italian-giuoco-piano-b-step-1",
+      "title": "黒は 4...Nf6 と 6...Bb4+ で対抗",
+      "body": "白の 4.c3 に対しては 4...Nf6 で e4 を反撃し、5.d4 exd4 6.cxd4 には 6...Bb4+ のテンポ付きチェックで互角以上に戦えます。",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "orientation": "b",
+      "demoMoves": [
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "c3d4",
+        "c5b4"
+      ],
+      "demoMoveComments": {},
+      "arrows": [],
+      "highlights": [],
+      "allowFreeExplore": true
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-it-gpb-1",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "orientation": "b",
+      "instruction": "白の 3.Bc4 に対して黒番で 3...Bc5、続く 4.c3 に 4...Nf6 で応戦してください。",
+      "shortInstruction": "白の 3.Bc4 に対して黒番で 3...Bc5、続",
+      "explanation": "f2 を狙う Bc5 と、e4 を攻撃する Nf6 で黒も主導権を譲りません。",
+      "hints": {
+        "level1": "白のビショップと同じ斜線へ展開し、次に e4 を狙うナイトを出しましょう。",
+        "level2": "f8 の駒に注目しましょう。",
+        "level3": "最初の手は Bc5（f8c5）です。"
+      },
+      "feedback": {
+        "correct": "正解！定跡手順（Bc5 → c3 → Nf6）を正確に指せました。",
+        "incorrect": "今回のレパートリー手順と異なります。各着手の目的（中央支配・展開・安全）を意識してやり直しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "f8c5",
+          "comment": "Bc5 が定跡です。",
+          "replies": [
+            {
+              "move": "c2c3",
+              "comment": "相手は c3 と応じます。",
+              "next": [
+                {
+                  "move": "g8f6",
+                  "comment": "Nf6 で手順を正確に再現しました！"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reproduce"
+      ],
+      "questionPurpose": "reproduce-opening",
+      "stepPhase": "guided",
+      "skillTags": [
+        "opening.italian.giuoco_piano"
+      ],
+      "objectiveIds": [
+        "obj-it-gp-b"
+      ],
+      "patternId": "opn-it-gpb-setup",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-opn-var-it-gp-b"
+      ],
+      "calculationMode": "guided",
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-it-gpb-2",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+      "orientation": "b",
+      "instruction": "白が 6.cxd4 と強いセンターを築きました。黒の主力となるテンポ付きのチェック手を指してください。",
+      "shortInstruction": "白が 6.cxd4 と強いセンターを築きました。黒の",
+      "explanation": "6...Bb4+ はチェックで展開を進めながら、次に e4 ポーンへの圧力（Nxe4）を維持する重要な一手です。",
+      "hints": {
+        "level1": "c5 のビショップでチェックをかけられるマスがあります。",
+        "level2": "c5 の駒に注目しましょう。",
+        "level3": "最初の手は Bb4+（c5b4）です。"
+      },
+      "feedback": {
+        "correct": "正解！定跡手順（Bb4+）を正確に指せました。",
+        "incorrect": "今回のレパートリー手順と異なります。各着手の目的（中央支配・展開・安全）を意識してやり直しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "c5b4",
+          "comment": "Bb4+ で手順を正確に再現しました！"
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reproduce"
+      ],
+      "questionPurpose": "reproduce-opening",
+      "stepPhase": "guided",
+      "skillTags": [
+        "opening.italian.giuoco_piano"
+      ],
+      "objectiveIds": [
+        "obj-it-gp-b"
+      ],
+      "patternId": "opn-it-gpb-bb4",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-opn-var-it-gp-b"
+      ],
+      "calculationMode": "guided",
+      "questionVersion": 1
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "opn-italian-giuoco-piano-b-step-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-gpb-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-gpb-2"
+    }
+  ],
+  "verification": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "sourceVerified": true,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "validatedAt": "2026-12-22",
+    "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
+  }
+}

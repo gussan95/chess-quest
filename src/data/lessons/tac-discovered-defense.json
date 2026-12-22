@@ -167,7 +167,22 @@
       ],
       "skillTags": [
         "discovered.defense.prevention"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-012",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-012"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcd-2-prevent-choice",
@@ -216,7 +231,22 @@
       ],
       "skillTags": [
         "discovered.defense.prevention"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-013",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-013"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcd-3-punish",
@@ -269,7 +299,22 @@
       ],
       "skillTags": [
         "discovered.practical.choice"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-014",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-014"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcd-4-check-habit",
@@ -318,7 +363,22 @@
       ],
       "skillTags": [
         "discovered.defense.prevention"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-015",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-015"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

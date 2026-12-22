@@ -724,7 +724,7 @@
     {
       "lessonId": "tac-fork-mastery-test",
       "fileName": "tac-fork-mastery-test.json",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "categoryId": "cat-tactics",
       "lessonKind": "mastery_assessment",
       "title": "フォーク総合習得確認テスト",
@@ -863,8 +863,8 @@
         },
         {
           "questionId": "q-fm-def-4",
-          "minValidVersion": 2,
-          "reason": "旧版はタダ捨て悪手（d6f4）が正解に含まれていたため除去し均等未見局面へ差し替え",
+          "minValidVersion": 3,
+          "reason": "旧版(v2)は d=13 で既に黒大幅劣勢のため放置悪手と同値飽和していたため、d5e4 で防げる均衡局面へ改善",
           "skillTags": [
             "fork.defense.prevention"
           ]
@@ -1941,6 +1941,193 @@
       }
     },
     {
+      "lessonId": "tac-calc-5move-sacrifice",
+      "fileName": "tac-calc-5move-sacrifice.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "5手以上の駒犠牲コンビネーション",
+      "titleEn": "5+ Move Sacrifice Combinations",
+      "description": "Lichess 実戦由来の 5 手先（9 プライ以上）の駒犠牲・誘導コンビネーションを、計算モード（回答前に頭の中で読み切る）で鍛えます。",
+      "objectives": [
+        "盤面を動かさずに 5 手先の駒犠牲と相手の最善応手を計算できる。"
+      ],
+      "difficulty": "master",
+      "difficultyLevel": 5,
+      "prerequisites": [
+        "tac-fork-adv-mastery"
+      ],
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0"
+      ],
+      "skillTags": [
+        "calc.multimove.sacrifice",
+        "mixed.tactics.combination"
+      ],
+      "stepCount": 1,
+      "questionCount": 6,
+      "playlistCount": 7,
+      "questionTypes": [
+        "sequence"
+      ],
+      "courseId": "course-tactics-calculation",
+      "hideThemeLabel": true,
+      "verification": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": true,
+        "sourceVerified": true,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "engineName": "stockfish-19-lite-single",
+        "validatedAt": "2026-12-22",
+        "notes": "Lichess Open Puzzle DB (CC0 1.0) から抽出・Stockfish 19 検証済み。人間レビュー未実施。"
+      }
+    },
+    {
+      "lessonId": "tac-calc-5move-combo",
+      "fileName": "tac-calc-5move-combo.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "5手以上の複合戦術・終盤計算",
+      "titleEn": "5+ Move Combined Tactics & Endgames",
+      "description": "フォーク・開き攻撃・静かな準備手・プロモーションが絡む 5 手先以上の実戦局面を、1 手ずつ正確に攻略します。",
+      "objectives": [
+        "複数戦術や静かな準備手を含む 5 手先の手順を正確に構成できる。"
+      ],
+      "difficulty": "master",
+      "difficultyLevel": 5,
+      "prerequisites": [
+        "tac-fork-adv-mastery"
+      ],
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0"
+      ],
+      "skillTags": [
+        "calc.multimove.combination",
+        "mixed.tactics.selection"
+      ],
+      "stepCount": 1,
+      "questionCount": 6,
+      "playlistCount": 7,
+      "questionTypes": [
+        "sequence"
+      ],
+      "courseId": "course-tactics-calculation",
+      "hideThemeLabel": true,
+      "verification": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": true,
+        "sourceVerified": true,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "engineName": "stockfish-19-lite-single",
+        "validatedAt": "2026-12-22",
+        "notes": "Lichess Open Puzzle DB (CC0 1.0) から抽出・Stockfish 19 検証済み。人間レビュー未実施。"
+      }
+    },
+    {
+      "lessonId": "tac-calc-predict-branches",
+      "fileName": "tac-calc-predict-branches.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "standard",
+      "title": "手順予測モード（応手・防御の読み）",
+      "titleEn": "Line Prediction & Defensive Calculation",
+      "description": "自分の最善手だけでなく「相手の最善応手」も交互に盤面上で入力する手順予測モードで、防御と正確な応手予測を鍛えます。",
+      "objectives": [
+        "自分の着手と相手の最善応手を交互に予測し、正確な手順を構築できる。"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [
+        "tac-fork-adv-mastery"
+      ],
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0"
+      ],
+      "skillTags": [
+        "calc.multimove.defense",
+        "mixed.tactics.defense"
+      ],
+      "stepCount": 1,
+      "questionCount": 6,
+      "playlistCount": 7,
+      "questionTypes": [
+        "sequence"
+      ],
+      "courseId": "course-tactics-calculation",
+      "hideThemeLabel": true,
+      "verification": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": true,
+        "sourceVerified": true,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "engineName": "stockfish-19-lite-single",
+        "validatedAt": "2026-12-22",
+        "notes": "Lichess Open Puzzle DB (CC0 1.0) から抽出・Stockfish 19 検証済み。人間レビュー未実施。"
+      }
+    },
+    {
+      "lessonId": "tac-calc-mastery-test",
+      "fileName": "tac-calc-mastery-test.json",
+      "contentVersion": 1,
+      "categoryId": "cat-tactics",
+      "lessonKind": "mastery_assessment",
+      "title": "高度計算力 総合確認テスト（5〜6手）",
+      "titleEn": "Advanced Calculation Mastery Test",
+      "description": "5 手メイトおよび 6 手の超長手順を、ヒントなし・計算モードで読み切る総合習得確認テストです。",
+      "objectives": [
+        "ヒントなしで 5〜6 手先の決定的な手順を 80% 以上の正答率で読み切る。"
+      ],
+      "difficulty": "master",
+      "difficultyLevel": 5,
+      "prerequisites": [
+        "tac-fork-adv-mastery"
+      ],
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0"
+      ],
+      "skillTags": [
+        "calc.multimove.deep_endgame",
+        "mixed.tactics.combination"
+      ],
+      "stepCount": 1,
+      "questionCount": 6,
+      "playlistCount": 7,
+      "questionTypes": [
+        "sequence"
+      ],
+      "courseId": "course-tactics-calculation",
+      "hideThemeLabel": true,
+      "assessmentDrawCount": 6,
+      "assessmentPassThresholdPercent": 80,
+      "targetCourseId": "course-tactics-calculation",
+      "verification": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": true,
+        "sourceVerified": true,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "engineName": "stockfish-19-lite-single",
+        "validatedAt": "2026-12-22",
+        "notes": "Lichess Open Puzzle DB (CC0 1.0) から抽出・Stockfish 19 検証済み。人間レビュー未実施。"
+      }
+    },
+    {
       "lessonId": "opn-italian-intro",
       "fileName": "opn-italian-intro.json",
       "contentVersion": 2,
@@ -1983,6 +2170,268 @@
         "engineVerified": false,
         "aiReviewed": true,
         "humanReviewed": false
+      }
+    },
+    {
+      "lessonId": "opn-italian-principles",
+      "fileName": "opn-italian-principles.json",
+      "contentVersion": 1,
+      "categoryId": "cat-openings",
+      "lessonKind": "standard",
+      "title": "イタリアンゲームの基本原理",
+      "titleEn": "Italian Game Principles",
+      "description": "1.e4 e5 2.Nf3 Nc6 3.Bc4 の狙いと、なぜ f7 が最弱点なのかを再現・理解問題で習得します。",
+      "objectives": [
+        "イタリアンゲームの導入手順と 3.Bc4 の狙いを説明・再現できる。"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 2,
+      "prerequisites": [
+        "opn-italian-intro"
+      ],
+      "tags": [
+        "opening",
+        "italian"
+      ],
+      "skillTags": [
+        "opening.italian.principles"
+      ],
+      "stepCount": 1,
+      "questionCount": 3,
+      "playlistCount": 4,
+      "questionTypes": [
+        "sequence",
+        "multiple-choice"
+      ],
+      "courseId": "course-opn-italian",
+      "side": "both",
+      "verification": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "sourceVerified": true,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "validatedAt": "2026-12-22",
+        "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
+      }
+    },
+    {
+      "lessonId": "opn-italian-giuoco-piano-w",
+      "fileName": "opn-italian-giuoco-piano-w.json",
+      "contentVersion": 1,
+      "categoryId": "cat-openings",
+      "lessonKind": "standard",
+      "title": "ジオコ・ピアノ（白番：4.c3 & 5.d4）",
+      "titleEn": "Giuoco Piano (White)",
+      "description": "黒の 3...Bc5 に対して 4.c3 と 5.d4 で中央を制圧する積極的な白番レパートリーを学びます。",
+      "objectives": [
+        "4.c3 から 5.d4 へ中央を突破する手順と狙いを実践できる。"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "opn-italian-intro"
+      ],
+      "tags": [
+        "opening",
+        "italian"
+      ],
+      "skillTags": [
+        "opening.italian.giuoco_piano"
+      ],
+      "stepCount": 1,
+      "questionCount": 2,
+      "playlistCount": 3,
+      "questionTypes": [
+        "sequence",
+        "multiple-choice"
+      ],
+      "courseId": "course-opn-italian",
+      "side": "w",
+      "verification": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "sourceVerified": true,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "validatedAt": "2026-12-22",
+        "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
+      }
+    },
+    {
+      "lessonId": "opn-italian-giuoco-piano-b",
+      "fileName": "opn-italian-giuoco-piano-b.json",
+      "contentVersion": 1,
+      "categoryId": "cat-openings",
+      "lessonKind": "standard",
+      "title": "ジオコ・ピアノ（黒番：3...Bc5 & 反撃）",
+      "titleEn": "Giuoco Piano (Black)",
+      "description": "白のイタリアンゲームに対して黒番で 3...Bc5・4...Nf6・5...exd4・6...Bb4+ のカウンターを学びます。",
+      "objectives": [
+        "黒番でジオコ・ピアノの主力ラインと 6...Bb4+ の反撃を指せる。"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "opn-italian-intro"
+      ],
+      "tags": [
+        "opening",
+        "italian"
+      ],
+      "skillTags": [
+        "opening.italian.giuoco_piano"
+      ],
+      "stepCount": 1,
+      "questionCount": 2,
+      "playlistCount": 3,
+      "questionTypes": [
+        "sequence"
+      ],
+      "courseId": "course-opn-italian",
+      "side": "b",
+      "verification": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "sourceVerified": true,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "validatedAt": "2026-12-22",
+        "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
+      }
+    },
+    {
+      "lessonId": "opn-italian-pianissimo-w",
+      "fileName": "opn-italian-pianissimo-w.json",
+      "contentVersion": 1,
+      "categoryId": "cat-openings",
+      "lessonKind": "standard",
+      "title": "ジオコ・ピアニッシモと手順前後",
+      "titleEn": "Giuoco Pianissimo & Transposition",
+      "description": "静かに陣形を整える 4.d3 システムと、4.c3 Nf6 5.d3 ⇔ 4.d3 Nf6 5.c3 のトランスポジション合流を学びます。",
+      "objectives": [
+        "ジオコ・ピアニッシモの特徴と同一局面合流（トランスポジション）を理解できる。"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "opn-italian-intro"
+      ],
+      "tags": [
+        "opening",
+        "italian"
+      ],
+      "skillTags": [
+        "opening.italian.pianissimo"
+      ],
+      "stepCount": 1,
+      "questionCount": 2,
+      "playlistCount": 3,
+      "questionTypes": [
+        "sequence"
+      ],
+      "courseId": "course-opn-italian",
+      "side": "w",
+      "verification": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "sourceVerified": true,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "validatedAt": "2026-12-22",
+        "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
+      }
+    },
+    {
+      "lessonId": "opn-italian-two-knights",
+      "fileName": "opn-italian-two-knights.json",
+      "contentVersion": 1,
+      "categoryId": "cat-openings",
+      "lessonKind": "standard",
+      "title": "ツーナイツディフェンスと中央攻防",
+      "titleEn": "Two Knights Defense",
+      "description": "3...Nf6 の鋭い反撃に対し、4.Ng5（フライドリバー回避 5...Na5!）と 4.d4 の中央ピン攻撃を両方学びます。",
+      "objectives": [
+        "4.Ng5 に対する 5...Na5! 防御と 4.d4 の中央攻撃を正確に指せる。"
+      ],
+      "difficulty": "advanced",
+      "difficultyLevel": 4,
+      "prerequisites": [
+        "opn-italian-intro"
+      ],
+      "tags": [
+        "opening",
+        "italian"
+      ],
+      "skillTags": [
+        "opening.italian.two_knights"
+      ],
+      "stepCount": 1,
+      "questionCount": 2,
+      "playlistCount": 3,
+      "questionTypes": [
+        "sequence"
+      ],
+      "courseId": "course-opn-italian",
+      "side": "both",
+      "verification": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "sourceVerified": true,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "validatedAt": "2026-12-22",
+        "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
+      }
+    },
+    {
+      "lessonId": "opn-italian-traps-sidelines",
+      "fileName": "opn-italian-traps-sidelines.json",
+      "contentVersion": 1,
+      "categoryId": "cat-openings",
+      "lessonKind": "standard",
+      "title": "イタリアン定跡外・トラップ防御",
+      "titleEn": "Italian Sidelines & Trap Defense",
+      "description": "ブラックバーン・シリング（3...Nd4?!）やトラクスラー（4...Bc5!?）など、実戦で遭遇しやすい罠と変則手への冷静な対処を学びます。",
+      "objectives": [
+        "欲張って罠にかからず、健全な原則手でトラップを回避・咎められる。"
+      ],
+      "difficulty": "intermediate",
+      "difficultyLevel": 3,
+      "prerequisites": [
+        "opn-italian-intro"
+      ],
+      "tags": [
+        "opening",
+        "italian"
+      ],
+      "skillTags": [
+        "opening.italian.sidelines",
+        "trap.italian.defense"
+      ],
+      "stepCount": 1,
+      "questionCount": 3,
+      "playlistCount": 4,
+      "questionTypes": [
+        "sequence",
+        "multiple-choice"
+      ],
+      "courseId": "course-opn-italian",
+      "side": "both",
+      "verification": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "sourceVerified": true,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "validatedAt": "2026-12-22",
+        "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
       }
     },
     {

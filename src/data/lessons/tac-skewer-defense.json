@@ -167,7 +167,22 @@
       ],
       "skillTags": [
         "skewer.defense.prevention"
-      ]
+      ],
+      "patternId": "pat-skewer-088",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-skewer-088"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skd-2-prevent-choice",
@@ -216,7 +231,22 @@
       ],
       "skillTags": [
         "skewer.defense.prevention"
-      ]
+      ],
+      "patternId": "pat-skewer-089",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-skewer-089"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skd-3-punish-queen",
@@ -264,7 +294,22 @@
       ],
       "skillTags": [
         "skewer.practical.choice"
-      ]
+      ],
+      "patternId": "pat-skewer-090",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-skewer-090"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skd-4-mitigate",
@@ -313,7 +358,22 @@
       ],
       "skillTags": [
         "skewer.defense.prevention"
-      ]
+      ],
+      "patternId": "pat-skewer-091",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-skewer-091"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

@@ -1,0 +1,125 @@
+{
+  "trapId": "trap-italian-blackburne-shilling",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "nameJa": "ブラックバーン・シリング・ギャンビット",
+  "nameEn": "Blackburne Shilling Gambit",
+  "aliases": [
+    "Blackburne Shilling",
+    "シリングトラップ"
+  ],
+  "summary": "黒が 3...Nd4?! と無防備な e5 を差し出し、4.Nxe5? に対して 4...Qg5! で反撃する有名な罠。ただし 4.Nxd4! で簡潔に咎められます。",
+  "relatedOpeningIds": [
+    "opn-italian"
+  ],
+  "relatedVariationIds": [
+    "var-it-sidelines",
+    "var-it-principles"
+  ],
+  "relatedLessonIds": [
+    "opn-italian-traps-sidelines"
+  ],
+  "side": "b",
+  "startingPositionId": "pos-it-3bc4",
+  "startingFen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+  "mechanismExplanation": "e5 ポーンをただに見せて白ナイトを誘い、4.Nxe5? に対して 4...Qg5! で g2 と e5 ナイトを同時攻撃します。白が 5.Nxf7?? なら 5...Qxg2! からチェックメイト級の大攻撃になります。",
+  "setupLines": [
+    {
+      "lineId": "line-bs-setup",
+      "label": "仕掛け手順（3...Nd4?!）",
+      "description": "黒は e5 を放置してナイトを中央へ跳ねます。",
+      "startFen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "movesUci": [
+        "c6d4"
+      ],
+      "moveComments": {
+        "1": "3...Nd4?! e5 を狙わせる誘い手。"
+      }
+    }
+  ],
+  "triggerConditions": [
+    "白が欲張って 4.Nxe5? と取る",
+    "白の g2 ポーンが無防備",
+    "白キングが中央にいる"
+  ],
+  "baitMoves": [
+    "c6d4"
+  ],
+  "opponentMistakes": [
+    {
+      "uci": "f3e5",
+      "san": "Nxe5",
+      "reason": "4...Qg5! で g2 と e5 の同時攻撃を受け、大きな反撃を許します。"
+    }
+  ],
+  "punishmentLines": [
+    {
+      "lineId": "line-bs-punish",
+      "label": "罠にかかった場合（4.Nxe5? Qg5!）",
+      "description": "g2 とナイトを同時に狙い、白の反撃 5.Nxf7? には 5...Qxg2! で決定打。",
+      "startFen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "movesUci": [
+        "c6d4",
+        "f3e5",
+        "d8g5",
+        "e5f7",
+        "g5g2",
+        "h1f1",
+        "g2e4",
+        "c4e2",
+        "d4f3"
+      ],
+      "moveComments": {
+        "2": "4.Nxe5? — 罠にはまる欲張りな手。",
+        "3": "4...Qg5! — g2 と e5 ナイトの両取り。",
+        "5": "5...Qxg2! — ルークと h1 側を脅かす。",
+        "7": "6...Qxe4+ — e2 へ合駒させる。",
+        "9": "8...Nf3# — スモザードメイト！"
+      },
+      "evalNote": "黒のチェックメイト（罠完全成立）"
+    }
+  ],
+  "correctDefenses": [
+    {
+      "lineId": "line-bs-def",
+      "label": "健全な回避手順（4.Nxd4!）",
+      "description": "e5 ではなく単純に 4.Nxd4! と取り返せば、黒の仕掛けは何も残らず白が快適に優位を築けます。",
+      "startFen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "movesUci": [
+        "c6d4",
+        "f3d4",
+        "e5d4",
+        "c2c3"
+      ],
+      "moveComments": {
+        "2": "4.Nxd4! — 最も安全で明快な対応。",
+        "4": "5.c3 — 中央を奪い展開でリードする。"
+      },
+      "evalNote": "白が明確に優勢"
+    }
+  ],
+  "fallbackPlans": [
+    "4.Nxd4! の後は O-O と c3 で中央を制圧する",
+    "4.O-O でも e5 への反撃を避けつつ安全に優位を維持できる"
+  ],
+  "tacticalMotifs": [
+    "fork",
+    "mate",
+    "deflection"
+  ],
+  "riskClassification": "refutable",
+  "riskExplanation": "相手が 4.Nxd4! と指せば黒は明確に劣勢となるため、実戦で常用するにはリスクが高い「反撃可能」な罠です。防御側は必ず知っておくべき形です。",
+  "difficultyLevel": 2,
+  "knowledgeIds": [
+    "k-trap-def-bs",
+    "k-trap-cnd-bs"
+  ],
+  "verificationMetadata": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "notes": "chess.js で全手順合法性を検証済み。人間レビュー未実施。"
+  }
+}

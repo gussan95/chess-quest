@@ -1,0 +1,273 @@
+{
+  "lessonId": "opn-italian-principles",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-openings",
+  "courseId": "course-opn-italian",
+  "lessonKind": "standard",
+  "title": "イタリアンゲームの基本原理",
+  "titleEn": "Italian Game Principles",
+  "description": "1.e4 e5 2.Nf3 Nc6 3.Bc4 の狙いと、なぜ f7 が最弱点なのかを再現・理解問題で習得します。",
+  "objectives": [
+    "イタリアンゲームの導入手順と 3.Bc4 の狙いを説明・再現できる。"
+  ],
+  "difficulty": "intermediate",
+  "difficultyLevel": 2,
+  "prerequisites": [
+    "opn-italian-intro"
+  ],
+  "tags": [
+    "opening",
+    "italian"
+  ],
+  "skillTags": [
+    "opening.italian.principles"
+  ],
+  "side": "both",
+  "steps": [
+    {
+      "stepId": "opn-italian-principles-step-1",
+      "title": "3.Bc4 が目指す 3 つの要素",
+      "body": "イタリアンゲーム（1.e4 e5 2.Nf3 Nc6 3.Bc4）は①f7 の弱点への直接圧力、②中央 d4 突きの準備、③キングサイドキャスリングの迅速化を同時に実現する王道の序盤です。",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "demoMoves": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4"
+      ],
+      "demoMoveComments": {},
+      "arrows": [],
+      "highlights": [],
+      "allowFreeExplore": true
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-it-prin-1",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "orientation": "w",
+      "instruction": "白番でイタリアンゲームの基本導入（1.e4 e5 2.Nf3 Nc6 3.Bc4）を指してください。",
+      "shortInstruction": "白番でイタリアンゲームの基本導入（1.e4 e5 2",
+      "explanation": "e4 で中央を開き、Nf3 でテンポよく e5 を攻撃、最後に Bc4 で f7 を照準に収めます。",
+      "hints": {
+        "level1": "まず中央のポーンを2マス進め、ナイト→ビショップの順に展開しましょう。",
+        "level2": "e2 の駒に注目しましょう。",
+        "level3": "最初の手は e4（e2e4）です。"
+      },
+      "feedback": {
+        "correct": "正解！定跡手順（e4 → e5 → Nf3 → Nc6 → Bc4）を正確に指せました。",
+        "incorrect": "今回のレパートリー手順と異なります。各着手の目的（中央支配・展開・安全）を意識してやり直しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "e2e4",
+          "comment": "e4 が定跡です。",
+          "replies": [
+            {
+              "move": "e7e5",
+              "comment": "相手は e5 と応じます。",
+              "next": [
+                {
+                  "move": "g1f3",
+                  "comment": "Nf3 が定跡です。",
+                  "replies": [
+                    {
+                      "move": "b8c6",
+                      "comment": "相手は Nc6 と応じます。",
+                      "next": [
+                        {
+                          "move": "f1c4",
+                          "comment": "Bc4 で手順を正確に再現しました！"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reproduce"
+      ],
+      "questionPurpose": "reproduce-opening",
+      "stepPhase": "guided",
+      "skillTags": [
+        "opening.italian.principles"
+      ],
+      "objectiveIds": [
+        "obj-it-prin"
+      ],
+      "patternId": "opn-it-intro-line",
+      "variantId": "v1",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-opn-pos-it-3bc4"
+      ],
+      "calculationMode": "guided",
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-it-prin-2",
+      "role": "check",
+      "type": "multiple-choice",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "orientation": "w",
+      "instruction": "白が 3.Bc4 と展開した最大の理由として最も適切なのはどれですか？",
+      "shortInstruction": "着手の目的を選択",
+      "explanation": "序盤の f7 はキングだけが守る唯一の弱点です。Bc4 はそこを睨みつつキングの安全確保も進めます。",
+      "hints": {
+        "level1": "序盤の基本原則（中央支配・展開・キング安全・弱点）から考えましょう。"
+      },
+      "feedback": {
+        "correct": "正解！序盤の f7 はキングだけが守る唯一の弱点です。Bc4 はそこを睨みつつキングの安全確保も進めます。",
+        "incorrect": "他の選択肢と比較し、中央の制御や次の着手の狙いを考えてみましょう。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "キングしか守っていない最弱点 f7 を狙いつつキャスリング準備をするため"
+        },
+        {
+          "id": "b",
+          "label": "a6 のポーンを先に攻撃するため"
+        },
+        {
+          "id": "c",
+          "label": "すぐにクイーン交換を狙うため"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reason"
+      ],
+      "questionPurpose": "understand-threat",
+      "stepPhase": "check",
+      "skillTags": [
+        "opening.italian.principles"
+      ],
+      "objectiveIds": [
+        "obj-it-prin"
+      ],
+      "patternId": "opn-it-bc4-reason",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-opn-rsn-it-bc4"
+      ],
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-it-prin-3",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "orientation": "b",
+      "instruction": "相手が 2.Nf3 で e5 ポーンを攻撃してきました。最も自然で健全な防御手を指してください。",
+      "shortInstruction": "相手が 2.Nf3 で e5 ポーンを攻撃してきまし",
+      "explanation": "2...Nc6 は e5 を守りつつクイーンサイドのナイトを好位置へ展開する最善手です。",
+      "hints": {
+        "level1": "e5 ポーンを自然に守りながら展開できるナイトがあります。",
+        "level2": "b8 の駒に注目しましょう。",
+        "level3": "最初の手は Nc6（b8c6）です。"
+      },
+      "feedback": {
+        "correct": "正解！定跡手順（Nc6）を正確に指せました。",
+        "incorrect": "今回のレパートリー手順と異なります。各着手の目的（中央支配・展開・安全）を意識してやり直しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "b8c6",
+          "comment": "Nc6 で手順を正確に再現しました！"
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reproduce"
+      ],
+      "questionPurpose": "reproduce-opening",
+      "stepPhase": "guided",
+      "skillTags": [
+        "opening.italian.principles"
+      ],
+      "objectiveIds": [
+        "obj-it-prin"
+      ],
+      "patternId": "opn-it-defend-e5",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-opn-pos-it-3bc4"
+      ],
+      "calculationMode": "guided",
+      "questionVersion": 1
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "opn-italian-principles-step-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-prin-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-prin-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-prin-3"
+    }
+  ],
+  "verification": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "sourceVerified": true,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "validatedAt": "2026-12-22",
+    "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
+  }
+}

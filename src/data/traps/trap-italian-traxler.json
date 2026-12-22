@@ -1,0 +1,120 @@
+{
+  "trapId": "trap-italian-traxler",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "nameJa": "トラクスラー・カウンターアタック",
+  "nameEn": "Traxler Counterattack",
+  "aliases": [
+    "ウィルクス＝バー・バリエーション",
+    "Wilkes-Barre"
+  ],
+  "summary": "4.Ng5 に対し f7 を守らず 4...Bc5!? で f2 へ反撃する超攻撃的な罠。5.Nxf7 には 5...Bxf2+! の犠牲で激しい攻め合いになります。",
+  "relatedOpeningIds": [
+    "opn-italian"
+  ],
+  "relatedVariationIds": [
+    "var-it-two-knights"
+  ],
+  "relatedLessonIds": [
+    "opn-italian-two-knights",
+    "opn-italian-traps-sidelines"
+  ],
+  "side": "b",
+  "startingPositionId": "pos-it-4ng5",
+  "startingFen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+  "mechanismExplanation": "f7 を差し出す代わりに、白の f2 の弱点へビショップを飛び込ませます（5...Bxf2+!）。白が 6.Kxf2 と取れば 6...Nxe4+! からキングを中央へ引っ張り出します。",
+  "setupLines": [
+    {
+      "lineId": "line-tx-setup",
+      "label": "カウンター展開（4...Bc5!?）",
+      "description": "f7 への脅威を無視し、f2 へのカウンターを準備します。",
+      "startFen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+      "movesUci": [
+        "f8c5"
+      ],
+      "moveComments": {
+        "1": "4...Bc5!? — 5.Nxf7? に対して 5...Bxf2+! を用意。"
+      }
+    }
+  ],
+  "triggerConditions": [
+    "白が 5.Nxf7 でフォークを狙う",
+    "白キングがまだキャスリングしていない"
+  ],
+  "baitMoves": [
+    "f8c5"
+  ],
+  "opponentMistakes": [
+    {
+      "uci": "g5f7",
+      "san": "Nxf7",
+      "reason": "5...Bxf2+! 6.Kxf2 Nxe4+! から非常に危険なキング狩りが始まります。"
+    }
+  ],
+  "punishmentLines": [
+    {
+      "lineId": "line-tx-punish",
+      "label": "5.Nxf7 への反撃（5...Bxf2+!）",
+      "description": "ビショップを犠牲に白キングを露出させ、e4 ナイトで追撃します。",
+      "startFen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+      "movesUci": [
+        "f8c5",
+        "g5f7",
+        "c5f2",
+        "e1f2",
+        "f6e4",
+        "f2g1",
+        "d8h4"
+      ],
+      "moveComments": {
+        "3": "5...Bxf2+! — トラクスラーの象徴的犠牲。",
+        "5": "6...Nxe4+! — キングをさらに揺さぶる。",
+        "7": "7...Qh4 — f2 メイトと攻撃を継続。"
+      },
+      "evalNote": "非常に複雑だが黒に強力な攻撃"
+    }
+  ],
+  "correctDefenses": [
+    {
+      "lineId": "line-tx-def",
+      "label": "白の健全回避（5.Bxf7+!）",
+      "description": "ナイトではなく 5.Bxf7+! とビショップで取れば、黒の f2 攻撃の軸を失わせつつキャスリング権を奪えます。",
+      "startFen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+      "movesUci": [
+        "f8c5",
+        "c4f7",
+        "e8e7",
+        "f7b3"
+      ],
+      "moveComments": {
+        "2": "5.Bxf7+! — 理論上の最善・安全な対処法。",
+        "4": "6.Bb3 — 貴重なポーン得と黒キング露出を維持。"
+      },
+      "evalNote": "白が理論上優勢"
+    }
+  ],
+  "fallbackPlans": [
+    "5.Bxf7+! で黒キングのキャスリング権を奪った後は安全に展開を完了する",
+    "黒側は 5.Bxf7+ Ke7 6.Bb3 への準備（d6 や Rf8）も知っておく必要がある"
+  ],
+  "tacticalMotifs": [
+    "sacrifice",
+    "counterattack",
+    "exposed-king"
+  ],
+  "riskClassification": "practical-risk",
+  "riskExplanation": "理論上は 5.Bxf7+! で白がやや優勢とされますが、5.Nxf7 には劇的なカウンターがあり、持ち時間の短い実戦では非常に厄介な「実戦リスク型」です。",
+  "difficultyLevel": 4,
+  "knowledgeIds": [
+    "k-trap-set-tx",
+    "k-trap-def-tx"
+  ],
+  "verificationMetadata": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "notes": "chess.js で全手順合法性を検証済み。人間レビュー未実施。"
+  }
+}

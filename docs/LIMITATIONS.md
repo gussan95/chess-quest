@@ -13,3 +13,12 @@
 - **教材読み込み方式**：`src/data/lessonRepository.ts` は `import.meta.glob('./lessons/*.json')`（`eager: false`）による動的チャンク遅延読み込みへ移行済みです（全 35 レッスン個別チャンク化、`lessonMetadata.json` のみ同期読み込み）。オフライン初回アクセス時は Service Worker キャッシュ前の未取得レッスンチャンクで通信が必要になります。
 - **他ジャンル・残り戦術コース教材**：守備駒除去・ディフレクション・誘導・オーバーロード・インターフェアランス・中間手・犠牲・トラッピング・メイトパターン・基礎知識・防御・エンドゲーム・実戦思考・オープニング体系・戦略の各未制作コースは `coming_soon`（準備中）として表示し、進捗率の分母には含めていません（今回の Stage 3F 初回確認後に展開判断）。
 - **初期バンドル警告**：Vite ビルド時のチャンクサイズ警告（`index-*.js` が `831.31 kB`）は、主に React / Dexie / lucide-react / 共通学習エンジン由来であり、全教材 JSON は完全に個別チャンクへ分離済みです。今後の最適化候補としてベンダーチャンク分割（`manualChunks`）が残っています。
+
+## 3. Phase 3R / Phase 4A〜4C / Stage 5 準備時点（`v0.5.0`）の制限事項
+- **人間レビュー (`humanReviewed`)**：全 45 レッスン・1 オープニング・5 トラップにおいて `humanReviewed: false` としています（AI 生成解説・検証済みデータのため、実機確認・教育的レビュー待ち）。
+- **オープニング収録範囲**：今回はイタリアン・ゲーム体系（ECO C50–C57、6 レッスン・6 バリエーション・5 トラップ）のみ収録しています。エヴァンズ・ギャンビット詳細教材および他オープニング（シシリアン・ロペス等）は未実装です。
+- **トラップ・オープニングのエンジン検証範囲**：`opn-italian.json` および `src/data/traps/*.json` の 5 本は `chess.js` による全手順合法性・`positionKey` 整合検証済みですが、個別のエンジン評価値（`evalCpWhite`）は未計測のため `engineValidated: false` を維持しています。イタリアンゲーム 6 レッスンの着手問題・`tac-calc-*` 4 レッスン・`tac-fork-mastery-test` は Stockfish 19 CLI スクリプトで検証済み（`docs/curriculum/phase4-stockfish-report.json`）。
+- **Lichess 問題データの出典表記**：`course-tactics-calculation` の 24 問は Lichess Open Puzzle Database（ライセンス: **CC0 1.0 Universal**）から抽出しています。法的帰属義務はありませんが、透明性のため各問に `PuzzleId` / `GameUrl` を記録しています。
+- **Stage 5 SRS 準備の範囲**：`knowledgeProgress` テーブル（IDB v4）、バックアップ v4（v1/v2/v3 互換）、6 時間以内連続正解デバウンス保護のみ実装済みです。FSRS アルゴリズム本体の導入・全ジャンル横断の共通復習 UI・復習期限ダッシュボードは Phase 5 本格実装の対象です。
+- **モバイル下部ナビゲーション**：既存テスト互換維持のため下部ナビは 4 項目（ホーム / 学習 / ボードラボ / 設定・記録）のままです。`/openings` と `/traps` へはモバイルのハンバーガーメニューまたはホーム／PC サイドバーから遷移できます。
+- **初期バンドルサイズ**：`v0.5.0` の初期 JS は `904.67 kB / gzip 250.84 kB`（`v0.4.0`: `831.31 kB / gzip 234.36 kB`、差分 `+73.36 kB / gzip +16.48 kB`）。全 45 レッスン・`opn-italian.json`（36.01 kB）・トラップ 5 本（各 4.06〜4.36 kB）は個別動的チャンクに分離済みです。

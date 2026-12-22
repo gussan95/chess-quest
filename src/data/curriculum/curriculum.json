@@ -235,6 +235,29 @@
           "transpositionPositionKeys": []
         },
         {
+          "courseId": "course-tactics-calculation",
+          "title": "高度計算力・複合戦術コース（5〜6手先）",
+          "titleEn": "Deep Calculation & Combined Tactics",
+          "description": "Lichess Open Puzzle DB（CC0 1.0）由来の実戦局面を用い、5手先（9プライ）以上の駒犠牲・複合戦術・応手予測を計算モード・手順予測モードで鍛えます。",
+          "status": "published",
+          "difficultyRange": [4, 5],
+          "prerequisites": ["course-tactics-fork-advanced"],
+          "skillTags": [
+            "calc.multimove.sacrifice",
+            "calc.multimove.combination",
+            "calc.multimove.defense",
+            "calc.multimove.deep_endgame"
+          ],
+          "masteryAssessmentLessonId": "tac-calc-mastery-test",
+          "lessons": [
+            { "lessonId": "tac-calc-5move-sacrifice", "status": "published", "difficultyLevel": 5, "isMasteryTest": false },
+            { "lessonId": "tac-calc-5move-combo", "status": "published", "difficultyLevel": 5, "isMasteryTest": false },
+            { "lessonId": "tac-calc-predict-branches", "status": "published", "difficultyLevel": 4, "isMasteryTest": false },
+            { "lessonId": "tac-calc-mastery-test", "status": "published", "difficultyLevel": 5, "isMasteryTest": true }
+          ],
+          "transpositionPositionKeys": []
+        },
+        {
           "courseId": "course-tactics-defenders",
           "title": "守備駒の除去・ディフレクション・誘導・オーバーロード",
           "titleEn": "Attacking Defenders",
@@ -320,17 +343,33 @@
         },
         {
           "courseId": "course-opn-italian",
-          "title": "イタリアン・ゲーム体系（Phase 4 拡張予約）",
+          "title": "イタリアン・ゲーム体系",
           "titleEn": "Italian Game System",
-          "description": "ジオコ・ピアノ、ジオコ・ピアニッシモ、ツー・ナイツ等の派生形ツリーと白黒独立進捗に対応予定。",
-          "status": "coming_soon",
+          "description": "基本原理・ジオコ・ピアノ（白黒）・ジオコ・ピアニッシモ（手順前後合流）・ツーナイツディフェンス・定跡外/トラップ対応を体系的に学びます。",
+          "status": "published",
           "difficultyRange": [2, 4],
           "prerequisites": ["course-opn-principles"],
-          "skillTags": ["opening.italian.main.white", "opening.italian.giuoco_piano.black"],
+          "skillTags": [
+            "opening.italian.principles",
+            "opening.italian.giuoco_piano",
+            "opening.italian.pianissimo",
+            "opening.italian.two_knights",
+            "opening.italian.sidelines",
+            "trap.italian.defense"
+          ],
           "side": "both",
-          "openingEco": "C50-C54",
-          "lessons": [],
-          "transpositionPositionKeys": []
+          "openingEco": "C50-C57",
+          "lessons": [
+            { "lessonId": "opn-italian-principles", "status": "published", "difficultyLevel": 2, "isMasteryTest": false },
+            { "lessonId": "opn-italian-giuoco-piano-w", "status": "published", "difficultyLevel": 3, "isMasteryTest": false },
+            { "lessonId": "opn-italian-giuoco-piano-b", "status": "published", "difficultyLevel": 3, "isMasteryTest": false },
+            { "lessonId": "opn-italian-pianissimo-w", "status": "published", "difficultyLevel": 3, "isMasteryTest": false },
+            { "lessonId": "opn-italian-two-knights", "status": "published", "difficultyLevel": 4, "isMasteryTest": false },
+            { "lessonId": "opn-italian-traps-sidelines", "status": "published", "difficultyLevel": 3, "isMasteryTest": false }
+          ],
+          "transpositionPositionKeys": [
+            "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq -"
+          ]
         }
       ]
     },

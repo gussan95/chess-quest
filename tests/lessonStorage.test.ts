@@ -175,9 +175,9 @@ describe('Phase 2 ストレージ・DB v2 マイグレーション・競合防�
     expect(hist).toHaveLength(1);
     expect(hist[0].isFirstAttemptCorrect).toBe(true);
 
-    // v3 形式でエクスポートし直せることも確認
-    const exportedV3 = await exportAllData(db);
-    expect(JSON.parse(exportedV3).backupFormatVersion).toBe(3);
+    // v4 形式でエクスポートし直せることも確認（v1互換受理後の最新出力）
+    const exportedV4 = await exportAllData(db);
+    expect(JSON.parse(exportedV4).backupFormatVersion).toBe(4);
     await db.delete();
   });
 
@@ -447,7 +447,7 @@ describe('Phase 2 ストレージ・DB v2 マイグレーション・競合防�
 
     const exported = await exportAllData(v3Db);
     const parsedExport = JSON.parse(exported);
-    expect(parsedExport.backupFormatVersion).toBe(3);
+    expect(parsedExport.backupFormatVersion).toBe(4);
     expect(parsedExport.tables.masteryAssessments).toHaveLength(1);
 
     const restoredDb = createChessQuestDB(`cq-v3-restore-${Date.now()}-${Math.random()}`);

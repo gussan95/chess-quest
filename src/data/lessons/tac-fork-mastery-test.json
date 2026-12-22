@@ -1,7 +1,7 @@
 {
   "lessonId": "tac-fork-mastery-test",
   "schemaVersion": 1,
-  "contentVersion": 2,
+  "contentVersion": 3,
   "categoryId": "cat-tactics",
   "courseId": "course-tactics-fork",
   "lessonKind": "mastery_assessment",
@@ -190,7 +190,21 @@
       "tags": [
         "assessment",
         "fork"
-      ]
+      ],
+      "patternId": "pat-fork-044",
+      "variantId": "v4",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-044"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-att-2",
@@ -227,7 +241,21 @@
       "tags": [
         "assessment",
         "fork"
-      ]
+      ],
+      "patternId": "pat-fork-046",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-046"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-att-3",
@@ -265,7 +293,21 @@
         "assessment",
         "fork",
         "black"
-      ]
+      ],
+      "patternId": "pat-fork-047",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-047"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-att-4",
@@ -305,7 +347,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は Rxh4 で直接ビショップを取れるにもかかわらず Re4+ を強制する不合理な問題だったため差し替え"
+      "invalidationNote": "旧版は Rxh4 で直接ビショップを取れるにもかかわらず Re4+ を強制する不合理な問題だったため差し替え",
+      "patternId": "pat-fork-048",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-048"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-seq-1",
@@ -359,7 +415,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は通常レッスンと同一FENかつ execute-tactic 指定だったため完全未見局面へ差し替え"
+      "invalidationNote": "旧版は通常レッスンと同一FENかつ execute-tactic 指定だったため完全未見局面へ差し替え",
+      "patternId": "pat-fork-036",
+      "variantId": "v2",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork",
+        "attraction"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-036"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-seq-2",
@@ -413,7 +484,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は通常レッスンと同型かつ同等展開手が多数ある局面だったため、唯一解の未見誘導局面へ差し替え"
+      "invalidationNote": "旧版は通常レッスンと同型かつ同等展開手が多数ある局面だったため、唯一解の未見誘導局面へ差し替え",
+      "patternId": "pat-fork-033",
+      "variantId": "v3",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-033"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-seq-3",
@@ -468,7 +553,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は相手が Kg2 で回避可能な不合理応手を含んでいたため完全強制未見局面へ差し替え"
+      "invalidationNote": "旧版は相手が Kg2 で回避可能な不合理応手を含んでいたため完全強制未見局面へ差し替え",
+      "patternId": "pat-fork-033",
+      "variantId": "v4",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-033"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-seq-4",
@@ -523,7 +622,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は通常レッスンと近接かつ execute-tactic 指定だったため完全未見の強制手順へ差し替え"
+      "invalidationNote": "旧版は通常レッスンと近接かつ execute-tactic 指定だったため完全未見の強制手順へ差し替え",
+      "patternId": "pat-fork-033",
+      "variantId": "v5",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork",
+        "attraction"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-033"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-val-1",
@@ -577,7 +691,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は通常レッスンと同一FENだったため完全未見局面へ差し替え"
+      "invalidationNote": "旧版は通常レッスンと同一FENだったため完全未見局面へ差し替え",
+      "patternId": "pat-fork-049",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-049"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-val-2",
@@ -631,7 +759,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は未見性が弱かったため、ポーンの支え欠如を見抜く完全未見局面へ差し替え"
+      "invalidationNote": "旧版は未見性が弱かったため、ポーンの支え欠如を見抜く完全未見局面へ差し替え",
+      "patternId": "pat-fork-050",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-050"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-def-1",
@@ -671,7 +813,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は白大優勢で同等防御手が複数未登録かつ解説文が未清書だったため差し替え"
+      "invalidationNote": "旧版は白大優勢で同等防御手が複数未登録かつ解説文が未清書だったため差し替え",
+      "patternId": "pat-fork-051",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-051"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-def-2",
@@ -716,7 +873,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は合理別解 O-O (e8g8) が未登録だったため追加"
+      "invalidationNote": "旧版は合理別解 O-O (e8g8) が未登録だったため追加",
+      "patternId": "pat-fork-052",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-052"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-def-3",
@@ -756,14 +928,29 @@
         "fork",
         "defense",
         "predict"
-      ]
+      ],
+      "patternId": "pat-fork-053",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-053"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-def-4",
       "poolGroup": "defense",
       "role": "application",
       "type": "single-move",
-      "questionPurpose": "choose-reasonable",
+      "questionPurpose": "find-best-move",
       "stepPhase": "mastery",
       "skillTags": [
         "fork.defense.prevention"
@@ -771,16 +958,13 @@
       "objectiveIds": [
         "obj-fm-defense"
       ],
-      "fen": "r1bq1rk1/ppp2ppp/2nb1n2/8/3PP3/2N2N2/PPP1BPPP/R1BQ1RK1 b - - 0 9",
+      "fen": "r1bq1rk1/ppp2ppp/2nb1n2/3p4/3PP3/2N2N2/PPP1BPPP/R1BQ1RK1 b - - 0 9",
       "orientation": "b",
-      "shortInstruction": "黒番：次の脅威を未然に防ぐ手を指してください",
-      "instruction": "テスト問題（黒番）：白の次手を予測して安全に回避してください。",
-      "explanation": "9... Bb4 / 9... Be7 / 9... Nd7 / 9... Ne8 などで 10. e5 のポーンフォークを未然に防ぎます。",
+      "shortInstruction": "黒番：次の脅威を未然に解消する最善手を指してください",
+      "instruction": "テスト問題（黒番）：白の e4-e5 による中央ポーンフォークの脅威を未然に防ぎつつ主導権を保つ最善手を指してください。",
+      "explanation": "9... dxe4! で白の e4 ポーンを先に解消すれば、e5 ポーンフォークの筋を完全に消しつつ黒が互角以上に戦えます。",
       "acceptedMoves": [
-        "d6b4",
-        "d6e7",
-        "f6d7",
-        "f6e8"
+        "d5e4"
       ],
       "hints": {},
       "feedback": {
@@ -798,9 +982,24 @@
         "defense",
         "black"
       ],
-      "questionVersion": 2,
-      "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版はタダ捨て悪手（d6f4）が正解に含まれていたため除去し均等未見局面へ差し替え"
+      "questionVersion": 3,
+      "invalidatedBeforeVersion": 3,
+      "invalidationNote": "旧版(v2)は d=13 で既に黒大幅劣勢のため放置悪手と同値飽和していたため、d5e4 で防げる均衡局面へ改善",
+      "patternId": "pat-fork-043",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-043"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-prac-1",
@@ -837,7 +1036,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は通常レッスンと同一FENだったため完全未見局面へ差し替え"
+      "invalidationNote": "旧版は通常レッスンと同一FENだったため完全未見局面へ差し替え",
+      "patternId": "pat-fork-054",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-054"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fm-prac-2",
@@ -875,7 +1088,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は通常レッスンと同一FENかつ相手反撃でフォーク不成立だったため、非フォーク即メイト未見局面へ差し替え"
+      "invalidationNote": "旧版は通常レッスンと同一FENかつ相手反撃でフォーク不成立だったため、非フォーク即メイト未見局面へ差し替え",
+      "patternId": "pat-fork-055",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "no-tactic"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-055"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "relatedLessons": [

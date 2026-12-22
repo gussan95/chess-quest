@@ -182,7 +182,21 @@
         "tactics",
         "combination",
         "mate-in-2"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-075",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "tactics-general"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-075"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-combo-queen-sac-mate",
@@ -247,7 +261,21 @@
         "combination",
         "back-rank",
         "sacrifice"
-      ]
+      ],
+      "patternId": "pat-sacrifice-076",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "sacrifice"
+      ],
+      "knowledgeIds": [
+        "k-tac-sacrifice-076"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-combo-practice-mate",
@@ -309,7 +337,21 @@
         "endgame",
         "practice",
         "checkmate"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-077",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "tactics-general"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-077"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "relatedLessons": [

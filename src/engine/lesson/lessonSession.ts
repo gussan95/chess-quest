@@ -1,5 +1,5 @@
 import type { BoardArrow, SquareHighlight } from '@/components/ChessBoard/types';
-import type { Lesson, LessonStep, PlayerMoveNode, Question } from '@/data/schemas';
+import type { Lesson, LessonStep, OpponentReplyBranch, PlayerMoveNode, Question } from '@/data/schemas';
 import { applyMove, parseUciMove, validateFen } from '@/engine/chessRules';
 import type { Square, UciMove } from '@/engine/chessRules/types';
 import type {
@@ -63,6 +63,12 @@ export interface LessonSessionState {
   unseenQuestionIds?: string[];
   /** 確認テストモード（ヒント・解答表示・やり直し・スキップ無効、初回回答で確定） */
   assessmentMode: boolean;
+  /** 計算モード（calculationMode === 'calculate'）で回答開始ボタン押下済みか */
+  calculationReady: boolean;
+  /** 手順予測モード（calculationMode === 'predict-line'）で相手応手の予測入力待ちか */
+  predictExpectingOpponent: boolean;
+  /** 手順予測モードで照合対象となる相手応手分岐 */
+  pendingReplyBranches: OpponentReplyBranch[];
 }
 
 export interface SessionActionEffects {
@@ -127,6 +133,7 @@ function initializeItemSlice(item: LessonPlaylistItem): {
   currentSequenceNodes: PlayerMoveNode[];
   initialAutoMovePlayed: boolean;
   feedbackText: string | null;
+  calculationReady: boolean;
 } {
   if (item.kind === 'step') {
     return {
@@ -136,6 +143,7 @@ function initializeItemSlice(item: LessonPlaylistItem): {
       currentSequenceNodes: [],
       initialAutoMovePlayed: false,
       feedbackText: null,
+      calculationReady: true,
     };
   }
 
@@ -164,6 +172,7 @@ function initializeItemSlice(item: LessonPlaylistItem): {
     currentSequenceNodes: q.type === 'sequence' ? q.solutionLines : [],
     initialAutoMovePlayed: autoPlayed,
     feedbackText: null,
+    calculationReady: q.calculationMode !== 'calculate',
   };
 }
 
@@ -223,13 +232,16 @@ export function createFreshLessonSession(
     drawnQuestionIds: drawnQuestionIds ? [...drawnQuestionIds] : undefined,
     unseenQuestionIds: unseenQuestionIds ? [...unseenQuestionIds] : undefined,
     assessmentMode,
+    calculationReady: init.calculationReady,
+    predictExpectingOpponent: false,
+    pendingReplyBranches: [],
   };
 }
 
 function replaySequenceNodes(
   rootNodes: PlayerMoveNode[],
   moveHistory: UciMove[],
-): PlayerMoveNode[] | null {
+): { nodes: PlayerMoveNode[]; pendingReplyBranches: OpponentReplyBranch[] } | null {
   let activeNodes = rootNodes;
   for (let i = 0; i < moveHistory.length; i += 2) {
     const userUci = moveHistory[i];
@@ -238,13 +250,16 @@ function replaySequenceNodes(
 
     const replyUci = moveHistory[i + 1];
     if (!replyUci) {
-      return matched.replies ? [] : [];
+      return {
+        nodes: [],
+        pendingReplyBranches: matched.replies ? [...matched.replies] : [],
+      };
     }
     const branch = matched.replies?.find((r) => r.move === replyUci);
     if (!branch) return null;
     activeNodes = branch.next;
   }
-  return activeNodes;
+  return { nodes: activeNodes, pendingReplyBranches: [] };
 }
 
 /**
@@ -349,7 +364,7 @@ export function restoreLessonSession(
   }
 
   if (!replayOk || !fenCheck.valid || simFen !== fenCheck.normalizedFen) {
-    // 教材バージョン更新等で該当アイテムの局面・手順が合わなくなった場合のみ該当アイテム初期位置へフォールバック
+    // 教材更新等で該当アイテムの局面・手順が合わなくなった場合のみ該当アイテム初期位置へフォールバック
     return {
       state: {
         lesson,
@@ -388,12 +403,16 @@ export function restoreLessonSession(
         drawnQuestionIds: restoredDrawnIds ? [...restoredDrawnIds] : undefined,
         unseenQuestionIds: restoredUnseenIds ? [...restoredUnseenIds] : undefined,
         assessmentMode: restoredAssessmentMode,
+        calculationReady: init.calculationReady,
+        predictExpectingOpponent: false,
+        pendingReplyBranches: [],
       },
       restoreStatus: 'fallback-item',
     };
   }
 
   let restoredSequenceNodes = init.currentSequenceNodes;
+  let restoredPendingReplies: OpponentReplyBranch[] = [];
   if (item.kind === 'question' && item.question.type === 'sequence' && snapshot.moveHistory.length > 0) {
     const seqRes = replaySequenceNodes(item.question.solutionLines, snapshot.moveHistory);
     if (!seqRes) {
@@ -417,7 +436,10 @@ export function restoreLessonSession(
         restoreStatus: 'fallback-item',
       };
     }
-    restoredSequenceNodes = seqRes;
+    restoredSequenceNodes = seqRes.nodes;
+    if (item.question.calculationMode === 'predict-line') {
+      restoredPendingReplies = seqRes.pendingReplyBranches;
+    }
   }
 
   const hintLevel = snapshot.maxHintLevelUsed;
@@ -467,6 +489,9 @@ export function restoreLessonSession(
       drawnQuestionIds: restoredDrawnIds ? [...restoredDrawnIds] : undefined,
       unseenQuestionIds: restoredUnseenIds ? [...restoredUnseenIds] : undefined,
       assessmentMode: restoredAssessmentMode,
+      calculationReady: snapshot.moveHistory.length > 0 ? true : init.calculationReady,
+      predictExpectingOpponent: restoredPendingReplies.length > 0,
+      pendingReplyBranches: restoredPendingReplies,
     },
     restoreStatus: 'exact',
   };
@@ -657,6 +682,22 @@ export function updateDraftSelection(
   );
 }
 
+export function startCalculationAnswer(
+  state: LessonSessionState,
+  nowMs: number = Date.now(),
+): LessonSessionState {
+  if (state.calculationReady) return state;
+  return bumpRevision(
+    state,
+    {
+      calculationReady: true,
+      feedbackText: '回答を開始しました。計算した手順の最初の手を盤面で指してください。',
+      feedbackTone: 'neutral',
+    },
+    nowMs,
+  );
+}
+
 export function submitQuestionAnswer(
   state: LessonSessionState,
   input: QuestionAnswerInput,
@@ -673,6 +714,20 @@ export function submitQuestionAnswer(
     return { state };
   }
 
+  // 計算モードで「回答開始」前は盤面入力を評価しない
+  if (!state.calculationReady) {
+    return {
+      state: bumpRevision(
+        state,
+        {
+          feedbackText: 'まずは頭の中で手順を計算し、「計算完了・回答を開始」を押してください。',
+          feedbackTone: 'warning',
+        },
+        nowMs,
+      ),
+    };
+  }
+
   const q = item.question;
   const userMoveCount =
     q.type === 'practice' ? Math.floor(state.moveHistory.length / 2) : state.moveHistory.length;
@@ -683,6 +738,8 @@ export function submitQuestionAnswer(
     moveHistory: state.moveHistory,
     userMoveCount,
     currentSequenceNodes: state.currentSequenceNodes,
+    predictExpectingOpponent: state.predictExpectingOpponent,
+    pendingReplyBranches: state.pendingReplyBranches,
     resolvedRepliesCache: state.resolvedPracticeReplies,
     rng,
   });
@@ -778,6 +835,9 @@ export function submitQuestionAnswer(
         }
       : state.resolvedPracticeReplies;
 
+    const nextPendingReplies = evalRes.pendingReplyBranches ?? [];
+    const nextExpectingOpponent = nextPendingReplies.length > 0;
+
     return {
       attemptToRecord,
       soundEffect: 'move',
@@ -789,6 +849,8 @@ export function submitQuestionAnswer(
           lastMove: parsedLast,
           answerState: 'in_progress',
           currentSequenceNodes: evalRes.nextSequenceNodes ?? state.currentSequenceNodes,
+          predictExpectingOpponent: nextExpectingOpponent,
+          pendingReplyBranches: nextPendingReplies,
           sequencePath:
             q.type === 'sequence' ? nextHistory : state.sequencePath,
           resolvedPracticeReplies: nextRepliesCache,
@@ -858,6 +920,8 @@ export function submitQuestionAnswer(
           {
             answerState: 'skipped', // 回答確定・次へ進める状態に固定
             attemptCount: nextAttemptCount,
+            predictExpectingOpponent: false,
+            pendingReplyBranches: [],
             feedbackText: `不正解として記録しました（確認テストのため再回答不可）。${evalRes.feedbackText}`,
             feedbackTone: 'error',
             transientHighlights: evalRes.boardHighlights,
@@ -962,6 +1026,8 @@ export function submitQuestionAnswer(
         lastMove: lastMoveAfter,
         answerState: 'solved',
         attemptCount: nextAttemptCount,
+        predictExpectingOpponent: false,
+        pendingReplyBranches: [],
         feedbackText: evalRes.feedbackText,
         feedbackTone: 'success',
         transientHighlights: evalRes.boardHighlights,
@@ -1180,6 +1246,9 @@ export function retryCurrentItem(
       currentSequenceNodes: init.currentSequenceNodes,
       sequencePath: [],
       initialAutoMovePlayed: init.initialAutoMovePlayed,
+      calculationReady: init.calculationReady,
+      predictExpectingOpponent: false,
+      pendingReplyBranches: [],
       feedbackText: null,
       feedbackTone: 'neutral',
       transientHighlights: [],
@@ -1287,6 +1356,9 @@ export function moveToItemAtIndex(
       currentSequenceNodes: init.currentSequenceNodes,
       sequencePath: [],
       initialAutoMovePlayed: init.initialAutoMovePlayed,
+      calculationReady: init.calculationReady,
+      predictExpectingOpponent: false,
+      pendingReplyBranches: [],
       feedbackText: null,
       feedbackTone: 'neutral',
       transientHighlights: [],

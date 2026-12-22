@@ -1,0 +1,901 @@
+{
+  "lessonId": "tac-calc-mastery-test",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-calculation",
+  "lessonKind": "mastery_assessment",
+  "title": "高度計算力 総合確認テスト（5〜6手）",
+  "titleEn": "Advanced Calculation Mastery Test",
+  "description": "5 手メイトおよび 6 手の超長手順を、ヒントなし・計算モードで読み切る総合習得確認テストです。",
+  "objectives": [
+    "ヒントなしで 5〜6 手先の決定的な手順を 80% 以上の正答率で読み切る。"
+  ],
+  "difficulty": "master",
+  "difficultyLevel": 5,
+  "prerequisites": [
+    "tac-fork-adv-mastery"
+  ],
+  "tags": [
+    "calculation",
+    "multimove",
+    "lichess-cc0"
+  ],
+  "skillTags": [
+    "calc.multimove.deep_endgame",
+    "mixed.tactics.combination"
+  ],
+  "hideThemeLabel": true,
+  "steps": [
+    {
+      "stepId": "tac-calc-mastery-test-step-1",
+      "title": "確認テストの注意",
+      "body": "全 6 問（すべて 5〜6 手先）が出題されます。ヒント・解答表示・やり直しは使用できず、初回回答で結果が確定します。すべての手を頭の中で計算してから回答を開始してください。",
+      "fen": "R1bq2k1/5p1p/5Pp1/3P4/1P4P1/Q4B1P/1r1r4/4R1K1 b - - 8 31",
+      "orientation": "b",
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "arrows": [],
+      "highlights": [],
+      "allowFreeExplore": true
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-calc-mst-1",
+      "role": "standalone",
+      "type": "sequence",
+      "fen": "R1bq2k1/5p1p/5Pp1/3P4/1P4P1/Q4B1P/1r1r4/5RK1 w - - 7 31",
+      "orientation": "b",
+      "initialOpponentMove": "f1e1",
+      "instruction": "相手が Re1 と指しました。盤面を動かさずに頭の中で 5 手先まで計算し、準備ができたら回答を開始してください（黒番）。",
+      "shortInstruction": "黒番・5手先を計算",
+      "explanation": "【Lichess実戦問題 #1ghkj / Rating 1562】モチーフ：露出したキングへの攻撃・チェックメイト・5手メイト。正解手順は Qb6+ → Qe3 → Qxe3+ → Rxe3 → Rb1+ → Bd1 → Rbxd1+ → Re1 → Rxe1# です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 メイト差）を確認済みです。",
+      "hints": {
+        "level1": "チェック・駒取り・強制手から候補手を絞り、5 手先の最終局面まで確認しましょう。",
+        "level2": "最初に着目すべき駒は d8 付近にあります。",
+        "level3": "初手は Qb6+（d8b6）です。"
+      },
+      "feedback": {
+        "correct": "正解！露出したキングへの攻撃・チェックメイト・5手メイト の手順（Qb6+ → Qe3 → Qxe3+ → Rxe3 → Rb1+ → Bd1 → Rbxd1+ → Re1 → Rxe1#）を正確に読み切りました。",
+        "incorrect": "不正解です。もう一度手順全体を計算してみましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "d8b6",
+          "comment": "Qb6+ が正確な継続手です。",
+          "replies": [
+            {
+              "move": "a3e3",
+              "comment": "相手は Qe3 と応じます。",
+              "next": [
+                {
+                  "move": "b6e3",
+                  "comment": "Qxe3+ が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "e1e3",
+                      "comment": "相手は Rxe3 と応じます。",
+                      "next": [
+                        {
+                          "move": "b2b1",
+                          "comment": "Rb1+ が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "f3d1",
+                              "comment": "相手は Bd1 と応じます。",
+                              "next": [
+                                {
+                                  "move": "b1d1",
+                                  "comment": "Rbxd1+ が正確な継続手です。",
+                                  "replies": [
+                                    {
+                                      "move": "e3e1",
+                                      "comment": "相手は Re1 と応じます。",
+                                      "next": [
+                                        {
+                                          "move": "d1e1",
+                                          "comment": "Rxe1# で決定的な戦果（露出したキングへの攻撃・チェックメイト・5手メイト）を得ました！"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "exposedKing",
+        "mate",
+        "mateIn5"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "calc.multimove.deep_endgame",
+        "mixed.tactics.combination"
+      ],
+      "objectiveIds": [
+        "obj-calc-mastery"
+      ],
+      "patternId": "lichess-calc-1ghkj",
+      "variantId": "v1",
+      "requiredCalculationMoves": 5,
+      "tacticalMotifs": [
+        "exposedKing",
+        "mate",
+        "mateIn5",
+        "middlegame",
+        "veryLong"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-1ghkj"
+      ],
+      "calculationMode": "calculate",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #1ghkj",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "1ghkj",
+        "gameUrl": "https://lichess.org/game/1GuvSgXQ#61",
+        "rating": 1562,
+        "themes": [
+          "exposedKing",
+          "mate",
+          "mateIn5",
+          "middlegame",
+          "veryLong"
+        ]
+      },
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-calc-mst-2",
+      "role": "standalone",
+      "type": "sequence",
+      "fen": "3q2k1/1Q2rpb1/3Pn2p/2P3p1/8/P5P1/1P4BP/3R2K1 w - - 1 36",
+      "orientation": "b",
+      "initialOpponentMove": "d6e7",
+      "instruction": "相手が dxe7 と指しました。盤面を動かさずに頭の中で 5 手先まで計算し、準備ができたら回答を開始してください（黒番）。",
+      "shortInstruction": "黒番・5手先を計算",
+      "explanation": "【Lichess実戦問題 #07R2h / Rating 1967】モチーフ：エンドゲーム・浮き駒の活用・チェックメイト。正解手順は Qxd1+ → Bf1 → Bd4+ → Kg2 → Nf4+ → gxf4 → Qg4+ → Kh1 → Qg1# です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 メイト差）を確認済みです。",
+      "hints": {
+        "level1": "チェック・駒取り・強制手から候補手を絞り、5 手先の最終局面まで確認しましょう。",
+        "level2": "最初に着目すべき駒は d8 付近にあります。",
+        "level3": "初手は Qxd1+（d8d1）です。"
+      },
+      "feedback": {
+        "correct": "正解！エンドゲーム・浮き駒の活用・チェックメイト の手順（Qxd1+ → Bf1 → Bd4+ → Kg2 → Nf4+ → gxf4 → Qg4+ → Kh1 → Qg1#）を正確に読み切りました。",
+        "incorrect": "不正解です。もう一度手順全体を計算してみましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "d8d1",
+          "comment": "Qxd1+ が正確な継続手です。",
+          "replies": [
+            {
+              "move": "g2f1",
+              "comment": "相手は Bf1 と応じます。",
+              "next": [
+                {
+                  "move": "g7d4",
+                  "comment": "Bd4+ が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "g1g2",
+                      "comment": "相手は Kg2 と応じます。",
+                      "next": [
+                        {
+                          "move": "e6f4",
+                          "comment": "Nf4+ が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "g3f4",
+                              "comment": "相手は gxf4 と応じます。",
+                              "next": [
+                                {
+                                  "move": "d1g4",
+                                  "comment": "Qg4+ が正確な継続手です。",
+                                  "replies": [
+                                    {
+                                      "move": "g2h1",
+                                      "comment": "相手は Kh1 と応じます。",
+                                      "next": [
+                                        {
+                                          "move": "g4g1",
+                                          "comment": "Qg1# で決定的な戦果（エンドゲーム・浮き駒の活用・チェックメイト）を得ました！"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "endgame",
+        "hangingPiece",
+        "mate"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "calc.multimove.deep_endgame",
+        "mixed.tactics.combination"
+      ],
+      "objectiveIds": [
+        "obj-calc-mastery"
+      ],
+      "patternId": "lichess-calc-07R2h",
+      "variantId": "v1",
+      "requiredCalculationMoves": 5,
+      "tacticalMotifs": [
+        "endgame",
+        "hangingPiece",
+        "mate",
+        "mateIn5",
+        "veryLong"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-07r2h"
+      ],
+      "calculationMode": "calculate",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #07R2h",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "07R2h",
+        "gameUrl": "https://lichess.org/game/g7P5S6O1#71",
+        "rating": 1967,
+        "themes": [
+          "endgame",
+          "hangingPiece",
+          "mate",
+          "mateIn5",
+          "veryLong"
+        ]
+      },
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-calc-mst-3",
+      "role": "standalone",
+      "type": "sequence",
+      "fen": "k4qn1/1b6/PQ2p3/1R1pP1p1/3P2p1/2P5/2P3P1/6Kr w - - 3 40",
+      "orientation": "b",
+      "initialOpponentMove": "g1h1",
+      "instruction": "相手が Kxh1 と指しました。盤面を動かさずに頭の中で 5 手先まで計算し、準備ができたら回答を開始してください（黒番）。",
+      "shortInstruction": "黒番・5手先を計算",
+      "explanation": "【Lichess実戦問題 #1ENAY / Rating 2061】モチーフ：エンドゲーム・チェックメイト・5手メイト。正解手順は Qf1+ → Kh2 → g3+ → Kh3 → Qf5+ → Kxg3 → Qf4+ → Kh3 → Qh4# です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 1076cp）を確認済みです。",
+      "hints": {
+        "level1": "チェック・駒取り・強制手から候補手を絞り、5 手先の最終局面まで確認しましょう。",
+        "level2": "最初に着目すべき駒は f8 付近にあります。",
+        "level3": "初手は Qf1+（f8f1）です。"
+      },
+      "feedback": {
+        "correct": "正解！エンドゲーム・チェックメイト・5手メイト の手順（Qf1+ → Kh2 → g3+ → Kh3 → Qf5+ → Kxg3 → Qf4+ → Kh3 → Qh4#）を正確に読み切りました。",
+        "incorrect": "不正解です。もう一度手順全体を計算してみましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "f8f1",
+          "comment": "Qf1+ が正確な継続手です。",
+          "replies": [
+            {
+              "move": "h1h2",
+              "comment": "相手は Kh2 と応じます。",
+              "next": [
+                {
+                  "move": "g4g3",
+                  "comment": "g3+ が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "h2h3",
+                      "comment": "相手は Kh3 と応じます。",
+                      "next": [
+                        {
+                          "move": "f1f5",
+                          "comment": "Qf5+ が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "h3g3",
+                              "comment": "相手は Kxg3 と応じます。",
+                              "next": [
+                                {
+                                  "move": "f5f4",
+                                  "comment": "Qf4+ が正確な継続手です。",
+                                  "replies": [
+                                    {
+                                      "move": "g3h3",
+                                      "comment": "相手は Kh3 と応じます。",
+                                      "next": [
+                                        {
+                                          "move": "f4h4",
+                                          "comment": "Qh4# で決定的な戦果（エンドゲーム・チェックメイト・5手メイト）を得ました！"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "endgame",
+        "mate",
+        "mateIn5"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "calc.multimove.deep_endgame",
+        "mixed.tactics.combination"
+      ],
+      "objectiveIds": [
+        "obj-calc-mastery"
+      ],
+      "patternId": "lichess-calc-1ENAY",
+      "variantId": "v1",
+      "requiredCalculationMoves": 5,
+      "tacticalMotifs": [
+        "endgame",
+        "mate",
+        "mateIn5",
+        "veryLong"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-1enay"
+      ],
+      "calculationMode": "calculate",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #1ENAY",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "1ENAY",
+        "gameUrl": "https://lichess.org/game/dZI7C8OI#79",
+        "rating": 2061,
+        "themes": [
+          "endgame",
+          "mate",
+          "mateIn5",
+          "veryLong"
+        ]
+      },
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-calc-mst-4",
+      "role": "standalone",
+      "type": "sequence",
+      "fen": "1k4r1/1p1rb2p/p3qp2/P1pN1p2/7P/1R2P1P1/4P1B1/1R2K3 b - - 0 23",
+      "orientation": "w",
+      "initialOpponentMove": "d7d5",
+      "instruction": "相手が Rxd5 と指しました。盤面を動かさずに頭の中で 6 手先まで計算し、準備ができたら回答を開始してください（白番）。",
+      "shortInstruction": "白番・6手先を計算",
+      "explanation": "【Lichess実戦問題 #0Dj7f / Rating 2141】モチーフ：誘導（アトラクション）・ミドルゲーム・クイーンサイド攻撃。正解手順は Rxb7+ → Kc8 → Rb8+ → Kd7 → R1b7+ → Kd6 → Rb6+ → Ke5 → Rxe6+ → Kxe6 → Bxd5+ です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 484cp）を確認済みです。",
+      "hints": {
+        "level1": "チェック・駒取り・強制手から候補手を絞り、6 手先の最終局面まで確認しましょう。",
+        "level2": "最初に着目すべき駒は b3 付近にあります。",
+        "level3": "初手は Rxb7+（b3b7）です。"
+      },
+      "feedback": {
+        "correct": "正解！誘導（アトラクション）・ミドルゲーム・クイーンサイド攻撃 の手順（Rxb7+ → Kc8 → Rb8+ → Kd7 → R1b7+ → Kd6 → Rb6+ → Ke5 → Rxe6+ → Kxe6 → Bxd5+）を正確に読み切りました。",
+        "incorrect": "不正解です。もう一度手順全体を計算してみましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "b3b7",
+          "comment": "Rxb7+ が正確な継続手です。",
+          "replies": [
+            {
+              "move": "b8c8",
+              "comment": "相手は Kc8 と応じます。",
+              "next": [
+                {
+                  "move": "b7b8",
+                  "comment": "Rb8+ が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "c8d7",
+                      "comment": "相手は Kd7 と応じます。",
+                      "next": [
+                        {
+                          "move": "b1b7",
+                          "comment": "R1b7+ が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "d7d6",
+                              "comment": "相手は Kd6 と応じます。",
+                              "next": [
+                                {
+                                  "move": "b7b6",
+                                  "comment": "Rb6+ が正確な継続手です。",
+                                  "replies": [
+                                    {
+                                      "move": "d6e5",
+                                      "comment": "相手は Ke5 と応じます。",
+                                      "next": [
+                                        {
+                                          "move": "b6e6",
+                                          "comment": "Rxe6+ が正確な継続手です。",
+                                          "replies": [
+                                            {
+                                              "move": "e5e6",
+                                              "comment": "相手は Kxe6 と応じます。",
+                                              "next": [
+                                                {
+                                                  "move": "g2d5",
+                                                  "comment": "Bxd5+ で決定的な戦果（誘導（アトラクション）・ミドルゲーム・クイーンサイド攻撃）を得ました！"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "attraction",
+        "crushing",
+        "middlegame"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "calc.multimove.deep_endgame",
+        "mixed.tactics.combination"
+      ],
+      "objectiveIds": [
+        "obj-calc-mastery"
+      ],
+      "patternId": "lichess-calc-0Dj7f",
+      "variantId": "v1",
+      "requiredCalculationMoves": 6,
+      "tacticalMotifs": [
+        "attraction",
+        "crushing",
+        "middlegame",
+        "queensideAttack",
+        "skewer"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-0dj7f"
+      ],
+      "calculationMode": "calculate",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #0Dj7f",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "0Dj7f",
+        "gameUrl": "https://lichess.org/game/u9FCjM5O/black#46",
+        "rating": 2141,
+        "themes": [
+          "attraction",
+          "crushing",
+          "middlegame",
+          "queensideAttack",
+          "skewer",
+          "veryLong"
+        ]
+      },
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-calc-mst-5",
+      "role": "standalone",
+      "type": "sequence",
+      "fen": "8/8/6p1/7p/7P/pK6/8/k7 b - - 3 68",
+      "orientation": "w",
+      "initialOpponentMove": "a3a2",
+      "instruction": "相手が a2 と指しました。盤面を動かさずに頭の中で 6 手先まで計算し、準備ができたら回答を開始してください（白番）。",
+      "shortInstruction": "白番・6手先を計算",
+      "explanation": "【Lichess実戦問題 #0KlmR / Rating 1505】モチーフ：進んだパスポーン・エンドゲーム・チェックメイト。正解手順は Kc2 → g5 → hxg5 → h4 → g6 → h3 → g7 → h2 → g8=Q → h1=Q → Qg7# です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 メイト差）を確認済みです。",
+      "hints": {
+        "level1": "チェック・駒取り・強制手から候補手を絞り、6 手先の最終局面まで確認しましょう。",
+        "level2": "最初に着目すべき駒は b3 付近にあります。",
+        "level3": "初手は Kc2（b3c2）です。"
+      },
+      "feedback": {
+        "correct": "正解！進んだパスポーン・エンドゲーム・チェックメイト の手順（Kc2 → g5 → hxg5 → h4 → g6 → h3 → g7 → h2 → g8=Q → h1=Q → Qg7#）を正確に読み切りました。",
+        "incorrect": "不正解です。もう一度手順全体を計算してみましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "b3c2",
+          "comment": "Kc2 が正確な継続手です。",
+          "replies": [
+            {
+              "move": "g6g5",
+              "comment": "相手は g5 と応じます。",
+              "next": [
+                {
+                  "move": "h4g5",
+                  "comment": "hxg5 が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "h5h4",
+                      "comment": "相手は h4 と応じます。",
+                      "next": [
+                        {
+                          "move": "g5g6",
+                          "comment": "g6 が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "h4h3",
+                              "comment": "相手は h3 と応じます。",
+                              "next": [
+                                {
+                                  "move": "g6g7",
+                                  "comment": "g7 が正確な継続手です。",
+                                  "replies": [
+                                    {
+                                      "move": "h3h2",
+                                      "comment": "相手は h2 と応じます。",
+                                      "next": [
+                                        {
+                                          "move": "g7g8q",
+                                          "comment": "g8=Q が正確な継続手です。",
+                                          "replies": [
+                                            {
+                                              "move": "h2h1q",
+                                              "comment": "相手は h1=Q と応じます。",
+                                              "next": [
+                                                {
+                                                  "move": "g8g7",
+                                                  "comment": "Qg7# で決定的な戦果（進んだパスポーン・エンドゲーム・チェックメイト）を得ました！"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "advancedPawn",
+        "endgame",
+        "mate"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "calc.multimove.deep_endgame",
+        "mixed.tactics.combination"
+      ],
+      "objectiveIds": [
+        "obj-calc-mastery"
+      ],
+      "patternId": "lichess-calc-0KlmR",
+      "variantId": "v1",
+      "requiredCalculationMoves": 6,
+      "tacticalMotifs": [
+        "advancedPawn",
+        "endgame",
+        "mate",
+        "mateIn5",
+        "pawnEndgame"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-0klmr"
+      ],
+      "calculationMode": "calculate",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #0KlmR",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "0KlmR",
+        "gameUrl": "https://lichess.org/game/5YguiO0c/black#136",
+        "rating": 1505,
+        "themes": [
+          "advancedPawn",
+          "endgame",
+          "mate",
+          "mateIn5",
+          "pawnEndgame",
+          "promotion",
+          "veryLong",
+          "zugzwang"
+        ]
+      },
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-calc-mst-6",
+      "role": "standalone",
+      "type": "sequence",
+      "fen": "4r3/6K1/8/5RP1/1PpP4/P1P3k1/8/4b3 w - - 5 52",
+      "orientation": "b",
+      "initialOpponentMove": "f5e5",
+      "instruction": "相手が Re5 と指しました。盤面を動かさずに頭の中で 6 手先まで計算し、準備ができたら回答を開始してください（黒番）。",
+      "shortInstruction": "黒番・6手先を計算",
+      "explanation": "【Lichess実戦問題 #01H66 / Rating 1743】モチーフ：進んだパスポーン・エンドゲーム・ピン。正解手順は Rxe5 → dxe5 → Bxc3 → Kg6 → Bxe5 → Kf5 → c3 → Kxe5 → c2 → g6 → c1=Q です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 565cp）を確認済みです。",
+      "hints": {
+        "level1": "チェック・駒取り・強制手から候補手を絞り、6 手先の最終局面まで確認しましょう。",
+        "level2": "最初に着目すべき駒は e8 付近にあります。",
+        "level3": "初手は Rxe5（e8e5）です。"
+      },
+      "feedback": {
+        "correct": "正解！進んだパスポーン・エンドゲーム・ピン の手順（Rxe5 → dxe5 → Bxc3 → Kg6 → Bxe5 → Kf5 → c3 → Kxe5 → c2 → g6 → c1=Q）を正確に読み切りました。",
+        "incorrect": "不正解です。もう一度手順全体を計算してみましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "e8e5",
+          "comment": "Rxe5 が正確な継続手です。",
+          "replies": [
+            {
+              "move": "d4e5",
+              "comment": "相手は dxe5 と応じます。",
+              "next": [
+                {
+                  "move": "e1c3",
+                  "comment": "Bxc3 が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "g7g6",
+                      "comment": "相手は Kg6 と応じます。",
+                      "next": [
+                        {
+                          "move": "c3e5",
+                          "comment": "Bxe5 が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "g6f5",
+                              "comment": "相手は Kf5 と応じます。",
+                              "next": [
+                                {
+                                  "move": "c4c3",
+                                  "comment": "c3 が正確な継続手です。",
+                                  "replies": [
+                                    {
+                                      "move": "f5e5",
+                                      "comment": "相手は Kxe5 と応じます。",
+                                      "next": [
+                                        {
+                                          "move": "c3c2",
+                                          "comment": "c2 が正確な継続手です。",
+                                          "replies": [
+                                            {
+                                              "move": "g5g6",
+                                              "comment": "相手は g6 と応じます。",
+                                              "next": [
+                                                {
+                                                  "move": "c2c1q",
+                                                  "comment": "c1=Q で決定的な戦果（進んだパスポーン・エンドゲーム・ピン）を得ました！"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": false,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "advancedPawn",
+        "crushing",
+        "endgame"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "mastery",
+      "skillTags": [
+        "calc.multimove.deep_endgame",
+        "mixed.tactics.combination"
+      ],
+      "objectiveIds": [
+        "obj-calc-mastery"
+      ],
+      "patternId": "lichess-calc-01H66",
+      "variantId": "v1",
+      "requiredCalculationMoves": 6,
+      "tacticalMotifs": [
+        "advancedPawn",
+        "crushing",
+        "endgame",
+        "pin",
+        "promotion"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-01h66"
+      ],
+      "calculationMode": "calculate",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #01H66",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "01H66",
+        "gameUrl": "https://lichess.org/game/ycrq3HDe#103",
+        "rating": 1743,
+        "themes": [
+          "advancedPawn",
+          "crushing",
+          "endgame",
+          "pin",
+          "promotion",
+          "veryLong"
+        ]
+      },
+      "questionVersion": 1
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "tac-calc-mastery-test-step-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-mst-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-mst-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-mst-3"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-mst-4"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-mst-5"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-mst-6"
+    }
+  ],
+  "verification": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": true,
+    "sourceVerified": true,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "engineName": "stockfish-19-lite-single",
+    "validatedAt": "2026-12-22",
+    "notes": "Lichess Open Puzzle DB (CC0 1.0) から抽出・Stockfish 19 検証済み。人間レビュー未実施。"
+  },
+  "assessmentConfig": {
+    "drawCount": 6,
+    "passThresholdPercent": 80,
+    "targetCourseId": "course-tactics-calculation",
+    "hideThemeLabel": true,
+    "disallowHints": true,
+    "disallowReveal": true
+  }
+}

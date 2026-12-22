@@ -124,7 +124,21 @@
       "tags": [
         "tactics",
         "pin"
-      ]
+      ],
+      "patternId": "pat-pin-078",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-pin-078"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pin-ex2-pressure",
@@ -175,7 +189,21 @@
         "tactics",
         "pin",
         "practical"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-072",
+      "variantId": "v3",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-072"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pin-ex3-bishop",
@@ -249,7 +277,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧局面は事前素材差が大きく他の優勢手が存在したため、均衡局面での2手誘い出しピンへ改善"
+      "invalidationNote": "旧局面は事前素材差が大きく他の優勢手が存在したため、均衡局面での2手誘い出しピンへ改善",
+      "patternId": "pat-pin-079",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-pin-079"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "relatedLessons": [

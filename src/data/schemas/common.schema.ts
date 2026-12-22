@@ -54,17 +54,33 @@ export const SkillTagSchema = z
 
 export type SkillTag = z.infer<typeof SkillTagSchema>;
 
-/** 4種の検証状態を独立記録するスキーマ（未実施を true にしない） */
+/** 検証状態を独立記録するスキーマ（未実施を true にしない） */
 export const LessonVerificationSchema = z.object({
   ruleVerified: z.boolean().default(false),
   engineVerified: z.boolean().default(false),
   aiReviewed: z.boolean().default(false),
   humanReviewed: z.boolean().default(false),
+  /** Phase 3R/4 拡張 5軸検証ステータス（既存データ後方互換のためオプショナル） */
+  schemaValidated: z.boolean().optional(),
+  sourceVerified: z.boolean().optional(),
+  educationalReviewed: z.boolean().optional(),
   engineNotes: z.string().optional(),
   reviewedAt: z.string().optional(),
 });
 
 export type LessonVerification = z.infer<typeof LessonVerificationSchema>;
+
+/** 局面・教材の出典・ライセンスメタデータ */
+export const SourceMetadataSchema = z.object({
+  sourceType: z.enum(['lichess-cc0', 'master-game', 'opening-theory', 'original']),
+  sourceName: z.string().min(1),
+  sourceUrl: z.string().optional(),
+  license: z.string().optional(),
+  externalId: z.string().optional(),
+  attribution: z.string().optional(),
+});
+
+export type SourceMetadata = z.infer<typeof SourceMetadataSchema>;
 
 export const BoardArrowSchema = z.object({
   from: SquareSchema,

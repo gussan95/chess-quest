@@ -1,0 +1,194 @@
+{
+  "lessonId": "opn-italian-two-knights",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-openings",
+  "courseId": "course-opn-italian",
+  "lessonKind": "standard",
+  "title": "ツーナイツディフェンスと中央攻防",
+  "titleEn": "Two Knights Defense",
+  "description": "3...Nf6 の鋭い反撃に対し、4.Ng5（フライドリバー回避 5...Na5!）と 4.d4 の中央ピン攻撃を両方学びます。",
+  "objectives": [
+    "4.Ng5 に対する 5...Na5! 防御と 4.d4 の中央攻撃を正確に指せる。"
+  ],
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "prerequisites": [
+    "opn-italian-intro"
+  ],
+  "tags": [
+    "opening",
+    "italian"
+  ],
+  "skillTags": [
+    "opening.italian.two_knights"
+  ],
+  "side": "both",
+  "steps": [
+    {
+      "stepId": "opn-italian-two-knights-step-1",
+      "title": "5...Nxd5?! を避け 5...Na5! を覚える",
+      "body": "ツーナイツ（3...Nf6）で 4.Ng5 d5 5.exd5 と進んだとき、5...Nxd5?! と取り返すと 6.Nxf7!（フライドリバー）の猛攻を受けます。黒の最善は 5...Na5! で c4 ビショップを追い返すポレリオ防御です。",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "orientation": "w",
+      "demoMoves": [
+        "f3g5",
+        "d7d5",
+        "e4d5",
+        "c6a5"
+      ],
+      "demoMoveComments": {},
+      "arrows": [],
+      "highlights": [],
+      "allowFreeExplore": true
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-it-tn-1",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+      "orientation": "b",
+      "instruction": "白が 4.Ng5 d5 5.exd5 と指しました。フライドリバー（5...Nxd5?! 6.Nxf7!）を避ける黒の最善手を指してください。",
+      "shortInstruction": "白が 4.Ng5 d5 5.exd5 と指しました。",
+      "explanation": "5...Na5! は c4 ビショップをテンポよく攻撃し、ポーンの代償として抜群の活動性を得る定跡防御です。",
+      "hints": {
+        "level1": "d5 ではなく、白の c4 ビショップを追い払えるナイトの手があります。",
+        "level2": "c6 の駒に注目しましょう。",
+        "level3": "最初の手は Na5（c6a5）です。"
+      },
+      "feedback": {
+        "correct": "正解！定跡手順（Na5）を正確に指せました。",
+        "incorrect": "今回のレパートリー手順と異なります。各着手の目的（中央支配・展開・安全）を意識してやり直しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "c6a5",
+          "comment": "Na5 で手順を正確に再現しました！"
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reproduce"
+      ],
+      "questionPurpose": "reproduce-opening",
+      "stepPhase": "guided",
+      "skillTags": [
+        "opening.italian.two_knights"
+      ],
+      "objectiveIds": [
+        "obj-it-tn"
+      ],
+      "patternId": "opn-it-tn-na5",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-trap-def-fl"
+      ],
+      "calculationMode": "guided",
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-it-tn-2",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+      "orientation": "w",
+      "instruction": "相手が 4...exd4 と取りました。白番で素早くキャスリングし、5...Nxe4 に対して絶対ピンを決めてください。",
+      "shortInstruction": "相手が 4...exd4 と取りました。白番で素早く",
+      "explanation": "5.O-O の後、黒が 5...Nxe4 と欲張れば 6.Re1! でナイトを絶対ピンに捉えられます。",
+      "hints": {
+        "level1": "まずキングを安全にし、e1 マスをルーク用に空けましょう。",
+        "level2": "e1 の駒に注目しましょう。",
+        "level3": "最初の手は O-O（e1g1）です。"
+      },
+      "feedback": {
+        "correct": "正解！定跡手順（O-O → Nxe4 → Re1）を正確に指せました。",
+        "incorrect": "今回のレパートリー手順と異なります。各着手の目的（中央支配・展開・安全）を意識してやり直しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "e1g1",
+          "comment": "O-O が定跡です。",
+          "replies": [
+            {
+              "move": "f6e4",
+              "comment": "相手は Nxe4 と応じます。",
+              "next": [
+                {
+                  "move": "f1e1",
+                  "comment": "Re1 で手順を正確に再現しました！"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reproduce"
+      ],
+      "questionPurpose": "reproduce-opening",
+      "stepPhase": "guided",
+      "skillTags": [
+        "opening.italian.two_knights"
+      ],
+      "objectiveIds": [
+        "obj-it-tn"
+      ],
+      "patternId": "opn-it-tn-re1",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-trap-set-tkc"
+      ],
+      "calculationMode": "guided",
+      "questionVersion": 1
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "opn-italian-two-knights-step-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-tn-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-tn-2"
+    }
+  ],
+  "verification": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "sourceVerified": true,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "validatedAt": "2026-12-22",
+    "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
+  }
+}

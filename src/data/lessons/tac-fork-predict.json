@@ -148,7 +148,22 @@
         "fork",
         "defense",
         "predict"
-      ]
+      ],
+      "patternId": "pat-fork-064",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-064"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pred-2-c7-white",
@@ -201,7 +216,22 @@
       ],
       "invalidationNote": "旧版の ...Qg6 は Qxg2 反撃があり脅威が曖昧だったため、反撃のない ...Qh5 局面へ差し替え",
       "questionVersion": 2,
-      "invalidatedBeforeVersion": 2
+      "invalidatedBeforeVersion": 2,
+      "patternId": "pat-fork-065",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-065"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pred-3-pawn-e5",
@@ -252,7 +282,22 @@
         "defense",
         "predict",
         "pawn"
-      ]
+      ],
+      "patternId": "pat-fork-066",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-066"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pred-4-blunder-check",
@@ -319,7 +364,22 @@
         "fork",
         "defense",
         "concept"
-      ]
+      ],
+      "patternId": "pat-fork-067",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-067"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pred-5-rook-threat",
@@ -373,7 +433,22 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は Rxb5 の直接獲得が可能だったため、フォークのみ成立する局面へ差し替え"
+      "invalidationNote": "旧版は Rxb5 の直接獲得が可能だったため、フォークのみ成立する局面へ差し替え",
+      "patternId": "pat-fork-068",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-068"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

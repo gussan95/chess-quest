@@ -14,8 +14,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const lessonsDir = path.join(rootDir, 'src', 'data', 'lessons');
+const openingsDir = path.join(rootDir, 'src', 'data', 'openings');
+const trapsDir = path.join(rootDir, 'src', 'data', 'traps');
 const curriculumPath = path.join(rootDir, 'src', 'data', 'curriculum', 'curriculum.json');
 const outputPath = path.join(rootDir, 'src', 'data', 'curriculum', 'lessonMetadata.json');
+const openingOutputPath = path.join(rootDir, 'src', 'data', 'curriculum', 'openingMetadata.json');
+const trapOutputPath = path.join(rootDir, 'src', 'data', 'curriculum', 'trapMetadata.json');
+const knowledgeOutputPath = path.join(rootDir, 'src', 'data', 'curriculum', 'knowledgeUnits.json');
 
 function deriveDifficultyLevel(lesson) {
   if (lesson.difficultyLevel) return lesson.difficultyLevel;
@@ -151,6 +156,176 @@ function main() {
   mkdirSync(path.dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf-8');
   console.log(`Generated ${outputPath} (${entries.length} lessons)`);
+
+  // KnowledgeUnit 収集用マップ
+  const knowledgeMap = new Map();
+  const ensureKnowledge = (knowledgeId, labelFallback, patch = {}) => {
+    if (!knowledgeId) return;
+    let unit = knowledgeMap.get(knowledgeId);
+    if (!unit) {
+      let knowledgeType = 'tactic-pattern';
+      if (knowledgeId.startsWith('k-opn-pos-')) knowledgeType = 'opening-position';
+      else if (knowledgeId.startsWith('k-opn-var-')) knowledgeType = 'opening-variation';
+      else if (knowledgeId.startsWith('k-opn-rsn-')) knowledgeType = 'opening-reason';
+      else if (knowledgeId.startsWith('k-opn-pln-')) knowledgeType = 'opening-plan';
+      else if (knowledgeId.startsWith('k-trap-set-')) knowledgeType = 'trap-setup';
+      else if (knowledgeId.startsWith('k-trap-cnd-')) knowledgeType = 'trap-condition';
+      else if (knowledgeId.startsWith('k-trap-def-')) knowledgeType = 'trap-defense';
+      else if (knowledgeId.startsWith('k-end-')) knowledgeType = 'endgame-principle';
+      else if (knowledgeId.startsWith('k-pwn-')) knowledgeType = 'pawn-structure';
+
+      unit = {
+        knowledgeId,
+        knowledgeType,
+        label: labelFallback || knowledgeId,
+        relatedOpeningIds: [],
+        relatedVariationIds: [],
+        relatedTrapIds: [],
+        relatedPatternIds: [],
+        prerequisiteIds: [],
+        contentVersion: 1,
+        linkedQuestionIds: [],
+      };
+      knowledgeMap.set(knowledgeId, unit);
+    }
+    const pushUnique = (arr, val) => {
+      if (val && !arr.includes(val)) arr.push(val);
+    };
+    pushUnique(unit.relatedOpeningIds, patch.openingId);
+    pushUnique(unit.relatedVariationIds, patch.variationId);
+    pushUnique(unit.relatedTrapIds, patch.trapId);
+    pushUnique(unit.relatedPatternIds, patch.patternId);
+    pushUnique(unit.linkedQuestionIds, patch.questionId);
+  };
+
+  // レッスン内問題の knowledgeIds 収集
+  for (const file of files) {
+    const raw = JSON.parse(readFileSync(path.join(lessonsDir, file), 'utf-8'));
+    for (const q of raw.questions ?? []) {
+      for (const kid of q.knowledgeIds ?? []) {
+        ensureKnowledge(kid, q.shortInstruction ?? q.instruction?.slice(0, 48), {
+          patternId: q.patternId,
+          questionId: q.questionId,
+        });
+      }
+    }
+  }
+
+  // Opening メタデータ生成
+  const openingEntries = [];
+  if (existsSync(openingsDir)) {
+    const opFiles = readdirSync(openingsDir).filter((f) => f.endsWith('.json')).sort();
+    for (const file of opFiles) {
+      const raw = JSON.parse(readFileSync(path.join(openingsDir, file), 'utf-8'));
+      const vars = Array.isArray(raw.variations) ? raw.variations : [];
+      const positions = Array.isArray(raw.positions) ? raw.positions : [];
+      const levels = vars.map((v) => v.difficultyLevel ?? 2);
+      const minLv = levels.length ? Math.min(...levels) : 2;
+      const maxLv = levels.length ? Math.max(...levels) : 3;
+      const sidesSet = new Set();
+      for (const v of vars) {
+        if (v.side === 'w' || v.side === 'both') sidesSet.add('w');
+        if (v.side === 'b' || v.side === 'both') sidesSet.add('b');
+      }
+      const sidesAvailable = [...sidesSet].sort();
+
+      openingEntries.push({
+        openingId: raw.openingId,
+        contentVersion: raw.contentVersion ?? 1,
+        nameJa: raw.nameJa,
+        nameEn: raw.nameEn,
+        ecoCodes: raw.ecoCodes ?? [],
+        description: raw.description,
+        strategicThemes: raw.strategicThemes ?? [],
+        variationCount: vars.length,
+        positionCount: positions.length,
+        trapCount: (raw.relatedTrapIds ?? []).length,
+        relatedTrapIds: raw.relatedTrapIds ?? [],
+        relatedLessonIds: raw.relatedLessonIds ?? [],
+        difficultyRange: [minLv, maxLv],
+        sidesAvailable: sidesAvailable.length ? sidesAvailable : ['w', 'b'],
+        verification: raw.verification,
+      });
+
+      for (const v of vars) {
+        for (const kid of v.knowledgeIds ?? []) {
+          ensureKnowledge(kid, `${raw.nameJa}: ${v.nameJa}`, {
+            openingId: raw.openingId,
+            variationId: v.variationId,
+          });
+        }
+      }
+      for (const p of positions) {
+        for (const kid of p.knowledgeIds ?? []) {
+          ensureKnowledge(kid, `${raw.nameJa} (${p.positionId})`, {
+            openingId: raw.openingId,
+          });
+        }
+        for (const m of p.candidateMoves ?? []) {
+          if (m.knowledgeId) {
+            ensureKnowledge(m.knowledgeId, `${raw.nameJa}: ${m.san}`, {
+              openingId: raw.openingId,
+            });
+          }
+        }
+      }
+    }
+  }
+  writeFileSync(
+    openingOutputPath,
+    `${JSON.stringify({ schemaVersion: 1, openings: openingEntries }, null, 2)}\n`,
+    'utf-8',
+  );
+  console.log(`Generated ${openingOutputPath} (${openingEntries.length} openings)`);
+
+  // Trap メタデータ生成
+  const trapEntries = [];
+  if (existsSync(trapsDir)) {
+    const trapFiles = readdirSync(trapsDir).filter((f) => f.endsWith('.json')).sort();
+    for (const file of trapFiles) {
+      const raw = JSON.parse(readFileSync(path.join(trapsDir, file), 'utf-8'));
+      trapEntries.push({
+        trapId: raw.trapId,
+        contentVersion: raw.contentVersion ?? 1,
+        nameJa: raw.nameJa,
+        nameEn: raw.nameEn,
+        summary: raw.summary,
+        relatedOpeningIds: raw.relatedOpeningIds ?? [],
+        relatedVariationIds: raw.relatedVariationIds ?? [],
+        relatedLessonIds: raw.relatedLessonIds ?? [],
+        side: raw.side,
+        tacticalMotifs: raw.tacticalMotifs ?? [],
+        riskClassification: raw.riskClassification,
+        difficultyLevel: raw.difficultyLevel,
+        knowledgeIds: raw.knowledgeIds ?? [],
+        verificationMetadata: raw.verificationMetadata,
+      });
+
+      for (const kid of raw.knowledgeIds ?? []) {
+        ensureKnowledge(kid, `${raw.nameJa}`, {
+          trapId: raw.trapId,
+          openingId: raw.relatedOpeningIds?.[0],
+          variationId: raw.relatedVariationIds?.[0],
+        });
+      }
+    }
+  }
+  writeFileSync(
+    trapOutputPath,
+    `${JSON.stringify({ schemaVersion: 1, traps: trapEntries }, null, 2)}\n`,
+    'utf-8',
+  );
+  console.log(`Generated ${trapOutputPath} (${trapEntries.length} traps)`);
+
+  const knowledgeList = [...knowledgeMap.values()].sort((a, b) =>
+    a.knowledgeId.localeCompare(b.knowledgeId),
+  );
+  writeFileSync(
+    knowledgeOutputPath,
+    `${JSON.stringify({ schemaVersion: 1, units: knowledgeList }, null, 2)}\n`,
+    'utf-8',
+  );
+  console.log(`Generated ${knowledgeOutputPath} (${knowledgeList.length} knowledge units)`);
 }
 
 main();

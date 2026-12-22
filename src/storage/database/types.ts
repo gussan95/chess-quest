@@ -260,6 +260,41 @@ export interface RepertoireRecord {
   recommendedMoves: string[];
   note: string;
   isFavorite: boolean;
+  /** Phase 4 拡張（オプショナル・既存データ互換） */
+  repertoireName?: string;
+  openingId?: string;
+  variationId?: string;
+  targetLineUci?: string[];
+  updatedAt: string;
+}
+
+export type KnowledgeLearningState = 'unstarted' | 'learning' | 'review' | 'mastered';
+
+export type KnowledgeType =
+  | 'opening-position'
+  | 'opening-variation'
+  | 'opening-reason'
+  | 'opening-plan'
+  | 'trap-setup'
+  | 'trap-condition'
+  | 'trap-defense'
+  | 'tactic-pattern'
+  | 'pawn-structure'
+  | 'endgame-principle';
+
+/** Phase 5 準備: 知識単位（安定ID）の定着進捗レコード */
+export interface KnowledgeProgressRecord {
+  knowledgeId: string;
+  knowledgeType: KnowledgeType;
+  learningState: KnowledgeLearningState;
+  firstLearnedAt: string | null;
+  lastReviewedAt: string | null;
+  nextReviewAt: string | null;
+  reviewCount: number;
+  lapseCount: number;
+  stability: number;
+  difficulty: number;
+  schedulerVersion: string;
   updatedAt: string;
 }
 

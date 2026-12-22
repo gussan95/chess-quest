@@ -59,8 +59,8 @@ describe('アカデミー階層カリキュラム・進捗集計 (curriculumServ
     const { categories, overview } = resolveAcademyCategories(snap);
     expect(categories).toHaveLength(7);
 
-    // 公開35本（フォーク11 + 発展5 + ピン5 + スキュア4 + ディスカバード4 + 混合3 + サンプル3）。準備中コースは分母に含めない
-    expect(overview.publishedLessonCount).toBe(35);
+    // 公開45本（フォーク11 + 発展5 + ピン5 + スキュア4 + ディスカバード4 + 混合3 + 計算力4 + イタリアン6 + サンプル3）。準備中コースは分母に含めない
+    expect(overview.publishedLessonCount).toBe(45);
     expect(categories.reduce((acc, c) => acc + c.stats.comingSoonCourseCount, 0)).toBeGreaterThanOrEqual(1);
     expect(overview.masteredCount).toBe(1);
     expect(overview.reviewDueCount).toBe(1);
@@ -105,7 +105,7 @@ describe('アカデミー階層カリキュラム・進捗集計 (curriculumServ
 
   it('スキルタグによる関連教材逆引き検索と軽量メタデータ境界が機能する', async () => {
     const allMeta = getAllLessonMetadata();
-    expect(allMeta.length).toBe(35);
+    expect(allMeta.length).toBe(45);
     expect('questions' in (allMeta[0] as unknown as Record<string, unknown>)).toBe(false);
 
     const loaded = await loadLessonById('tac-fork-basics');

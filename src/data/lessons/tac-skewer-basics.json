@@ -165,7 +165,21 @@
       ],
       "skillTags": [
         "skewer.absolute.attack"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-073",
+      "variantId": "v3",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-073"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skb-2-diff-choice",
@@ -214,7 +228,21 @@
       "skillTags": [
         "skewer.absolute.attack",
         "skewer.relative.attack"
-      ]
+      ],
+      "patternId": "pat-skewer-087",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer"
+      ],
+      "knowledgeIds": [
+        "k-tac-skewer-087"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skb-3-black-rook",
@@ -267,7 +295,21 @@
       ],
       "skillTags": [
         "skewer.absolute.attack"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-073",
+      "variantId": "v4",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-073"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skb-4-queen-end",
@@ -315,7 +357,21 @@
       ],
       "skillTags": [
         "skewer.relative.attack"
-      ]
+      ],
+      "patternId": "pat-defensivemove-074",
+      "variantId": "v3",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer"
+      ],
+      "knowledgeIds": [
+        "k-tac-defensivemove-074"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

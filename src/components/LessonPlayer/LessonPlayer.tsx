@@ -50,6 +50,7 @@ import {
   revealQuestionSolution,
   type SessionRestoreStatus,
   skipCurrentItem,
+  startCalculationAnswer,
   stepDemoTo,
   submitQuestionAnswer,
   submitStepRequiredMove,
@@ -68,6 +69,7 @@ import type {
   LessonSessionSnapshot,
   MasteryAssessmentRecord,
 } from '@/storage/database/types';
+import { recordKnowledgeAttempt } from '@/storage/repositories/knowledgeProgressRepository';
 import { SessionPersistenceQueue } from '@/storage/repositories/lessonSessionRepository';
 import { recordMasteryAssessment } from '@/storage/repositories/masteryAssessmentRepository';
 import { upsertLessonProgress } from '@/storage/repositories/progressRepository';
@@ -132,7 +134,11 @@ function getGoalSummaryText(q: Question): string | null {
       ? `目標: ${label}（${q.successConditions.maxMoves}手以内）`
       : `目標: ${label}`;
   }
-  if (q.type === 'sequence') return '連続手順';
+  if (q.type === 'sequence') {
+    if (q.calculationMode === 'calculate') return '計算モード';
+    if (q.calculationMode === 'predict-line') return '手順予測';
+    return '連続手順';
+  }
   if (q.type === 'free-study') return '自由研究';
   return null;
 }
@@ -492,6 +498,28 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     }
   }, [currentItem, session.initialItemFen]);
 
+  const recordHistoryAndKnowledge = useCallback(
+    (
+      historyInput: Parameters<typeof recordQuestionHistory>[0],
+      q: Question | null,
+    ) => {
+      void recordQuestionHistory(historyInput, db);
+      if (q?.knowledgeIds && q.knowledgeIds.length > 0 && !historyInput.skipped) {
+        for (const knowledgeId of q.knowledgeIds) {
+          void recordKnowledgeAttempt(
+            {
+              knowledgeId,
+              isFirstAttemptCorrect: historyInput.isFirstAttemptCorrect,
+              hintUsedCount: historyInput.hintUsedCount,
+            },
+            db,
+          );
+        }
+      }
+    },
+    [],
+  );
+
   const handleBoardMove = useCallback(
     (move: { from: Square; to: Square; promotion?: PromotionPiece }) => {
       const uci = `${move.from}${move.to}${move.promotion ?? ''}`;
@@ -525,10 +553,17 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         void recordQuestionAttempt(effects.attemptToRecord, db);
       }
       if (effects.historyToRecord) {
-        void recordQuestionHistory(effects.historyToRecord, db);
+        recordHistoryAndKnowledge(effects.historyToRecord, currentItem.question);
       }
     },
-    [freeTimeline, currentItem, session, settings.soundEnabled, persistSessionUpdate],
+    [
+      freeTimeline,
+      currentItem,
+      session,
+      settings.soundEnabled,
+      persistSessionUpdate,
+      recordHistoryAndKnowledge,
+    ],
   );
 
   const handleNextItem = () => {
@@ -676,28 +711,32 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     boardHighlights = [...q.highlights, ...session.transientHighlights];
 
     if (!isFinished && !showStepOverlay) {
-      switch (q.type) {
-        case 'single-move':
-          interactionMode = 'move';
-          allowedFromSquares = q.allowedFromSquares;
-          break;
-        case 'sequence':
-        case 'practice':
-          interactionMode = 'move';
-          break;
-        case 'select-square':
-          interactionMode = 'select-square';
-          multiSelect = q.multiSelect;
-          break;
-        case 'select-piece':
-          interactionMode = 'select-piece';
-          multiSelect = q.multiSelect;
-          break;
-        case 'predict':
-          interactionMode = q.answerMode === 'move' ? 'move' : 'view-only';
-          break;
-        default:
-          interactionMode = 'view-only';
+      if (q.calculationMode === 'calculate' && !session.calculationReady) {
+        interactionMode = 'view-only';
+      } else {
+        switch (q.type) {
+          case 'single-move':
+            interactionMode = 'move';
+            allowedFromSquares = q.allowedFromSquares;
+            break;
+          case 'sequence':
+          case 'practice':
+            interactionMode = 'move';
+            break;
+          case 'select-square':
+            interactionMode = 'select-square';
+            multiSelect = q.multiSelect;
+            break;
+          case 'select-piece':
+            interactionMode = 'select-piece';
+            multiSelect = q.multiSelect;
+            break;
+          case 'predict':
+            interactionMode = q.answerMode === 'move' ? 'move' : 'view-only';
+            break;
+          default:
+            interactionMode = 'view-only';
+        }
       }
     }
   }
@@ -785,7 +824,16 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         ? '指示に合わせて盤面の駒を動かしてください。'
         : '盤面を確認したら「次へ進む」で例題に進めます。';
     }
-    switch (currentItem.question.type) {
+    const q = currentItem.question;
+    if (q.calculationMode === 'calculate' && !session.calculationReady) {
+      return 'まずは盤面を動かさずに頭の中で手順全体を計算してください。準備ができたら下のボタンで回答を開始します。';
+    }
+    if (q.calculationMode === 'predict-line') {
+      return session.predictExpectingOpponent
+        ? '相手の最善応手を予測して盤面上で指してください。'
+        : 'あなたの最善手を予測して盤面上で指してください。';
+    }
+    switch (q.type) {
       case 'select-square':
         return '該当するマスをタップして選択してください。';
       case 'select-piece':
@@ -793,7 +841,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       case 'multiple-choice':
         return '当てはまる選択肢を選んで回答してください。';
       case 'predict':
-        return currentItem.question.answerMode === 'choice'
+        return q.answerMode === 'choice'
           ? '当てはまる選択肢を選んで回答してください。'
           : turnInDisplay === 'w'
             ? '白の駒を動かして次の手を予測してください。'
@@ -1163,7 +1211,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                       void recordQuestionAttempt(effects.attemptToRecord, db);
                     }
                     if (effects.historyToRecord) {
-                      void recordQuestionHistory(effects.historyToRecord, db);
+                      recordHistoryAndKnowledge(effects.historyToRecord, question);
                     }
                   }}
                   className="w-full min-h-[42px] rounded-xl bg-accent hover:bg-accent-hover disabled:opacity-40 px-4 py-2 text-xs font-bold text-slate-950 cursor-pointer"
@@ -1173,6 +1221,28 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               )}
             </div>
           )}
+
+          {/* 計算モード：回答開始ボタン（盤面ロック解除トリガー・通常フロー配置） */}
+          {question &&
+            !isQuestionFinished &&
+            question.calculationMode === 'calculate' &&
+            !session.calculationReady && (
+              <div className="space-y-1.5">
+                <button
+                  type="button"
+                  data-testid="start-calculation-btn"
+                  onClick={() => {
+                    const nextState = startCalculationAnswer(session);
+                    setSession(nextState);
+                    persistSessionUpdate(nextState);
+                  }}
+                  className="w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent hover:bg-accent-hover px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                >
+                  <Play className="w-3.5 h-3.5" />
+                  計算完了・回答を開始
+                </button>
+              </div>
+            )}
 
           {/* フィードバック / 操作案内 / ヒント領域（選択式未回答時は重複案内を省略） */}
           {(session.feedbackText ||
@@ -1391,7 +1461,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                               void recordQuestionAttempt(effects.attemptToRecord, db);
                             }
                             if (effects.historyToRecord) {
-                              void recordQuestionHistory(effects.historyToRecord, db);
+                              recordHistoryAndKnowledge(effects.historyToRecord, question);
                             }
                           }}
                           className="min-h-[38px] flex-1 rounded-lg bg-accent hover:bg-accent-hover disabled:opacity-40 px-3 text-xs font-semibold text-white cursor-pointer"
@@ -1443,7 +1513,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                                 void recordQuestionAttempt(effects.attemptToRecord, db);
                               }
                               if (effects.historyToRecord) {
-                                void recordQuestionHistory(effects.historyToRecord, db);
+                                recordHistoryAndKnowledge(effects.historyToRecord, question);
                               }
                             }}
                             className="min-h-[38px] ml-auto rounded-lg bg-accent hover:bg-accent-hover px-3.5 text-xs font-semibold text-white cursor-pointer"

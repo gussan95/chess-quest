@@ -1,0 +1,2114 @@
+{
+  "generatedAt": "2026-12-22T10:46:23.436Z",
+  "engine": "stockfish-19-lite-single (WASM)",
+  "baseDepth": 12,
+  "multiPv": 5,
+  "summary": {
+    "lessonCount": 12,
+    "totalQuestions": 57,
+    "checkedQuestions": 51,
+    "skippedQuestions": 6,
+    "totalWarnings": 2,
+    "multiBranchQuestions": 0,
+    "verifiedReplyEdges": 108,
+    "failedReplyEdges": 2,
+    "byDifficulty": {
+      "Lv.3": 9,
+      "Lv.1": 3,
+      "Lv.2": 3,
+      "Lv.4": 24,
+      "Lv.5": 18
+    },
+    "byCourse": {
+      "course-opn-italian": 14,
+      "course-opn-principles": 3,
+      "course-tactics-calculation": 24,
+      "course-tactics-fork": 16
+    },
+    "byUserMoveCount": {
+      "1": 17,
+      "2": 7,
+      "3": 3,
+      "4": 6,
+      "5": 14,
+      "6": 3,
+      "7": 1
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "opn-italian-giuoco-piano-b",
+      "courseId": "course-opn-italian",
+      "difficultyLevel": 3,
+      "title": "ジオコ・ピアノ（黒番：3...Bc5 & 反撃）",
+      "questionCount": 2,
+      "questions": [
+        {
+          "questionId": "q-it-gpb-1",
+          "type": "sequence",
+          "purpose": "reproduce-opening",
+          "effectiveDepth": 12,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f8c5"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-it-gpb-1->f8c5",
+              "reply": "c2c3",
+              "score": "50cp",
+              "bestReply": "c2c3",
+              "bestScore": "50cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c2c3 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-it-gpb-2",
+          "type": "sequence",
+          "purpose": "reproduce-opening",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c5b4"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "opn-italian-giuoco-piano-w",
+      "courseId": "course-opn-italian",
+      "difficultyLevel": 3,
+      "title": "ジオコ・ピアノ（白番：4.c3 & 5.d4）",
+      "questionCount": 2,
+      "questions": [
+        {
+          "questionId": "q-it-gpw-1",
+          "type": "sequence",
+          "purpose": "reproduce-opening",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c2c3"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-it-gpw-1->c2c3",
+              "reply": "g8f6",
+              "score": "-23cp",
+              "bestReply": "g8f6",
+              "bestScore": "-23cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-it-gpw-1->c2c3->g8f6->d2d4",
+              "reply": "e5d4",
+              "score": "-22cp",
+              "bestReply": "e5d4",
+              "bestScore": "-22cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: g8f6 (最善一致)",
+            "応手妥当: e5d4 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-it-gpw-2",
+          "type": "multiple-choice",
+          "purpose": "understand-threat",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "opn-italian-intro",
+      "courseId": "course-opn-principles",
+      "difficultyLevel": 1,
+      "title": "オープニングの手順再現（イタリアンゲーム入門）",
+      "questionCount": 3,
+      "questions": [
+        {
+          "questionId": "q-italian-sequence",
+          "type": "sequence",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e2e4"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-italian-sequence->e2e4",
+              "reply": "e7e5",
+              "score": "-28cp",
+              "bestReply": "e7e5",
+              "bestScore": "-28cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-italian-sequence->e2e4->e7e5->g1f3",
+              "reply": "b8c6",
+              "score": "-34cp",
+              "bestReply": "b8c6",
+              "bestScore": "-34cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e7e5 (最善一致)",
+            "応手妥当: b8c6 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-italian-predict-defense",
+          "type": "predict",
+          "purpose": "execute-tactic",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d7d5"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-italian-free-study",
+          "type": "free-study",
+          "purpose": "execute-tactic",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "opn-italian-pianissimo-w",
+      "courseId": "course-opn-italian",
+      "difficultyLevel": 3,
+      "title": "ジオコ・ピアニッシモと手順前後",
+      "questionCount": 2,
+      "questions": [
+        {
+          "questionId": "q-it-ppw-1",
+          "type": "sequence",
+          "purpose": "reproduce-opening",
+          "effectiveDepth": 12,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d2d3"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-it-ppw-1->d2d3",
+              "reply": "g8f6",
+              "score": "-19cp",
+              "bestReply": "g8f6",
+              "bestScore": "-19cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: g8f6 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-it-ppw-2",
+          "type": "sequence",
+          "purpose": "reproduce-opening",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d2d3"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "opn-italian-principles",
+      "courseId": "course-opn-italian",
+      "difficultyLevel": 2,
+      "title": "イタリアンゲームの基本原理",
+      "questionCount": 3,
+      "questions": [
+        {
+          "questionId": "q-it-prin-1",
+          "type": "sequence",
+          "purpose": "reproduce-opening",
+          "effectiveDepth": 14,
+          "userMoveCount": 3,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e2e4"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-it-prin-1->e2e4",
+              "reply": "e7e5",
+              "score": "-28cp",
+              "bestReply": "e7e5",
+              "bestScore": "-28cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-it-prin-1->e2e4->e7e5->g1f3",
+              "reply": "b8c6",
+              "score": "-34cp",
+              "bestReply": "b8c6",
+              "bestScore": "-34cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e7e5 (最善一致)",
+            "応手妥当: b8c6 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-it-prin-2",
+          "type": "multiple-choice",
+          "purpose": "understand-threat",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-it-prin-3",
+          "type": "sequence",
+          "purpose": "reproduce-opening",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "b8c6"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    },
+    {
+      "lessonId": "opn-italian-traps-sidelines",
+      "courseId": "course-opn-italian",
+      "difficultyLevel": 3,
+      "title": "イタリアン定跡外・トラップ防御",
+      "questionCount": 3,
+      "questions": [
+        {
+          "questionId": "q-it-sd-1",
+          "type": "sequence",
+          "purpose": "reproduce-opening",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f3d4"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-it-sd-2",
+          "type": "sequence",
+          "purpose": "reproduce-opening",
+          "effectiveDepth": 12,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c4f7"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-it-sd-3",
+          "type": "multiple-choice",
+          "purpose": "understand-threat",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        }
+      ]
+    },
+    {
+      "lessonId": "opn-italian-two-knights",
+      "courseId": "course-opn-italian",
+      "difficultyLevel": 4,
+      "title": "ツーナイツディフェンスと中央攻防",
+      "questionCount": 2,
+      "questions": [
+        {
+          "questionId": "q-it-tn-1",
+          "type": "sequence",
+          "purpose": "reproduce-opening",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "c6a5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-it-tn-2",
+          "type": "sequence",
+          "purpose": "reproduce-opening",
+          "effectiveDepth": 14,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e1g1"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-it-tn-2->e1g1",
+              "reply": "f6e4",
+              "score": "26cp",
+              "bestReply": "f6e4",
+              "bestScore": "26cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: f6e4 (最善一致)"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-calc-5move-combo",
+      "courseId": "course-tactics-calculation",
+      "difficultyLevel": 5,
+      "title": "5手以上の複合戦術・終盤計算",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-calc-cmb-1",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f4e4"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-calc-cmb-1->f4e4",
+              "reply": "e7f6",
+              "score": "-633cp",
+              "bestReply": "e7f6",
+              "bestScore": "-633cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-1->f4e4->e7f6->d1f1",
+              "reply": "f6g5",
+              "score": "-790cp",
+              "bestReply": "f6g5",
+              "bestScore": "-790cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-1->f4e4->e7f6->d1f1->f6g5->h2h4",
+              "reply": "g5h5",
+              "score": "-764cp",
+              "bestReply": "g5h5",
+              "bestScore": "-764cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-1->f4e4->e7f6->d1f1->f6g5->h2h4->g5h5->f1f5",
+              "reply": "c5f5",
+              "score": "-491cp",
+              "bestReply": "g7g5",
+              "bestScore": "-700cp",
+              "dropCp": -209,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e7f6 (最善一致)",
+            "応手妥当: f6g5 (最善一致)",
+            "応手妥当: g5h5 (最善一致)",
+            "応手妥当: c5f5 (drop=-209cp vs g7g5)"
+          ]
+        },
+        {
+          "questionId": "q-calc-cmb-2",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "h5h4"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-calc-cmb-2->h5h4",
+              "reply": "g4g5",
+              "score": "-201cp",
+              "bestReply": "g4g5",
+              "bestScore": "-201cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-2->h5h4->g4g5->h4h3",
+              "reply": "g5g6",
+              "score": "-197cp",
+              "bestReply": "g5g6",
+              "bestScore": "-197cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-2->h5h4->g4g5->h4h3->g5g6->h3h2",
+              "reply": "g6g7",
+              "score": "-214cp",
+              "bestReply": "g6g7",
+              "bestScore": "-214cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-2->h5h4->g4g5->h4h3->g5g6->h3h2->g6g7->h2h1q",
+              "reply": "g7g8q",
+              "score": "-196cp",
+              "bestReply": "g7g8q",
+              "bestScore": "-196cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: g4g5 (最善一致)",
+            "応手妥当: g5g6 (最善一致)",
+            "応手妥当: g6g7 (最善一致)",
+            "応手妥当: g7g8q (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-cmb-3",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "g7g6"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-calc-cmb-3->g7g6",
+              "reply": "h5g4",
+              "score": "-232cp",
+              "bestReply": "h5g4",
+              "bestScore": "-232cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-3->g7g6->h5g4->h6h5",
+              "reply": "g4e4",
+              "score": "-179cp",
+              "bestReply": "g4e4",
+              "bestScore": "-179cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-3->g7g6->h5g4->h6h5->g4e4->d4e2",
+              "reply": "g1g2",
+              "score": "-267cp",
+              "bestReply": "g1g2",
+              "bestScore": "-267cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-3->g7g6->h5g4->h6h5->g4e4->d4e2->g1g2->d7d1",
+              "reply": "f1d1",
+              "score": "-280cp",
+              "bestReply": "f1d1",
+              "bestScore": "-280cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: h5g4 (最善一致)",
+            "応手妥当: g4e4 (最善一致)",
+            "応手妥当: g1g2 (最善一致)",
+            "応手妥当: f1d1 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-cmb-4",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f6d4"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-calc-cmb-4->f6d4",
+              "reply": "g1f1",
+              "score": "-403cp",
+              "bestReply": "g1f1",
+              "bestScore": "-403cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-4->f6d4->g1f1->g4h2",
+              "reply": "f1e1",
+              "score": "-479cp",
+              "bestReply": "f1e1",
+              "bestScore": "-479cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-4->f6d4->g1f1->g4h2->f1e1->c7a5",
+              "reply": "e1d1",
+              "score": "-519cp",
+              "bestReply": "e1d1",
+              "bestScore": "-519cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-4->f6d4->g1f1->g4h2->f1e1->c7a5->e1d1->a5a4",
+              "reply": "e2c2",
+              "score": "-499cp",
+              "bestReply": "e2c2",
+              "bestScore": "-499cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: g1f1 (最善一致)",
+            "応手妥当: f1e1 (最善一致)",
+            "応手妥当: e1d1 (最善一致)",
+            "応手妥当: e2c2 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-cmb-5",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "h5h4"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-calc-cmb-5->h5h4",
+              "reply": "d5e4",
+              "score": "-723cp",
+              "bestReply": "d5e4",
+              "bestScore": "-723cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-5->h5h4->d5e4->g5g4",
+              "reply": "c4c5",
+              "score": "-693cp",
+              "bestReply": "e4d5",
+              "bestScore": "-724cp",
+              "dropCp": -31,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-5->h5h4->d5e4->g5g4->c4c5->h4h3",
+              "reply": "e4e5",
+              "score": "-680cp",
+              "bestReply": "e4d5",
+              "bestScore": "-753cp",
+              "dropCp": -73,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-5->h5h4->d5e4->g5g4->c4c5->h4h3->e4e5->h3h2",
+              "reply": "c5c6",
+              "score": "-418cp",
+              "bestReply": "e3e4",
+              "bestScore": "-661cp",
+              "dropCp": -243,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d5e4 (最善一致)",
+            "応手妥当: c4c5 (drop=-31cp vs e4d5)",
+            "応手妥当: e4e5 (drop=-73cp vs e4d5)",
+            "応手妥当: c5c6 (drop=-243cp vs e3e4)"
+          ]
+        },
+        {
+          "questionId": "q-calc-cmb-6",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "g4g5"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-calc-cmb-6->g4g5",
+              "reply": "c3c2",
+              "score": "-500cp",
+              "bestReply": "e5d5",
+              "bestScore": "-505cp",
+              "dropCp": -5,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-6->g4g5->c3c2->d3c2",
+              "reply": "e5e6",
+              "score": "-474cp",
+              "bestReply": "e5e6",
+              "bestScore": "-474cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-6->g4g5->c3c2->d3c2->e5e6->g5g6",
+              "reply": "e6f6",
+              "score": "-493cp",
+              "bestReply": "e6e7",
+              "bestScore": "-488cp",
+              "dropCp": 5,
+              "ok": true
+            },
+            {
+              "at": "q-calc-cmb-6->g4g5->c3c2->d3c2->e5e6->g5g6->e6f6->g7g8",
+              "reply": "f8f7",
+              "score": "-493cp",
+              "bestReply": "f8f7",
+              "bestScore": "-493cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: c3c2 (drop=-5cp vs e5d5)",
+            "応手妥当: e5e6 (最善一致)",
+            "応手妥当: e6f6 (drop=5cp vs e6e7)",
+            "応手妥当: f8f7 (最善一致)"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-calc-5move-sacrifice",
+      "courseId": "course-tactics-calculation",
+      "difficultyLevel": 5,
+      "title": "5手以上の駒犠牲コンビネーション",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-calc-sac-1",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f6g6"
+          ],
+          "materialBefore": -3,
+          "branches": [
+            {
+              "at": "q-calc-sac-1->f6g6",
+              "reply": "f7g6",
+              "score": "-688cp",
+              "bestReply": "f7g6",
+              "bestScore": "-688cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-1->f6g6->f7g6->g5e7",
+              "reply": "g7h6",
+              "score": "-594cp",
+              "bestReply": "g7h6",
+              "bestScore": "-594cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-1->f6g6->f7g6->g5e7->g7h6->e7f8",
+              "reply": "b2g7",
+              "score": "-661cp",
+              "bestReply": "b2g7",
+              "bestScore": "-661cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-1->f6g6->f7g6->g5e7->g7h6->e7f8->b2g7->f8f4",
+              "reply": "h6h7",
+              "score": "-592cp",
+              "bestReply": "h6h7",
+              "bestScore": "-592cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: f7g6 (最善一致)",
+            "応手妥当: g7h6 (最善一致)",
+            "応手妥当: b2g7 (最善一致)",
+            "応手妥当: h6h7 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-sac-2",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "b1b6"
+          ],
+          "materialBefore": -3,
+          "branches": [
+            {
+              "at": "q-calc-sac-2->b1b6",
+              "reply": "a7b6",
+              "score": "-437cp",
+              "bestReply": "a7b6",
+              "bestScore": "-437cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-2->b1b6->a7b6->a6a8",
+              "reply": "b8c7",
+              "score": "-477cp",
+              "bestReply": "b8c7",
+              "bestScore": "-477cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-2->b1b6->a7b6->a6a8->b8c7->a1a7",
+              "reply": "c6a7",
+              "score": "-471cp",
+              "bestReply": "c6a7",
+              "bestScore": "-471cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-2->b1b6->a7b6->a6a8->b8c7->a1a7->c6a7->a8a7",
+              "reply": "c7c6",
+              "score": "-511cp",
+              "bestReply": "c7c8",
+              "bestScore": "-468cp",
+              "dropCp": 43,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: a7b6 (最善一致)",
+            "応手妥当: b8c7 (最善一致)",
+            "応手妥当: c6a7 (最善一致)",
+            "応手妥当: c7c6 (drop=43cp vs c7c8)"
+          ]
+        },
+        {
+          "questionId": "q-calc-sac-3",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "h4g5"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-calc-sac-3->h4g5",
+              "reply": "h8g8",
+              "score": "M-4",
+              "bestReply": "h8g8",
+              "bestScore": "M-4",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-3->h4g5->h8g8->h1h8",
+              "reply": "g8h8",
+              "score": "M-3",
+              "bestReply": "g8h8",
+              "bestScore": "M-3",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-3->h4g5->h8g8->h1h8->g8h8->b1h1",
+              "reply": "h8g8",
+              "score": "M-2",
+              "bestReply": "h8g8",
+              "bestScore": "M-2",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-3->h4g5->h8g8->h1h8->g8h8->b1h1->h8g8->h1h7",
+              "reply": "g8f8",
+              "score": "M-1",
+              "bestReply": "g8f8",
+              "bestScore": "M-1",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: h8g8 (最善一致)",
+            "応手妥当: g8h8 (最善一致)",
+            "応手妥当: h8g8 (最善一致)",
+            "応手妥当: g8f8 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-sac-4",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e7b7"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-calc-sac-4->e7b7",
+              "reply": "g2g1",
+              "score": "-261cp",
+              "bestReply": "g2g1",
+              "bestScore": "-261cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-4->e7b7->g2g1->f8f1",
+              "reply": "g1f1",
+              "score": "-268cp",
+              "bestReply": "g1f1",
+              "bestScore": "-268cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-4->e7b7->g2g1->f8f1->g1f1->b7h1",
+              "reply": "f1e2",
+              "score": "-292cp",
+              "bestReply": "f1f2",
+              "bestScore": "-295cp",
+              "dropCp": -3,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-4->e7b7->g2g1->f8f1->g1f1->b7h1->f1e2->h1c1",
+              "reply": "e5e6",
+              "score": "-321cp",
+              "bestReply": "e5e6",
+              "bestScore": "-321cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: g2g1 (最善一致)",
+            "応手妥当: g1f1 (最善一致)",
+            "応手妥当: f1e2 (drop=-3cp vs f1f2)",
+            "応手妥当: e5e6 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-sac-5",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "h1h7"
+          ],
+          "materialBefore": -4,
+          "branches": [
+            {
+              "at": "q-calc-sac-5->h1h7",
+              "reply": "h8h7",
+              "score": "M-4",
+              "bestReply": "h8h7",
+              "bestScore": "M-4",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-5->h1h7->h8h7->g5g6",
+              "reply": "h7h8",
+              "score": "M-3",
+              "bestReply": "h7h8",
+              "bestScore": "M-3",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-5->h1h7->h8h7->g5g6->h7h8->e6h3",
+              "reply": "e7h4",
+              "score": "M-2",
+              "bestReply": "e7h4",
+              "bestScore": "M-2",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-5->h1h7->h8h7->g5g6->h7h8->e6h3->e7h4->h3h4",
+              "reply": "h8g8",
+              "score": "M-1",
+              "bestReply": "h8g8",
+              "bestScore": "M-1",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: h8h7 (最善一致)",
+            "応手妥当: h7h8 (最善一致)",
+            "応手妥当: e7h4 (最善一致)",
+            "応手妥当: h8g8 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-sac-6",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "b8b6"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-calc-sac-6->b8b6",
+              "reply": "b1b6",
+              "score": "-373cp",
+              "bestReply": "b1b6",
+              "bestScore": "-373cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-6->b8b6->b1b6->a8a1",
+              "reply": "d2c1",
+              "score": "-334cp",
+              "bestReply": "d2c1",
+              "bestScore": "-334cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-6->b8b6->b1b6->a8a1->d2c1->a1c1",
+              "reply": "d1c1",
+              "score": "-345cp",
+              "bestReply": "d1c1",
+              "bestScore": "-345cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-sac-6->b8b6->b1b6->a8a1->d2c1->a1c1->d1c1->d4e2",
+              "reply": "c1d1",
+              "score": "-357cp",
+              "bestReply": "c1d1",
+              "bestScore": "-357cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: b1b6 (最善一致)",
+            "応手妥当: d2c1 (最善一致)",
+            "応手妥当: d1c1 (最善一致)",
+            "応手妥当: c1d1 (最善一致)"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-calc-mastery-test",
+      "courseId": "course-tactics-calculation",
+      "difficultyLevel": 5,
+      "title": "高度計算力 総合確認テスト（5〜7手）",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-calc-mst-1",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8b6"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-calc-mst-1->d8b6",
+              "reply": "a3e3",
+              "score": "M-4",
+              "bestReply": "a3e3",
+              "bestScore": "M-4",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-1->d8b6->a3e3->b6e3",
+              "reply": "e1e3",
+              "score": "M-3",
+              "bestReply": "e1e3",
+              "bestScore": "M-3",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-1->d8b6->a3e3->b6e3->e1e3->b2b1",
+              "reply": "f3d1",
+              "score": "M-2",
+              "bestReply": "f3d1",
+              "bestScore": "M-2",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-1->d8b6->a3e3->b6e3->e1e3->b2b1->f3d1->b1d1",
+              "reply": "e3e1",
+              "score": "M-1",
+              "bestReply": "e3e1",
+              "bestScore": "M-1",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: a3e3 (最善一致)",
+            "応手妥当: e1e3 (最善一致)",
+            "応手妥当: f3d1 (最善一致)",
+            "応手妥当: e3e1 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-mst-2",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 5,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8d1"
+          ],
+          "materialBefore": -5,
+          "branches": [
+            {
+              "at": "q-calc-mst-2->d8d1",
+              "reply": "g2f1",
+              "score": "M-4",
+              "bestReply": "g2f1",
+              "bestScore": "M-4",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-2->d8d1->g2f1->g7d4",
+              "reply": "g1g2",
+              "score": "M-3",
+              "bestReply": "g1g2",
+              "bestScore": "M-3",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-2->d8d1->g2f1->g7d4->g1g2->e6f4",
+              "reply": "g3f4",
+              "score": "M-2",
+              "bestReply": "g3f4",
+              "bestScore": "M-2",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-2->d8d1->g2f1->g7d4->g1g2->e6f4->g3f4->d1g4",
+              "reply": "g2h1",
+              "score": "M-1",
+              "bestReply": "g2h1",
+              "bestScore": "M-1",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: g2f1 (最善一致)",
+            "応手妥当: g1g2 (最善一致)",
+            "応手妥当: g3f4 (最善一致)",
+            "応手妥当: g2h1 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-mst-3",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 6,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "b3b7"
+          ],
+          "materialBefore": -10,
+          "branches": [
+            {
+              "at": "q-calc-mst-3->b3b7",
+              "reply": "b8c8",
+              "score": "-456cp",
+              "bestReply": "b8c8",
+              "bestScore": "-456cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-3->b3b7->b8c8->b7b8",
+              "reply": "c8d7",
+              "score": "-420cp",
+              "bestReply": "c8c7",
+              "bestScore": "-579cp",
+              "dropCp": -159,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-3->b3b7->b8c8->b7b8->c8d7->b1b7",
+              "reply": "d7d6",
+              "score": "-462cp",
+              "bestReply": "d7d6",
+              "bestScore": "-462cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-3->b3b7->b8c8->b7b8->c8d7->b1b7->d7d6->b7b6",
+              "reply": "d6e5",
+              "score": "-443cp",
+              "bestReply": "d6e5",
+              "bestScore": "-443cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-3->b3b7->b8c8->b7b8->c8d7->b1b7->d7d6->b7b6->d6e5->b6e6",
+              "reply": "e5e6",
+              "score": "-436cp",
+              "bestReply": "e5e6",
+              "bestScore": "-436cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: b8c8 (最善一致)",
+            "応手妥当: c8d7 (drop=-159cp vs c8c7)",
+            "応手妥当: d7d6 (最善一致)",
+            "応手妥当: d6e5 (最善一致)",
+            "応手妥当: e5e6 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-mst-4",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 7,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f7f5"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-calc-mst-4->f7f5",
+              "reply": "f3f4",
+              "score": "-687cp",
+              "bestReply": "g3g4",
+              "bestScore": "-649cp",
+              "dropCp": 38,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-4->f7f5->f3f4->g5g4",
+              "reply": "e5f6",
+              "score": "-953cp",
+              "bestReply": "e5e6",
+              "bestScore": "-975cp",
+              "dropCp": -22,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-4->f7f5->f3f4->g5g4->e5f6->g4g3",
+              "reply": "f6f5",
+              "score": "-779cp",
+              "bestReply": "f6f5",
+              "bestScore": "-779cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-4->f7f5->f3f4->g5g4->e5f6->g4g3->f6f5->h5h4",
+              "reply": "f5g5",
+              "score": "-999cp",
+              "bestReply": "f5e6",
+              "bestScore": "-701cp",
+              "dropCp": 298,
+              "ok": false
+            },
+            {
+              "at": "q-calc-mst-4->f7f5->f3f4->g5g4->e5f6->g4g3->f6f5->h5h4->f5g5->h4h3",
+              "reply": "f4f5",
+              "score": "-1573cp",
+              "bestReply": "g5f5",
+              "bestScore": "-1003cp",
+              "dropCp": 570,
+              "ok": false
+            },
+            {
+              "at": "q-calc-mst-4->f7f5->f3f4->g5g4->e5f6->g4g3->f6f5->h5h4->f5g5->h4h3->f4f5->h3h2",
+              "reply": "f5f6",
+              "score": "-1217cp",
+              "bestReply": "f5f6",
+              "bestScore": "-1217cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [
+            {
+              "code": "IRRATIONAL_OPPONENT_REPLY",
+              "message": "q-calc-mst-4->f7f5->f3f4->g5g4->e5f6->g4g3->f6f5->h5h4 に対する相手応手 f5g5 (-999cp) が最善応手 f5e6 (-701cp) より 298cp 劣ります"
+            },
+            {
+              "code": "IRRATIONAL_OPPONENT_REPLY",
+              "message": "q-calc-mst-4->f7f5->f3f4->g5g4->e5f6->g4g3->f6f5->h5h4->f5g5->h4h3 に対する相手応手 f4f5 (-1573cp) が最善応手 g5f5 (-1003cp) より 570cp 劣ります"
+            }
+          ],
+          "infos": [
+            "応手妥当: f3f4 (drop=38cp vs g3g4)",
+            "応手妥当: e5f6 (drop=-22cp vs e5e6)",
+            "応手妥当: f6f5 (最善一致)",
+            "応手妥当: f5f6 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-mst-5",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 6,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "b3c2"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-calc-mst-5->b3c2",
+              "reply": "g6g5",
+              "score": "M-5",
+              "bestReply": "g6g5",
+              "bestScore": "M-5",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-5->b3c2->g6g5->h4g5",
+              "reply": "h5h4",
+              "score": "M-4",
+              "bestReply": "h5h4",
+              "bestScore": "M-4",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-5->b3c2->g6g5->h4g5->h5h4->g5g6",
+              "reply": "h4h3",
+              "score": "M-3",
+              "bestReply": "h4h3",
+              "bestScore": "M-3",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-5->b3c2->g6g5->h4g5->h5h4->g5g6->h4h3->g6g7",
+              "reply": "h3h2",
+              "score": "M-2",
+              "bestReply": "h3h2",
+              "bestScore": "M-2",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-5->b3c2->g6g5->h4g5->h5h4->g5g6->h4h3->g6g7->h3h2->g7g8q",
+              "reply": "h2h1q",
+              "score": "M-1",
+              "bestReply": "h2h1q",
+              "bestScore": "M-1",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: g6g5 (最善一致)",
+            "応手妥当: h5h4 (最善一致)",
+            "応手妥当: h4h3 (最善一致)",
+            "応手妥当: h3h2 (最善一致)",
+            "応手妥当: h2h1q (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-mst-6",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 15,
+          "userMoveCount": 6,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e8e5"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-calc-mst-6->e8e5",
+              "reply": "d4e5",
+              "score": "-580cp",
+              "bestReply": "d4e5",
+              "bestScore": "-580cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-6->e8e5->d4e5->e1c3",
+              "reply": "g7g6",
+              "score": "-628cp",
+              "bestReply": "g7g6",
+              "bestScore": "-628cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-6->e8e5->d4e5->e1c3->g7g6->c3e5",
+              "reply": "g6f5",
+              "score": "-612cp",
+              "bestReply": "g6f5",
+              "bestScore": "-612cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-6->e8e5->d4e5->e1c3->g7g6->c3e5->g6f5->c4c3",
+              "reply": "f5e5",
+              "score": "-504cp",
+              "bestReply": "a3a4",
+              "bestScore": "-658cp",
+              "dropCp": -154,
+              "ok": true
+            },
+            {
+              "at": "q-calc-mst-6->e8e5->d4e5->e1c3->g7g6->c3e5->g6f5->c4c3->f5e5->c3c2",
+              "reply": "g5g6",
+              "score": "-637cp",
+              "bestReply": "e5d6",
+              "bestScore": "-635cp",
+              "dropCp": 2,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d4e5 (最善一致)",
+            "応手妥当: g7g6 (最善一致)",
+            "応手妥当: g6f5 (最善一致)",
+            "応手妥当: f5e5 (drop=-154cp vs a3a4)",
+            "応手妥当: g5g6 (drop=2cp vs e5d6)"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-calc-predict-branches",
+      "courseId": "course-tactics-calculation",
+      "difficultyLevel": 4,
+      "title": "手順予測モード（応手・防御の読み）",
+      "questionCount": 6,
+      "questions": [
+        {
+          "questionId": "q-calc-prd-1",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 4,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f5f4"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-calc-prd-1->f5f4",
+              "reply": "h4h5",
+              "score": "-69cp",
+              "bestReply": "h3h2",
+              "bestScore": "-124cp",
+              "dropCp": -55,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-1->f5f4->h4h5->e2f3",
+              "reply": "h3h4",
+              "score": "-160cp",
+              "bestReply": "h3h4",
+              "bestScore": "-160cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-1->f5f4->h4h5->e2f3->h3h4->f3g4",
+              "reply": "h5h6",
+              "score": "-193cp",
+              "bestReply": "c2c4",
+              "bestScore": "-162cp",
+              "dropCp": 31,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: h4h5 (drop=-55cp vs h3h2)",
+            "応手妥当: h3h4 (最善一致)",
+            "応手妥当: h5h6 (drop=31cp vs c2c4)"
+          ]
+        },
+        {
+          "questionId": "q-calc-prd-2",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 4,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d7h3"
+          ],
+          "materialBefore": 0,
+          "branches": [
+            {
+              "at": "q-calc-prd-2->d7h3",
+              "reply": "d4c3",
+              "score": "-774cp",
+              "bestReply": "d4c3",
+              "bestScore": "-774cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-2->d7h3->d4c3->c8b8",
+              "reply": "c3c7",
+              "score": "-1014cp",
+              "bestReply": "c3c7",
+              "bestScore": "-1014cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-2->d7h3->d4c3->c8b8->c3c7->b8a8",
+              "reply": "c7d8",
+              "score": "-1124cp",
+              "bestReply": "c7d8",
+              "bestScore": "-1124cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: d4c3 (最善一致)",
+            "応手妥当: c3c7 (最善一致)",
+            "応手妥当: c7d8 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-prd-3",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 4,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e6g6"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-calc-prd-3->e6g6",
+              "reply": "e3g3",
+              "score": "-388cp",
+              "bestReply": "e3g3",
+              "bestScore": "-388cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-3->e6g6->e3g3->g6g3",
+              "reply": "f2g3",
+              "score": "-398cp",
+              "bestReply": "f2g3",
+              "bestScore": "-398cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-3->e6g6->e3g3->g6g3->f2g3->h3g3",
+              "reply": "g1h1",
+              "score": "-388cp",
+              "bestReply": "g1h1",
+              "bestScore": "-388cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e3g3 (最善一致)",
+            "応手妥当: f2g3 (最善一致)",
+            "応手妥当: g1h1 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-prd-4",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 4,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d4d7"
+          ],
+          "materialBefore": -4,
+          "branches": [
+            {
+              "at": "q-calc-prd-4->d4d7",
+              "reply": "b7a6",
+              "score": "M-3",
+              "bestReply": "b7a6",
+              "bestScore": "M-3",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-4->d4d7->b7a6->e6c4",
+              "reply": "b6b5",
+              "score": "M-2",
+              "bestReply": "b6b5",
+              "bestScore": "M-2",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-4->d4d7->b7a6->e6c4->b6b5->c4c6",
+              "reply": "a6a5",
+              "score": "M-1",
+              "bestReply": "a6a5",
+              "bestScore": "M-1",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: b7a6 (最善一致)",
+            "応手妥当: b6b5 (最善一致)",
+            "応手妥当: a6a5 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-prd-5",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 4,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "b6f2"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-calc-prd-5->b6f2",
+              "reply": "g1f2",
+              "score": "-437cp",
+              "bestReply": "g1f2",
+              "bestScore": "-437cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-5->b6f2->g1f2->e7e3",
+              "reply": "f2f1",
+              "score": "-536cp",
+              "bestReply": "f2f1",
+              "bestScore": "-536cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-5->b6f2->g1f2->e7e3->f2f1->e3e2",
+              "reply": "f1g1",
+              "score": "-526cp",
+              "bestReply": "f1g1",
+              "bestScore": "-526cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: g1f2 (最善一致)",
+            "応手妥当: f2f1 (最善一致)",
+            "応手妥当: f1g1 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-calc-prd-6",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 4,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "h3e6"
+          ],
+          "materialBefore": -1,
+          "branches": [
+            {
+              "at": "q-calc-prd-6->h3e6",
+              "reply": "e4d4",
+              "score": "-584cp",
+              "bestReply": "e4d3",
+              "bestScore": "-851cp",
+              "dropCp": -267,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-6->h3e6->e4d4->e6e3",
+              "reply": "d4e3",
+              "score": "-647cp",
+              "bestReply": "d4e3",
+              "bestScore": "-647cp",
+              "dropCp": 0,
+              "ok": true
+            },
+            {
+              "at": "q-calc-prd-6->h3e6->e4d4->e6e3->d4e3->b4b5",
+              "reply": "g6g5",
+              "score": "-312cp",
+              "bestReply": "g6g5",
+              "bestScore": "-312cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e4d4 (drop=-267cp vs e4d3)",
+            "応手妥当: d4e3 (最善一致)",
+            "応手妥当: g6g5 (最善一致)"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "difficultyLevel": 4,
+      "title": "フォーク総合習得確認テスト",
+      "questionCount": 16,
+      "questions": [
+        {
+          "questionId": "q-fm-att-1",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5e7"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-att-2",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e4e5"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-att-3",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f4e2"
+          ],
+          "materialBefore": -7,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-att-4",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8d4"
+          ],
+          "materialBefore": -2,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-seq-1",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f1f8"
+          ],
+          "materialBefore": 1,
+          "branches": [
+            {
+              "at": "q-fm-seq-1->f1f8",
+              "reply": "g8f8",
+              "score": "-1111cp",
+              "bestReply": "g8f8",
+              "bestScore": "-1111cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: g8f8 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-fm-seq-2",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d1d8"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-fm-seq-2->d1d8",
+              "reply": "e8d8",
+              "score": "-363cp",
+              "bestReply": "e8d8",
+              "bestScore": "-363cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e8d8 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-fm-seq-3",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8d1"
+          ],
+          "materialBefore": -3,
+          "branches": [
+            {
+              "at": "q-fm-seq-3->d8d1",
+              "reply": "e1d1",
+              "score": "-174cp",
+              "bestReply": "e1d1",
+              "bestScore": "-174cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e1d1 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-fm-seq-4",
+          "type": "sequence",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 2,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d8d1"
+          ],
+          "materialBefore": -2,
+          "branches": [
+            {
+              "at": "q-fm-seq-4->d8d1",
+              "reply": "e1d1",
+              "score": "-718cp",
+              "bestReply": "e1d1",
+              "bestScore": "-718cp",
+              "dropCp": 0,
+              "ok": true
+            }
+          ],
+          "warnings": [],
+          "infos": [
+            "応手妥当: e1d1 (最善一致)"
+          ]
+        },
+        {
+          "questionId": "q-fm-val-1",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-fm-val-2",
+          "type": "multiple-choice",
+          "purpose": "judge-validity",
+          "skipped": true,
+          "note": "選択式または非着手問題のためエンジン評価対象外"
+        },
+        {
+          "questionId": "q-fm-def-1",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e3f4"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-def-2",
+          "type": "single-move",
+          "purpose": "choose-reasonable",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e8c8",
+            "a8c8",
+            "e8d7",
+            "e8d8",
+            "e8g8"
+          ],
+          "materialBefore": 0,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-def-3",
+          "type": "predict",
+          "purpose": "understand-threat",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "f4e2"
+          ],
+          "materialBefore": -6,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-def-4",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "d5e4"
+          ],
+          "materialBefore": -1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-prac-1",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e4f6"
+          ],
+          "materialBefore": 1,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        },
+        {
+          "questionId": "q-fm-prac-2",
+          "type": "single-move",
+          "purpose": "find-best-move",
+          "effectiveDepth": 14,
+          "userMoveCount": 1,
+          "multiBranchNodeCount": 0,
+          "acceptedMoves": [
+            "e1e8"
+          ],
+          "materialBefore": -3,
+          "branches": [],
+          "warnings": [],
+          "infos": []
+        }
+      ]
+    }
+  ]
+}

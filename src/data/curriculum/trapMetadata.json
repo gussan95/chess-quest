@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "traps": [
+    {
+      "trapId": "trap-italian-blackburne-shilling",
+      "contentVersion": 1,
+      "nameJa": "ブラックバーン・シリング・ギャンビット",
+      "nameEn": "Blackburne Shilling Gambit",
+      "summary": "黒が 3...Nd4?! と無防備な e5 を差し出し、4.Nxe5? に対して 4...Qg5! で反撃する有名な罠。ただし 4.Nxd4! で簡潔に咎められます。",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-sidelines",
+        "var-it-principles"
+      ],
+      "relatedLessonIds": [
+        "opn-italian-traps-sidelines"
+      ],
+      "side": "b",
+      "tacticalMotifs": [
+        "fork",
+        "mate",
+        "deflection"
+      ],
+      "riskClassification": "refutable",
+      "difficultyLevel": 2,
+      "knowledgeIds": [
+        "k-trap-def-bs",
+        "k-trap-cnd-bs"
+      ],
+      "verificationMetadata": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "notes": "chess.js で全手順合法性を検証済み。人間レビュー未実施。"
+      }
+    },
+    {
+      "trapId": "trap-italian-fried-liver",
+      "contentVersion": 1,
+      "nameJa": "フライドリバー・アタック",
+      "nameEn": "Fried Liver Attack",
+      "summary": "ツーナイツディフェンスで 5...Nxd5?! と取り返した黒に対し、6.Nxf7! のナイト犠牲で黒キングを中央へ引きずり出す有名な戦術です。",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-two-knights"
+      ],
+      "relatedLessonIds": [
+        "opn-italian-two-knights",
+        "opn-italian-traps-sidelines"
+      ],
+      "side": "w",
+      "tacticalMotifs": [
+        "sacrifice",
+        "fork",
+        "pin"
+      ],
+      "riskClassification": "mistake-dependent",
+      "difficultyLevel": 3,
+      "knowledgeIds": [
+        "k-trap-set-fl",
+        "k-trap-def-fl"
+      ],
+      "verificationMetadata": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "notes": "chess.js で全手順合法性を検証済み。人間レビュー未実施。"
+      }
+    },
+    {
+      "trapId": "trap-italian-greco-attack",
+      "contentVersion": 1,
+      "nameJa": "グレコ・アタック（中央突破の罠）",
+      "nameEn": "Greco Attack",
+      "summary": "ジオコ・ピアノの健全な主流手順から、7...Nxe4 に対して 8.O-O! の犠牲を放ち e ファイルと f7 を一気に攻略する古典的戦術です。",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-giuoco-piano-w",
+        "var-it-giuoco-piano-b"
+      ],
+      "relatedLessonIds": [
+        "opn-italian-giuoco-piano-w",
+        "opn-italian-giuoco-piano-b"
+      ],
+      "side": "w",
+      "tacticalMotifs": [
+        "pin",
+        "sacrifice",
+        "discovered-attack"
+      ],
+      "riskClassification": "sound",
+      "difficultyLevel": 3,
+      "knowledgeIds": [
+        "k-trap-set-gr",
+        "k-trap-def-gr"
+      ],
+      "verificationMetadata": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "notes": "chess.js で全手順合法性を検証済み。人間レビュー未実施。"
+      }
+    },
+    {
+      "trapId": "trap-italian-traxler",
+      "contentVersion": 1,
+      "nameJa": "トラクスラー・カウンターアタック",
+      "nameEn": "Traxler Counterattack",
+      "summary": "4.Ng5 に対し f7 を守らず 4...Bc5!? で f2 へ反撃する超攻撃的な罠。5.Nxf7 には 5...Bxf2+! の犠牲で激しい攻め合いになります。",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-two-knights"
+      ],
+      "relatedLessonIds": [
+        "opn-italian-two-knights",
+        "opn-italian-traps-sidelines"
+      ],
+      "side": "b",
+      "tacticalMotifs": [
+        "sacrifice",
+        "counterattack",
+        "exposed-king"
+      ],
+      "riskClassification": "practical-risk",
+      "difficultyLevel": 4,
+      "knowledgeIds": [
+        "k-trap-set-tx",
+        "k-trap-def-tx"
+      ],
+      "verificationMetadata": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "notes": "chess.js で全手順合法性を検証済み。人間レビュー未実施。"
+      }
+    },
+    {
+      "trapId": "trap-italian-two-knights-center",
+      "contentVersion": 1,
+      "nameJa": "ツーナイツ・中央ピン反撃（4.d4 系統）",
+      "nameEn": "Two Knights Center Pin Trap",
+      "summary": "ツーナイツ 4.d4 exd4 5.O-O で黒が 5...Nxe4? と取った際、6.Re1! で e ファイルを制圧し、ナイトとキングのピンで一気に優位を築く健全な定跡戦術です。",
+      "relatedOpeningIds": [
+        "opn-italian"
+      ],
+      "relatedVariationIds": [
+        "var-it-two-knights"
+      ],
+      "relatedLessonIds": [
+        "opn-italian-two-knights"
+      ],
+      "side": "w",
+      "tacticalMotifs": [
+        "pin",
+        "discovered-attack",
+        "fork"
+      ],
+      "riskClassification": "sound",
+      "difficultyLevel": 3,
+      "knowledgeIds": [
+        "k-trap-set-tkc",
+        "k-trap-def-tkc"
+      ],
+      "verificationMetadata": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "notes": "chess.js で全手順合法性を検証済み。人間レビュー未実施。"
+      }
+    }
+  ]
+}

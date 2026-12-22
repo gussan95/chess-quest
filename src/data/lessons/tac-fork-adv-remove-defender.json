@@ -210,7 +210,24 @@
       "skillTags": [
         "fork.advanced.remove_defender",
         "fork.advanced.multimove"
-      ]
+      ],
+      "patternId": "pat-fork-019",
+      "variantId": "v5",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork",
+        "attraction",
+        "sacrifice",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-019"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fard-2-black-3m",
@@ -299,7 +316,23 @@
       "skillTags": [
         "fork.advanced.sacrifice_decoy",
         "fork.advanced.multimove"
-      ]
+      ],
+      "patternId": "pat-fork-019",
+      "variantId": "v6",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork",
+        "attraction",
+        "sacrifice"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-019"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fard-3-why-wait",
@@ -363,7 +396,24 @@
       "skillTags": [
         "fork.advanced.remove_defender",
         "fork.condition.validity"
-      ]
+      ],
+      "patternId": "pat-fork-024",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "attraction",
+        "sacrifice",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-024"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fard-4-mirror-e-file",
@@ -452,7 +502,24 @@
       "skillTags": [
         "fork.advanced.multimove",
         "fork.advanced.remove_defender"
-      ]
+      ],
+      "patternId": "pat-fork-019",
+      "variantId": "v7",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork",
+        "attraction",
+        "sacrifice",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-019"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

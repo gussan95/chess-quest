@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet, useMatch } from 'react-router-dom';
 import {
+  AlertTriangle,
   BarChart3,
   BookOpen,
   Compass,
@@ -31,7 +32,8 @@ const PRIMARY_NAV: NavItem[] = [
   { to: '/', label: 'ホーム', icon: Home },
   { to: '/academy', label: 'アカデミー', icon: BookOpen, badge: 'P3' },
   { to: '/board-lab', label: 'ボードラボ', icon: FlaskConical, badge: 'P1' },
-  { to: '/openings', label: 'オープニング', icon: Compass, badge: '予定' },
+  { to: '/openings', label: 'オープニング', icon: Compass, badge: 'P4' },
+  { to: '/traps', label: 'トラップ図鑑', icon: AlertTriangle, badge: 'P4' },
   { to: '/puzzles', label: '問題演習', icon: Puzzle, badge: '予定' },
   { to: '/play', label: 'COM対戦', icon: Cpu, badge: '予定' },
   { to: '/analysis', label: '局後検討', icon: SearchCheck, badge: '予定' },
@@ -67,7 +69,7 @@ export const AppLayout: React.FC = () => {
             </div>
             <div>
               <div className="font-bold tracking-tight text-sm leading-tight">Chess Quest</div>
-              <div className="text-[10px] text-text-muted">Phase 3 アカデミー</div>
+              <div className="text-[10px] text-text-muted">Phase 4 オープニング</div>
             </div>
           </div>
           <button
@@ -104,7 +106,7 @@ export const AppLayout: React.FC = () => {
                 {item.badge && (
                   <span
                     className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                      item.badge === 'P1' || item.badge === 'P2' || item.badge === 'P3'
+                      item.badge === 'P1' || item.badge === 'P2' || item.badge === 'P3' || item.badge === 'P4'
                         ? 'bg-accent/20 text-accent'
                         : 'bg-bg-elevated text-text-muted'
                     }`}

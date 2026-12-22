@@ -1,0 +1,193 @@
+{
+  "lessonId": "opn-italian-pianissimo-w",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-openings",
+  "courseId": "course-opn-italian",
+  "lessonKind": "standard",
+  "title": "ジオコ・ピアニッシモと手順前後",
+  "titleEn": "Giuoco Pianissimo & Transposition",
+  "description": "静かに陣形を整える 4.d3 システムと、4.c3 Nf6 5.d3 ⇔ 4.d3 Nf6 5.c3 のトランスポジション合流を学びます。",
+  "objectives": [
+    "ジオコ・ピアニッシモの特徴と同一局面合流（トランスポジション）を理解できる。"
+  ],
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "prerequisites": [
+    "opn-italian-intro"
+  ],
+  "tags": [
+    "opening",
+    "italian"
+  ],
+  "skillTags": [
+    "opening.italian.pianissimo"
+  ],
+  "side": "w",
+  "steps": [
+    {
+      "stepId": "opn-italian-pianissimo-w-step-1",
+      "title": "手順が違っても同じ局面になる",
+      "body": "4.c3 Nf6 5.d3 と 4.d3 Nf6 5.c3 は着手順が逆ですが、全く同じ局面（positionKey: r1bqk2r/pppp1ppp/2n2n2/2b1...）へ合流します。現代のトッププロが愛用する非常に柔軟なシステムです。",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "orientation": "w",
+      "demoMoves": [
+        "d2d3",
+        "g8f6",
+        "c2c3"
+      ],
+      "demoMoveComments": {},
+      "arrows": [],
+      "highlights": [],
+      "allowFreeExplore": true
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-it-ppw-1",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "orientation": "w",
+      "instruction": "3...Bc5 の局面から、まず 4.d3 で堅実に守り、4...Nf6 に対して 5.c3 で合流形を作ってください。",
+      "shortInstruction": "3...Bc5 の局面から、まず 4.d3 で堅実に",
+      "explanation": "d3 と c3 を組み合わせることで、b4 の侵入を防ぎつつ後の d4 や Nbd2-f1-g3 の計画へ進めます。",
+      "hints": {
+        "level1": "まずは e4 を静かに支える d ポーンを1マス進めましょう。",
+        "level2": "d2 の駒に注目しましょう。",
+        "level3": "最初の手は d3（d2d3）です。"
+      },
+      "feedback": {
+        "correct": "正解！定跡手順（d3 → Nf6 → c3）を正確に指せました。",
+        "incorrect": "今回のレパートリー手順と異なります。各着手の目的（中央支配・展開・安全）を意識してやり直しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "d2d3",
+          "comment": "d3 が定跡です。",
+          "replies": [
+            {
+              "move": "g8f6",
+              "comment": "相手は Nf6 と応じます。",
+              "next": [
+                {
+                  "move": "c2c3",
+                  "comment": "c3 で手順を正確に再現しました！"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reproduce"
+      ],
+      "questionPurpose": "reproduce-opening",
+      "stepPhase": "guided",
+      "skillTags": [
+        "opening.italian.pianissimo"
+      ],
+      "objectiveIds": [
+        "obj-it-pp-w"
+      ],
+      "patternId": "opn-it-pp-d3c3",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-opn-pln-it-pianissimo"
+      ],
+      "calculationMode": "guided",
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-it-ppw-2",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+      "orientation": "w",
+      "instruction": "こちらは 4.c3 Nf6 の手順です。ここで 4.d3 Nf6 5.c3 と全く同じ局面へ合流（トランスポジション）させる一手を指してください。",
+      "shortInstruction": "こちらは 4.c3 Nf6 の手順です。ここで 4.",
+      "explanation": "5.d3 によって、2つの異なる手順が完全に同一局面へ合流します。",
+      "hints": {
+        "level1": "e4 ポーンを守り、先ほどと同じ陣形を完成させる1手です。",
+        "level2": "d2 の駒に注目しましょう。",
+        "level3": "最初の手は d3（d2d3）です。"
+      },
+      "feedback": {
+        "correct": "正解！定跡手順（d3）を正確に指せました。",
+        "incorrect": "今回のレパートリー手順と異なります。各着手の目的（中央支配・展開・安全）を意識してやり直しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "d2d3",
+          "comment": "d3 で手順を正確に再現しました！"
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reproduce"
+      ],
+      "questionPurpose": "reproduce-opening",
+      "stepPhase": "guided",
+      "skillTags": [
+        "opening.italian.pianissimo"
+      ],
+      "objectiveIds": [
+        "obj-it-pp-w"
+      ],
+      "patternId": "opn-it-pp-trans",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-opn-pln-it-pianissimo"
+      ],
+      "calculationMode": "guided",
+      "questionVersion": 1
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "opn-italian-pianissimo-w-step-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-ppw-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-ppw-2"
+    }
+  ],
+  "verification": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "sourceVerified": true,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "validatedAt": "2026-12-22",
+    "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
+  }
+}

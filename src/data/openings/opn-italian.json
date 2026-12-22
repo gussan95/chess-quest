@@ -1,0 +1,1508 @@
+{
+  "openingId": "opn-italian",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "nameJa": "イタリアン・ゲーム",
+  "nameEn": "Italian Game",
+  "ecoCodes": [
+    "C50",
+    "C53",
+    "C54",
+    "C55",
+    "C56",
+    "C57"
+  ],
+  "description": "最も歴史が古く教育効果の高いオープンゲーム。f7 の弱点・中央支配・迅速なキャスリング・トランスポジション・代表的なトラップまで体系的に学びます。",
+  "strategicThemes": [
+    "中央支配（e4-d4）",
+    "f7 への圧力",
+    "迅速なキャスリング",
+    "手順前後（トランスポジション）",
+    "カウンターアタック"
+  ],
+  "relatedOpeningIds": [],
+  "relatedTrapIds": [
+    "trap-italian-blackburne-shilling",
+    "trap-italian-fried-liver",
+    "trap-italian-traxler",
+    "trap-italian-greco-attack",
+    "trap-italian-two-knights-center"
+  ],
+  "relatedLessonIds": [
+    "opn-italian-principles",
+    "opn-italian-giuoco-piano-w",
+    "opn-italian-giuoco-piano-b",
+    "opn-italian-pianissimo-w",
+    "opn-italian-two-knights",
+    "opn-italian-traps-sidelines"
+  ],
+  "rootPositionId": "pos-it-root",
+  "variations": [
+    {
+      "variationId": "var-it-principles",
+      "openingId": "opn-italian",
+      "parentVariationId": null,
+      "side": "both",
+      "nameJa": "イタリアンゲームの基本原理",
+      "nameEn": "Italian Game Principles",
+      "ecoCode": "C50",
+      "summary": "1.e4 e5 2.Nf3 Nc6 3.Bc4 の狙いと、f7 の弱点・中央支配・迅速なキャスリングの基本を学びます。",
+      "lineUci": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4"
+      ],
+      "recommendedLines": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4"
+        ]
+      ],
+      "relatedTrapIds": [
+        "trap-italian-blackburne-shilling"
+      ],
+      "relatedLessonIds": [
+        "opn-italian-principles"
+      ],
+      "difficultyLevel": 2,
+      "isSideline": false,
+      "transposesToVariationIds": [],
+      "knowledgeIds": [
+        "k-opn-var-it-principles"
+      ],
+      "rootPositionKey": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -"
+    },
+    {
+      "variationId": "var-it-giuoco-piano-w",
+      "openingId": "opn-italian",
+      "parentVariationId": "var-it-principles",
+      "side": "w",
+      "nameJa": "ジオコ・ピアノ（白番：4.c3 & 5.d4）",
+      "nameEn": "Giuoco Piano (White)",
+      "ecoCode": "C53-C54",
+      "summary": "3...Bc5 に対して 4.c3 から 5.d4 で中央を一気に制圧する本格的な白番レパートリーです。",
+      "lineUci": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d4"
+      ],
+      "recommendedLines": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c2c3",
+          "g8f6",
+          "d2d4",
+          "e5d4",
+          "c3d4",
+          "c5b4"
+        ]
+      ],
+      "relatedTrapIds": [
+        "trap-italian-greco-attack"
+      ],
+      "relatedLessonIds": [
+        "opn-italian-giuoco-piano-w"
+      ],
+      "difficultyLevel": 3,
+      "isSideline": false,
+      "transposesToVariationIds": [],
+      "knowledgeIds": [
+        "k-opn-var-it-gp-w"
+      ],
+      "rootPositionKey": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq -"
+    },
+    {
+      "variationId": "var-it-giuoco-piano-b",
+      "openingId": "opn-italian",
+      "parentVariationId": "var-it-principles",
+      "side": "b",
+      "nameJa": "ジオコ・ピアノ（黒番：3...Bc5 & 4...Nf6）",
+      "nameEn": "Giuoco Piano (Black)",
+      "ecoCode": "C53-C54",
+      "summary": "白の 4.c3 5.d4 に対し、5...exd4 6...Bb4+ のカウンターで互角以上に戦う黒番の対応です。",
+      "lineUci": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "c3d4",
+        "c5b4"
+      ],
+      "recommendedLines": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c2c3",
+          "g8f6",
+          "d2d4",
+          "e5d4",
+          "c3d4",
+          "c5b4"
+        ]
+      ],
+      "relatedTrapIds": [
+        "trap-italian-greco-attack"
+      ],
+      "relatedLessonIds": [
+        "opn-italian-giuoco-piano-b"
+      ],
+      "difficultyLevel": 3,
+      "isSideline": false,
+      "transposesToVariationIds": [],
+      "knowledgeIds": [
+        "k-opn-var-it-gp-b"
+      ],
+      "rootPositionKey": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq -"
+    },
+    {
+      "variationId": "var-it-pianissimo-w",
+      "openingId": "opn-italian",
+      "parentVariationId": "var-it-principles",
+      "side": "w",
+      "nameJa": "ジオコ・ピアニッシモ（手順前後合流あり）",
+      "nameEn": "Giuoco Pianissimo (with Transposition)",
+      "ecoCode": "C50",
+      "summary": "4.d3 Nf6 5.c3 と 4.c3 Nf6 5.d3 が同一局面（トランスポジション）に合流する静かな戦略システムです。",
+      "lineUci": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "d2d3",
+        "g8f6",
+        "c2c3"
+      ],
+      "recommendedLines": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "d2d3",
+          "g8f6",
+          "c2c3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c2c3",
+          "g8f6",
+          "d2d3"
+        ]
+      ],
+      "relatedTrapIds": [],
+      "relatedLessonIds": [
+        "opn-italian-pianissimo-w"
+      ],
+      "difficultyLevel": 3,
+      "isSideline": false,
+      "transposesToVariationIds": [
+        "var-it-giuoco-piano-w"
+      ],
+      "knowledgeIds": [
+        "k-opn-var-it-pianissimo"
+      ],
+      "rootPositionKey": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq -"
+    },
+    {
+      "variationId": "var-it-two-knights",
+      "openingId": "opn-italian",
+      "parentVariationId": "var-it-principles",
+      "side": "both",
+      "nameJa": "ツーナイツディフェンス（4.Ng5 / 4.d4）",
+      "nameEn": "Two Knights Defense",
+      "ecoCode": "C55-C57",
+      "summary": "3...Nf6 で e4 に反撃する鋭い変化。フライドリバー回避の 5...Na5! と、4.d4 の中央攻撃を学びます。",
+      "lineUci": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "g8f6",
+        "f3g5",
+        "d7d5",
+        "e4d5",
+        "c6a5"
+      ],
+      "recommendedLines": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "g8f6",
+          "f3g5",
+          "d7d5",
+          "e4d5",
+          "c6a5"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "g8f6",
+          "d2d4"
+        ]
+      ],
+      "relatedTrapIds": [
+        "trap-italian-fried-liver",
+        "trap-italian-traxler",
+        "trap-italian-two-knights-center"
+      ],
+      "relatedLessonIds": [
+        "opn-italian-two-knights"
+      ],
+      "difficultyLevel": 4,
+      "isSideline": false,
+      "transposesToVariationIds": [],
+      "knowledgeIds": [
+        "k-opn-var-it-two-knights"
+      ],
+      "rootPositionKey": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq -"
+    },
+    {
+      "variationId": "var-it-sidelines",
+      "openingId": "opn-italian",
+      "parentVariationId": "var-it-principles",
+      "side": "both",
+      "nameJa": "定跡外・変則手とトラップ対応",
+      "nameEn": "Sidelines & Trap Defense",
+      "ecoCode": "C50",
+      "summary": "3...Nd4?!（ブラックバーン）、3...Be7（ハンガリアン）、3...h6 等の定跡外の手に対する冷静な原則判断を学びます。",
+      "lineUci": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "c6d4"
+      ],
+      "recommendedLines": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "c6d4",
+          "f3d4",
+          "e5d4"
+        ]
+      ],
+      "relatedTrapIds": [
+        "trap-italian-blackburne-shilling"
+      ],
+      "relatedLessonIds": [
+        "opn-italian-traps-sidelines"
+      ],
+      "difficultyLevel": 3,
+      "isSideline": true,
+      "transposesToVariationIds": [],
+      "knowledgeIds": [
+        "k-opn-var-it-sidelines"
+      ],
+      "rootPositionKey": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq -"
+    }
+  ],
+  "positions": [
+    {
+      "positionId": "pos-it-root",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "positionKey": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 1,
+      "incomingMoves": [],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-1e4",
+          "uci": "e2e4",
+          "san": "e4",
+          "nextPositionId": "pos-it-1e4",
+          "moveClassification": "mainline",
+          "explanation": "中央の e4 を支配し、f1 のビショップとクイーンの道を開きます。",
+          "strategicPurpose": "中央支配と迅速な展開",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "初期局面。白は 1.e4 で中央とビショップ・クイーンの斜線を開きます。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": [
+        "k-opn-pos-it-root"
+      ]
+    },
+    {
+      "positionId": "pos-it-1e4",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "positionKey": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -",
+      "sideToMove": "b",
+      "moveNumber": 1,
+      "incomingMoves": [
+        "e2e4"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-1e5",
+          "uci": "e7e5",
+          "san": "e5",
+          "nextPositionId": "pos-it-1e5",
+          "moveClassification": "mainline",
+          "explanation": "白の e4 に対抗して中央を確保し、黒もビショップの斜線を開きます。",
+          "strategicPurpose": "対称な中央確保",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "1.e4 に対する代表的な応答は 1...e5 です。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-1e5",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "positionKey": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 2,
+      "incomingMoves": [
+        "e7e5"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-2nf3",
+          "uci": "g1f3",
+          "san": "Nf3",
+          "nextPositionId": "pos-it-2nf3",
+          "moveClassification": "mainline",
+          "explanation": "テンポよく e5 ポーンを攻撃しながらキングサイドのナイトを展開します。",
+          "strategicPurpose": "テンポを伴う展開とキャスリング準備",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "白は 2.Nf3 で e5 を攻撃しながら展開します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-2nf3",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "positionKey": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -",
+      "sideToMove": "b",
+      "moveNumber": 2,
+      "incomingMoves": [
+        "g1f3"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-2nc6",
+          "uci": "b8c6",
+          "san": "Nc6",
+          "nextPositionId": "pos-it-2nc6",
+          "moveClassification": "mainline",
+          "explanation": "最も自然で健全な e5 の防御手です。クイーンサイドのナイトを好位置へ展開します。",
+          "strategicPurpose": "e5 の保護と中央コントロール",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "黒は 2...Nc6 で e5 を自然に守ります。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-2nc6",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "positionKey": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 3,
+      "incomingMoves": [
+        "b8c6"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-3bc4",
+          "uci": "f1c4",
+          "san": "Bc4",
+          "nextPositionId": "pos-it-3bc4",
+          "moveClassification": "mainline",
+          "explanation": "最も弱い f7 マスを直接照準に収めつつ、キングサイドキャスリングの準備を整えます。",
+          "strategicPurpose": "f7 への圧力と素早いキャスリング",
+          "tacticalPurpose": "将来の Ng5 や d4 と連動して f7 を狙う",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": [],
+          "knowledgeId": "k-opn-rsn-it-bc4"
+        }
+      ],
+      "strategicExplanation": "3.Bc4 がイタリアンゲームの象徴的な一手です。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-3bc4",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "positionKey": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -",
+      "sideToMove": "b",
+      "moveNumber": 3,
+      "incomingMoves": [
+        "f1c4"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-3bc5",
+          "uci": "f8c5",
+          "san": "Bc5",
+          "nextPositionId": "pos-it-3bc5",
+          "moveClassification": "mainline",
+          "explanation": "白の Bc4 と同様に f2 を狙いつつキャスリングを急ぐ最も古典的・健全な応手です。",
+          "strategicPurpose": "d4 マスの制御と f2 への反撃準備",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        },
+        {
+          "moveId": "mv-it-3nf6",
+          "uci": "g8f6",
+          "san": "Nf6",
+          "nextPositionId": "pos-it-3nf6",
+          "moveClassification": "mainline",
+          "explanation": "f7 を守らずに e4 へ反撃する、積極的で戦術色豊かな応手です。",
+          "strategicPurpose": "カウンターアタックと迅速な展開",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        },
+        {
+          "moveId": "mv-it-3be7",
+          "uci": "f8e7",
+          "san": "Be7",
+          "nextPositionId": "pos-it-3be7",
+          "moveClassification": "reasonable-alternative",
+          "explanation": "ハンガリアン・ディフェンス。堅実で罠にかかりにくいが、黒の空間と活性はやや控えめです。",
+          "strategicPurpose": "リスクを避ける堅実な展開",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        },
+        {
+          "moveId": "mv-it-3nd4-trap",
+          "uci": "c6d4",
+          "san": "Nd4",
+          "nextPositionId": "pos-it-3nd4",
+          "moveClassification": "trap-setup",
+          "explanation": "ブラックバーン・シリング・ギャンビット。4.Nxe5? を誘って 4...Qg5! で反撃しますが、4.Nxd4! で簡潔に咎められます。",
+          "strategicPurpose": "相手の貪欲なミス（Nxe5?）を誘う罠",
+          "tacticalPurpose": "g2 と e5 の同時攻撃（Qg5!）",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": [
+            "trap-italian-blackburne-shilling"
+          ]
+        },
+        {
+          "moveId": "mv-it-3h6",
+          "uci": "h7h6",
+          "san": "h6",
+          "nextPositionId": "pos-it-3h6",
+          "moveClassification": "inaccurate",
+          "explanation": "Ng5 を恐れて早い段階で h6 を突くと、展開のテンポを失い中央での主導権を白に譲ります。",
+          "strategicPurpose": "過剰な予防手によるテンポロス",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        },
+        {
+          "moveId": "mv-it-3g6",
+          "uci": "g7g6",
+          "san": "g6",
+          "nextPositionId": "pos-it-3g6",
+          "moveClassification": "mistake",
+          "explanation": "e5 を放置して暗いマスの弱化を招くうえ、f7 とキング周りの防御が遅れます。",
+          "strategicPurpose": "序盤の原則から外れた明確なミス",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "イタリアンゲームの基本局面。黒の選択（3...Bc5 / 3...Nf6 / 3...Be7 / 3...Nd4?!）によって性格が大きく変わります。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-blackburne-shilling"
+      ],
+      "knowledgeIds": [
+        "k-opn-pos-it-3bc4"
+      ]
+    },
+    {
+      "positionId": "pos-it-3bc5",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "positionKey": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 4,
+      "incomingMoves": [
+        "f8c5"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-4c3",
+          "uci": "c2c3",
+          "san": "c3",
+          "nextPositionId": "pos-it-4c3",
+          "moveClassification": "mainline",
+          "explanation": "d4 の中央突きを準備し、強固な中央センター構築を目指します。",
+          "strategicPurpose": "d4 ブレイクの準備",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": [],
+          "knowledgeId": "k-opn-rsn-it-c3"
+        },
+        {
+          "moveId": "mv-it-4d3",
+          "uci": "d2d3",
+          "san": "d3",
+          "nextPositionId": "pos-it-4d3",
+          "moveClassification": "recommended",
+          "explanation": "e4 を堅実に守り、c1 のビショップの道を開きながら長期的な駒改善を狙います。",
+          "strategicPurpose": "静かな陣形構築（ジオコ・ピアニッシモ）",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": [],
+          "knowledgeId": "k-opn-rsn-it-d3"
+        }
+      ],
+      "strategicExplanation": "白は 4.c3（ジオコ・ピアノ）と 4.d3（ジオコ・ピアニッシモ）の二大方針を選べます。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": [
+        "k-opn-pos-it-3bc5"
+      ]
+    },
+    {
+      "positionId": "pos-it-4c3",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+      "positionKey": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq -",
+      "sideToMove": "b",
+      "moveNumber": 4,
+      "incomingMoves": [
+        "c2c3"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-4c3-nf6",
+          "uci": "g8f6",
+          "san": "Nf6",
+          "nextPositionId": "pos-it-4c3-nf6",
+          "moveClassification": "mainline",
+          "explanation": "e4 を攻撃して白に判断を迫りつつ、キャスリング準備を進めます。",
+          "strategicPurpose": "カウンタープレッシャーと迅速な展開",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "黒は 4...Nf6 で e4 を反撃するのが主流です。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-4c3-nf6",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+      "positionKey": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 5,
+      "incomingMoves": [
+        "g8f6"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-5d4",
+          "uci": "d2d4",
+          "san": "d4",
+          "nextPositionId": "pos-it-5d4",
+          "moveClassification": "mainline",
+          "explanation": "ビショップを攻撃しながら中央を一気に解放する積極的な一手です。",
+          "strategicPurpose": "テンポを伴う中央制圧",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": [
+            "trap-italian-greco-attack"
+          ]
+        },
+        {
+          "moveId": "mv-it-4c3-5d3",
+          "uci": "d2d3",
+          "san": "d3",
+          "nextPositionId": "pos-it-pianissimo-transposition",
+          "moveClassification": "recommended",
+          "explanation": "中央を即座に開かず、d3 で堅実に e4 を守る現代の主流プランです。4.d3 Nf6 5.c3 と同一局面へ合流します。",
+          "strategicPurpose": "手順前後（トランスポジション）を活かした柔軟な構想",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "白は 5.d4 で中央を開くか、5.d3 でジオコ・ピアニッシモに合流します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-greco-attack"
+      ],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-5d4",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+      "positionKey": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq -",
+      "sideToMove": "b",
+      "moveNumber": 5,
+      "incomingMoves": [
+        "d2d4"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-5exd4",
+          "uci": "e5d4",
+          "san": "exd4",
+          "nextPositionId": "pos-it-5exd4",
+          "moveClassification": "mainline",
+          "explanation": "中央のポーンを解消し、6.cxd4 Bb4+ からの活動的な展開を狙います。",
+          "strategicPurpose": "中央の圧力緩和",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "黒は 5...exd4 が必須。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-5exd4",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "positionKey": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 6,
+      "incomingMoves": [
+        "e5d4"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-6cxd4",
+          "uci": "c3d4",
+          "san": "cxd4",
+          "nextPositionId": "pos-it-6cxd4",
+          "moveClassification": "mainline",
+          "explanation": "理想的な e4-d4 センターを築き、c5 のビショップを再び攻撃します。",
+          "strategicPurpose": "強い中央ポーンセンターの確立",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "6.cxd4（または 6.e5）で激しい攻防へ入ります。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-6cxd4",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+      "positionKey": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq -",
+      "sideToMove": "b",
+      "moveNumber": 6,
+      "incomingMoves": [
+        "c3d4"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-6bb4",
+          "uci": "c5b4",
+          "san": "Bb4+",
+          "nextPositionId": "pos-it-6bb4",
+          "moveClassification": "mainline",
+          "explanation": "チェックをかけながらテンポを奪い、e4 ポーンへの圧力を維持します。",
+          "strategicPurpose": "テンポ確保と中央反撃（Nxe4 の脅威）",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": [
+            "trap-italian-greco-attack"
+          ]
+        }
+      ],
+      "strategicExplanation": "黒は 6...Bb4+ でチェックを入れて展開を続けます。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-greco-attack"
+      ],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-6bb4",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+      "positionKey": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 7,
+      "incomingMoves": [
+        "c5b4"
+      ],
+      "candidateMoves": [],
+      "strategicExplanation": "7.Nc3 Nxe4 8.O-O のグレコ・アタックなど鋭い戦術局面へ繋がります。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-4d3",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+      "positionKey": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq -",
+      "sideToMove": "b",
+      "moveNumber": 4,
+      "incomingMoves": [
+        "d2d3"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-4d3-nf6",
+          "uci": "g8f6",
+          "san": "Nf6",
+          "nextPositionId": "pos-it-4d3-nf6",
+          "moveClassification": "mainline",
+          "explanation": "自然にキングサイドを展開します。",
+          "strategicPurpose": "迅速なキャスリング準備",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "黒は 4...Nf6 で自然に展開します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-4d3-nf6",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+      "positionKey": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 5,
+      "incomingMoves": [
+        "g8f6"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-4d3-5c3",
+          "uci": "c2c3",
+          "san": "c3",
+          "nextPositionId": "pos-it-pianissimo-transposition",
+          "moveClassification": "mainline",
+          "explanation": "d4 突きの可能性を残しつつ b4 への侵入も防ぎます。4.c3 Nf6 5.d3 と同一局面へ合流します。",
+          "strategicPurpose": "トランスポジションによる柔軟な移行",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "ここで白が 5.c3 と指すと、4.c3 Nf6 5.d3 と完全に同一局面（トランスポジション）へ合流します！",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-pianissimo-transposition",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+      "positionKey": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq -",
+      "sideToMove": "b",
+      "moveNumber": 5,
+      "incomingMoves": [
+        "d2d3",
+        "c2c3"
+      ],
+      "candidateMoves": [],
+      "strategicExplanation": "【トランスポジション合流局面】4.c3 Nf6 5.d3 と 4.d3 Nf6 5.c3 が完全に同じ positionKey で合流します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": [
+        "k-opn-pln-it-pianissimo"
+      ]
+    },
+    {
+      "positionId": "pos-it-3nf6",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "positionKey": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 4,
+      "incomingMoves": [
+        "g8f6"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-4ng5",
+          "uci": "f3g5",
+          "san": "Ng5",
+          "nextPositionId": "pos-it-4ng5",
+          "moveClassification": "recommended",
+          "explanation": "ビショップとナイトの2枚で f7 を直接攻撃し、黒に正確な防御を要求します。",
+          "strategicPurpose": "f7 の弱点を突く直接攻撃",
+          "tacticalPurpose": "d5 で遮断させて中央のポーンを争う",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": [
+            "trap-italian-fried-liver",
+            "trap-italian-traxler"
+          ]
+        },
+        {
+          "moveId": "mv-it-3nf6-4d4",
+          "uci": "d2d4",
+          "san": "d4",
+          "nextPositionId": "pos-it-4d4",
+          "moveClassification": "recommended",
+          "explanation": "中央を開放し、5.O-O からの e ファイル攻撃や 5.e5 を狙う健全な攻撃方針です。",
+          "strategicPurpose": "迅速なキャスリングと中央ファイル開放",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": [
+            "trap-italian-two-knights-center"
+          ]
+        }
+      ],
+      "strategicExplanation": "白は 4.Ng5（鋭い f7 攻撃）、4.d4（中央開放）、4.d3（堅実）を選べます。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-fried-liver",
+        "trap-italian-traxler",
+        "trap-italian-two-knights-center"
+      ],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-4ng5",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+      "positionKey": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq -",
+      "sideToMove": "b",
+      "moveNumber": 4,
+      "incomingMoves": [
+        "f3g5"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-4ng5-d5",
+          "uci": "d7d5",
+          "san": "d5",
+          "nextPositionId": "pos-it-4ng5-d5",
+          "moveClassification": "mainline",
+          "explanation": "c4 ビショップの斜線を遮り、f7 への圧力を断つ唯一健全な主力手です。",
+          "strategicPurpose": "斜線の遮断と展開の加速",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        },
+        {
+          "moveId": "mv-it-4bc5-traxler",
+          "uci": "f8c5",
+          "san": "Bc5",
+          "nextPositionId": "pos-it-4bc5-traxler",
+          "moveClassification": "practical",
+          "explanation": "f7 を無視して f2 へ反撃する超攻撃的カウンターギャンビット（トラクスラー）。正確な 5.Bxf7+! には白優勢ですが実戦で厄介です。",
+          "strategicPurpose": "f2 を標的としたカウンター攻撃",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": [
+            "trap-italian-traxler"
+          ]
+        }
+      ],
+      "strategicExplanation": "黒の最善は 4...d5（遮断）。4...Bc5!? は鋭いがリスクのあるトラクスラーです。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-4ng5-d5",
+      "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+      "positionKey": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 5,
+      "incomingMoves": [
+        "d7d5"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-5exd5",
+          "uci": "e4d5",
+          "san": "exd5",
+          "nextPositionId": "pos-it-5exd5",
+          "moveClassification": "mainline",
+          "explanation": "ポーンを得つつ d5 への取り返しを誘います。",
+          "strategicPurpose": "ポーン得と主導権確保",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        }
+      ],
+      "strategicExplanation": "白は 5.exd5 で取ります。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-5exd5",
+      "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+      "positionKey": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq -",
+      "sideToMove": "b",
+      "moveNumber": 5,
+      "incomingMoves": [
+        "e4d5"
+      ],
+      "candidateMoves": [
+        {
+          "moveId": "mv-it-5na5",
+          "uci": "c6a5",
+          "san": "Na5",
+          "nextPositionId": "pos-it-5na5",
+          "moveClassification": "mainline",
+          "explanation": "c4 ビショップをテンポよく攻撃し、ポーン犠牲の代償として圧倒的な展開と主導権を得ます（ポレリオ防御）。",
+          "strategicPurpose": "フライドリバー回避と積極的カウンタープレイ",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": []
+        },
+        {
+          "moveId": "mv-it-5nxd5",
+          "uci": "f6d5",
+          "san": "Nxd5",
+          "nextPositionId": "pos-it-5nxd5",
+          "moveClassification": "trap-blunder",
+          "explanation": "自然に見える取り返しですが、6.Nxf7! Kxf7 7.Qf3+ で d5 ナイトが狙われる危険なミス（フライドリバー）です。",
+          "strategicPurpose": "罠にはまる典型的なミス",
+          "tacticalPurpose": "6.Nxf7! のナイト犠牲を受ける",
+          "alternativeMoveIds": [],
+          "relatedTrapIds": [
+            "trap-italian-fried-liver"
+          ]
+        }
+      ],
+      "strategicExplanation": "ここで 5...Nxd5?! と取り返すとフライドリバー・アタック（6.Nxf7!）にかかります。最善は 5...Na5! です。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [
+        "trap-italian-fried-liver"
+      ],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-5na5",
+      "fen": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6",
+      "positionKey": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 6,
+      "incomingMoves": [
+        "c6a5"
+      ],
+      "candidateMoves": [],
+      "strategicExplanation": "イタリアンゲームの重要局面です。中央支配と駒の連携を意識します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-5nxd5",
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+      "positionKey": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 6,
+      "incomingMoves": [
+        "f6d5"
+      ],
+      "candidateMoves": [],
+      "strategicExplanation": "イタリアンゲームの重要局面です。中央支配と駒の連携を意識します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-4bc5-traxler",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 6 5",
+      "positionKey": "r1bqk2r/pppp1ppp/2n2n2/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 5,
+      "incomingMoves": [
+        "f8c5"
+      ],
+      "candidateMoves": [],
+      "strategicExplanation": "イタリアンゲームの重要局面です。中央支配と駒の連携を意識します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-4d4",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+      "positionKey": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq -",
+      "sideToMove": "b",
+      "moveNumber": 4,
+      "incomingMoves": [
+        "d2d4"
+      ],
+      "candidateMoves": [],
+      "strategicExplanation": "イタリアンゲームの重要局面です。中央支配と駒の連携を意識します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-3be7",
+      "fen": "r1bqk1nr/ppppbppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "positionKey": "r1bqk1nr/ppppbppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 4,
+      "incomingMoves": [
+        "f8e7"
+      ],
+      "candidateMoves": [],
+      "strategicExplanation": "イタリアンゲームの重要局面です。中央支配と駒の連携を意識します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-3nd4",
+      "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "positionKey": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 4,
+      "incomingMoves": [
+        "c6d4"
+      ],
+      "candidateMoves": [],
+      "strategicExplanation": "イタリアンゲームの重要局面です。中央支配と駒の連携を意識します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-3h6",
+      "fen": "r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+      "positionKey": "r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 4,
+      "incomingMoves": [
+        "h7h6"
+      ],
+      "candidateMoves": [],
+      "strategicExplanation": "イタリアンゲームの重要局面です。中央支配と駒の連携を意識します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    },
+    {
+      "positionId": "pos-it-3g6",
+      "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+      "positionKey": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+      "sideToMove": "w",
+      "moveNumber": 4,
+      "incomingMoves": [
+        "g7g6"
+      ],
+      "candidateMoves": [],
+      "strategicExplanation": "イタリアンゲームの重要局面です。中央支配と駒の連携を意識します。",
+      "typicalPlans": {
+        "white": [
+          "中央の d4 突きや c3-d3 の組み立て",
+          "キングサイドへの早めのキャスリング"
+        ],
+        "black": [
+          "f7 の弱点を意識した展開",
+          "d5 での反撃または d6 の堅実な守り"
+        ]
+      },
+      "pawnStructureTags": [
+        "e4-e5",
+        "open-game"
+      ],
+      "relatedTrapIds": [],
+      "knowledgeIds": []
+    }
+  ],
+  "verification": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "sourceVerified": true,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "validatedAt": "2026-12-22",
+    "notes": "chess.js にて全 FEN・全合法手・トランスポジション positionKey を自動生成・検証済み。人間レビュー未実施。"
+  }
+}

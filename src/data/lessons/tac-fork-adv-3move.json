@@ -240,7 +240,22 @@
       "skillTags": [
         "fork.advanced.multimove",
         "fork.advanced.combination"
-      ]
+      ],
+      "patternId": "pat-fork-018",
+      "variantId": "v1",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork",
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-018"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fa3m-2-pin-black",
@@ -339,7 +354,21 @@
       "skillTags": [
         "fork.advanced.multimove",
         "fork.advanced.combination"
-      ]
+      ],
+      "patternId": "pat-fork-018",
+      "variantId": "v2",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-018"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fa3m-3-c8-decoy",
@@ -423,7 +452,22 @@
       "skillTags": [
         "fork.advanced.multimove",
         "fork.setup.decoy"
-      ]
+      ],
+      "patternId": "pat-fork-019",
+      "variantId": "v1",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork",
+        "attraction"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-019"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fa3m-4-left-pin",
@@ -504,7 +548,21 @@
       "skillTags": [
         "fork.advanced.multimove",
         "fork.advanced.branches"
-      ]
+      ],
+      "patternId": "pat-fork-020",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-020"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

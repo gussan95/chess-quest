@@ -216,7 +216,22 @@
       "skillTags": [
         "fork.advanced.combination",
         "fork.advanced.multimove"
-      ]
+      ],
+      "patternId": "pat-fork-018",
+      "variantId": "v5",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork",
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-018"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fac-2-mid-black-3m",
@@ -316,7 +331,22 @@
       "skillTags": [
         "fork.advanced.combination",
         "fork.advanced.multimove"
-      ]
+      ],
+      "patternId": "pat-fork-018",
+      "variantId": "v6",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork",
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-018"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fac-3-black-c-file",
@@ -410,7 +440,22 @@
       "skillTags": [
         "fork.advanced.combination",
         "fork.advanced.multimove"
-      ]
+      ],
+      "patternId": "pat-fork-018",
+      "variantId": "v7",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork",
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-018"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fac-4-concept-combo",
@@ -474,7 +519,22 @@
       "skillTags": [
         "fork.advanced.combination",
         "fork.condition.false_positive"
-      ]
+      ],
+      "patternId": "pat-fork-022",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-022"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

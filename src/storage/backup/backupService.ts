@@ -20,6 +20,7 @@ export type BackupImportResult =
         questionAttempts: number;
         lessonSessions: number;
         masteryAssessments: number;
+        knowledgeProgress: number;
         reviewQueue: number;
         games: number;
         analyses: number;
@@ -98,6 +99,7 @@ export async function exportAllData(database: ChessQuestDB = defaultDb): Promise
       database.questionAttempts,
       database.lessonSessions,
       database.masteryAssessments,
+      database.knowledgeProgress,
       database.reviewQueue,
       database.games,
       database.analyses,
@@ -112,6 +114,7 @@ export async function exportAllData(database: ChessQuestDB = defaultDb): Promise
         questionAttempts,
         lessonSessions,
         masteryAssessments,
+        knowledgeProgress,
         reviewQueue,
         games,
         analyses,
@@ -124,6 +127,7 @@ export async function exportAllData(database: ChessQuestDB = defaultDb): Promise
         database.questionAttempts.toArray(),
         database.lessonSessions.toArray(),
         database.masteryAssessments.toArray(),
+        database.knowledgeProgress.toArray(),
         database.reviewQueue.toArray(),
         database.games.toArray(),
         database.analyses.toArray(),
@@ -134,7 +138,7 @@ export async function exportAllData(database: ChessQuestDB = defaultDb): Promise
 
       const payload: BackupEnvelope = {
         app: 'chess-quest',
-        backupFormatVersion: 3,
+        backupFormatVersion: 4,
         dbSchemaVersion: CURRENT_DB_SCHEMA_VERSION,
         exportedAt: new Date().toISOString(),
         tables: {
@@ -143,6 +147,7 @@ export async function exportAllData(database: ChessQuestDB = defaultDb): Promise
           questionAttempts,
           lessonSessions,
           masteryAssessments,
+          knowledgeProgress,
           reviewQueue,
           games,
           analyses,
@@ -187,6 +192,7 @@ export async function importBackupData(
         database.questionAttempts,
         database.lessonSessions,
         database.masteryAssessments,
+        database.knowledgeProgress,
         database.reviewQueue,
         database.games,
         database.analyses,
@@ -202,6 +208,7 @@ export async function importBackupData(
             database.questionAttempts.clear(),
             database.lessonSessions.clear(),
             database.masteryAssessments.clear(),
+            database.knowledgeProgress.clear(),
             database.reviewQueue.clear(),
             database.games.clear(),
             database.analyses.clear(),
@@ -218,6 +225,7 @@ export async function importBackupData(
             ),
             database.lessonSessions.bulkPut(normalizedSessions),
             database.masteryAssessments.bulkPut(tables.masteryAssessments),
+            database.knowledgeProgress.bulkPut(tables.knowledgeProgress ?? []),
             database.reviewQueue.bulkPut(tables.reviewQueue),
             database.games.bulkPut(tables.games),
             database.analyses.bulkPut(tables.analyses),
@@ -272,6 +280,13 @@ export async function importBackupData(
           const existingMa = await database.masteryAssessments.get(ma.assessmentId);
           if (!existingMa || ma.completedAt >= existingMa.completedAt) {
             await database.masteryAssessments.put(ma);
+          }
+        }
+
+        for (const kp of tables.knowledgeProgress ?? []) {
+          const existingKp = await database.knowledgeProgress.get(kp.knowledgeId);
+          if (!existingKp || kp.updatedAt >= existingKp.updatedAt) {
+            await database.knowledgeProgress.put(kp);
           }
         }
 
@@ -342,6 +357,7 @@ export async function importBackupData(
         questionAttempts: tables.questionAttempts.length,
         lessonSessions: tables.lessonSessions.length,
         masteryAssessments: tables.masteryAssessments.length,
+        knowledgeProgress: (tables.knowledgeProgress ?? []).length,
         reviewQueue: tables.reviewQueue.length,
         games: tables.games.length,
         analyses: tables.analyses.length,

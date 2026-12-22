@@ -1,0 +1,125 @@
+{
+  "trapId": "trap-italian-greco-attack",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "nameJa": "グレコ・アタック（中央突破の罠）",
+  "nameEn": "Greco Attack",
+  "aliases": [
+    "ジオコ・ピアノ 中央突破"
+  ],
+  "summary": "ジオコ・ピアノの健全な主流手順から、7...Nxe4 に対して 8.O-O! の犠牲を放ち e ファイルと f7 を一気に攻略する古典的戦術です。",
+  "relatedOpeningIds": [
+    "opn-italian"
+  ],
+  "relatedVariationIds": [
+    "var-it-giuoco-piano-w",
+    "var-it-giuoco-piano-b"
+  ],
+  "relatedLessonIds": [
+    "opn-italian-giuoco-piano-w",
+    "opn-italian-giuoco-piano-b"
+  ],
+  "side": "w",
+  "startingPositionId": "pos-it-6cxd4",
+  "startingFen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+  "mechanismExplanation": "黒が 6...Bb4+ 7.Nc3 Nxe4 と e4 ポーンを取った際、白は 8.O-O! で c3 ナイトのピンを解除します。ここで黒が欲張って 8...Nxc3 9.bxc3 Bxc3?? と取ると、10.Qb3! や 10.Ba3! で黒キングのキャスリングを完全に封じて決定打になります。",
+  "setupLines": [
+    {
+      "lineId": "line-gr-setup",
+      "label": "主流手順からの導入（6...Bb4+ 7.Nc3）",
+      "description": "健全なジオコ・ピアノの展開でありながら、黒に罠への警戒を強います。",
+      "startFen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+      "movesUci": [
+        "c5b4",
+        "b1c3",
+        "f6e4",
+        "e1g1"
+      ],
+      "moveComments": {
+        "1": "6...Bb4+ — 主流のチェック。",
+        "2": "7.Nc3 — e4 を差し出すように見える展開。",
+        "4": "8.O-O! — ピンを解除しつつ攻撃準備完了。"
+      }
+    }
+  ],
+  "triggerConditions": [
+    "黒が 8...Bxc3? や 9...Bxc3?? と欲張って駒を取る",
+    "黒キングがまだ中央に残っている"
+  ],
+  "baitMoves": [
+    "b1c3"
+  ],
+  "opponentMistakes": [
+    {
+      "uci": "b4c3",
+      "san": "Bxc3",
+      "reason": "9.d5! のグレコ・アタックを受けると黒キングが中央に閉じ込められます。"
+    }
+  ],
+  "punishmentLines": [
+    {
+      "lineId": "line-gr-punish",
+      "label": "9.d5! による反撃（8...Bxc3?）",
+      "description": "d5 突きで c6 ナイトを突き、e ファイルと f7 を一気に攻略します。",
+      "startFen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+      "movesUci": [
+        "c5b4",
+        "b1c3",
+        "f6e4",
+        "e1g1",
+        "b4c3",
+        "d4d5"
+      ],
+      "moveComments": {
+        "5": "8...Bxc3? — 白の狙いにはまる交換。",
+        "6": "9.d5! — ナイトを攻撃して展開で圧倒するグレコの名手。"
+      },
+      "evalNote": "白の攻撃が極めて強力"
+    }
+  ],
+  "correctDefenses": [
+    {
+      "lineId": "line-gr-def",
+      "label": "黒の健全回避（8...Nxc3 9.bxc3 d5!）",
+      "description": "c3 のビショップで欲張らず 9...d5! と中央で反撃するか、8...Bxc3 9.d5 Bf6 と退避してキャスリングを急ぎます。",
+      "startFen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+      "movesUci": [
+        "c5b4",
+        "b1c3",
+        "f6e4",
+        "e1g1",
+        "e4c3",
+        "b2c3",
+        "d7d5"
+      ],
+      "moveComments": {
+        "5": "8...Nxc3 — ナイトを整理する。",
+        "7": "9...d5! — c4 ビショップを突き、中央の主導権を分かち合う。"
+      },
+      "evalNote": "複雑な互角の攻防"
+    }
+  ],
+  "fallbackPlans": [
+    "9...d5! で回避されたら 10.cxb4 dxc4 11.Re1+ で黒キングの安全を継続的に突く"
+  ],
+  "tacticalMotifs": [
+    "pin",
+    "sacrifice",
+    "discovered-attack"
+  ],
+  "riskClassification": "sound",
+  "riskExplanation": "7.Nc3 と 8.O-O はいずれもジオコ・ピアノの完全に健全な主流定跡であり、相手が正確に受けても白に不利がない「健全（定跡内）」な戦術です。",
+  "difficultyLevel": 3,
+  "knowledgeIds": [
+    "k-trap-set-gr",
+    "k-trap-def-gr"
+  ],
+  "verificationMetadata": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "notes": "chess.js で全手順合法性を検証済み。人間レビュー未実施。"
+  }
+}

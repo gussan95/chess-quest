@@ -215,7 +215,21 @@
         "fork",
         "knight",
         "royal"
-      ]
+      ],
+      "patternId": "pat-fork-044",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-044"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-nf-2-same-color-why",
@@ -282,7 +296,21 @@
         "fork",
         "knight",
         "concept"
-      ]
+      ],
+      "patternId": "pat-fork-045",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-045"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-nf-3-practical-family",
@@ -333,7 +361,21 @@
         "fork",
         "knight",
         "practical"
-      ]
+      ],
+      "patternId": "pat-fork-044",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-044"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-nf-4-nocheck-qr",
@@ -386,7 +428,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は白がクイーン損の偏った局面だったため均等局面へ差し替え"
+      "invalidationNote": "旧版は白がクイーン損の偏った局面だったため均等局面へ差し替え",
+      "patternId": "pat-fork-025",
+      "variantId": "v5",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-025"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-nf-5-f7-royal",
@@ -439,7 +495,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は Rxd8 による直接クイーン獲得が存在したため、フォークが唯一解の局面へ差し替え"
+      "invalidationNote": "旧版は Rxd8 による直接クイーン獲得が存在したため、フォークが唯一解の局面へ差し替え",
+      "patternId": "pat-fork-025",
+      "variantId": "v6",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-025"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-nf-6-black-royal",
@@ -489,7 +559,21 @@
         "fork",
         "knight",
         "black"
-      ]
+      ],
+      "patternId": "pat-fork-044",
+      "variantId": "v3",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-044"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

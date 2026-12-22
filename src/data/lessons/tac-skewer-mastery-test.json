@@ -168,7 +168,21 @@
       ],
       "skillTags": [
         "skewer.absolute.attack"
-      ]
+      ],
+      "patternId": "pat-skewer-092",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "skewer"
+      ],
+      "knowledgeIds": [
+        "k-tac-skewer-092"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skm-abs-2",
@@ -203,7 +217,21 @@
       ],
       "skillTags": [
         "skewer.absolute.attack"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-073",
+      "variantId": "v5",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-073"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skm-abs-3",
@@ -237,7 +265,21 @@
       ],
       "skillTags": [
         "skewer.absolute.attack"
-      ]
+      ],
+      "patternId": "pat-skewer-093",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer"
+      ],
+      "knowledgeIds": [
+        "k-tac-skewer-093"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skm-rel-1",
@@ -271,7 +313,21 @@
       ],
       "skillTags": [
         "skewer.relative.attack"
-      ]
+      ],
+      "patternId": "pat-skewer-094",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer"
+      ],
+      "knowledgeIds": [
+        "k-tac-skewer-094"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skm-rel-2",
@@ -306,7 +362,21 @@
       ],
       "skillTags": [
         "skewer.relative.attack"
-      ]
+      ],
+      "patternId": "pat-skewer-095",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer"
+      ],
+      "knowledgeIds": [
+        "k-tac-skewer-095"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skm-def-1",
@@ -349,7 +419,21 @@
       ],
       "skillTags": [
         "skewer.condition.validity"
-      ]
+      ],
+      "patternId": "pat-skewer-096",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer"
+      ],
+      "knowledgeIds": [
+        "k-tac-skewer-096"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-skm-def-2",
@@ -392,7 +476,22 @@
       ],
       "skillTags": [
         "skewer.defense.prevention"
-      ]
+      ],
+      "patternId": "pat-skewer-097",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "skewer",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-skewer-097"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

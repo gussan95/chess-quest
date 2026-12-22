@@ -143,7 +143,21 @@
       ],
       "skillTags": [
         "discovered.check.attack"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-007",
+      "variantId": "v4",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-007"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcm-chk-2",
@@ -178,7 +192,22 @@
       ],
       "skillTags": [
         "discovered.double_check.attack"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-007",
+      "variantId": "v5",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "double-check"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-007"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcm-chk-3",
@@ -212,7 +241,21 @@
       ],
       "skillTags": [
         "discovered.check.attack"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-014",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-014"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcm-att-1",
@@ -247,7 +290,21 @@
       ],
       "skillTags": [
         "discovered.check.attack"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-007",
+      "variantId": "v6",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-007"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcm-att-2",
@@ -281,7 +338,21 @@
       ],
       "skillTags": [
         "discovered.attack.basic"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-009",
+      "variantId": "v3",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-009"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcm-def-1",
@@ -324,7 +395,22 @@
       ],
       "skillTags": [
         "discovered.double_check.attack"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-016",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "double-check"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-016"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcm-def-2",
@@ -367,7 +453,22 @@
       ],
       "skillTags": [
         "discovered.defense.prevention"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-017",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-017"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

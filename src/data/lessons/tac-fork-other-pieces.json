@@ -273,7 +273,21 @@
         "tactics",
         "fork",
         "queen"
-      ]
+      ],
+      "patternId": "pat-fork-056",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-056"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-op-2-queen-d8",
@@ -324,7 +338,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は事前大優勢局面だったため、フォークが唯一の逆転・決定打になる均等局面へ修正"
+      "invalidationNote": "旧版は事前大優勢局面だったため、フォークが唯一の逆転・決定打になる均等局面へ修正",
+      "patternId": "pat-fork-048",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-048"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-op-3-bishop-fork",
@@ -375,7 +403,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版はフォークではなく単なる駒取りだったため、真のビショップフォーク局面へ差し替え"
+      "invalidationNote": "旧版はフォークではなく単なる駒取りだったため、真のビショップフォーク局面へ差し替え",
+      "patternId": "pat-fork-057",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-057"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-op-4-rook-fork",
@@ -425,7 +467,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は Rxb5 の直接獲得が可能だったため、フォークのみ成立する局面へ差し替え"
+      "invalidationNote": "旧版は Rxb5 の直接獲得が可能だったため、フォークのみ成立する局面へ差し替え",
+      "patternId": "pat-fork-048",
+      "variantId": "v3",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-048"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-op-5-king-fork",
@@ -476,7 +532,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は 40... Ne6+ でフォークが回避される不備局面だったため差し替え"
+      "invalidationNote": "旧版は 40... Ne6+ でフォークが回避される不備局面だったため差し替え",
+      "patternId": "pat-fork-038",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-038"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-op-6-compare-choice",
@@ -528,7 +598,21 @@
         "tactics",
         "fork",
         "concept"
-      ]
+      ],
+      "patternId": "pat-fork-058",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-058"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

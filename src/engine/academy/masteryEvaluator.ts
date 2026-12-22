@@ -17,14 +17,16 @@ export interface SelectedAssessmentSet {
 
 /**
  * 確認テストの問題プールから出題問題を選出する。
- * - 全受験履歴・関連問題履歴 (`seenQuestionIds`) を参照し、未見問題を最優先で選出する。
+ * - 全受験履歴・関連問題履歴 (`seenQuestionIds`) および既出パターン (`seenPatternIds`) を参照し、
+ *   未見かつ独立した patternId を最優先で選出する。
+ * - 1回の確認テスト内で同じ patternId を重複選出しない（同型不足時のみ補完）。
  * - 未見問題が不足する場合のみ既出問題から補完し、`reusedQuestionIds` / `unseenQuestionIds` に正確に区別する。
- * - 既出問題を未見問題として扱うことは決してない。
  */
 export function selectAssessmentQuestions(
   lesson: Lesson,
   seenQuestionIds: Set<string>,
   rng: () => number = Math.random,
+  seenPatternIds?: Set<string>,
 ): SelectedAssessmentSet {
   const config = lesson.assessmentConfig;
   const allQuestions = lesson.questions;
@@ -38,10 +40,34 @@ export function selectAssessmentQuestions(
     return copy;
   };
 
+  const pickedPatternIds = new Set<string>();
+  const isSeenEffectively = (q: Question): boolean =>
+    seenQuestionIds.has(q.questionId) ||
+    Boolean(q.patternId && seenPatternIds?.has(q.patternId));
+
   const pickFromPool = (pool: Question[], count: number): Question[] => {
-    const unseen = shuffle(pool.filter((q) => !seenQuestionIds.has(q.questionId)));
-    const seen = shuffle(pool.filter((q) => seenQuestionIds.has(q.questionId)));
-    return [...unseen, ...seen].slice(0, count);
+    const unseen = shuffle(pool.filter((q) => !isSeenEffectively(q)));
+    const seen = shuffle(pool.filter((q) => isSeenEffectively(q)));
+
+    const chosen: Question[] = [];
+    const chosenIds = new Set<string>();
+    const tryAdd = (list: Question[], skipDuplicatePattern: boolean) => {
+      for (const q of list) {
+        if (chosen.length >= count) break;
+        if (chosenIds.has(q.questionId)) continue;
+        if (skipDuplicatePattern && q.patternId && pickedPatternIds.has(q.patternId)) continue;
+        chosen.push(q);
+        chosenIds.add(q.questionId);
+        if (q.patternId) pickedPatternIds.add(q.patternId);
+      }
+    };
+
+    // 未見を最優先しつつ、同一テスト内で patternId 重複を避ける（4パス選出）
+    tryAdd(unseen, true);
+    tryAdd(unseen, false);
+    tryAdd(seen, true);
+    tryAdd(seen, false);
+    return chosen;
   };
 
   const selected: Question[] = [];

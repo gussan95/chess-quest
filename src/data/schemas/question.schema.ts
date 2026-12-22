@@ -5,6 +5,7 @@ import {
   FenStringSchema,
   HintsSchema,
   SkillTagSchema,
+  SourceMetadataSchema,
   SquareHighlightSchema,
   SquareSchema,
   StableIdSchema,
@@ -117,6 +118,16 @@ const BaseQuestionFields = {
   /** 旧版履歴を無効評価として区別する理由 */
   invalidationNote: z.string().min(1).optional(),
   source: z.string().optional(),
+  /** Phase 3R/4: 重複管理・計算力・知識単位メタデータ（すべて後方互換オプショナル） */
+  patternId: z.string().min(1).optional(),
+  variantId: z.string().min(1).optional(),
+  requiredCalculationMoves: z.number().int().min(1).optional(),
+  tacticalMotifs: z.array(z.string()).optional(),
+  knowledgeIds: z.array(StableIdSchema).optional(),
+  calculationMode: z
+    .enum(['guided', 'calculate', 'predict-line', 'practical-response'])
+    .optional(),
+  sourceMetadata: SourceMetadataSchema.optional(),
 };
 
 /** Type A: 単一着手問題（複数正解手許容） */

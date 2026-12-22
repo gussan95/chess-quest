@@ -143,7 +143,21 @@
       ],
       "skillTags": [
         "pin.absolute.attack"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-072",
+      "variantId": "v4",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-072"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pm-att-2",
@@ -178,7 +192,21 @@
       ],
       "skillTags": [
         "pin.absolute.attack"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-072",
+      "variantId": "v5",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-072"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pm-att-3",
@@ -213,7 +241,21 @@
       ],
       "skillTags": [
         "pin.absolute.attack"
-      ]
+      ],
+      "patternId": "pat-fork-046",
+      "variantId": "v7",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-046"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pm-combo-1",
@@ -284,7 +326,21 @@
       ],
       "skillTags": [
         "pin.setup.combination"
-      ]
+      ],
+      "patternId": "pat-fork-018",
+      "variantId": "v14",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-018"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pm-combo-2",
@@ -356,7 +412,21 @@
       ],
       "skillTags": [
         "pin.setup.combination"
-      ]
+      ],
+      "patternId": "pat-fork-018",
+      "variantId": "v15",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-018"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pm-def-1",
@@ -399,7 +469,22 @@
       ],
       "skillTags": [
         "pin.defense.prevention"
-      ]
+      ],
+      "patternId": "pat-pin-084",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "pin",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-pin-084"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pm-def-2",
@@ -442,7 +527,21 @@
       ],
       "skillTags": [
         "pin.condition.validity"
-      ]
+      ],
+      "patternId": "pat-pin-085",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-pin-085"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

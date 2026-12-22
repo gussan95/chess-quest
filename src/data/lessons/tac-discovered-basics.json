@@ -166,7 +166,21 @@
       ],
       "skillTags": [
         "discovered.check.attack"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-007",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-007"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcb-2-concept",
@@ -215,7 +229,21 @@
       "skillTags": [
         "discovered.check.attack",
         "discovered.attack.basic"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-008",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-008"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcb-3-diag-check",
@@ -269,7 +297,22 @@
       "skillTags": [
         "discovered.attack.basic",
         "discovered.double_check.attack"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-007",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack",
+        "double-check"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-007"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-dcb-4-noncheck",
@@ -317,7 +360,21 @@
       ],
       "skillTags": [
         "discovered.attack.basic"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-009",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "discovered-attack"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-009"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

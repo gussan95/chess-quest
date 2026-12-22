@@ -199,7 +199,21 @@
         "tactics",
         "fork",
         "conditions"
-      ]
+      ],
+      "patternId": "pat-fork-028",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-028"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-cond-2-countercheck-trap",
@@ -256,7 +270,21 @@
         "fork",
         "conditions",
         "back-rank"
-      ]
+      ],
+      "patternId": "pat-fork-029",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-029"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-cond-3-avoid-fake-fork",
@@ -322,7 +350,21 @@
         "tactics",
         "fork",
         "conditions"
-      ]
+      ],
+      "patternId": "pat-fork-030",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-030"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-cond-4-execute-safe-fork",
@@ -374,7 +416,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は白ビショップ欠損の偏った局面だったため均等局面へ修正"
+      "invalidationNote": "旧版は白ビショップ欠損の偏った局面だったため均等局面へ修正",
+      "patternId": "pat-fork-025",
+      "variantId": "v4",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-025"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-cond-5-find-safe-target",
@@ -423,7 +479,21 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は最善手 14. Re1 や 14. Nc3 の合理別解が未登録だったため追加"
+      "invalidationNote": "旧版は最善手 14. Re1 や 14. Nc3 の合理別解が未登録だったため追加",
+      "patternId": "pat-fork-031",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-031"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-cond-6-black-false-check",
@@ -490,7 +560,22 @@
         "fork",
         "conditions",
         "black"
-      ]
+      ],
+      "patternId": "pat-fork-032",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-032"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

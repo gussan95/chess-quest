@@ -237,7 +237,21 @@
         "tactics",
         "fork",
         "knight"
-      ]
+      ],
+      "patternId": "pat-fork-025",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-025"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fork-basics-why",
@@ -301,7 +315,21 @@
         "tactics",
         "fork",
         "concept"
-      ]
+      ],
+      "patternId": "pat-fork-026",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-026"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fork-ex2-royal",
@@ -365,7 +393,21 @@
         "fork",
         "knight",
         "practical"
-      ]
+      ],
+      "patternId": "pat-fork-025",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-025"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fork-basics-black-rook",
@@ -418,7 +460,21 @@
         "fork",
         "knight",
         "black"
-      ]
+      ],
+      "patternId": "pat-fork-025",
+      "variantId": "v3",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-025"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fork-ex3-queen",
@@ -499,7 +555,22 @@
         "fork",
         "sequence",
         "practical"
-      ]
+      ],
+      "patternId": "pat-fork-027",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork",
+        "attraction"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-027"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

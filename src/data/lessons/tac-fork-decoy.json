@@ -218,7 +218,23 @@
         "fork",
         "decoy",
         "sequence"
-      ]
+      ],
+      "patternId": "pat-fork-033",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork",
+        "attraction",
+        "sacrifice"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-033"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-decoy-2-why-order",
@@ -280,7 +296,25 @@
         "fork",
         "decoy",
         "concept"
-      ]
+      ],
+      "patternId": "pat-fork-034",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork",
+        "attraction",
+        "deflection",
+        "sacrifice",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-034"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-decoy-3-deflect-queen",
@@ -355,7 +389,23 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は相手応手 20... Qxe8 が不合理だったため、完全強制の2手誘導へ差し替え"
+      "invalidationNote": "旧版は相手応手 20... Qxe8 が不合理だったため、完全強制の2手誘導へ差し替え",
+      "patternId": "pat-fork-035",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork",
+        "attraction",
+        "sacrifice"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-035"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-decoy-4-rxe8-ne7",
@@ -426,7 +476,23 @@
         "fork",
         "decoy",
         "sequence"
-      ]
+      ],
+      "patternId": "pat-fork-036",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork",
+        "attraction",
+        "sacrifice"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-036"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-decoy-5-nxd8-black",
@@ -501,7 +567,23 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は相手が Kg2 で回避可能な不合理応手を含んでいたため、完全強制2手誘導へ差し替え"
+      "invalidationNote": "旧版は相手が Kg2 で回避可能な不合理応手を含んでいたため、完全強制2手誘導へ差し替え",
+      "patternId": "pat-fork-037",
+      "variantId": "v1",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork",
+        "attraction",
+        "sacrifice"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-037"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-decoy-6-sac-check-f6",
@@ -575,7 +657,25 @@
       ],
       "questionVersion": 2,
       "invalidatedBeforeVersion": 2,
-      "invalidationNote": "旧版は手順前後でも成立し解説と矛盾していたため、順序必須の完全強制2手誘導へ差し替え"
+      "invalidationNote": "旧版は手順前後でも成立し解説と矛盾していたため、順序必須の完全強制2手誘導へ差し替え",
+      "patternId": "pat-fork-033",
+      "variantId": "v2",
+      "requiredCalculationMoves": 2,
+      "tacticalMotifs": [
+        "fork",
+        "attraction",
+        "deflection",
+        "sacrifice",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-033"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

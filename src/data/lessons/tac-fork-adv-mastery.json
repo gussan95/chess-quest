@@ -169,7 +169,22 @@
       "skillTags": [
         "fork.advanced.multimove",
         "fork.advanced.remove_defender"
-      ]
+      ],
+      "patternId": "pat-fork-019",
+      "variantId": "v2",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-019"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fam-seq-2",
@@ -229,7 +244,23 @@
       "skillTags": [
         "fork.advanced.multimove",
         "fork.advanced.sacrifice_decoy"
-      ]
+      ],
+      "patternId": "pat-fork-019",
+      "variantId": "v3",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork",
+        "attraction",
+        "sacrifice"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-019"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fam-seq-3",
@@ -288,7 +319,22 @@
       "skillTags": [
         "fork.advanced.multimove",
         "fork.advanced.remove_defender"
-      ]
+      ],
+      "patternId": "pat-fork-019",
+      "variantId": "v4",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork",
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-019"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fam-combo-1",
@@ -361,7 +407,21 @@
       "skillTags": [
         "fork.advanced.combination",
         "fork.advanced.branches"
-      ]
+      ],
+      "patternId": "pat-fork-018",
+      "variantId": "v8",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-018"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fam-combo-2",
@@ -435,7 +495,21 @@
       "skillTags": [
         "fork.advanced.combination",
         "fork.advanced.branches"
-      ]
+      ],
+      "patternId": "pat-fork-018",
+      "variantId": "v9",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-018"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fam-judge-1",
@@ -476,7 +550,21 @@
       ],
       "skillTags": [
         "fork.practical.choice"
-      ]
+      ],
+      "patternId": "pat-fork-021",
+      "variantId": "v2",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-021"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-fam-judge-2",
@@ -520,7 +608,21 @@
       ],
       "skillTags": [
         "fork.practical.choice"
-      ]
+      ],
+      "patternId": "pat-fork-023",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "fork"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-023"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

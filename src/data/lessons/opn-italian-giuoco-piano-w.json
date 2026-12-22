@@ -1,0 +1,215 @@
+{
+  "lessonId": "opn-italian-giuoco-piano-w",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-openings",
+  "courseId": "course-opn-italian",
+  "lessonKind": "standard",
+  "title": "ジオコ・ピアノ（白番：4.c3 & 5.d4）",
+  "titleEn": "Giuoco Piano (White)",
+  "description": "黒の 3...Bc5 に対して 4.c3 と 5.d4 で中央を制圧する積極的な白番レパートリーを学びます。",
+  "objectives": [
+    "4.c3 から 5.d4 へ中央を突破する手順と狙いを実践できる。"
+  ],
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "prerequisites": [
+    "opn-italian-intro"
+  ],
+  "tags": [
+    "opening",
+    "italian"
+  ],
+  "skillTags": [
+    "opening.italian.giuoco_piano"
+  ],
+  "side": "w",
+  "steps": [
+    {
+      "stepId": "opn-italian-giuoco-piano-w-step-1",
+      "title": "4.c3 の意味は 5.d4 の準備",
+      "body": "3...Bc5 に対して 4.c3 と指す目的は、ただ守るだけではなく d4 へポーンを進めて強い中央センター（e4-d4）を築くことにあります。",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "orientation": "w",
+      "demoMoves": [
+        "c2c3",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "c3d4",
+        "c5b4"
+      ],
+      "demoMoveComments": {},
+      "arrows": [],
+      "highlights": [],
+      "allowFreeExplore": true
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-it-gpw-1",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "orientation": "w",
+      "instruction": "3...Bc5 の局面から、ジオコ・ピアノの中央突破（4.c3 → 5.d4 → 6.cxd4）を再現してください。",
+      "shortInstruction": "3...Bc5 の局面から、ジオコ・ピアノの中央突破",
+      "explanation": "4.c3 で支えてから 5.d4 と突くことで、6.cxd4 で理想的なセンターを構築できます。",
+      "hints": {
+        "level1": "d4 を支えるポーンを先に出しましょう。",
+        "level2": "c2 の駒に注目しましょう。",
+        "level3": "最初の手は c3（c2c3）です。"
+      },
+      "feedback": {
+        "correct": "正解！定跡手順（c3 → Nf6 → d4 → exd4 → cxd4）を正確に指せました。",
+        "incorrect": "今回のレパートリー手順と異なります。各着手の目的（中央支配・展開・安全）を意識してやり直しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "c2c3",
+          "comment": "c3 が定跡です。",
+          "replies": [
+            {
+              "move": "g8f6",
+              "comment": "相手は Nf6 と応じます。",
+              "next": [
+                {
+                  "move": "d2d4",
+                  "comment": "d4 が定跡です。",
+                  "replies": [
+                    {
+                      "move": "e5d4",
+                      "comment": "相手は exd4 と応じます。",
+                      "next": [
+                        {
+                          "move": "c3d4",
+                          "comment": "cxd4 で手順を正確に再現しました！"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reproduce"
+      ],
+      "questionPurpose": "reproduce-opening",
+      "stepPhase": "guided",
+      "skillTags": [
+        "opening.italian.giuoco_piano"
+      ],
+      "objectiveIds": [
+        "obj-it-gp-w"
+      ],
+      "patternId": "opn-it-gpw-center",
+      "variantId": "v1",
+      "requiredCalculationMoves": 3,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-opn-rsn-it-c3"
+      ],
+      "calculationMode": "guided",
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-it-gpw-2",
+      "role": "check",
+      "type": "multiple-choice",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+      "orientation": "w",
+      "instruction": "4.c3 の主な狙いとして正しいのはどれですか？",
+      "shortInstruction": "着手の目的を選択",
+      "explanation": "4.c3 は b1 ナイトの c3 マスを塞ぐ代償を払ってでも、5.d4 で中央を支配する積極的な一手です。",
+      "hints": {
+        "level1": "序盤の基本原則（中央支配・展開・キング安全・弱点）から考えましょう。"
+      },
+      "feedback": {
+        "correct": "正解！4.c3 は b1 ナイトの c3 マスを塞ぐ代償を払ってでも、5.d4 で中央を支配する積極的な一手です。",
+        "incorrect": "他の選択肢と比較し、中央の制御や次の着手の狙いを考えてみましょう。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "次の 5.d4 で中央に強いポーンセンターを築く準備をするため"
+        },
+        {
+          "id": "b",
+          "label": "b1 のナイトを c3 に展開できなくして守備を固めるため"
+        },
+        {
+          "id": "c",
+          "label": "c ファイルのルークをすぐに活動させるため"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reason"
+      ],
+      "questionPurpose": "understand-threat",
+      "stepPhase": "check",
+      "skillTags": [
+        "opening.italian.giuoco_piano"
+      ],
+      "objectiveIds": [
+        "obj-it-gp-w"
+      ],
+      "patternId": "opn-it-gpw-reason",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-opn-rsn-it-c3"
+      ],
+      "questionVersion": 1
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "opn-italian-giuoco-piano-w-step-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-gpw-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-gpw-2"
+    }
+  ],
+  "verification": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "sourceVerified": true,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "validatedAt": "2026-12-22",
+    "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
+  }
+}

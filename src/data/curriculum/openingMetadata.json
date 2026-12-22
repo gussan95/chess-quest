@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "openings": [
+    {
+      "openingId": "opn-italian",
+      "contentVersion": 1,
+      "nameJa": "イタリアン・ゲーム",
+      "nameEn": "Italian Game",
+      "ecoCodes": [
+        "C50",
+        "C53",
+        "C54",
+        "C55",
+        "C56",
+        "C57"
+      ],
+      "description": "最も歴史が古く教育効果の高いオープンゲーム。f7 の弱点・中央支配・迅速なキャスリング・トランスポジション・代表的なトラップまで体系的に学びます。",
+      "strategicThemes": [
+        "中央支配（e4-d4）",
+        "f7 への圧力",
+        "迅速なキャスリング",
+        "手順前後（トランスポジション）",
+        "カウンターアタック"
+      ],
+      "variationCount": 6,
+      "positionCount": 28,
+      "trapCount": 5,
+      "relatedTrapIds": [
+        "trap-italian-blackburne-shilling",
+        "trap-italian-fried-liver",
+        "trap-italian-traxler",
+        "trap-italian-greco-attack",
+        "trap-italian-two-knights-center"
+      ],
+      "relatedLessonIds": [
+        "opn-italian-principles",
+        "opn-italian-giuoco-piano-w",
+        "opn-italian-giuoco-piano-b",
+        "opn-italian-pianissimo-w",
+        "opn-italian-two-knights",
+        "opn-italian-traps-sidelines"
+      ],
+      "difficultyRange": [
+        2,
+        4
+      ],
+      "sidesAvailable": [
+        "b",
+        "w"
+      ],
+      "verification": {
+        "schemaValidated": true,
+        "rulesValidated": true,
+        "engineValidated": false,
+        "sourceVerified": true,
+        "educationalReviewed": false,
+        "humanReviewed": false,
+        "validatedAt": "2026-12-22",
+        "notes": "chess.js にて全 FEN・全合法手・トランスポジション positionKey を自動生成・検証済み。人間レビュー未実施。"
+      }
+    }
+  ]
+}

@@ -360,6 +360,66 @@
       "label": "戦術なし・基本善手の判断",
       "description": "派手な戦術に飛びつかず、単純な駒取りや安全手を選ぶ冷静な判断力。",
       "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "calc.multimove.sacrifice",
+      "label": "5手以上の駒犠牲計算",
+      "description": "駒の犠牲を含む5手先以上の読み切り能力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "calc.multimove.combination",
+      "label": "5手以上の複合戦術",
+      "description": "複数の戦術モチーフを組み合わせた長手順の計算力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "calc.multimove.defense",
+      "label": "応手予測と防御計算",
+      "description": "相手の最善応手を予測しながら受け切る計算力。",
+      "categoryId": "cat-defense"
+    },
+    {
+      "tagId": "calc.multimove.deep_endgame",
+      "label": "超長手順の終盤・メイト計算",
+      "description": "5〜7手先のチェックメイトやツークツワンクを読み切る力。",
+      "categoryId": "cat-tactics"
+    },
+    {
+      "tagId": "opening.italian.principles",
+      "label": "イタリアンゲームの基本原理",
+      "description": "e4-e5 から Bc4 で f7 を狙いながら中央展開と安全を両立する原理。",
+      "categoryId": "cat-opening"
+    },
+    {
+      "tagId": "opening.italian.giuoco_piano",
+      "label": "ジオコ・ピアノ",
+      "description": "3...Bc5 に対し 4.c3 と 5.d4 で中央を制圧する本格定跡。",
+      "categoryId": "cat-opening"
+    },
+    {
+      "tagId": "opening.italian.pianissimo",
+      "label": "ジオコ・ピアニッシモ",
+      "description": "d3・c3 を組み合わせて静かに駒を改善する戦略的システム。",
+      "categoryId": "cat-opening"
+    },
+    {
+      "tagId": "opening.italian.two_knights",
+      "label": "ツーナイツディフェンス",
+      "description": "3...Nf6 で e4 を反撃する鋭い展開と 4.Ng5 / 4.d4 の攻防。",
+      "categoryId": "cat-opening"
+    },
+    {
+      "tagId": "opening.italian.sidelines",
+      "label": "イタリアン定跡外・トラップ対応",
+      "description": "変則手や罠に対して健全な原則で対処・反撃する力。",
+      "categoryId": "cat-opening"
+    },
+    {
+      "tagId": "trap.italian.defense",
+      "label": "イタリアン系トラップの防御",
+      "description": "ブラックバーン・フライドリバー・トラクスラー等の罠を見抜き回避する力。",
+      "categoryId": "cat-defense"
     }
   ]
 }

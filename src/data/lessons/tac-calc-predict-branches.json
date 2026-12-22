@@ -1,0 +1,782 @@
+{
+  "lessonId": "tac-calc-predict-branches",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-tactics",
+  "courseId": "course-tactics-calculation",
+  "lessonKind": "standard",
+  "title": "手順予測モード（応手・防御の読み）",
+  "titleEn": "Line Prediction & Defensive Calculation",
+  "description": "自分の最善手だけでなく「相手の最善応手」も交互に盤面上で入力する手順予測モードで、防御と正確な応手予測を鍛えます。",
+  "objectives": [
+    "自分の着手と相手の最善応手を交互に予測し、正確な手順を構築できる。"
+  ],
+  "difficulty": "advanced",
+  "difficultyLevel": 4,
+  "prerequisites": [
+    "tac-fork-adv-mastery"
+  ],
+  "tags": [
+    "calculation",
+    "multimove",
+    "lichess-cc0"
+  ],
+  "skillTags": [
+    "calc.multimove.defense",
+    "mixed.tactics.defense"
+  ],
+  "hideThemeLabel": true,
+  "steps": [
+    {
+      "stepId": "tac-calc-predict-branches-step-1",
+      "title": "手順予測モードの進め方",
+      "body": "このレッスンでは相手が自動で指しません。あなたの手を指した後、続けて「相手の最も強い応手」もあなた自身が盤面で入力してください。相手の視点を切り替えることで、実戦での見落としを劇的に減らせます。",
+      "fen": "8/8/p4p2/5k2/1P4PP/5P1K/2P1b3/8 b - - 0 44",
+      "orientation": "b",
+      "demoMoves": [],
+      "demoMoveComments": {},
+      "arrows": [],
+      "highlights": [],
+      "allowFreeExplore": true
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-calc-prd-1",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "8/8/p4p2/5k2/1P5P/5P1K/2P1b1P1/8 w - - 3 44",
+      "orientation": "b",
+      "initialOpponentMove": "g2g4",
+      "instruction": "相手が g4+ と指しました。黒側の最善手と、それに対する相手の最善応手の両方を交互に予測入力してください（全 4 手）。",
+      "shortInstruction": "自分手と相手応手を予測（4手）",
+      "explanation": "【Lichess実戦問題 #05Sxp / Rating 1700】モチーフ：ビショップエンドゲーム・正確な防御手・エンドゲーム。正解手順は Kf4 → h5 → Bxf3 → Kh4 → Bxg4 → h6 → Bf5 です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 141cp）を確認済みです。",
+      "hints": {
+        "level1": "相手の直前の手 g4+ によって弱まったマスや、強制的に応手を限定できる手を探しましょう。",
+        "level2": "最初に着目すべき駒は f5 付近にあります。",
+        "level3": "初手は Kf4（f5f4）です。"
+      },
+      "feedback": {
+        "correct": "正解！ビショップエンドゲーム・正確な防御手・エンドゲーム の手順（Kf4 → h5 → Bxf3 → Kh4 → Bxg4 → h6 → Bf5）を正確に読み切りました。",
+        "incorrect": "この手では優勢を逃します。4 手先の応手まで比較して再検討しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "f5f4",
+          "comment": "Kf4 が正確な継続手です。",
+          "replies": [
+            {
+              "move": "h4h5",
+              "comment": "相手は h5 と応じます。",
+              "next": [
+                {
+                  "move": "e2f3",
+                  "comment": "Bxf3 が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "h3h4",
+                      "comment": "相手は Kh4 と応じます。",
+                      "next": [
+                        {
+                          "move": "f3g4",
+                          "comment": "Bxg4 が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "h5h6",
+                              "comment": "相手は h6 と応じます。",
+                              "next": [
+                                {
+                                  "move": "g4f5",
+                                  "comment": "Bf5 まで正確に読み切りました！"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "advantage",
+        "bishopEndgame",
+        "defensiveMove"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "defense",
+      "skillTags": [
+        "calc.multimove.defense",
+        "mixed.tactics.defense"
+      ],
+      "objectiveIds": [
+        "obj-calc-predict"
+      ],
+      "patternId": "lichess-calc-05Sxp",
+      "variantId": "v1",
+      "requiredCalculationMoves": 4,
+      "tacticalMotifs": [
+        "advantage",
+        "bishopEndgame",
+        "defensiveMove",
+        "endgame",
+        "veryLong"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-05sxp"
+      ],
+      "calculationMode": "predict-line",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #05Sxp",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "05Sxp",
+        "gameUrl": "https://lichess.org/game/gad1hZd3#87",
+        "rating": 1700,
+        "themes": [
+          "advantage",
+          "bishopEndgame",
+          "defensiveMove",
+          "endgame",
+          "veryLong"
+        ]
+      },
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-calc-prd-2",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "2k3rr/pp1q1p2/3p1p2/1p1N4/1P1QP2p/P4b2/2P2PPP/R4RK1 w - - 2 20",
+      "orientation": "b",
+      "initialOpponentMove": "g2g3",
+      "instruction": "相手が g3 と指しました。黒側の最善手と、それに対する相手の最善応手の両方を交互に予測入力してください（全 4 手）。",
+      "shortInstruction": "自分手と相手応手を予測（4手）",
+      "explanation": "【Lichess実戦問題 #01kKD / Rating 1831】モチーフ：正確な防御手・ミドルゲーム。正解手順は Qh3 → Qc3+ → Kb8 → Qc7+ → Ka8 → Qd8+ → Rxd8 です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 152cp）を確認済みです。",
+      "hints": {
+        "level1": "相手の直前の手 g3 によって弱まったマスや、強制的に応手を限定できる手を探しましょう。",
+        "level2": "最初に着目すべき駒は d7 付近にあります。",
+        "level3": "初手は Qh3（d7h3）です。"
+      },
+      "feedback": {
+        "correct": "正解！正確な防御手・ミドルゲーム の手順（Qh3 → Qc3+ → Kb8 → Qc7+ → Ka8 → Qd8+ → Rxd8）を正確に読み切りました。",
+        "incorrect": "この手では優勢を逃します。4 手先の応手まで比較して再検討しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "d7h3",
+          "comment": "Qh3 が正確な継続手です。",
+          "replies": [
+            {
+              "move": "d4c3",
+              "comment": "相手は Qc3+ と応じます。",
+              "next": [
+                {
+                  "move": "c8b8",
+                  "comment": "Kb8 が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "c3c7",
+                      "comment": "相手は Qc7+ と応じます。",
+                      "next": [
+                        {
+                          "move": "b8a8",
+                          "comment": "Ka8 が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "c7d8",
+                              "comment": "相手は Qd8+ と応じます。",
+                              "next": [
+                                {
+                                  "move": "g8d8",
+                                  "comment": "Rxd8 まで正確に読み切りました！"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "crushing",
+        "defensiveMove",
+        "middlegame"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "defense",
+      "skillTags": [
+        "calc.multimove.defense",
+        "mixed.tactics.defense"
+      ],
+      "objectiveIds": [
+        "obj-calc-predict"
+      ],
+      "patternId": "lichess-calc-01kKD",
+      "variantId": "v1",
+      "requiredCalculationMoves": 4,
+      "tacticalMotifs": [
+        "crushing",
+        "defensiveMove",
+        "middlegame",
+        "veryLong"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-01kkd"
+      ],
+      "calculationMode": "predict-line",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #01kKD",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "01kKD",
+        "gameUrl": "https://lichess.org/game/NU6fOwPQ#39",
+        "rating": 1831,
+        "themes": [
+          "crushing",
+          "defensiveMove",
+          "middlegame",
+          "veryLong"
+        ]
+      },
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-calc-prd-3",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "r5k1/pp3ppp/2p1r3/2n1P3/8/1P5q/PBP2P1N/R2QR1K1 w - - 2 20",
+      "orientation": "b",
+      "initialOpponentMove": "e1e3",
+      "instruction": "相手が Re3 と指しました。黒側の最善手と、それに対する相手の最善応手の両方を交互に予測入力してください（全 4 手）。",
+      "shortInstruction": "自分手と相手応手を予測（4手）",
+      "explanation": "【Lichess実戦問題 #03NYL / Rating 1519】モチーフ：正確な防御手・キングサイド攻撃・ミドルゲーム。正解手順は Rg6+ → Rg3 → Rxg3+ → fxg3 → Qxg3+ → Kh1 → Ne4 です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 495cp）を確認済みです。",
+      "hints": {
+        "level1": "相手の直前の手 Re3 によって弱まったマスや、強制的に応手を限定できる手を探しましょう。",
+        "level2": "最初に着目すべき駒は e6 付近にあります。",
+        "level3": "初手は Rg6+（e6g6）です。"
+      },
+      "feedback": {
+        "correct": "正解！正確な防御手・キングサイド攻撃・ミドルゲーム の手順（Rg6+ → Rg3 → Rxg3+ → fxg3 → Qxg3+ → Kh1 → Ne4）を正確に読み切りました。",
+        "incorrect": "この手では優勢を逃します。4 手先の応手まで比較して再検討しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "e6g6",
+          "comment": "Rg6+ が正確な継続手です。",
+          "replies": [
+            {
+              "move": "e3g3",
+              "comment": "相手は Rg3 と応じます。",
+              "next": [
+                {
+                  "move": "g6g3",
+                  "comment": "Rxg3+ が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "f2g3",
+                      "comment": "相手は fxg3 と応じます。",
+                      "next": [
+                        {
+                          "move": "h3g3",
+                          "comment": "Qxg3+ が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "g1h1",
+                              "comment": "相手は Kh1 と応じます。",
+                              "next": [
+                                {
+                                  "move": "c5e4",
+                                  "comment": "Ne4 まで正確に読み切りました！"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "advantage",
+        "defensiveMove",
+        "kingsideAttack"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "defense",
+      "skillTags": [
+        "calc.multimove.defense",
+        "mixed.tactics.defense"
+      ],
+      "objectiveIds": [
+        "obj-calc-predict"
+      ],
+      "patternId": "lichess-calc-03NYL",
+      "variantId": "v1",
+      "requiredCalculationMoves": 4,
+      "tacticalMotifs": [
+        "advantage",
+        "defensiveMove",
+        "kingsideAttack",
+        "middlegame",
+        "veryLong"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-03nyl"
+      ],
+      "calculationMode": "predict-line",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #03NYL",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "03NYL",
+        "gameUrl": "https://lichess.org/game/p0vFFkqG#39",
+        "rating": 1519,
+        "themes": [
+          "advantage",
+          "defensiveMove",
+          "kingsideAttack",
+          "middlegame",
+          "veryLong"
+        ]
+      },
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-calc-prd-4",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "8/pk5p/1pp1Q3/8/3R2P1/P1P1K2n/1qP2r2/8 b - - 1 35",
+      "orientation": "w",
+      "initialOpponentMove": "b2c2",
+      "instruction": "相手が Qxc2 と指しました。白側の最善手と、それに対する相手の最善応手の両方を交互に予測入力してください（全 4 手）。",
+      "shortInstruction": "自分手と相手応手を予測（4手）",
+      "explanation": "【Lichess実戦問題 #00iWt / Rating 1511】モチーフ：そらし（ディフレクション）・エンドゲーム・チェックメイト。正解手順は Rd7+ → Ka6 → Qc4+ → b5 → Qxc6+ → Ka5 → Rxa7# です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 メイト差）を確認済みです。",
+      "hints": {
+        "level1": "相手の直前の手 Qxc2 によって弱まったマスや、強制的に応手を限定できる手を探しましょう。",
+        "level2": "最初に着目すべき駒は d4 付近にあります。",
+        "level3": "初手は Rd7+（d4d7）です。"
+      },
+      "feedback": {
+        "correct": "正解！そらし（ディフレクション）・エンドゲーム・チェックメイト の手順（Rd7+ → Ka6 → Qc4+ → b5 → Qxc6+ → Ka5 → Rxa7#）を正確に読み切りました。",
+        "incorrect": "この手では優勢を逃します。4 手先の応手まで比較して再検討しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "d4d7",
+          "comment": "Rd7+ が正確な継続手です。",
+          "replies": [
+            {
+              "move": "b7a6",
+              "comment": "相手は Ka6 と応じます。",
+              "next": [
+                {
+                  "move": "e6c4",
+                  "comment": "Qc4+ が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "b6b5",
+                      "comment": "相手は b5 と応じます。",
+                      "next": [
+                        {
+                          "move": "c4c6",
+                          "comment": "Qxc6+ が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "a6a5",
+                              "comment": "相手は Ka5 と応じます。",
+                              "next": [
+                                {
+                                  "move": "d7a7",
+                                  "comment": "Rxa7# まで正確に読み切りました！"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "deflection",
+        "endgame",
+        "mate"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "defense",
+      "skillTags": [
+        "calc.multimove.defense",
+        "mixed.tactics.defense"
+      ],
+      "objectiveIds": [
+        "obj-calc-predict"
+      ],
+      "patternId": "lichess-calc-00iWt",
+      "variantId": "v1",
+      "requiredCalculationMoves": 4,
+      "tacticalMotifs": [
+        "deflection",
+        "endgame",
+        "mate",
+        "mateIn4",
+        "veryLong"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-00iwt"
+      ],
+      "calculationMode": "predict-line",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #00iWt",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "00iWt",
+        "gameUrl": "https://lichess.org/game/jcy73kOF/black#70",
+        "rating": 1511,
+        "themes": [
+          "deflection",
+          "endgame",
+          "mate",
+          "mateIn4",
+          "veryLong"
+        ]
+      },
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-calc-prd-5",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "4r1k1/p2Qqpp1/1bp5/5p1p/1P5P/8/PBP2PP1/3R2K1 w - - 0 24",
+      "orientation": "b",
+      "initialOpponentMove": "d7c6",
+      "instruction": "相手が Qxc6 と指しました。黒側の最善手と、それに対する相手の最善応手の両方を交互に予測入力してください（全 4 手）。",
+      "shortInstruction": "自分手と相手応手を予測（4手）",
+      "explanation": "【Lichess実戦問題 #00uL7 / Rating 2226】モチーフ：誘導（アトラクション）・エンドゲーム・フォーク。正解手順は Bxf2+ → Kxf2 → Qe3+ → Kf1 → Qe2+ → Kg1 → Qxd1+ です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 384cp）を確認済みです。",
+      "hints": {
+        "level1": "相手の直前の手 Qxc6 によって弱まったマスや、強制的に応手を限定できる手を探しましょう。",
+        "level2": "最初に着目すべき駒は b6 付近にあります。",
+        "level3": "初手は Bxf2+（b6f2）です。"
+      },
+      "feedback": {
+        "correct": "正解！誘導（アトラクション）・エンドゲーム・フォーク の手順（Bxf2+ → Kxf2 → Qe3+ → Kf1 → Qe2+ → Kg1 → Qxd1+）を正確に読み切りました。",
+        "incorrect": "この手では優勢を逃します。4 手先の応手まで比較して再検討しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "b6f2",
+          "comment": "Bxf2+ が正確な継続手です。",
+          "replies": [
+            {
+              "move": "g1f2",
+              "comment": "相手は Kxf2 と応じます。",
+              "next": [
+                {
+                  "move": "e7e3",
+                  "comment": "Qe3+ が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "f2f1",
+                      "comment": "相手は Kf1 と応じます。",
+                      "next": [
+                        {
+                          "move": "e3e2",
+                          "comment": "Qe2+ が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "f1g1",
+                              "comment": "相手は Kg1 と応じます。",
+                              "next": [
+                                {
+                                  "move": "e2d1",
+                                  "comment": "Qxd1+ まで正確に読み切りました！"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "attraction",
+        "crushing",
+        "endgame"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "defense",
+      "skillTags": [
+        "calc.multimove.defense",
+        "mixed.tactics.defense"
+      ],
+      "objectiveIds": [
+        "obj-calc-predict"
+      ],
+      "patternId": "lichess-calc-00uL7",
+      "variantId": "v1",
+      "requiredCalculationMoves": 4,
+      "tacticalMotifs": [
+        "attraction",
+        "crushing",
+        "endgame",
+        "fork",
+        "sacrifice"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-00ul7"
+      ],
+      "calculationMode": "predict-line",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #00uL7",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "00uL7",
+        "gameUrl": "https://lichess.org/game/ckCYnumF#47",
+        "rating": 2226,
+        "themes": [
+          "attraction",
+          "crushing",
+          "endgame",
+          "fork",
+          "sacrifice",
+          "veryLong"
+        ]
+      },
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-calc-prd-6",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "8/1p5p/6p1/2P2k2/1P6/P3qp1Q/8/5K2 b - - 5 43",
+      "orientation": "w",
+      "initialOpponentMove": "f5e4",
+      "instruction": "相手が Ke4 と指しました。白側の最善手と、それに対する相手の最善応手の両方を交互に予測入力してください（全 4 手）。",
+      "shortInstruction": "自分手と相手応手を予測（4手）",
+      "explanation": "【Lichess実戦問題 #00m5H / Rating 1679】モチーフ：エンドゲーム・クイーンエンドゲーム・静かな準備手。正解手順は Qe6+ → Kd4 → Qxe3+ → Kxe3 → b5 → g5 → c6 です。各ユーザー手番で Stockfish 19 による最善手一致および次善手との評価差（最小 297cp）を確認済みです。",
+      "hints": {
+        "level1": "相手の直前の手 Ke4 によって弱まったマスや、強制的に応手を限定できる手を探しましょう。",
+        "level2": "最初に着目すべき駒は h3 付近にあります。",
+        "level3": "初手は Qe6+（h3e6）です。"
+      },
+      "feedback": {
+        "correct": "正解！エンドゲーム・クイーンエンドゲーム・静かな準備手 の手順（Qe6+ → Kd4 → Qxe3+ → Kxe3 → b5 → g5 → c6）を正確に読み切りました。",
+        "incorrect": "この手では優勢を逃します。4 手先の応手まで比較して再検討しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "h3e6",
+          "comment": "Qe6+ が正確な継続手です。",
+          "replies": [
+            {
+              "move": "e4d4",
+              "comment": "相手は Kd4 と応じます。",
+              "next": [
+                {
+                  "move": "e6e3",
+                  "comment": "Qxe3+ が正確な継続手です。",
+                  "replies": [
+                    {
+                      "move": "d4e3",
+                      "comment": "相手は Kxe3 と応じます。",
+                      "next": [
+                        {
+                          "move": "b4b5",
+                          "comment": "b5 が正確な継続手です。",
+                          "replies": [
+                            {
+                              "move": "g6g5",
+                              "comment": "相手は g5 と応じます。",
+                              "next": [
+                                {
+                                  "move": "c5c6",
+                                  "comment": "c6 まで正確に読み切りました！"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "calculation",
+        "multimove",
+        "lichess-cc0",
+        "crushing",
+        "endgame",
+        "master"
+      ],
+      "questionPurpose": "find-best-move",
+      "stepPhase": "defense",
+      "skillTags": [
+        "calc.multimove.defense",
+        "mixed.tactics.defense"
+      ],
+      "objectiveIds": [
+        "obj-calc-predict"
+      ],
+      "patternId": "lichess-calc-00m5H",
+      "variantId": "v1",
+      "requiredCalculationMoves": 4,
+      "tacticalMotifs": [
+        "crushing",
+        "endgame",
+        "master",
+        "queenEndgame",
+        "quietMove"
+      ],
+      "knowledgeIds": [
+        "k-tac-calc-00m5h"
+      ],
+      "calculationMode": "predict-line",
+      "source": "Lichess Open Puzzle DB (CC0 1.0) #00m5H",
+      "sourceMetadata": {
+        "sourceType": "lichess-cc0",
+        "sourceName": "Lichess Open Puzzle Database",
+        "license": "CC0-1.0",
+        "puzzleId": "00m5H",
+        "gameUrl": "https://lichess.org/game/P8apABHK/black#86",
+        "rating": 1679,
+        "themes": [
+          "crushing",
+          "endgame",
+          "master",
+          "queenEndgame",
+          "quietMove",
+          "veryLong"
+        ]
+      },
+      "questionVersion": 1
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "tac-calc-predict-branches-step-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-prd-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-prd-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-prd-3"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-prd-4"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-prd-5"
+    },
+    {
+      "kind": "question",
+      "id": "q-calc-prd-6"
+    }
+  ],
+  "verification": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": true,
+    "sourceVerified": true,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "engineName": "stockfish-19-lite-single",
+    "validatedAt": "2026-12-22",
+    "notes": "Lichess Open Puzzle DB (CC0 1.0) から抽出・Stockfish 19 検証済み。人間レビュー未実施。"
+  }
+}

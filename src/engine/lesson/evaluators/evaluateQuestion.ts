@@ -129,7 +129,9 @@ export function evaluateQuestionAnswer(
         };
       }
 
-      const candidates = ctx.currentSequenceNodes ?? question.solutionLines;
+      const isCalculateMode = question.calculationMode === 'calculate';
+      const isPredictLineMode = question.calculationMode === 'predict-line';
+
       const applied = applyMove(ctx.currentFen, input.uci, ctx.moveHistory.length + 1);
       if (!applied.ok) {
         return {
@@ -144,20 +146,77 @@ export function evaluateQuestionAnswer(
         };
       }
 
+      // 手順予測モード（predict-line）: 相手の有力応手をユーザー自身が予測入力するフェーズ
+      if (isPredictLineMode && ctx.predictExpectingOpponent && ctx.pendingReplyBranches?.length) {
+        const matchedReply = ctx.pendingReplyBranches.find((r) => r.move === applied.move.uci);
+        if (!matchedReply) {
+          return {
+            outcome: 'incorrect',
+            isComplete: false,
+            nextFen: ctx.currentFen,
+            feedbackText: `${applied.move.san} はこの局面で想定されている相手の最善応手ではありません。相手の強い受けを予測しましょう。`,
+            mistakeTags: question.feedback?.mistakeTags?.[applied.move.uci] ?? [],
+            boardHighlights: [{ square: applied.move.to, type: 'incorrect' }],
+            boardArrows: [],
+            countsAsAttempt: true,
+          };
+        }
+
+        if (!matchedReply.next || matchedReply.next.length === 0) {
+          return {
+            outcome: 'correct',
+            isComplete: true,
+            nextFen: applied.fenAfter,
+            feedbackText:
+              matchedReply.comment ?? question.feedback?.correct ?? question.explanation,
+            mistakeTags: [],
+            boardHighlights: [
+              { square: applied.move.to, type: 'correct' },
+              ...(matchedReply.highlights ?? []),
+            ],
+            boardArrows: matchedReply.arrows ?? question.explanationArrows,
+            countsAsAttempt: true,
+          };
+        }
+
+        return {
+          outcome: 'progress',
+          isComplete: false,
+          nextFen: applied.fenAfter,
+          feedbackText:
+            matchedReply.comment ??
+            `相手の応手 ${applied.move.san} を予測できました！続けてあなたの次の手を指してください。`,
+          mistakeTags: [],
+          boardHighlights: [
+            { square: applied.move.to, type: 'correct' },
+            ...(matchedReply.highlights ?? []),
+          ],
+          boardArrows: matchedReply.arrows ?? [],
+          countsAsAttempt: false,
+          nextSequenceNodes: matchedReply.next,
+          pendingReplyBranches: [],
+        };
+      }
+
+      const candidates = ctx.currentSequenceNodes ?? question.solutionLines;
       const matchedNode = candidates.find((n) => n.move === applied.move.uci);
       if (!matchedNode) {
         const specificErr = question.feedback?.specificIncorrect?.[applied.move.uci];
         const tags = question.feedback?.mistakeTags?.[applied.move.uci] ?? [];
+        const neutralCalculateError = `${applied.move.san} は不正解です。もう一度手順全体を計算してみましょう。`;
         return {
           outcome: 'incorrect',
           isComplete: false,
           nextFen: ctx.currentFen,
-          feedbackText:
-            specificErr ??
-            question.feedback?.incorrect ??
-            `${applied.move.san} は正解手順から外れています。直前の局面からやり直しましょう。`,
+          feedbackText: isCalculateMode
+            ? neutralCalculateError
+            : (specificErr ??
+              question.feedback?.incorrect ??
+              `${applied.move.san} は正解手順から外れています。直前の局面からやり直しましょう。`),
           mistakeTags: tags,
-          boardHighlights: [{ square: applied.move.to, type: 'incorrect' }],
+          boardHighlights: isCalculateMode
+            ? []
+            : [{ square: applied.move.to, type: 'incorrect' }],
           boardArrows: [],
           countsAsAttempt: true,
         };
@@ -175,6 +234,24 @@ export function evaluateQuestionAnswer(
           boardHighlights: [{ square: applied.move.to, type: 'correct' }],
           boardArrows: question.explanationArrows,
           countsAsAttempt: true,
+        };
+      }
+
+      // 手順予測モード（predict-line）: 相手応手は自動再生せず、ユーザーに予測入力を求める
+      if (isPredictLineMode) {
+        return {
+          outcome: 'progress',
+          isComplete: false,
+          nextFen: applied.fenAfter,
+          feedbackText:
+            '良い着手です！次は相手の最善応手を盤面上で予測して指してください。',
+          mistakeTags: [],
+          boardHighlights: isCalculateMode
+            ? []
+            : [{ square: applied.move.to, type: 'correct' }],
+          boardArrows: [],
+          countsAsAttempt: false,
+          pendingReplyBranches: matchedNode.replies,
         };
       }
 
@@ -229,16 +306,19 @@ export function evaluateQuestionAnswer(
           arrows: chosenBranch.arrows,
           highlights: chosenBranch.highlights,
         },
-        feedbackText:
-          chosenBranch.comment ??
-          matchedNode.comment ??
-          `${applied.move.san} は良い手です！次の手を続けてください。`,
+        feedbackText: isCalculateMode
+          ? `相手は ${replyApplied.move.san} と応じました。次の手を続けてください。`
+          : (chosenBranch.comment ??
+            matchedNode.comment ??
+            `${applied.move.san} は良い手です！次の手を続けてください。`),
         mistakeTags: [],
-        boardHighlights: [
-          { square: applied.move.to, type: 'correct' },
-          ...(chosenBranch.highlights ?? []),
-        ],
-        boardArrows: chosenBranch.arrows ?? [],
+        boardHighlights: isCalculateMode
+          ? []
+          : [
+              { square: applied.move.to, type: 'correct' },
+              ...(chosenBranch.highlights ?? []),
+            ],
+        boardArrows: isCalculateMode ? [] : (chosenBranch.arrows ?? []),
         countsAsAttempt: false,
         nextSequenceNodes: chosenBranch.next,
         resolvedReplyEntry: { key: cacheKey, moveUci: replyApplied.move.uci },

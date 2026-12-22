@@ -102,7 +102,21 @@
       ],
       "skillTags": [
         "mixed.tactics.selection"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-072",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "tactics-general"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-072"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-mixi-2-b",
@@ -143,7 +157,21 @@
       ],
       "skillTags": [
         "mixed.tactics.selection"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-073",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "tactics-general"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-073"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-mixi-3-w",
@@ -183,7 +211,21 @@
       ],
       "skillTags": [
         "mixed.tactics.selection"
-      ]
+      ],
+      "patternId": "pat-discoveredattack-007",
+      "variantId": "v8",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "tactics-general"
+      ],
+      "knowledgeIds": [
+        "k-tac-discoveredattack-007"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-mixi-4-b-def",
@@ -225,7 +267,21 @@
       ],
       "skillTags": [
         "mixed.tactics.defense"
-      ]
+      ],
+      "patternId": "pat-defensivemove-074",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "defensive-move"
+      ],
+      "knowledgeIds": [
+        "k-tac-defensivemove-074"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-mixi-5-w-notactic",
@@ -271,7 +327,21 @@
       ],
       "skillTags": [
         "mixed.tactics.no_tactic"
-      ]
+      ],
+      "patternId": "pat-fork-021",
+      "variantId": "v4",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "no-tactic"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-021"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-mixi-6-b-w",
@@ -311,7 +381,21 @@
       ],
       "skillTags": [
         "mixed.tactics.selection"
-      ]
+      ],
+      "patternId": "pat-fork-046",
+      "variantId": "v5",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "tactics-general"
+      ],
+      "knowledgeIds": [
+        "k-tac-fork-046"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [

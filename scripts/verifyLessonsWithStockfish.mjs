@@ -565,27 +565,40 @@ async function auditSequenceBranch({
     const oppBest = oppAnalysis.pvs[0];
 
     for (const reply of node.replies) {
-      const oppRes = await runner.evaluatePosition(afterPlayer, Math.max(10, searchDepth - 1), 1, [reply.move]);
-      const oppExp = oppRes.pvs[0];
-      if (oppBest && oppExp) {
-        const repDrop = oppBest.cp - oppExp.cp;
-        const ok = !(repDrop > 120 && !(isMateForMover(oppBest) && isMateForMover(oppExp)));
+      if (oppBest && oppBest.move === reply.move) {
         branchResults.push({
           at: `${pathPrefix}->${node.move}`,
           reply: reply.move,
-          score: formatScore(oppExp),
+          score: formatScore(oppBest),
           bestReply: oppBest.move,
           bestScore: formatScore(oppBest),
-          dropCp: repDrop,
-          ok,
+          dropCp: 0,
+          ok: true,
         });
-        if (!ok) {
-          warnings.push({
-            code: 'IRRATIONAL_OPPONENT_REPLY',
-            message: `${pathPrefix}->${node.move} に対する相手応手 ${reply.move} (${formatScore(oppExp)}) が最善応手 ${oppBest.move} (${formatScore(oppBest)}) より ${repDrop}cp 劣ります`,
+        infos.push(`応手妥当: ${reply.move} (最善一致)`);
+      } else {
+        const oppRes = await runner.evaluatePosition(afterPlayer, Math.max(10, searchDepth - 1), 1, [reply.move]);
+        const oppExp = oppRes.pvs[0];
+        if (oppBest && oppExp) {
+          const repDrop = oppBest.cp - oppExp.cp;
+          const ok = !(repDrop > 120 && !(isMateForMover(oppBest) && isMateForMover(oppExp)));
+          branchResults.push({
+            at: `${pathPrefix}->${node.move}`,
+            reply: reply.move,
+            score: formatScore(oppExp),
+            bestReply: oppBest.move,
+            bestScore: formatScore(oppBest),
+            dropCp: repDrop,
+            ok,
           });
-        } else {
-          infos.push(`応手妥当: ${reply.move} (drop=${repDrop}cp vs ${oppBest.move})`);
+          if (!ok) {
+            warnings.push({
+              code: 'IRRATIONAL_OPPONENT_REPLY',
+              message: `${pathPrefix}->${node.move} に対する相手応手 ${reply.move} (${formatScore(oppExp)}) が最善応手 ${oppBest.move} (${formatScore(oppBest)}) より ${repDrop}cp 劣ります`,
+            });
+          } else {
+            infos.push(`応手妥当: ${reply.move} (drop=${repDrop}cp vs ${oppBest.move})`);
+          }
         }
       }
 
@@ -721,12 +734,12 @@ async function main() {
         report.summary.multiBranchQuestions += 1;
       }
 
-      // 難易度・手数連動の探索深度自動強化
+      // 難易度・手数連動の探索深度自動強化（Lv.4: d=14, Lv.5/5手以上: d=15）
       const effectiveDepth =
-        lv >= 5 || userMovesCount >= 3
-          ? Math.max(depth, 14)
-          : lv >= 4
-            ? Math.max(depth, 13)
+        lv >= 5 || userMovesCount >= 5
+          ? Math.max(depth, 15)
+          : lv >= 4 || userMovesCount >= 3
+            ? Math.max(depth, 14)
             : depth;
 
       checkedQuestions += 1;

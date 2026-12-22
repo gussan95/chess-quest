@@ -1,0 +1,250 @@
+{
+  "lessonId": "opn-italian-traps-sidelines",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "categoryId": "cat-openings",
+  "courseId": "course-opn-italian",
+  "lessonKind": "standard",
+  "title": "イタリアン定跡外・トラップ防御",
+  "titleEn": "Italian Sidelines & Trap Defense",
+  "description": "ブラックバーン・シリング（3...Nd4?!）やトラクスラー（4...Bc5!?）など、実戦で遭遇しやすい罠と変則手への冷静な対処を学びます。",
+  "objectives": [
+    "欲張って罠にかからず、健全な原則手でトラップを回避・咎められる。"
+  ],
+  "difficulty": "intermediate",
+  "difficultyLevel": 3,
+  "prerequisites": [
+    "opn-italian-intro"
+  ],
+  "tags": [
+    "opening",
+    "italian"
+  ],
+  "skillTags": [
+    "opening.italian.sidelines",
+    "trap.italian.defense"
+  ],
+  "side": "both",
+  "steps": [
+    {
+      "stepId": "opn-italian-traps-sidelines-step-1",
+      "title": "派手な罠ほど冷静に原則で返す",
+      "body": "相手の 3...Nd4?! には 4.Nxe5? ではなく 4.Nxd4!、4...Bc5!? には 5.Nxf7 ではなく 5.Bxf7+! が最も安全で明確に優位を築く対応です。",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "orientation": "w",
+      "demoMoves": [
+        "c6d4",
+        "f3d4",
+        "e5d4"
+      ],
+      "demoMoveComments": {},
+      "arrows": [],
+      "highlights": [],
+      "allowFreeExplore": true
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q-it-sd-1",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "orientation": "w",
+      "instruction": "黒が 3...Nd4?!（ブラックバーン・シリングの罠）を指しました。4.Nxe5? を避け、最も安全に優位を得る一手を指してください。",
+      "shortInstruction": "黒が 3...Nd4?!（ブラックバーン・シリングの",
+      "explanation": "4.Nxd4! と取り返せば g2 への反撃は完全に消滅し、展開と中央で白が明確にリードします。",
+      "hints": {
+        "level1": "e5 に飛びつかず、d4 に来た相手のナイトを処理しましょう。",
+        "level2": "f3 の駒に注目しましょう。",
+        "level3": "最初の手は Nxd4（f3d4）です。"
+      },
+      "feedback": {
+        "correct": "正解！定跡手順（Nxd4）を正確に指せました。",
+        "incorrect": "今回のレパートリー手順と異なります。各着手の目的（中央支配・展開・安全）を意識してやり直しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "f3d4",
+          "comment": "Nxd4 で手順を正確に再現しました！"
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reproduce"
+      ],
+      "questionPurpose": "reproduce-opening",
+      "stepPhase": "guided",
+      "skillTags": [
+        "opening.italian.sidelines",
+        "trap.italian.defense"
+      ],
+      "objectiveIds": [
+        "obj-it-side"
+      ],
+      "patternId": "opn-it-sd-bs",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-trap-def-bs"
+      ],
+      "calculationMode": "guided",
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-it-sd-2",
+      "role": "practice",
+      "type": "sequence",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 6 5",
+      "orientation": "w",
+      "instruction": "黒がトラクスラー（4...Bc5!?）でカウンターを仕掛けてきました。5.Nxf7 ではなく、安全に黒キングのキャスリング権を奪う理論上の最善手を指してください。",
+      "shortInstruction": "黒がトラクスラー（4...Bc5!?）でカウンターを",
+      "explanation": "5.Bxf7+! でチェックを入れれば、5...Bxf2+! のカウンターを封じつつポーン得を維持できます。",
+      "hints": {
+        "level1": "ナイトではなく、チェックがかかる駒で f7 を取りましょう。",
+        "level2": "c4 の駒に注目しましょう。",
+        "level3": "最初の手は Bxf7+（c4f7）です。"
+      },
+      "feedback": {
+        "correct": "正解！定跡手順（Bxf7+）を正確に指せました。",
+        "incorrect": "今回のレパートリー手順と異なります。各着手の目的（中央支配・展開・安全）を意識してやり直しましょう。"
+      },
+      "solutionLines": [
+        {
+          "move": "c4f7",
+          "comment": "Bxf7+ で手順を正確に再現しました！"
+        }
+      ],
+      "replySelection": "first",
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reproduce"
+      ],
+      "questionPurpose": "reproduce-opening",
+      "stepPhase": "guided",
+      "skillTags": [
+        "opening.italian.sidelines",
+        "trap.italian.defense"
+      ],
+      "objectiveIds": [
+        "obj-it-side"
+      ],
+      "patternId": "opn-it-sd-tx",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-trap-def-tx"
+      ],
+      "calculationMode": "guided",
+      "questionVersion": 1
+    },
+    {
+      "questionId": "q-it-sd-3",
+      "role": "check",
+      "type": "multiple-choice",
+      "fen": "r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+      "orientation": "w",
+      "instruction": "黒が定跡外の 3...h6 と予防手を指しました。白の最も合理的な判断はどれですか？",
+      "shortInstruction": "着手の目的を選択",
+      "explanation": "相手の不正確な予防手には無理な戦術を探す必要はありません。通常の展開（d4 や c3・O-O）を続けるだけで自然と優位になります。",
+      "hints": {
+        "level1": "序盤の基本原則（中央支配・展開・キング安全・弱点）から考えましょう。"
+      },
+      "feedback": {
+        "correct": "正解！相手の不正確な予防手には無理な戦術を探す必要はありません。通常の展開（d4 や c3・O-O）を続けるだけで自然と優位になります。",
+        "incorrect": "他の選択肢と比較し、中央の制御や次の着手の狙いを考えてみましょう。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "無理に犠牲を狙わず、c3・d4・O-O など通常の展開原則を続けてテンポ優位を活かす"
+        },
+        {
+          "id": "b",
+          "label": "すぐに Bxf7+ で強引に攻め込む"
+        },
+        {
+          "id": "c",
+          "label": "自分も h3 を指して対称を保つ"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "arrows": [],
+      "highlights": [],
+      "explanationArrows": [],
+      "explanationHighlights": [],
+      "allowSkip": true,
+      "tags": [
+        "opening",
+        "italian",
+        "reason"
+      ],
+      "questionPurpose": "understand-threat",
+      "stepPhase": "check",
+      "skillTags": [
+        "opening.italian.sidelines"
+      ],
+      "objectiveIds": [
+        "obj-it-side"
+      ],
+      "patternId": "opn-it-sd-h6",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "opening-principle"
+      ],
+      "knowledgeIds": [
+        "k-opn-var-it-sidelines"
+      ],
+      "questionVersion": 1
+    }
+  ],
+  "flow": [
+    {
+      "kind": "step",
+      "id": "opn-italian-traps-sidelines-step-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-sd-1"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-sd-2"
+    },
+    {
+      "kind": "question",
+      "id": "q-it-sd-3"
+    }
+  ],
+  "verification": {
+    "schemaValidated": true,
+    "rulesValidated": true,
+    "engineValidated": false,
+    "sourceVerified": true,
+    "educationalReviewed": false,
+    "humanReviewed": false,
+    "validatedAt": "2026-12-22",
+    "notes": "chess.js で全 FEN・手順合法性を自動検証済み。定跡再現問題は reproduce-opening として検証対象。人間レビュー未実施。"
+  }
+}

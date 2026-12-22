@@ -173,7 +173,21 @@
       ],
       "skillTags": [
         "pin.absolute.attack"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-072",
+      "variantId": "v6",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-072"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pintc-2-abs-choice",
@@ -225,7 +239,21 @@
       "skillTags": [
         "pin.relative.attack",
         "pin.condition.false_positive"
-      ]
+      ],
+      "patternId": "pat-pin-086",
+      "variantId": "v1",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-pin-086"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pintc-3-bishop-abs",
@@ -279,7 +307,21 @@
       "skillTags": [
         "pin.condition.validity",
         "pin.relative.attack"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-072",
+      "variantId": "v7",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-072"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     },
     {
       "questionId": "q-pintc-4-black-pin",
@@ -332,7 +374,21 @@
       ],
       "skillTags": [
         "pin.absolute.attack"
-      ]
+      ],
+      "patternId": "pat-tacticsgeneral-072",
+      "variantId": "v8",
+      "requiredCalculationMoves": 1,
+      "tacticalMotifs": [
+        "pin"
+      ],
+      "knowledgeIds": [
+        "k-tac-tacticsgeneral-072"
+      ],
+      "sourceMetadata": {
+        "sourceType": "original",
+        "sourceName": "Chess Quest Curriculum",
+        "license": "internal"
+      }
     }
   ],
   "flow": [
