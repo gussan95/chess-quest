@@ -196,7 +196,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-combo-backrank-tree",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-combo-queen-sac-mate",
@@ -275,7 +281,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-combo-queen-sac-mate",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-combo-practice-mate",
@@ -351,7 +363,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-combo-practice-mate",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "relatedLessons": [

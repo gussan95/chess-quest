@@ -182,7 +182,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-sks-2-lure-seq",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-sks-2-lure-seq と同一2手手順の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-skm-abs-2",
@@ -231,7 +237,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-skb-1-rook-abs の白黒反転同型確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-skm-abs-3",
@@ -279,7 +291,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-skm-abs-3",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "習得確認テスト用の独立問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-skm-rel-1",
@@ -327,7 +345,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-sks-1-rel-qr",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-sks-1-rel-qr と同一手順の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-skm-rel-2",
@@ -376,7 +400,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-sks-3-black-r2",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-sks-3-black-r2 と同一手順の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-skm-def-1",
@@ -433,7 +463,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-skm-def-1",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "習得確認テスト用の独立問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-skm-def-2",
@@ -491,7 +527,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-skm-def-2",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "習得確認テスト用の独立問題",
+      "usageClassification": [
+        "assessment"
+      ]
     }
   ],
   "flow": [

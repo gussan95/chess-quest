@@ -884,6 +884,26 @@ export function validateLessonCollection(
   }
   detectPrerequisiteCycles(lessonPrereqGraph, 'PREREQUISITE_CYCLE', 'lessons', issues);
 
+  // v0.5.1: canonicalQuestionId の参照実在チェック
+  const allQuestionIds = new Set<string>();
+  for (const lesson of validatedLessons) {
+    for (const q of lesson.questions) allQuestionIds.add(q.questionId);
+  }
+  for (const lesson of validatedLessons) {
+    for (const q of lesson.questions) {
+      if (q.canonicalQuestionId && !allQuestionIds.has(q.canonicalQuestionId)) {
+        issues.push({
+          severity: 'error',
+          code: 'UNKNOWN_CANONICAL_QUESTION_ID',
+          lessonId: lesson.lessonId,
+          itemId: q.questionId,
+          path: `lessons.${lesson.lessonId}.questions.${q.questionId}.canonicalQuestionId`,
+          message: `canonicalQuestionId "${q.canonicalQuestionId}" が全教材内に存在しません。`,
+        });
+      }
+    }
+  }
+
   let validatedCurriculum: CurriculumManifestV2 | null = null;
   if (rawCurriculum !== undefined) {
     const currParsed = CurriculumManifestSchema.safeParse(rawCurriculum);

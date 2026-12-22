@@ -180,7 +180,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcb-1-check-r",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-dcb-2-concept",
@@ -243,7 +249,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcb-1-check-r",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "ディスカバードチェックが強力な理由を問う概念理解",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-dcb-3-diag-check",
@@ -312,7 +324,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcb-3-diag-check",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-dcb-4-noncheck",
@@ -374,7 +392,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcb-4-noncheck",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

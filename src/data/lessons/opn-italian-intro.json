@@ -231,13 +231,20 @@
         "opening"
       ],
       "knowledgeIds": [
-        "k-tac-opening-001"
+        "k-tac-opening-001",
+        "k-opn-pos-it-3bc4"
       ],
       "sourceMetadata": {
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-it-prin-1",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "イタリアンゲーム導入サンプルと正式原則レッスンの意図的共存（知識ID共有）",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-italian-predict-defense",
@@ -305,13 +312,20 @@
         "opening"
       ],
       "knowledgeIds": [
-        "k-tac-opening-002"
+        "k-tac-opening-002",
+        "k-trap-def-fl"
       ],
       "sourceMetadata": {
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-it-tn-1",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "ツーナイツ 5...Na5! 脅威予測サンプルと正式レッスンの意図的共存",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-italian-free-study",
@@ -358,7 +372,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-it-gpw-1",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "3...Bc5 局面の自由研究（学習目的が異なるオープニング体験）",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

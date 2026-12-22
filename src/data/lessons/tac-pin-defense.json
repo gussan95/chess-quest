@@ -165,7 +165,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pindef-1-choice",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pindef-2-move-b",
@@ -233,7 +239,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pindef-2-move-b",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pindef-3-predict",
@@ -317,7 +329,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pindef-3-predict",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pindef-4-escape",
@@ -384,7 +402,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pindef-4-escape",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

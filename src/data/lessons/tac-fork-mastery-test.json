@@ -204,7 +204,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fm-att-1",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "確認テスト専用の独立ナイトフォーク応用問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-att-2",
@@ -255,7 +261,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fm-att-2",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "確認テスト専用の独立ポーンフォーク応用問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-att-3",
@@ -307,7 +319,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fm-att-3",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "習得確認テスト用の独立問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-att-4",
@@ -361,7 +379,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fm-att-4",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "確認テスト専用の独立ルーク/ビショップフォーク応用問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-seq-1",
@@ -430,7 +454,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-4-rxe8-ne7",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-decoy-4-rxe8-ne7 と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-seq-2",
@@ -498,7 +528,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-decoy-1-qxd8-nf7 と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-seq-3",
@@ -567,7 +603,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-decoy-1-qxd8-nf7 の白黒反転同型確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-seq-4",
@@ -637,7 +679,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-decoy-1-qxd8-nf7 の白黒反転同型確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-val-1",
@@ -705,7 +753,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fm-val-1",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "習得確認テスト用の独立問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-val-2",
@@ -773,7 +827,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-def-6-prevent-e5-pawn",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "ポーンフォーク成立評価を問う確認テスト問題（防御問題と学習目的が異なる）",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-def-1",
@@ -828,7 +888,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fm-def-1",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "習得確認テスト用の独立問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-def-2",
@@ -888,7 +954,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fm-def-2",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "習得確認テスト用の独立問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-def-3",
@@ -943,7 +1015,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fm-def-3",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "習得確認テスト用の独立問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-def-4",
@@ -999,7 +1077,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-def-6-prevent-e5-pawn",
+      "duplicateClassification": "educational-variation",
+      "duplicateReason": "v0.5.0 で差し替え済みの健全な d5e4 回避問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-prac-1",
@@ -1050,7 +1134,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fm-prac-1",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "習得確認テスト用の独立問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fm-prac-2",
@@ -1103,7 +1193,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fm-prac-2",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "確認テスト専用の独立バックランク判断問題",
+      "usageClassification": [
+        "assessment"
+      ]
     }
   ],
   "relatedLessons": [

@@ -152,7 +152,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-fa3m-1-pin-white と同一手順の混合コース再出題（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-mixa-2-b3m",
@@ -236,7 +242,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-3-c8-decoy",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-fa3m-3-c8-decoy と同一手順の混合コース再出題（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-mixa-3-branch",
@@ -312,7 +324,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fab-1-overload-branch",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-fab-1-overload-branch と同一手順の混合コース再出題（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-mixa-4-sk2m",
@@ -387,7 +405,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-mixa-4-sk2m",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-mixa-5-b-disc",
@@ -442,7 +466,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcc-2-black-att",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-dcc-2-black-att と同一手順の混合コース再出題（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-mixa-6-notactic",
@@ -502,7 +532,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "duplicateClassification": "exact-duplicate",
+      "duplicateReason": "d4xc5 の非戦術・単純駒得問題と完全同一局面・同一手順",
+      "usageClassification": [
+        "archived"
+      ]
     }
   ],
   "flow": [

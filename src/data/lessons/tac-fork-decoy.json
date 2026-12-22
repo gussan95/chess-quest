@@ -234,7 +234,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-decoy-2-why-order",
@@ -314,7 +320,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-3-deflect-queen",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "誘導手順の順序の必要性を問う理解確認",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-decoy-3-deflect-queen",
@@ -405,7 +417,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-3-deflect-queen",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-decoy-4-rxe8-ne7",
@@ -492,7 +510,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-4-rxe8-ne7",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-decoy-5-nxd8-black",
@@ -583,7 +607,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-5-nxd8-black",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-decoy-6-sac-check-f6",
@@ -675,7 +705,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-decoy-1-qxd8-nf7 と同一の2手誘導手順（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     }
   ],
   "flow": [

@@ -135,7 +135,10 @@ describe('教材の遅延読み込みとエラー復旧 (lazyLessonLoading)', ()
     fireEvent.click(screen.getByRole('button', { name: /理解した/ }));
 
     await waitFor(() => {
-      expect(screen.getByText('2/6')).toBeInTheDocument();
+      // v0.5.1: tac-fork-adv-mastery の7問プールには同型重複が含まれるため、
+      // 同一テスト内の同型重複禁止により独立4問（ステップ1 + 4問 = 5項目）が選出され、未見不足の復習確認となる
+      expect(screen.getByText('2/5')).toBeInTheDocument();
+      expect(screen.getByText('復習確認')).toBeInTheDocument();
     });
   });
 });

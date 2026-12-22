@@ -182,7 +182,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "絶対スキュア脅威を予測する防御視点問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-skd-2-prevent-choice",
@@ -246,7 +252,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "スキュア予防方針を問う防御選択問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-skd-3-punish-queen",
@@ -309,7 +321,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-skd-3-punish-queen",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-skd-4-mitigate",
@@ -373,7 +391,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-skb-4-queen-end",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "スキュア被弾時の損失最小化を問う防御選択問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

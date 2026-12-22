@@ -50,6 +50,8 @@ export const LessonPage: React.FC = () => {
     snapshot: LessonSessionSnapshot | null;
     drawnQuestionIds?: string[];
     unseenQuestionIds?: string[];
+    assessmentType?: 'formal' | 'review-check';
+    insufficientUnseenReason?: string;
   } | null>(null);
 
   const requestIdRef = useRef(0);
@@ -88,25 +90,24 @@ export const LessonPage: React.FC = () => {
 
         let drawnQuestionIds: string[] | undefined;
         let unseenQuestionIds: string[] | undefined;
+        let assessmentType: 'formal' | 'review-check' | undefined;
+        let insufficientUnseenReason: string | undefined;
 
         if (lesson.lessonKind === 'mastery_assessment') {
           if (snap?.drawnQuestionIds && snap.drawnQuestionIds.length > 0) {
             drawnQuestionIds = snap.drawnQuestionIds;
             unseenQuestionIds = snap.unseenQuestionIds ?? [];
+            assessmentType = snap.assessmentType ?? 'formal';
+            insufficientUnseenReason = snap.insufficientUnseenReason;
           } else {
-            const targetId =
-              lesson.assessmentConfig?.targetCourseId ?? courseCtx?.course.courseId;
-            const courseLessonIds = courseCtx
-              ? courseCtx.course.lessons.map((l) => l.lessonId)
-              : [lesson.lessonId];
-            const seen = await getPreviouslySeenQuestionIds(
-              { lessonIds: courseLessonIds, targetId },
-              db,
-            );
+            // コース横断の全履歴を参照して実質的な未見判定を行う
+            const seen = await getPreviouslySeenQuestionIds({}, db);
             if (requestIdRef.current !== reqId) return;
             const picked = selectAssessmentQuestions(lesson, seen);
             drawnQuestionIds = picked.drawnQuestionIds;
             unseenQuestionIds = picked.unseenQuestionIds;
+            assessmentType = picked.assessmentType;
+            insufficientUnseenReason = picked.insufficientReason;
           }
         }
 
@@ -116,6 +117,8 @@ export const LessonPage: React.FC = () => {
           snapshot: snap,
           drawnQuestionIds,
           unseenQuestionIds,
+          assessmentType,
+          insufficientUnseenReason,
         });
         setStatus('ready');
       } catch (err) {
@@ -225,6 +228,8 @@ export const LessonPage: React.FC = () => {
       courseId={courseCtx?.course.courseId}
       assessmentDrawnQuestionIds={loadedState.drawnQuestionIds}
       assessmentUnseenQuestionIds={loadedState.unseenQuestionIds}
+      assessmentType={loadedState.assessmentType}
+      insufficientUnseenReason={loadedState.insufficientUnseenReason}
       onRetakeAssessment={
         lesson.lessonKind === 'mastery_assessment'
           ? () => void handleRetakeAssessment()

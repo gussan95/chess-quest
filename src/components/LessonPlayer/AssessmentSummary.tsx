@@ -37,8 +37,17 @@ export const AssessmentSummary: React.FC<AssessmentSummaryProps> = ({
           {record.passed ? <Award className="h-6 w-6" /> : <AlertCircle className="h-6 w-6" />}
         </div>
         <h1 className="text-xl sm:text-2xl font-bold">
-          {record.passed ? '習得確認テスト 合格！' : '今回は合格基準に届きませんでした'}
+          {record.assessmentType === 'review-check'
+            ? '復習確認 完了（正式な習得認定対象外）'
+            : record.passed
+              ? '習得確認テスト 合格！'
+              : '今回は合格基準に届きませんでした'}
         </h1>
+        {record.assessmentType === 'review-check' && (
+          <div className="mx-auto inline-flex items-center gap-1 rounded-full border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-[11px] font-semibold text-sky-300">
+            未見の独立問題が不足していたため、復習確認として記録しました（既存認定は保持）
+          </div>
+        )}
         {record.evaluationStatus === 'invalidated' && (
           <div className="mx-auto inline-flex items-center gap-1 rounded-full border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-[11px] font-semibold text-sky-300">
             旧版問題の修正により評価対象外（履歴は保持）

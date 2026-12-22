@@ -173,7 +173,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcc-1-dbl-rule",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-dcc-2-black-att",
@@ -243,7 +249,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcc-2-black-att",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-dcc-3-noncheck-p",
@@ -312,7 +324,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcb-4-noncheck",
+      "duplicateClassification": "exact-duplicate",
+      "duplicateReason": "d5xc6 の非チェック開き攻撃と同一非ポーン配置・同一正解手",
+      "usageClassification": [
+        "archived"
+      ]
     },
     {
       "questionId": "q-dcc-4-false-pos",
@@ -377,7 +395,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcb-4-noncheck",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "偽の開き攻撃を見抜く成立条件の概念確認",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

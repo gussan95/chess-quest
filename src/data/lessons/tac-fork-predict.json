@@ -163,7 +163,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "相手のロイヤルフォーク脅威を予測する防御視点問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pred-2-c7-white",
@@ -231,7 +237,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pred-2-c7-white",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pred-3-pawn-e5",
@@ -297,7 +309,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pf-1-center-e5",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "ポーンフォーク脅威を相手視点で予測する防御問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pred-4-blunder-check",
@@ -379,7 +397,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-op-1-queen-qa4",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "浮き駒がフォークを許した原因を問う理解確認",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pred-5-rook-threat",
@@ -448,7 +472,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pred-5-rook-threat",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

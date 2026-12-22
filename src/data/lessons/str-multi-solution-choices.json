@@ -139,7 +139,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-multi-first-move",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "初手の複数合理的候補手を扱う戦略サンプル",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-multi-transposition",
@@ -217,7 +223,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-multi-transposition",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "手順前後（トランスポジション）による同一局面合流サンプル",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-multi-develop-move",
@@ -281,7 +293,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-multi-develop-move",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "序盤の合理的展開候補比較サンプル",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "relatedLessons": [

@@ -24,19 +24,21 @@
     {
       "knowledgeId": "k-opn-pos-it-3bc4",
       "knowledgeType": "opening-position",
-      "label": "白番でイタリアンゲームの基本導入（1.e4 e5 2",
+      "label": "イタリアンゲームの基本3手（e4→Nf3→Bc4）を指そう",
       "relatedOpeningIds": [
         "opn-italian"
       ],
       "relatedVariationIds": [],
       "relatedTrapIds": [],
       "relatedPatternIds": [
+        "pat-opening-001",
         "opn-it-intro-line",
         "opn-it-defend-e5"
       ],
       "prerequisiteIds": [],
       "contentVersion": 1,
       "linkedQuestionIds": [
+        "q-italian-sequence",
         "q-it-prin-1",
         "q-it-prin-3"
       ]
@@ -2307,7 +2309,7 @@
     {
       "knowledgeId": "k-trap-def-fl",
       "knowledgeType": "trap-defense",
-      "label": "白が 4.Ng5 d5 5.exd5 と指しました。",
+      "label": "f7の斜線を遮る黒の防御手を予測して指そう",
       "relatedOpeningIds": [
         "opn-italian"
       ],
@@ -2318,11 +2320,13 @@
         "trap-italian-fried-liver"
       ],
       "relatedPatternIds": [
+        "pat-opening-002",
         "opn-it-tn-na5"
       ],
       "prerequisiteIds": [],
       "contentVersion": 1,
       "linkedQuestionIds": [
+        "q-italian-predict-defense",
         "q-it-tn-1"
       ]
     },

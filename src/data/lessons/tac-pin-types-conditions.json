@@ -187,7 +187,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pintc-2-abs-choice",
@@ -253,7 +259,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pintc-2-abs-choice",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pintc-3-bishop-abs",
@@ -321,7 +333,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "educational-variation",
+      "duplicateReason": "ルーク直線ピンとは異なるビショップ斜線絶対ピン",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pintc-4-black-pin",
@@ -388,7 +406,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-pintc-1-abs-rook の白黒反転同型（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     }
   ],
   "flow": [

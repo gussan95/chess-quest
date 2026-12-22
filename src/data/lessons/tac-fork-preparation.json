@@ -224,7 +224,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-prep-1-nb5-c7",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-prep-2-why-reverse",
@@ -299,7 +305,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-prep-1-nb5-c7",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "逆算によるフォーク準備の考え方を問う理解確認",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-prep-3-center-trick-seq",
@@ -378,7 +390,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-prep-3-center-trick-seq",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-prep-4-black-trick-seq",
@@ -466,7 +484,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-decoy-1-qxd8-nf7 の白黒反転同型（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-prep-5-knight-threat-e7",
@@ -527,7 +551,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-prep-1-nb5-c7",
+      "duplicateClassification": "educational-variation",
+      "duplicateReason": "別標的（e7）へのフォーク準備バリエーション",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

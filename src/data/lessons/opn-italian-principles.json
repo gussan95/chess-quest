@@ -122,7 +122,13 @@
         "k-opn-pos-it-3bc4"
       ],
       "calculationMode": "guided",
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-prin-1",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "イタリアンゲーム基本導入手順の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-it-prin-2",
@@ -184,7 +190,13 @@
       "knowledgeIds": [
         "k-opn-rsn-it-bc4"
       ],
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-prin-1",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "3.Bc4 の目的（f7 圧力と迅速な展開）を問う理解度確認",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-it-prin-3",
@@ -239,7 +251,13 @@
         "k-opn-pos-it-3bc4"
       ],
       "calculationMode": "guided",
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-prin-3",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "黒番 2...Nc6 の原則防御再現",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

@@ -16,6 +16,7 @@ import {
  */
 const lessonLoaders = import.meta.glob('./lessons/*.json');
 const lessonMetadataModules = import.meta.glob('./curriculum/lessonMetadata.json', { eager: true });
+const questionCatalogModules = import.meta.glob('./curriculum/questionCatalog.json', { eager: true });
 const curriculumModules = import.meta.glob('./curriculum/curriculum.json', { eager: true });
 const skillTagModules = import.meta.glob('./curriculum/skillTags.json', { eager: true });
 
@@ -58,6 +59,10 @@ export interface LessonMetadata {
   hideThemeLabel?: boolean;
   stepCount: number;
   questionCount: number;
+  totalQuestionCount?: number;
+  activeQuestionCount?: number;
+  reviewOnlyQuestionCount?: number;
+  archivedQuestionCount?: number;
   playlistCount: number;
   questionTypes: QuestionType[];
   assessmentDrawCount?: number;
@@ -121,6 +126,7 @@ export function getRawLessonMetadataData(): unknown | undefined {
  */
 export function clearLessonRepositoryCache(): void {
   cachedMetadata = null;
+  cachedCatalog = null;
   cachedCurriculum = null;
   cachedSkillTags = null;
   cachedSkillTagMap = null;
@@ -253,6 +259,42 @@ export function getSkillTagDefinitions(): SkillTagDefinition[] {
   const parsed = SkillTagManifestSchema.safeParse(raw);
   cachedSkillTags = parsed.success ? parsed.data.tags : [];
   return cachedSkillTags;
+}
+
+export interface QuestionCatalogEntry {
+  questionId: string;
+  lessonId: string;
+  courseId: string | null;
+  lessonKind: 'standard' | 'mastery_assessment';
+  patternId: string | null;
+  canonicalQuestionId: string;
+  boardKey: string;
+  nonPawnBoardKey: string;
+  moveSig: string | null;
+  purposeGroup: 'action' | 'concept' | 'predict' | 'study';
+  duplicateClassification:
+    | 'canonical'
+    | 'exact-duplicate'
+    | 'substantial-isomorph'
+    | 'educational-variation'
+    | 'distinct-purpose'
+    | 'opening-exception';
+  usageClassification: Array<'primary' | 'review-only' | 'archived' | 'assessment'>;
+}
+
+interface QuestionCatalogManifest {
+  schemaVersion: number;
+  questions: QuestionCatalogEntry[];
+}
+
+let cachedCatalog: QuestionCatalogEntry[] | null = null;
+
+export function getQuestionCatalog(): QuestionCatalogEntry[] {
+  if (cachedCatalog !== null) return cachedCatalog;
+  const first = Object.values(questionCatalogModules)[0];
+  const raw = (first ? unwrapJsonModule(first) : undefined) as QuestionCatalogManifest | undefined;
+  cachedCatalog = Array.isArray(raw?.questions) ? raw.questions : [];
+  return cachedCatalog;
 }
 
 export function getSkillTagLabel(tagId: string): string {

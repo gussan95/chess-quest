@@ -108,7 +108,13 @@
         "k-opn-pln-it-pianissimo"
       ],
       "calculationMode": "guided",
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-ppw-1",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "ジオコ・ピアニッシモ 4.d3 Nf6 5.c3 手順の学習（トランスポジション前段）",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-it-ppw-2",
@@ -163,7 +169,13 @@
         "k-opn-pln-it-pianissimo"
       ],
       "calculationMode": "guided",
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-ppw-2",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "4.c3 Nf6 5.d3 から同一局面へ合流するトランスポジション実践",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

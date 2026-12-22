@@ -184,7 +184,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-fard-1-white-3m と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fam-seq-2",
@@ -260,7 +266,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-3-c8-decoy",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-fa3m-3-c8-decoy と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fam-seq-3",
@@ -334,7 +346,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-fard-1-white-3m と同一手順の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fam-combo-1",
@@ -421,7 +439,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-fa3m-1-pin-white と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fam-combo-2",
@@ -509,7 +533,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-fa3m-1-pin-white の白黒反転同型確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fam-judge-1",
@@ -564,7 +594,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-fab-4-no-fork-cap と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-fam-judge-2",
@@ -622,7 +658,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fard-3-why-wait",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "3手先計算の手順を問う確認テスト用概念問題",
+      "usageClassification": [
+        "assessment"
+      ]
     }
   ],
   "flow": [

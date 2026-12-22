@@ -255,7 +255,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-fa3m-2-pin-black",
@@ -368,7 +374,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-fa3m-1-pin-white の白黒反転同型（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-fa3m-3-c8-decoy",
@@ -467,7 +479,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "educational-variation",
+      "duplicateReason": "黒番の重駒 c8/d8 連動骨格による3手誘導バリエーション",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-fa3m-4-left-pin",
@@ -562,7 +580,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fab-1-overload-branch",
+      "duplicateClassification": "exact-duplicate",
+      "duplicateReason": "Nxe7+ Nxe7 Qxc7 と同一手順（分岐解説のある q-fab-1 を代表に採用）",
+      "usageClassification": [
+        "archived"
+      ]
     }
   ],
   "flow": [

@@ -227,7 +227,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-fard-2-black-3m",
@@ -332,7 +338,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-fard-1-white-3m の白黒反転同型（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-fard-3-why-wait",
@@ -413,7 +425,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "手順順序（先に守備駒除去する理由）を問う理解確認",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-fard-4-mirror-e-file",
@@ -519,7 +537,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "exact-duplicate",
+      "duplicateReason": "Rxd8+ Qxd8 Rxd8+ Kxd8 Nxf7+ と同一の3手手順（a3/b2配置差のみ）",
+      "usageClassification": [
+        "archived"
+      ]
     }
   ],
   "flow": [

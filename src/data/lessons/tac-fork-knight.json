@@ -229,7 +229,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-nf-1-royal",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-nf-2-same-color-why",
@@ -310,7 +316,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "ナイトフォークに気づくコツ（同色マス条件）の概念理解",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-nf-3-practical-family",
@@ -375,7 +387,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-nf-4-nocheck-qr",
@@ -442,7 +460,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "duplicateClassification": "educational-variation",
+      "duplicateReason": "チェックを伴わないクイーン＋ルーク両取りの成立条件バリエーション",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-nf-5-f7-royal",
@@ -509,7 +533,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "duplicateClassification": "educational-variation",
+      "duplicateReason": "f7 侵入型のロイヤルフォーク配置バリエーション",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-nf-6-black-royal",
@@ -573,7 +603,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-nf-3-practical-family の白黒反転同型（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     }
   ],
   "flow": [

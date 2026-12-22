@@ -221,7 +221,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pf-1-center-e5",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pf-2-support-check",
@@ -292,7 +298,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pf-4-wing-c5",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "ポーンフォークの支持条件を問う理解確認",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pf-3-d5-nb",
@@ -364,7 +376,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pf-1-center-e5",
+      "duplicateClassification": "educational-variation",
+      "duplicateReason": "d5 中央突きの対象駒配置が異なるポーンフォークバリエーション",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pf-4-wing-c5",
@@ -427,7 +445,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pf-4-wing-c5",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-pf-5-black-e4",
@@ -491,7 +515,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pf-1-center-e5",
+      "duplicateClassification": "educational-variation",
+      "duplicateReason": "黒番での e4 ポーンフォーク実戦バリエーション",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

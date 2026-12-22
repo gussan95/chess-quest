@@ -14,6 +14,10 @@ import type {
 import { createUuid } from '@/storage/repositories/gamesRepository';
 import { evaluateQuestionAnswer, getQuestionHint } from './evaluators/evaluateQuestion';
 import type { HintDisplayResult, QuestionAnswerInput } from './evaluators/types';
+import {
+  isQuestionActiveForStandardLearning,
+  isQuestionArchived,
+} from './questionIdentity';
 
 export type LessonPlaylistItem =
   | { kind: 'step'; id: string; step: LessonStep }
@@ -63,6 +67,10 @@ export interface LessonSessionState {
   unseenQuestionIds?: string[];
   /** 確認テストモード（ヒント・解答表示・やり直し・スキップ無効、初回回答で確定） */
   assessmentMode: boolean;
+  /** v0.5.1: 正式習得確認 ('formal') か 未見不足時の復習確認 ('review-check') か */
+  assessmentType?: 'formal' | 'review-check';
+  /** v0.5.1: 未見不足時の説明文 */
+  insufficientUnseenReason?: string;
   /** 計算モード（calculationMode === 'calculate'）で回答開始ボタン押下済みか */
   calculationReady: boolean;
   /** 手順予測モード（calculationMode === 'predict-line'）で相手応手の予測入力待ちか */
@@ -80,10 +88,33 @@ export interface SessionActionEffects {
 
 export type SessionRestoreStatus = 'fresh' | 'exact' | 'fallback-item' | 'fallback-start';
 
+function avoidConsecutivePatterns(items: LessonPlaylistItem[]): LessonPlaylistItem[] {
+  if (items.length <= 2) return items;
+  const result = [...items];
+  for (let i = 1; i < result.length; i++) {
+    const prev = result[i - 1];
+    const curr = result[i];
+    if (prev.kind !== 'question' || curr.kind !== 'question') continue;
+    if (!prev.question.patternId || prev.question.patternId !== curr.question.patternId) continue;
+
+    // 同じ連続セグメント内で異なる patternId の問題を探して入れ替える
+    for (let j = i + 1; j < result.length; j++) {
+      const cand = result[j];
+      if (cand.kind !== 'question') break;
+      if (cand.question.patternId !== prev.question.patternId) {
+        [result[i], result[j]] = [result[j], result[i]];
+        break;
+      }
+    }
+  }
+  return result;
+}
+
 export function buildLessonPlaylist(
   lesson: Lesson,
   drawnQuestionIds?: string[],
 ): LessonPlaylistItem[] {
+  const lessonKind = lesson.lessonKind ?? 'standard';
   const stepMap = new Map(lesson.steps.map((s) => [s.stepId, s]));
   const questionMap = new Map(lesson.questions.map((q) => [q.questionId, q]));
 
@@ -95,35 +126,52 @@ export function buildLessonPlaylist(
     }));
     for (const qid of drawnQuestionIds) {
       const q = questionMap.get(qid);
-      if (q) {
+      if (q && !isQuestionArchived(q, lessonKind)) {
         items.push({ kind: 'question', id: q.questionId, question: q });
       }
     }
     if (items.length > 0) return items;
   }
 
+  let items: LessonPlaylistItem[] = [];
   if (lesson.flow && lesson.flow.length > 0) {
-    const items: LessonPlaylistItem[] = [];
     for (const entry of lesson.flow) {
       if (entry.kind === 'step') {
         const step = stepMap.get(entry.id);
         if (step) items.push({ kind: 'step', id: step.stepId, step });
       } else {
         const question = questionMap.get(entry.id);
-        if (question) items.push({ kind: 'question', id: question.questionId, question });
+        if (!question) continue;
+        if (lessonKind === 'mastery_assessment') {
+          if (!isQuestionArchived(question, lessonKind)) {
+            items.push({ kind: 'question', id: question.questionId, question });
+          }
+        } else if (isQuestionActiveForStandardLearning(question)) {
+          items.push({ kind: 'question', id: question.questionId, question });
+        }
       }
     }
-    if (items.length > 0) return items;
+  } else {
+    items = [
+      ...lesson.steps.map((step) => ({ kind: 'step' as const, id: step.stepId, step })),
+      ...lesson.questions
+        .filter((q) =>
+          lessonKind === 'mastery_assessment'
+            ? !isQuestionArchived(q, lessonKind)
+            : isQuestionActiveForStandardLearning(q),
+        )
+        .map((question) => ({
+          kind: 'question' as const,
+          id: question.questionId,
+          question,
+        })),
+    ];
   }
 
-  return [
-    ...lesson.steps.map((step) => ({ kind: 'step' as const, id: step.stepId, step })),
-    ...lesson.questions.map((question) => ({
-      kind: 'question' as const,
-      id: question.questionId,
-      question,
-    })),
-  ];
+  if (lessonKind !== 'mastery_assessment') {
+    items = avoidConsecutivePatterns(items);
+  }
+  return items;
 }
 
 function initializeItemSlice(item: LessonPlaylistItem): {
@@ -180,6 +228,8 @@ export interface FreshSessionOptions {
   drawnQuestionIds?: string[];
   unseenQuestionIds?: string[];
   assessmentMode?: boolean;
+  assessmentType?: 'formal' | 'review-check';
+  insufficientUnseenReason?: string;
 }
 
 export function createFreshLessonSession(
@@ -188,11 +238,23 @@ export function createFreshLessonSession(
   options: FreshSessionOptions = {},
 ): LessonSessionState {
   const assessmentMode = options.assessmentMode ?? lesson.lessonKind === 'mastery_assessment';
+  const assessmentType = options.assessmentType ?? (assessmentMode ? 'formal' : undefined);
+  const insufficientUnseenReason = options.insufficientUnseenReason;
   const drawnQuestionIds = options.drawnQuestionIds;
   const unseenQuestionIds = options.unseenQuestionIds;
   const playlist = buildLessonPlaylist(lesson, drawnQuestionIds);
   const firstItem = playlist[0];
-  const init = initializeItemSlice(firstItem);
+  const init = firstItem
+    ? initializeItemSlice(firstItem)
+    : {
+        initialItemFen: '8/8/8/8/8/8/8/8 w - - 0 1',
+        currentFen: '8/8/8/8/8/8/8/8 w - - 0 1',
+        lastMove: null,
+        currentSequenceNodes: [],
+        initialAutoMovePlayed: false,
+        feedbackText: null,
+        calculationReady: true,
+      };
   const iso = new Date(nowMs).toISOString();
 
   return {
@@ -228,10 +290,12 @@ export function createFreshLessonSession(
     itemStartedAtMs: nowMs,
     startedAt: iso,
     updatedAt: iso,
-    isLessonCompleted: false,
+    isLessonCompleted: playlist.length === 0,
     drawnQuestionIds: drawnQuestionIds ? [...drawnQuestionIds] : undefined,
     unseenQuestionIds: unseenQuestionIds ? [...unseenQuestionIds] : undefined,
     assessmentMode,
+    assessmentType,
+    insufficientUnseenReason,
     calculationReady: init.calculationReady,
     predictExpectingOpponent: false,
     pendingReplyBranches: [],
@@ -282,6 +346,10 @@ export function restoreLessonSession(
 
   const restoredAssessmentMode =
     snapshot.assessmentMode ?? freshOptions.assessmentMode ?? lesson.lessonKind === 'mastery_assessment';
+  const restoredAssessmentType =
+    snapshot.assessmentType ?? freshOptions.assessmentType ?? (restoredAssessmentMode ? 'formal' : undefined);
+  const restoredInsufficientReason =
+    snapshot.insufficientUnseenReason ?? freshOptions.insufficientUnseenReason;
   const restoredDrawnIds = snapshot.drawnQuestionIds ?? freshOptions.drawnQuestionIds;
   const restoredUnseenIds = snapshot.unseenQuestionIds ?? freshOptions.unseenQuestionIds;
   const playlist = buildLessonPlaylist(lesson, restoredDrawnIds);
@@ -298,7 +366,13 @@ export function restoreLessonSession(
 
   const targetIdx = playlist.findIndex((p) => p.id === snapshot.currentItemId);
   if (targetIdx === -1) {
-    const fresh = createFreshLessonSession(lesson, nowMs);
+    const fresh = createFreshLessonSession(lesson, nowMs, {
+      drawnQuestionIds: restoredDrawnIds,
+      unseenQuestionIds: restoredUnseenIds,
+      assessmentMode: restoredAssessmentMode,
+      assessmentType: restoredAssessmentType,
+      insufficientUnseenReason: restoredInsufficientReason,
+    });
     return {
       state: {
         ...fresh,
@@ -489,6 +563,8 @@ export function restoreLessonSession(
       drawnQuestionIds: restoredDrawnIds ? [...restoredDrawnIds] : undefined,
       unseenQuestionIds: restoredUnseenIds ? [...restoredUnseenIds] : undefined,
       assessmentMode: restoredAssessmentMode,
+      assessmentType: restoredAssessmentType,
+      insufficientUnseenReason: restoredInsufficientReason,
       calculationReady: snapshot.moveHistory.length > 0 ? true : init.calculationReady,
       predictExpectingOpponent: restoredPendingReplies.length > 0,
       pendingReplyBranches: restoredPendingReplies,
@@ -506,8 +582,8 @@ export function toSessionSnapshot(state: LessonSessionState): LessonSessionSnaps
     closed: state.closed,
     contentVersion: state.lesson.contentVersion,
     currentIndex: state.currentIndex,
-    currentItemId: currentItem.id,
-    currentItemKind: currentItem.kind,
+    currentItemId: currentItem?.id ?? '',
+    currentItemKind: currentItem?.kind ?? 'step',
     currentFen: state.currentFen,
     moveHistory: [...state.moveHistory],
     stepDemoIndex: state.stepDemoIndex,
@@ -526,6 +602,8 @@ export function toSessionSnapshot(state: LessonSessionState): LessonSessionSnaps
     drawnQuestionIds: state.drawnQuestionIds ? [...state.drawnQuestionIds] : undefined,
     unseenQuestionIds: state.unseenQuestionIds ? [...state.unseenQuestionIds] : undefined,
     assessmentMode: state.assessmentMode,
+    assessmentType: state.assessmentType,
+    insufficientUnseenReason: state.insufficientUnseenReason,
     startedAt: state.startedAt,
     updatedAt: state.updatedAt,
   };

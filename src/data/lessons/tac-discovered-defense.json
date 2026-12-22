@@ -182,7 +182,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcc-2-black-att",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "相手の開き攻撃の脅威を予測する防御目的問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-dcd-2-prevent-choice",
@@ -246,7 +252,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcd-3-punish",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "開き攻撃の予防方針を問う防御選択問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-dcd-3-punish",
@@ -314,7 +326,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcd-3-punish",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-dcd-4-check-habit",
@@ -378,7 +396,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcb-3-diag-check",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "開き攻撃を予防する思考習慣を問う防御判断",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

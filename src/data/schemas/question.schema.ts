@@ -57,6 +57,24 @@ export const PracticeScriptConfigSchema = z.object({
   byPositionKey: z.record(z.string(), PracticeScriptEntrySchema).optional(),
 });
 
+export const DuplicateClassificationSchema = z.enum([
+  'canonical',
+  'exact-duplicate',
+  'substantial-isomorph',
+  'educational-variation',
+  'distinct-purpose',
+  'opening-exception',
+]);
+export type DuplicateClassification = z.infer<typeof DuplicateClassificationSchema>;
+
+export const QuestionUsageClassificationSchema = z.enum([
+  'primary',
+  'review-only',
+  'archived',
+  'assessment',
+]);
+export type QuestionUsageClassification = z.infer<typeof QuestionUsageClassificationSchema>;
+
 export type PracticeScriptEntry = z.infer<typeof PracticeScriptEntrySchema>;
 export type PracticeScriptConfig = z.infer<typeof PracticeScriptConfigSchema>;
 
@@ -128,6 +146,11 @@ const BaseQuestionFields = {
     .enum(['guided', 'calculate', 'predict-line', 'practical-response'])
     .optional(),
   sourceMetadata: SourceMetadataSchema.optional(),
+  /** v0.5.1: 重複管理・出題区分メタデータ（後方互換オプショナル） */
+  canonicalQuestionId: StableIdSchema.optional(),
+  duplicateClassification: DuplicateClassificationSchema.optional(),
+  duplicateReason: z.string().min(1).optional(),
+  usageClassification: z.array(QuestionUsageClassificationSchema).min(1).optional(),
 };
 
 /** Type A: 単一着手問題（複数正解手許容） */

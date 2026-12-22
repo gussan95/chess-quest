@@ -251,7 +251,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-fork-basics-why",
@@ -329,7 +335,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fork-basics-why",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-fork-ex2-royal",
@@ -407,7 +419,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "duplicateClassification": "educational-variation",
+      "duplicateReason": "必要駒のみの基礎形から全駒実戦ロイヤルフォークへ発展させた問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-fork-basics-black-rook",
@@ -474,7 +492,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-fork-ex1-rook の白黒反転同型（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-fork-ex3-queen",
@@ -570,7 +594,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fork-ex3-queen",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

@@ -157,7 +157,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-pintc-1-abs-rook と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-pm-att-2",
@@ -206,7 +212,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-pintc-1-abs-rook の白黒反転同型確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-pm-att-3",
@@ -255,7 +267,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pinex-1-abs-diag",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-pinex-1-abs-diag と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-pm-combo-1",
@@ -340,7 +358,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-fa3m-1-pin-white と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-pm-combo-2",
@@ -426,7 +450,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-fa3m-1-pin-white の白黒反転同型確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-pm-def-1",
@@ -484,7 +514,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pm-def-1",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "習得確認テスト用の独立問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-pm-def-2",
@@ -541,7 +577,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "絶対ピン実行前の確認項目を問う確認テスト用概念問題",
+      "usageClassification": [
+        "assessment"
+      ]
     }
   ],
   "flow": [

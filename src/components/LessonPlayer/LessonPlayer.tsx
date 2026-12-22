@@ -94,6 +94,8 @@ interface LessonPlayerProps {
   courseId?: string;
   assessmentDrawnQuestionIds?: string[];
   assessmentUnseenQuestionIds?: string[];
+  assessmentType?: 'formal' | 'review-check';
+  insufficientUnseenReason?: string;
   onRetakeAssessment?: () => void;
   onManualSkipLesson?: () => Promise<void>;
 }
@@ -151,6 +153,8 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   courseId,
   assessmentDrawnQuestionIds,
   assessmentUnseenQuestionIds,
+  assessmentType,
+  insufficientUnseenReason,
   onRetakeAssessment,
   onManualSkipLesson,
 }) => {
@@ -166,8 +170,18 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         drawnQuestionIds: assessmentDrawnQuestionIds,
         unseenQuestionIds: assessmentUnseenQuestionIds,
         assessmentMode: isAssessmentMode,
+        assessmentType,
+        insufficientUnseenReason,
       }),
-    [lesson, initialSnapshot, assessmentDrawnQuestionIds, assessmentUnseenQuestionIds, isAssessmentMode],
+    [
+      lesson,
+      initialSnapshot,
+      assessmentDrawnQuestionIds,
+      assessmentUnseenQuestionIds,
+      isAssessmentMode,
+      assessmentType,
+      insufficientUnseenReason,
+    ],
   );
 
   const [session, setSession] = useState<LessonSessionState>(initialRestored.state);
@@ -324,15 +338,39 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     if (finalState.assessmentMode) {
       const targetCourseId =
         finalState.lesson.assessmentConfig?.targetCourseId ?? courseId;
+      const effectiveAssessmentType = finalState.assessmentType ?? 'formal';
       const evalOut = evaluateMasteryAssessment(finalState.lesson, finalState, {
         scopeType: targetCourseId ? 'course' : 'lesson',
         targetId: targetCourseId ?? finalState.lesson.lessonId,
         unseenQuestionIds: finalState.unseenQuestionIds ?? [],
+        assessmentType: effectiveAssessmentType,
+        insufficientUnseen: effectiveAssessmentType === 'review-check',
       });
 
       await recordMasteryAssessment(evalOut.record, db);
 
-      if (evalOut.record.passed) {
+      if (effectiveAssessmentType === 'review-check') {
+        // 復習確認（未見不足）は正式な習得認定・飛び級を付与せず、既存認定を保護する
+        await upsertLessonProgress(
+          {
+            lessonId: finalState.lesson.lessonId,
+            status: 'completed',
+            studyCountDelta: 1,
+            correctCountDelta: summary.correctCount,
+            incorrectCountDelta: totalIncorrectAttempts,
+            hintUsedCountDelta: summary.totalHintsUsed,
+            firstAttemptAccuracy: evalOut.record.scorePercent,
+            completionMethod: 'completed',
+            contentVersion: finalState.lesson.contentVersion,
+            lastStepIndex: finalState.playlist.length - 1,
+            lastItemId: finalState.playlist[finalState.playlist.length - 1]?.id,
+            mastery: evalOut.record.scorePercent,
+            lastStudiedAt: evalOut.record.completedAt,
+            preserveMastery: true,
+          },
+          db,
+        );
+      } else if (evalOut.record.passed) {
         await clearLessonReview(finalState.lesson.lessonId, db);
         await upsertLessonProgress(
           {
@@ -871,8 +909,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
           <div className="flex items-baseline gap-2 min-w-0 flex-1">
             {isAssessmentMode && (
-              <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300 shrink-0">
-                確認テスト
+              <span
+                className={`rounded px-1.5 py-0.5 text-[10px] font-bold shrink-0 ${
+                  session.assessmentType === 'review-check'
+                    ? 'bg-sky-500/20 text-sky-300'
+                    : 'bg-amber-500/20 text-amber-300'
+                }`}
+              >
+                {session.assessmentType === 'review-check' ? '復習確認' : '確認テスト'}
               </span>
             )}
             <h1 className="text-xs sm:text-sm font-bold truncate">{lesson.title}</h1>
@@ -1575,8 +1619,10 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                     </button>
                   </div>
                 ) : isAssessmentMode ? (
-                  <div className="min-h-[36px] flex items-center justify-center rounded-lg border border-border-subtle/70 bg-bg-secondary/60 px-3 text-[11px] text-text-muted">
-                    確認テスト中：ヒント・解答・やり直し不可／初回回答で確定
+                  <div className="min-h-[36px] flex items-center justify-center rounded-lg border border-border-subtle/70 bg-bg-secondary/60 px-3 text-[11px] text-text-muted text-center">
+                    {session.assessmentType === 'review-check'
+                      ? '復習確認モード（未見問題不足のため正式な習得認定は行いません）'
+                      : '確認テスト中：ヒント・解答・やり直し不可／初回回答で確定'}
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-center gap-1.5">

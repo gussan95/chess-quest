@@ -162,7 +162,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-def-1-qxd4-prevent",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-def-2-protect-c7",
@@ -224,7 +230,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-def-2-protect-c7",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-def-3-break-alignment",
@@ -283,7 +295,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-op-1-queen-qa4",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "クイーンフォークを事前に防ぐ防御側視点の問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-def-4-mitigate-loss",
@@ -349,7 +367,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-def-4-mitigate-loss",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-def-5-counter-check-choice",
@@ -416,7 +440,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-def-2-protect-c7",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "フォーク防御時の優先検討事項を問う選択問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-def-6-prevent-e5-pawn",
@@ -482,7 +512,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-def-6-prevent-e5-pawn",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

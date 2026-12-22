@@ -125,6 +125,8 @@ export const LessonSessionBackupSchema = z.object({
   drawnQuestionIds: z.array(z.string()).optional(),
   unseenQuestionIds: z.array(z.string()).optional(),
   assessmentMode: z.boolean().optional(),
+  assessmentType: z.enum(['formal', 'review-check']).optional(),
+  insufficientUnseenReason: z.string().optional(),
   startedAt: IsoDateTimeSchema,
   updatedAt: IsoDateTimeSchema,
 });
@@ -159,6 +161,9 @@ export const MasteryAssessmentBackupSchema = z.object({
   evaluationStatus: z.enum(['valid', 'invalidated']).optional(),
   invalidatedQuestionIds: z.array(z.string()).optional(),
   invalidationReason: z.string().optional(),
+  assessmentType: z.enum(['formal', 'review-check']).optional(),
+  criteriaVersion: z.number().int().min(1).optional(),
+  insufficientUnseen: z.boolean().optional(),
   completedAt: IsoDateTimeSchema,
 });
 

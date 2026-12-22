@@ -278,7 +278,8 @@ describe('教材データ自動検証器 (lessonValidator)', () => {
     expect(metadataList.map((m) => m.lessonId)).toEqual(loaded.map((l) => l.lessonId));
     for (let i = 0; i < loaded.length; i++) {
       expect(metadataList[i].contentVersion).toBe(loaded[i].contentVersion);
-      expect(metadataList[i].questionCount).toBe(loaded[i].questions.length);
+      expect(metadataList[i].totalQuestionCount ?? metadataList[i].questionCount).toBe(loaded[i].questions.length);
+      expect(metadataList[i].questionCount).toBe(metadataList[i].activeQuestionCount ?? loaded[i].questions.length);
       expect(metadataList[i].stepCount).toBe(loaded[i].steps.length);
     }
 

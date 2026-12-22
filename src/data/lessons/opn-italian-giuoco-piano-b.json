@@ -112,7 +112,13 @@
         "k-opn-var-it-gp-b"
       ],
       "calculationMode": "guided",
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-gpb-1",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "黒番ジオコ・ピアノ（3...Bc5 & 4...Nf6）の独立した対応練習",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-it-gpb-2",
@@ -167,7 +173,13 @@
         "k-opn-var-it-gp-b"
       ],
       "calculationMode": "guided",
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-gpb-2",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "黒番 6...Bb4+ のカウンターチェック再現",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

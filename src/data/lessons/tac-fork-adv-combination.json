@@ -231,7 +231,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "exact-duplicate",
+      "duplicateReason": "Re8+ Qxe8 Nf6+ Kf8 Nxe8 と同一のピン＋フォーク3手手順（軽微な端ポーン差のみ）",
+      "usageClassification": [
+        "archived"
+      ]
     },
     {
       "questionId": "q-fac-2-mid-black-3m",
@@ -346,7 +352,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-fa3m-1-pin-white の白黒反転・微差配置同型（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-fac-3-black-c-file",
@@ -455,7 +467,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "exact-duplicate",
+      "duplicateReason": "Re1+ Qxe1 Nf3+ Kf1 Nxe1 と同型の白黒反転・端ポーン差のみの完全重複",
+      "usageClassification": [
+        "archived"
+      ]
     },
     {
       "questionId": "q-fac-4-concept-combo",
@@ -534,7 +552,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "複合手順の成立理由を問う概念理解",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

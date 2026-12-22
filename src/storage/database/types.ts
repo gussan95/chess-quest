@@ -84,6 +84,12 @@ export interface MasteryAssessmentRecord {
   invalidatedQuestionIds?: string[];
   /** 無効評価の理由 */
   invalidationReason?: string;
+  /** v0.5.1: 正式習得確認 ('formal') か 未見不足時の復習確認 ('review-check') か */
+  assessmentType?: 'formal' | 'review-check';
+  /** v0.5.1: 評価基準バージョン（未指定は旧基準 1、v0.5.1 新基準は 2） */
+  criteriaVersion?: number;
+  /** v0.5.1: 正式な未見問題数が不足していたか */
+  insufficientUnseen?: boolean;
   completedAt: string;
 }
 
@@ -199,6 +205,10 @@ export interface LessonSessionSnapshot {
   unseenQuestionIds?: string[];
   /** 確認テストモードフラグ */
   assessmentMode?: boolean;
+  /** v0.5.1: 正式習得確認 ('formal') か 未見不足時の復習確認 ('review-check') か */
+  assessmentType?: 'formal' | 'review-check';
+  /** v0.5.1: 未見不足時の説明文 */
+  insufficientUnseenReason?: string;
   startedAt: string;
   updatedAt: string;
 }

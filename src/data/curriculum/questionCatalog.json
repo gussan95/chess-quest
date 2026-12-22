@@ -1,0 +1,3541 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "questionId": "q-it-gpb-1",
+      "lessonId": "opn-italian-giuoco-piano-b",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-gpb-setup",
+      "canonicalQuestionId": "q-it-gpb-1",
+      "boardKey": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R",
+      "nonPawnBoardKey": "r1bqkbnr/8/2n5/8/2B5/5N2/8/RNBQK2R",
+      "moveSig": "seq:c1f4>f7f6>b1c3",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-gpb-2",
+      "lessonId": "opn-italian-giuoco-piano-b",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-gpb-bb4",
+      "canonicalQuestionId": "q-it-gpb-2",
+      "boardKey": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R",
+      "nonPawnBoardKey": "r1bqk2r/8/2n2n2/2b5/2B5/5N2/8/RNBQK2R",
+      "moveSig": "seq:c4b5",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-gpw-1",
+      "lessonId": "opn-italian-giuoco-piano-w",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-gpw-center",
+      "canonicalQuestionId": "q-it-gpw-1",
+      "boardKey": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R",
+      "nonPawnBoardKey": "r1bqk1nr/8/2n5/2b5/2B5/5N2/8/RNBQK2R",
+      "moveSig": "seq:c2c3>g8f6>d2d4>e5d4>c3d4",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-gpw-2",
+      "lessonId": "opn-italian-giuoco-piano-w",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-gpw-reason",
+      "canonicalQuestionId": "q-it-gpw-1",
+      "boardKey": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R",
+      "nonPawnBoardKey": "r1bqk1nr/8/2n5/2b5/2B5/5N2/8/RNBQK2R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-italian-sequence",
+      "lessonId": "opn-italian-intro",
+      "courseId": "course-opn-principles",
+      "lessonKind": "standard",
+      "patternId": "pat-opening-001",
+      "canonicalQuestionId": "q-it-prin-1",
+      "boardKey": "rnbkqbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBKQBNR",
+      "nonPawnBoardKey": "rnbkqbnr/8/8/8/8/8/8/RNBKQBNR",
+      "moveSig": "seq:d2d4>d7d5>b1c3>g8f6>c1f4",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-italian-predict-defense",
+      "lessonId": "opn-italian-intro",
+      "courseId": "course-opn-principles",
+      "lessonKind": "standard",
+      "patternId": "pat-opening-002",
+      "canonicalQuestionId": "q-it-tn-1",
+      "boardKey": "r1bkqb1r/ppp1pppp/2n2n2/1N1p4/3P1B2/8/PPP1PPPP/R2KQBNR",
+      "nonPawnBoardKey": "r1bkqb1r/8/2n2n2/1N6/5B2/8/8/R2KQBNR",
+      "moveSig": "pm:d2d4",
+      "purposeGroup": "predict",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-italian-free-study",
+      "lessonId": "opn-italian-intro",
+      "courseId": "course-opn-principles",
+      "lessonKind": "standard",
+      "patternId": "pat-opening-003",
+      "canonicalQuestionId": "q-it-gpw-1",
+      "boardKey": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R",
+      "nonPawnBoardKey": "r1bqk1nr/8/2n5/2b5/2B5/5N2/8/RNBQK2R",
+      "moveSig": null,
+      "purposeGroup": "study",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-ppw-1",
+      "lessonId": "opn-italian-pianissimo-w",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-pp-d3c3",
+      "canonicalQuestionId": "q-it-ppw-1",
+      "boardKey": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R",
+      "nonPawnBoardKey": "r1bqk1nr/8/2n5/2b5/2B5/5N2/8/RNBQK2R",
+      "moveSig": "seq:d2d3>g8f6>c2c3",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-ppw-2",
+      "lessonId": "opn-italian-pianissimo-w",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-pp-trans",
+      "canonicalQuestionId": "q-it-ppw-2",
+      "boardKey": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R",
+      "nonPawnBoardKey": "r1bqk2r/8/2n2n2/2b5/2B5/5N2/8/RNBQK2R",
+      "moveSig": "seq:d2d3",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-prin-1",
+      "lessonId": "opn-italian-principles",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-intro-line",
+      "canonicalQuestionId": "q-it-prin-1",
+      "boardKey": "rnbkqbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBKQBNR",
+      "nonPawnBoardKey": "rnbkqbnr/8/8/8/8/8/8/RNBKQBNR",
+      "moveSig": "seq:d2d4>d7d5>b1c3>g8f6>c1f4",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-prin-2",
+      "lessonId": "opn-italian-principles",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-bc4-reason",
+      "canonicalQuestionId": "q-it-prin-1",
+      "boardKey": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R",
+      "nonPawnBoardKey": "r1bqkbnr/8/2n5/8/2B5/5N2/8/RNBQK2R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-prin-3",
+      "lessonId": "opn-italian-principles",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-defend-e5",
+      "canonicalQuestionId": "q-it-prin-3",
+      "boardKey": "r1bkqbnr/ppp1pppp/2n5/3p4/3P4/8/PPP1PPPP/RNBKQBNR",
+      "nonPawnBoardKey": "r1bkqbnr/8/2n5/8/8/8/8/RNBKQBNR",
+      "moveSig": "seq:b1c3",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-sd-1",
+      "lessonId": "opn-italian-traps-sidelines",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-sd-bs",
+      "canonicalQuestionId": "q-it-sd-1",
+      "boardKey": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R",
+      "nonPawnBoardKey": "r1bqkbnr/8/8/8/2Bn4/5N2/8/RNBQK2R",
+      "moveSig": "seq:c3e4",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-sd-2",
+      "lessonId": "opn-italian-traps-sidelines",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-sd-tx",
+      "canonicalQuestionId": "q-it-sd-2",
+      "boardKey": "r1bqk2r/pppp1ppp/2n2n2/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQK2R",
+      "nonPawnBoardKey": "r1bqk2r/8/2n2n2/2b3N1/2B5/8/8/RNBQK2R",
+      "moveSig": "seq:c4f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-sd-3",
+      "lessonId": "opn-italian-traps-sidelines",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-sd-h6",
+      "canonicalQuestionId": "q-it-prin-1",
+      "boardKey": "r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R",
+      "nonPawnBoardKey": "r1bqkbnr/8/2n5/8/2B5/5N2/8/RNBQK2R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-tn-1",
+      "lessonId": "opn-italian-two-knights",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-tn-na5",
+      "canonicalQuestionId": "q-it-tn-1",
+      "boardKey": "r1bkqb1r/ppp2ppp/2n2n2/1N1pP3/5B2/8/PPP1PPPP/R2KQBNR",
+      "nonPawnBoardKey": "r1bkqb1r/8/2n2n2/1N6/5B2/8/8/R2KQBNR",
+      "moveSig": "seq:c3a4",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-it-tn-2",
+      "lessonId": "opn-italian-two-knights",
+      "courseId": "course-opn-italian",
+      "lessonKind": "standard",
+      "patternId": "opn-it-tn-re1",
+      "canonicalQuestionId": "q-it-tn-2",
+      "boardKey": "r1bkqb1r/ppp1pppp/2n2n2/8/3PpB2/2N5/PPP2PPP/R2KQBNR",
+      "nonPawnBoardKey": "r1bkqb1r/8/2n2n2/8/5B2/2N5/8/R2KQBNR",
+      "moveSig": "seq:d1b1>c6d4>c1d1",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-multi-first-move",
+      "lessonId": "str-multi-solution-choices",
+      "courseId": "course-str-evaluation",
+      "lessonKind": "standard",
+      "patternId": "pat-opening-004",
+      "canonicalQuestionId": "q-multi-first-move",
+      "boardKey": "rnbkqbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBKQBNR",
+      "nonPawnBoardKey": "rnbkqbnr/8/8/8/8/8/8/RNBKQBNR",
+      "moveSig": "sm:c2c4>d2d4>e2e4>g1f3",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-multi-transposition",
+      "lessonId": "str-multi-solution-choices",
+      "courseId": "course-str-evaluation",
+      "lessonKind": "standard",
+      "patternId": "pat-opening-005",
+      "canonicalQuestionId": "q-multi-transposition",
+      "boardKey": "rnbkqbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBKQBNR",
+      "nonPawnBoardKey": "rnbkqbnr/8/8/8/8/8/8/RNBKQBNR",
+      "moveSig": "seq:d2d4>d7d5>c2c4",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-multi-develop-move",
+      "lessonId": "str-multi-solution-choices",
+      "courseId": "course-str-evaluation",
+      "lessonKind": "standard",
+      "patternId": "pat-opening-006",
+      "canonicalQuestionId": "q-multi-develop-move",
+      "boardKey": "rnbkqbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBKQBNR",
+      "nonPawnBoardKey": "rnbkqbnr/8/8/8/8/8/8/RNBKQBNR",
+      "moveSig": "sm:b1c3>d2d4>f1c4>g1f3",
+      "purposeGroup": "action",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-cmb-1",
+      "lessonId": "tac-calc-5move-combo",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-09cL6",
+      "canonicalQuestionId": "q-calc-cmb-1",
+      "boardKey": "3r3k/6pp/8/P4q2/2Q5/7P/2R1KPP1/8",
+      "nonPawnBoardKey": "3r3k/8/8/5q2/2Q5/8/2R1K3/8",
+      "moveSig": "seq:c4d4>d7c6>e1c1>c6b5>a2a4>b5a5>c1c5>f5c5>d4c5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-cmb-2",
+      "lessonId": "tac-calc-5move-combo",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-02wY1",
+      "canonicalQuestionId": "q-calc-cmb-2",
+      "boardKey": "8/8/3k1p1p/2pP1PP1/2K1p2P/8/8/8",
+      "nonPawnBoardKey": "8/8/3k4/8/2K5/8/8/8",
+      "moveSig": "seq:a4a5>b5b4>a5a6>b4b3>a6a7>b3b2>a7a8q>b2b1q>a8c6",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-cmb-3",
+      "lessonId": "tac-calc-5move-combo",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-04tyQ",
+      "canonicalQuestionId": "q-calc-cmb-3",
+      "boardKey": "1kr1r3/p1p4p/np1b1np1/4Np2/q2p1P2/P2P2P1/1PPBR2P/RN1KQ3",
+      "nonPawnBoardKey": "1kr1r3/8/n2b1n2/4N3/q7/8/3BR3/RN1KQ3",
+      "moveSig": "seq:b2b3>a4b5>a3a4>b5d5>e5d7>b8b7>e2e8>c8e8>e1e8",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-cmb-4",
+      "lessonId": "tac-calc-5move-combo",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-04tW5",
+      "canonicalQuestionId": "q-calc-cmb-4",
+      "boardKey": "1k6/1b1q4/1p3p1b/1Np4p/2P1p3/1PBr4/2K2QPP/4R3",
+      "nonPawnBoardKey": "1k6/1b1q4/7b/1N6/8/2Br4/2K2Q2/4R3",
+      "moveSig": "seq:c3e5>b8c8>b5a7>c8d8>f2h4>d8e8>h4h5>d7f7>h5h6",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-cmb-5",
+      "lessonId": "tac-calc-5move-combo",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-00iQD",
+      "canonicalQuestionId": "q-calc-cmb-5",
+      "boardKey": "8/8/2p1p3/8/3k2KP/8/8/8",
+      "nonPawnBoardKey": "8/8/8/1k2K3/8/8/8/8",
+      "moveSig": "seq:a4a5>e4d5>b4b5>f5f4>a5a6>d5d4>a6a7>f4f3>a7a8q",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-cmb-6",
+      "lessonId": "tac-calc-5move-combo",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-08EmE",
+      "canonicalQuestionId": "q-calc-cmb-6",
+      "boardKey": "2r5/1RP5/8/8/1Pk1p3/4Kp2/8/8",
+      "nonPawnBoardKey": "2r5/1R6/8/8/2k5/4K3/8/8",
+      "moveSig": "seq:b4b5>f3f2>e3f2>d5d6>b5b6>d6c6>b7b8>c8c7>b6c7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-sac-1",
+      "lessonId": "tac-calc-5move-sacrifice",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-00ldC",
+      "canonicalQuestionId": "q-calc-sac-1",
+      "boardKey": "2r1r3/1kp3pp/1pRp1p2/pQ6/5P2/7P/PP4q1/K1R5",
+      "nonPawnBoardKey": "2r1r3/1k6/2R5/1Q6/8/8/6q1/K1R5",
+      "moveSig": "seq:c3b3>c2b3>b4d2>b2a3>d2c1>g7b2>c1c5>a3a2>c5e7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-sac-2",
+      "lessonId": "tac-calc-5move-sacrifice",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-03YFB",
+      "canonicalQuestionId": "q-calc-sac-2",
+      "boardKey": "1k1r3r/p1p1q3/QPn1p3/4P1pp/3Ppp2/2P5/2PK1PPP/RR6",
+      "nonPawnBoardKey": "1k1r3r/4q3/Q1n5/8/8/8/3K4/RR6",
+      "moveSig": "seq:b1b6>a7b6>a6a8>b8c7>a1a7>c6a7>a8a7>c7c6>a7e7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-sac-3",
+      "lessonId": "tac-calc-5move-sacrifice",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-051YJ",
+      "canonicalQuestionId": "q-calc-sac-3",
+      "boardKey": "1q5r/pp1k1pp1/8/1N1p3p/1B3Pn1/1N2P1bP/PP2Q1P1/7K",
+      "nonPawnBoardKey": "1q5r/3k4/8/1N6/1B4n1/1N4b1/4Q3/7K",
+      "moveSig": "seq:a4b5>a8b8>a1a8>b8a8>g1a1>a8b8>a1a7>b8c8>a7a8",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-sac-4",
+      "lessonId": "tac-calc-5move-sacrifice",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-05393",
+      "canonicalQuestionId": "q-calc-sac-4",
+      "boardKey": "2b4r/p7/1p3kp1/2p5/2P1p3/1P4qP/P3Q1B1/5R1K",
+      "nonPawnBoardKey": "2b4r/8/5k2/8/8/6q1/4Q1B1/5R1K",
+      "moveSig": "seq:d2g2>b7b8>c1c8>b8c8>g2a8>c8d7>a8f8>d4d3>f8g7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-sac-5",
+      "lessonId": "tac-calc-5move-sacrifice",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-0CYaa",
+      "canonicalQuestionId": "q-calc-sac-5",
+      "boardKey": "2b4r/1pp2pk1/1p1p4/1P1Pp3/Q2PP1p1/4q3/4B1PP/2R2R1K",
+      "nonPawnBoardKey": "2b4r/6k1/8/8/Q7/4q3/4B3/2R2R1K",
+      "moveSig": "seq:a1a7>a8a7>b5b6>a7a8>d6a3>d7a4>a3a4>a8b8>a4a7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-sac-6",
+      "lessonId": "tac-calc-5move-sacrifice",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-0EWEp",
+      "canonicalQuestionId": "q-calc-sac-6",
+      "boardKey": "1r1k4/1r1qb3/5p2/2pNpPp1/2P1P1Pp/1PpP3R/4K3/RQ6",
+      "nonPawnBoardKey": "1r1k4/1r1qb3/8/3N4/8/7R/4K3/RQ6",
+      "moveSig": "seq:b1b3>b8b3>a1a8>d7c8>a8c8>d8c8>d5e7>c8d8>e7d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-mst-1",
+      "lessonId": "tac-calc-mastery-test",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "mastery_assessment",
+      "patternId": "lichess-calc-1ghkj",
+      "canonicalQuestionId": "q-calc-mst-1",
+      "boardKey": "1k2qb1R/p1p5/1pP5/4P3/1P4P1/P1B4Q/4r1r1/1KR5",
+      "nonPawnBoardKey": "1k2qb1R/8/8/8/8/2B4Q/4r1r1/1KR5",
+      "moveSig": "seq:d1b3>a6e6>b3e6>e8e6>b7b8>f6d8>b8d8>e6e8>d8e8",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-calc-mst-2",
+      "lessonId": "tac-calc-mastery-test",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "mastery_assessment",
+      "patternId": "lichess-calc-07R2h",
+      "canonicalQuestionId": "q-calc-mst-2",
+      "boardKey": "1k2q3/1bpr2Q1/p2nP3/1p3P2/8/1P5P/PB4P1/1K2R3",
+      "nonPawnBoardKey": "1k2q3/1b1r2Q1/3n4/8/8/8/1B6/1K2R3",
+      "moveSig": "seq:d1d8>g7f8>g2d5>g8g7>e3f5>g6f5>d8g5>g7h8>g5g8",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-calc-mst-3",
+      "lessonId": "tac-calc-mastery-test",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "mastery_assessment",
+      "patternId": "lichess-calc-1ENAY",
+      "canonicalQuestionId": "q-calc-mst-3",
+      "boardKey": "1nq4k/6b1/3p2QP/1p1Pp1R1/1p2P3/5P2/1P3P2/rK6",
+      "nonPawnBoardKey": "1nq4k/6b1/6Q1/6R1/8/8/8/rK6",
+      "moveSig": "seq:c1c8>a8a7>b5b6>a7a6>c8c4>a6b6>c4c5>b6a6>c5a5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-calc-mst-4",
+      "lessonId": "tac-calc-mastery-test",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "mastery_assessment",
+      "patternId": "lichess-calc-0Dj7f",
+      "canonicalQuestionId": "q-calc-mst-4",
+      "boardKey": "1k4r1/1p1rb2p/p3qp2/P1pN1p2/7P/1R2P1P1/4P1B1/1R2K3",
+      "nonPawnBoardKey": "1k4r1/3rb3/4q3/3N4/8/1R6/6B1/1R2K3",
+      "moveSig": "seq:b3b7>b8c8>b7b8>c8d7>b1b7>d7d6>b7b6>d6e5>b6e6>e5e6>g2d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-calc-mst-5",
+      "lessonId": "tac-calc-mastery-test",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "mastery_assessment",
+      "patternId": "lichess-calc-0KlmR",
+      "canonicalQuestionId": "q-calc-mst-5",
+      "boardKey": "7K/8/6kP/p7/P7/1P6/8/8",
+      "nonPawnBoardKey": "7K/8/6k1/8/8/8/8/8",
+      "moveSig": "seq:b3c2>g6g5>h4g5>h5h4>g5g6>h4h3>g6g7>h3h2>g7g8q>h2h1q>g8g7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-calc-mst-6",
+      "lessonId": "tac-calc-mastery-test",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "mastery_assessment",
+      "patternId": "lichess-calc-01H66",
+      "canonicalQuestionId": "q-calc-mst-6",
+      "boardKey": "3B4/8/1K3p1p/4pPp1/1pr5/8/1k6/3R4",
+      "nonPawnBoardKey": "3B4/8/1K6/8/2r5/8/1k6/3R4",
+      "moveSig": "seq:d1d4>e5d4>d8f6>b2b3>f6d4>b3c4>f5f6>c4d4>f6f7>b4b3>f7f8q",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-calc-prd-1",
+      "lessonId": "tac-calc-predict-branches",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-05Sxp",
+      "canonicalQuestionId": "q-calc-prd-1",
+      "boardKey": "8/1p1B1p2/k1p5/p5p1/2K5/2P4P/8/8",
+      "nonPawnBoardKey": "8/3B4/k7/8/2K5/8/8/8",
+      "moveSig": "seq:c4c5>a5a4>d7c6>a6a5>c6b5>a4a3>b5c4",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-prd-2",
+      "lessonId": "tac-calc-predict-branches",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-01kKD",
+      "canonicalQuestionId": "q-calc-prd-2",
+      "boardKey": "1kr4r/ppp2p2/2B4p/P2pq1p1/4n1P1/2P1P3/2P1Q1PP/RR3K2",
+      "nonPawnBoardKey": "1kr4r/8/2B5/4q3/4n3/8/4Q3/RR3K2",
+      "moveSig": "seq:d2h6>d5c6>c1b1>c6c2>b1a1>c2d1>g1d1",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-prd-3",
+      "lessonId": "tac-calc-predict-branches",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-03NYL",
+      "canonicalQuestionId": "q-calc-prd-3",
+      "boardKey": "1k1rq2r/n1p2pbp/Q5p1/8/3p1N2/3R1P2/PPP3PP/1K5R",
+      "nonPawnBoardKey": "1k1rq2r/n5b1/Q7/8/5N2/3R4/8/1K5R",
+      "moveSig": "seq:d3b3>d6b6>b3b6>c7b6>a6b6>b8a8>f4d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-prd-4",
+      "lessonId": "tac-calc-predict-branches",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-00iWt",
+      "canonicalQuestionId": "q-calc-prd-4",
+      "boardKey": "8/1Qp2R2/p1p1k2N/3r2p1/8/1PP1q3/PK5P/8",
+      "nonPawnBoardKey": "8/1Q3R2/4k2N/3r4/8/4q3/1K6/8",
+      "moveSig": "seq:d4d7>b7a6>e6c4>b6b5>c4c6>a6a5>d7a7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-prd-5",
+      "lessonId": "tac-calc-predict-branches",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-00uL7",
+      "canonicalQuestionId": "q-calc-prd-5",
+      "boardKey": "1k1r4/1ppqQ2p/5pb1/p1p5/P5P1/8/1PP2PBP/1K2R3",
+      "nonPawnBoardKey": "1k1r4/3qQ3/6b1/8/8/8/6B1/1K2R3",
+      "moveSig": "seq:b3f7>g8f7>e2e6>f7f8>e6e7>f8g8>e7d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-calc-prd-6",
+      "lessonId": "tac-calc-predict-branches",
+      "courseId": "course-tactics-calculation",
+      "lessonKind": "standard",
+      "patternId": "lichess-calc-00m5H",
+      "canonicalQuestionId": "q-calc-prd-6",
+      "boardKey": "2k5/8/q1PQ3p/6p1/2K2p2/1P6/P5P1/8",
+      "nonPawnBoardKey": "2k5/8/q2Q4/8/2K5/8/8/8",
+      "moveSig": "seq:a3d6>d4e4>d6d3>e4d3>g4g5>b6b5>f5f6",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcb-1-check-r",
+      "lessonId": "tac-discovered-basics",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-007",
+      "canonicalQuestionId": "q-dcb-1-check-r",
+      "boardKey": "1k1rq2r/ppp2ppp/8/4p3/3nP3/5Q2/PPP1BPPP/R2K3R",
+      "nonPawnBoardKey": "1k1rq2r/8/8/8/3n4/5Q2/4B3/R2K3R",
+      "moveSig": "sm:d4f3",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcb-2-concept",
+      "lessonId": "tac-discovered-basics",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-008",
+      "canonicalQuestionId": "q-dcb-1-check-r",
+      "boardKey": "1k1rq2r/ppp2ppp/8/4p3/3nP3/5Q2/PPP1BPPP/R2K3R",
+      "nonPawnBoardKey": "1k1rq2r/8/8/8/3n4/5Q2/4B3/R2K3R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcb-3-diag-check",
+      "lessonId": "tac-discovered-basics",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-007",
+      "canonicalQuestionId": "q-dcb-3-diag-check",
+      "boardKey": "1kr1q2r/pp3ppp/2n1pn2/3pN3/3P1B2/8/PPP2PPP/1KR1Q2R",
+      "nonPawnBoardKey": "1kr1q2r/8/2n2n2/4N3/5B2/8/8/1KR1Q2R",
+      "moveSig": "sm:d4f3",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcb-4-noncheck",
+      "lessonId": "tac-discovered-basics",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-009",
+      "canonicalQuestionId": "q-dcb-4-noncheck",
+      "boardKey": "1kr1q2r/pppb1ppp/3p1n2/4B3/4P3/2NP4/PPP2QPP/1KR1R3",
+      "nonPawnBoardKey": "1kr1q2r/3b4/5n2/4B3/8/2N5/5Q2/1KR1R3",
+      "moveSig": "sm:d4c3",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcc-1-dbl-rule",
+      "lessonId": "tac-discovered-conditions-combo",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-010",
+      "canonicalQuestionId": "q-dcc-1-dbl-rule",
+      "boardKey": "1k1rq2r/ppp2ppp/8/8/4P3/3n4/PPP2PPP/R2KQ2R",
+      "nonPawnBoardKey": "1k1rq2r/8/8/8/8/3n4/8/R2KQ2R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcc-2-black-att",
+      "lessonId": "tac-discovered-conditions-combo",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-007",
+      "canonicalQuestionId": "q-dcc-2-black-att",
+      "boardKey": "1kr1q3/pppbrppp/3p4/8/3PnB2/5N2/PPP1QPPP/1KR4R",
+      "nonPawnBoardKey": "1kr1q3/3br3/8/8/4nB2/5N2/4Q3/1KR4R",
+      "moveSig": "sm:d4f3",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcc-3-noncheck-p",
+      "lessonId": "tac-discovered-conditions-combo",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-009",
+      "canonicalQuestionId": "q-dcb-4-noncheck",
+      "boardKey": "1kr1q2r/pppb1ppp/3p1n2/4B3/8/2NP4/PPP2QPP/1KR1R3",
+      "nonPawnBoardKey": "1kr1q2r/3b4/5n2/4B3/8/2N5/5Q2/1KR1R3",
+      "moveSig": "sm:d4c3",
+      "purposeGroup": "action",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ]
+    },
+    {
+      "questionId": "q-dcc-4-false-pos",
+      "lessonId": "tac-discovered-conditions-combo",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-011",
+      "canonicalQuestionId": "q-dcb-4-noncheck",
+      "boardKey": "1kr1q2r/pppb1ppp/3p1n2/4B3/8/2NP4/PPP2QPP/1KR1R3",
+      "nonPawnBoardKey": "1kr1q2r/3b4/5n2/4B3/8/2N5/5Q2/1KR1R3",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcd-1-predict",
+      "lessonId": "tac-discovered-defense",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-012",
+      "canonicalQuestionId": "q-dcc-2-black-att",
+      "boardKey": "1kr1q3/pppbrppp/3p4/8/3PnB2/5N2/PPP1QPPP/1KR4R",
+      "nonPawnBoardKey": "1kr1q3/3br3/8/8/4nB2/5N2/4Q3/1KR4R",
+      "moveSig": null,
+      "purposeGroup": "predict",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcd-2-prevent-choice",
+      "lessonId": "tac-discovered-defense",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-013",
+      "canonicalQuestionId": "q-dcd-3-punish",
+      "boardKey": "1k1rq2r/ppp2ppp/8/4p3/3nP3/1Q6/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "1k1rq2r/8/8/8/3n4/1Q6/8/R2K3R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcd-3-punish",
+      "lessonId": "tac-discovered-defense",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-014",
+      "canonicalQuestionId": "q-dcd-3-punish",
+      "boardKey": "1k1rq2r/ppp2ppp/8/4p3/3nP3/1Q6/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "1k1rq2r/8/8/8/3n4/1Q6/8/R2K3R",
+      "moveSig": "sm:d4b3",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcd-4-check-habit",
+      "lessonId": "tac-discovered-defense",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-015",
+      "canonicalQuestionId": "q-dcb-3-diag-check",
+      "boardKey": "1kr1q2r/pp3ppp/2n1pn2/3pN3/3P1B2/8/PPP2PPP/1KR1Q2R",
+      "nonPawnBoardKey": "1kr1q2r/8/2n2n2/4N3/5B2/8/8/1KR1Q2R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-dcm-chk-1",
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-discoveredattack-007",
+      "canonicalQuestionId": "q-dcb-1-check-r",
+      "boardKey": "1k1rq2r/ppp2ppp/8/4p3/3nP3/P4Q2/1PP1BPPP/R2K3R",
+      "nonPawnBoardKey": "1k1rq2r/8/8/8/3n4/5Q2/4B3/R2K3R",
+      "moveSig": "sm:d4f3",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-dcm-chk-2",
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-discoveredattack-007",
+      "canonicalQuestionId": "q-dcb-3-diag-check",
+      "boardKey": "1kr1q2r/pp3ppp/2n1pn2/3pN3/3P1B2/7P/PPP2PP1/1KR1Q2R",
+      "nonPawnBoardKey": "1kr1q2r/8/2n2n2/4N3/5B2/8/8/1KR1Q2R",
+      "moveSig": "sm:d4f3",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-dcm-chk-3",
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-discoveredattack-014",
+      "canonicalQuestionId": "q-dcd-3-punish",
+      "boardKey": "1k1rq2r/ppp2ppp/8/4p3/3nP3/PQ6/1PP2PPP/R2K3R",
+      "nonPawnBoardKey": "1k1rq2r/8/8/8/3n4/1Q6/8/R2K3R",
+      "moveSig": "sm:d4b3",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-dcm-att-1",
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-discoveredattack-007",
+      "canonicalQuestionId": "q-dcc-2-black-att",
+      "boardKey": "1kr1q3/1ppbrppp/p2p4/8/3PnB2/5N2/PPP1QPPP/1KR4R",
+      "nonPawnBoardKey": "1kr1q3/3br3/8/8/4nB2/5N2/4Q3/1KR4R",
+      "moveSig": "sm:d4f3",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-dcm-att-2",
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-discoveredattack-009",
+      "canonicalQuestionId": "q-dcb-4-noncheck",
+      "boardKey": "1kr1q2r/1ppb1ppp/p2p1n2/4B3/8/2NP4/PPP2QPP/1KR1R3",
+      "nonPawnBoardKey": "1kr1q2r/3b4/5n2/4B3/8/2N5/5Q2/1KR1R3",
+      "moveSig": "sm:d4c3",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-dcm-def-1",
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-discoveredattack-016",
+      "canonicalQuestionId": "q-dcc-1-dbl-rule",
+      "boardKey": "1k1rq2r/ppp2ppp/8/8/4P3/P2n4/1PP2PPP/R2KQ2R",
+      "nonPawnBoardKey": "1k1rq2r/8/8/8/8/3n4/8/R2KQ2R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-dcm-def-2",
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-discoveredattack-017",
+      "canonicalQuestionId": "q-dcd-4-check-habit",
+      "boardKey": "1kr1q2r/pppb1ppp/3p1n2/4B3/4P3/2NP4/PPP2QPP/1KR1R3",
+      "nonPawnBoardKey": "1kr1q2r/3b4/5n2/4B3/8/2N5/5Q2/1KR1R3",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fa3m-1-pin-white",
+      "lessonId": "tac-fork-adv-3move",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp2ppp/8/1q6/4n3/4PN2/PPP2PPP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-fa3m-2-pin-black",
+      "lessonId": "tac-fork-adv-3move",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp2ppp/8/1q6/4n3/4PN2/PPP2PPP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-fa3m-3-c8-decoy",
+      "lessonId": "tac-fork-adv-3move",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-019",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "boardKey": "3q2kr/pp1r1ppp/8/8/4n3/1N6/PPQ2PPP/3RK2R",
+      "nonPawnBoardKey": "3q2kr/3r4/8/8/4n3/1N6/2Q5/3RK2R",
+      "moveSig": "seq:d2d8>c7d8>d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-fa3m-4-left-pin",
+      "lessonId": "tac-fork-adv-3move",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-020",
+      "canonicalQuestionId": "q-fab-1-overload-branch",
+      "boardKey": "1kr2r2/ppp1bqpp/3p1n2/2N1p3/4P3/3P4/PPPB1QPP/1KR2R2",
+      "nonPawnBoardKey": "1kr2r2/3b1q2/8/8/2n5/5N2/4BQ2/1KR2R2",
+      "moveSig": "seq:c4d2>f3d2>f7f2",
+      "purposeGroup": "action",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ]
+    },
+    {
+      "questionId": "q-fab-1-overload-branch",
+      "lessonId": "tac-fork-adv-branches",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-020",
+      "canonicalQuestionId": "q-fab-1-overload-branch",
+      "boardKey": "1kr2r2/ppp1bqpp/3p1n2/2N1p3/4P3/3P4/PPPB1QPP/1KR2R2",
+      "nonPawnBoardKey": "1kr2r2/3b1q2/8/8/2n5/5N2/4BQ2/1KR2R2",
+      "moveSig": "seq:c4d2>f3d2>f7f2",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-fab-2-pin-branch",
+      "lessonId": "tac-fork-adv-branches",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp3pp/8/1q2p3/4n3/5N2/PPP3PP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-fab-3-black-branch",
+      "lessonId": "tac-fork-adv-branches",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fab-2-pin-branch",
+      "boardKey": "1k1r4/ppp3pp/8/1q6/4n3/5N2/PPP3PP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-fab-4-no-fork-cap",
+      "lessonId": "tac-fork-adv-branches",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-021",
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "boardKey": "1k1r3r/ppp1qppp/2n1bn2/4p1N1/4PB2/2NP4/PPP2PPP/1KR1Q2R",
+      "nonPawnBoardKey": "1k1r3r/4q3/2n1bn2/6N1/5B2/2N5/8/1KR1Q2R",
+      "moveSig": "sm:d4c5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-fac-1-mid-white-3m",
+      "lessonId": "tac-fork-adv-combination",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp3pp/8/1q2p3/4n3/4PN2/PPP3PP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ]
+    },
+    {
+      "questionId": "q-fac-2-mid-black-3m",
+      "lessonId": "tac-fork-adv-combination",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp2ppp/8/1q6/4n3/4PN2/PPP2PPP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-fac-3-black-c-file",
+      "lessonId": "tac-fork-adv-combination",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp2pp1/7p/1q6/4n3/4PN2/PPP2PPP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ]
+    },
+    {
+      "questionId": "q-fac-4-concept-combo",
+      "lessonId": "tac-fork-adv-combination",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-022",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp3pp/8/1q2p3/4n3/4PN2/PPP3PP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-fam-seq-1",
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-019",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "boardKey": "1k2q3/1pp1r1pp/p7/8/3n4/8/PPP2QPP/R2KR3",
+      "nonPawnBoardKey": "1k2q3/4r3/8/8/3n4/8/5Q2/R2KR3",
+      "moveSig": "seq:d2d8>c7d8>d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fam-seq-2",
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-019",
+      "canonicalQuestionId": "q-fa3m-3-c8-decoy",
+      "boardKey": "3q2kr/pp1r1ppp/8/8/4n3/1N5P/PPQ2PP1/3RK2R",
+      "nonPawnBoardKey": "3q2kr/3r4/8/8/4n3/1N6/2Q5/3RK2R",
+      "moveSig": "seq:d2d8>c7d8>d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fam-seq-3",
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-019",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "boardKey": "1k2q3/ppp1r1pp/3p4/8/3n4/8/PPP2QPP/R2KR3",
+      "nonPawnBoardKey": "1k2q3/4r3/8/8/3n4/8/5Q2/R2KR3",
+      "moveSig": "seq:d2d8>c7d8>d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fam-combo-1",
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp2pp1/7p/1q6/4n3/5N2/PPP2PPP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fam-combo-2",
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/1pp2ppp/p7/1q6/4n3/4PN2/PPP2PPP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fam-judge-1",
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-021",
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "boardKey": "1k1r3r/ppp1qppp/2n1bn2/4p1N1/4PB2/2NP3P/PPP2PP1/1KR1Q2R",
+      "nonPawnBoardKey": "1k1r3r/4q3/2n1bn2/6N1/5B2/2N5/8/1KR1Q2R",
+      "moveSig": "sm:d4c5",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fam-judge-2",
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-023",
+      "canonicalQuestionId": "q-fard-3-why-wait",
+      "boardKey": "1k2q3/ppp1r2p/6p1/8/3n4/8/PPP2QPP/R2KR3",
+      "nonPawnBoardKey": "1k2q3/4r3/8/8/3n4/8/5Q2/R2KR3",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fard-1-white-3m",
+      "lessonId": "tac-fork-adv-remove-defender",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-019",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "boardKey": "1k2q3/ppp1r1pp/8/8/3n4/8/PPP2QPP/R2KR3",
+      "nonPawnBoardKey": "1k2q3/4r3/8/8/3n4/8/5Q2/R2KR3",
+      "moveSig": "seq:d2d8>c7d8>d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-fard-2-black-3m",
+      "lessonId": "tac-fork-adv-remove-defender",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-019",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "boardKey": "1k2q3/ppp1r1pp/8/8/3n4/8/PPP2QPP/R2KR3",
+      "nonPawnBoardKey": "1k2q3/4r3/8/8/3n4/8/5Q2/R2KR3",
+      "moveSig": "seq:d2d8>c7d8>d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-fard-3-why-wait",
+      "lessonId": "tac-fork-adv-remove-defender",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-024",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "boardKey": "1k2q3/ppp1r1pp/8/8/3n4/8/PPP2QPP/R2KR3",
+      "nonPawnBoardKey": "1k2q3/4r3/8/8/3n4/8/5Q2/R2KR3",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-fard-4-mirror-e-file",
+      "lessonId": "tac-fork-adv-remove-defender",
+      "courseId": "course-tactics-fork-advanced",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-019",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "boardKey": "1k2q3/ppp1r1p1/7p/8/3n4/8/PPP2QPP/R2KR3",
+      "nonPawnBoardKey": "1k2q3/4r3/8/8/3n4/8/5Q2/R2KR3",
+      "moveSig": "seq:d2d8>c7d8>d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ]
+    },
+    {
+      "questionId": "q-fork-ex1-rook",
+      "lessonId": "tac-fork-basics",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-025",
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "boardKey": "3k3r/8/8/4N3/8/8/8/3K4",
+      "nonPawnBoardKey": "3k3r/8/8/4N3/8/8/8/3K4",
+      "moveSig": "sm:d4c2",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-fork-basics-why",
+      "lessonId": "tac-fork-basics",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-026",
+      "canonicalQuestionId": "q-fork-basics-why",
+      "boardKey": "3k3r/8/3n4/4N3/8/8/8/3K4",
+      "nonPawnBoardKey": "3k3r/8/3n4/4N3/8/8/8/3K4",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-fork-ex2-royal",
+      "lessonId": "tac-fork-basics",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-025",
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "boardKey": "r1b1k1nr/pppp1ppp/2n3q1/2bNp3/2B1P3/5N2/PPPP1PPP/R1BQK2R",
+      "nonPawnBoardKey": "r1b1k1nr/8/2n3q1/2bN4/2B5/5N2/8/R1BQK2R",
+      "moveSig": "sm:d4c2",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-fork-basics-black-rook",
+      "lessonId": "tac-fork-basics",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-025",
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "boardKey": "3k3r/8/8/4N3/8/8/8/3K4",
+      "nonPawnBoardKey": "3k3r/8/8/4N3/8/8/8/3K4",
+      "moveSig": "sm:d4c2",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-fork-ex3-queen",
+      "lessonId": "tac-fork-basics",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-027",
+      "canonicalQuestionId": "q-fork-ex3-queen",
+      "boardKey": "r1bkqb1r/ppp1pppp/2n2n2/3p4/3P1B2/5N2/PPP1PPPP/RN1KQB1R",
+      "nonPawnBoardKey": "r1bkqb1r/8/2n2n2/8/5B2/5N2/8/RN1KQB1R",
+      "moveSig": "seq:c3d5>f6d5>e2e4",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-cond-1-protected-fork",
+      "lessonId": "tac-fork-conditions",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-028",
+      "canonicalQuestionId": "q-cond-1-protected-fork",
+      "boardKey": "r1bqk2r/ppp2ppp/2n1b3/8/3PP3/2N5/PPP2PPP/R1BQK2R",
+      "nonPawnBoardKey": "r1bqk2r/8/2n1b3/8/8/2N5/8/R1BQK2R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-cond-2-countercheck-trap",
+      "lessonId": "tac-fork-conditions",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-029",
+      "canonicalQuestionId": "q-nf-4-nocheck-qr",
+      "boardKey": "1k5r/ppp1qppp/8/8/4n3/3Q4/PPP3PP/1KB4R",
+      "nonPawnBoardKey": "1k5r/4q3/8/8/4n3/3Q4/8/1KB4R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-cond-3-avoid-fake-fork",
+      "lessonId": "tac-fork-conditions",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-030",
+      "canonicalQuestionId": "q-cond-4-execute-safe-fork",
+      "boardKey": "r2k3r/ppp2ppp/3b1n2/4N3/8/3B4/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "r2k3r/8/3b1n2/4N3/8/3B4/8/R2K3R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-cond-4-execute-safe-fork",
+      "lessonId": "tac-fork-conditions",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-025",
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "boardKey": "r2k3r/ppp2ppp/3b1n2/4N3/8/3B4/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "r2k3r/8/3b1n2/4N3/8/3B4/8/R2K3R",
+      "moveSig": "sm:d4c2",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-cond-5-find-safe-target",
+      "lessonId": "tac-fork-conditions",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-031",
+      "canonicalQuestionId": "q-cond-5-find-safe-target",
+      "boardKey": "1kr1q2r/ppp2ppp/8/8/4n3/3P1N2/PPP1Q1PP/R2K3R",
+      "nonPawnBoardKey": "1kr1q2r/8/8/8/4n3/5N2/4Q3/R2K3R",
+      "moveSig": "sm:d4c6>d4e6>d4f5>f8e8",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-cond-6-black-false-check",
+      "lessonId": "tac-fork-conditions",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-032",
+      "canonicalQuestionId": "q-cond-6-black-false-check",
+      "boardKey": "1k5r/pppr1ppp/5q2/4N3/8/8/PPP2PPP/1KR4R",
+      "nonPawnBoardKey": "1k5r/3r4/5q2/4N3/8/8/8/1KR4R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-decoy-1-qxd8-nf7",
+      "lessonId": "tac-fork-decoy",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-033",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "boardKey": "1k2q3/ppp2ppp/8/8/3n4/8/PPP3PP/R2KQ3",
+      "nonPawnBoardKey": "1k2q3/8/8/8/3n4/8/8/R2KQ3",
+      "moveSig": "seq:d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-decoy-2-why-order",
+      "lessonId": "tac-fork-decoy",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-034",
+      "canonicalQuestionId": "q-decoy-3-deflect-queen",
+      "boardKey": "1k2qr2/ppp3pp/3p4/2N5/8/1P6/P1P3PP/1K3R2",
+      "nonPawnBoardKey": "1k2qr2/8/8/2N5/8/8/8/1K3R2",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-decoy-3-deflect-queen",
+      "lessonId": "tac-fork-decoy",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-035",
+      "canonicalQuestionId": "q-decoy-3-deflect-queen",
+      "boardKey": "1k2qr2/ppp3pp/3p4/2N5/8/1P6/P1P3PP/1K3R2",
+      "nonPawnBoardKey": "1k2qr2/8/8/2N5/8/8/8/1K3R2",
+      "moveSig": "seq:c1c8>d8c8>f5e7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-decoy-4-rxe8-ne7",
+      "lessonId": "tac-fork-decoy",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-036",
+      "canonicalQuestionId": "q-decoy-4-rxe8-ne7",
+      "boardKey": "1kr5/pp4pp/1p4q1/3N4/8/8/PP3PPP/K1R5",
+      "nonPawnBoardKey": "1kr5/8/6q1/3N4/8/8/8/K1R5",
+      "moveSig": "seq:c1c8>b8c8>d5e7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-decoy-5-nxd8-black",
+      "lessonId": "tac-fork-decoy",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-037",
+      "canonicalQuestionId": "q-decoy-5-nxd8-black",
+      "boardKey": "1k3r2/p1p1q1pp/1p6/2N5/8/8/PPP3PP/1K3R2",
+      "nonPawnBoardKey": "1k3r2/4q3/8/2N5/8/8/8/1K3R2",
+      "moveSig": "seq:c1c8>d7c8>f5e7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-decoy-6-sac-check-f6",
+      "lessonId": "tac-fork-decoy",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-033",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "boardKey": "1k2r3/ppp2ppp/8/8/3n4/8/PPP3PP/R2KR3",
+      "nonPawnBoardKey": "1k2r3/8/8/8/3n4/8/8/R2KR3",
+      "moveSig": "seq:d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-def-1-qxd4-prevent",
+      "lessonId": "tac-fork-defense",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-038",
+      "canonicalQuestionId": "q-def-1-qxd4-prevent",
+      "boardKey": "1kr4r/ppp2ppp/5q2/4N3/8/8/PPPQ1PPP/1KR4R",
+      "nonPawnBoardKey": "1kr4r/3q4/8/8/4n3/5Q2/8/1KR4R",
+      "moveSig": "sm:c3d4",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-def-2-protect-c7",
+      "lessonId": "tac-fork-defense",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-039",
+      "canonicalQuestionId": "q-def-2-protect-c7",
+      "boardKey": "r2k3r/ppp2ppp/3b1n2/6N1/8/3B4/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "r2k3r/8/3b1n2/6N1/8/3B4/8/R2K3R",
+      "moveSig": "sm:a1c1>e1c1",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-def-3-break-alignment",
+      "lessonId": "tac-fork-defense",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-040",
+      "canonicalQuestionId": "q-op-1-queen-qa4",
+      "boardKey": "r1bkqbnr/pppp1ppp/8/4P3/3n4/8/PPP1P1PP/RNBKQBNR",
+      "nonPawnBoardKey": "r1bkqbnr/8/8/8/3n4/8/8/RNBKQBNR",
+      "moveSig": "sm:b1d2>c2c3>c1f4>d1d4>e5d3>e5f3",
+      "purposeGroup": "action",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-def-4-mitigate-loss",
+      "lessonId": "tac-fork-defense",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-041",
+      "canonicalQuestionId": "q-def-4-mitigate-loss",
+      "boardKey": "1k5r/ppp1qppp/8/8/8/3Q4/PPP2nPP/1K5R",
+      "nonPawnBoardKey": "1k5r/4q3/8/8/8/3Q4/5n2/1K5R",
+      "moveSig": "sm:d3f3>d3f1>d3d4>d3c3",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-def-5-counter-check-choice",
+      "lessonId": "tac-fork-defense",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-042",
+      "canonicalQuestionId": "q-def-2-protect-c7",
+      "boardKey": "r2k3r/ppp2ppp/3b1n2/6N1/8/3B4/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "r2k3r/8/3b1n2/6N1/8/3B4/8/R2K3R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-def-6-prevent-e5-pawn",
+      "lessonId": "tac-fork-defense",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-043",
+      "canonicalQuestionId": "q-def-6-prevent-e5-pawn",
+      "boardKey": "1kr1qb1r/ppp2ppp/2n1bn2/8/3PP3/2N2N2/PPP2PPP/1KR1QB1R",
+      "nonPawnBoardKey": "1kr1qb1r/8/2n1bn2/8/8/2N2N2/8/1KR1QB1R",
+      "moveSig": "sm:d3b5>d3e2>f3d2>f3e1",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-nf-1-royal",
+      "lessonId": "tac-fork-knight",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-044",
+      "canonicalQuestionId": "q-nf-1-royal",
+      "boardKey": "1k6/8/5q2/4N3/8/8/8/1K6",
+      "nonPawnBoardKey": "1k6/8/5q2/4N3/8/8/8/1K6",
+      "moveSig": "sm:d4e2",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-nf-2-same-color-why",
+      "lessonId": "tac-fork-knight",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-045",
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "boardKey": "1kr4r/ppp2ppp/8/8/4n3/5Q2/PPP3PP/1KR4R",
+      "nonPawnBoardKey": "1kr4r/8/5q2/4N3/8/8/8/1KR4R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-nf-3-practical-family",
+      "lessonId": "tac-fork-knight",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-044",
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "boardKey": "1kr4r/ppp2ppp/8/8/4n3/5Q2/PPP3PP/1KR4R",
+      "nonPawnBoardKey": "1kr4r/8/5q2/4N3/8/8/8/1KR4R",
+      "moveSig": "sm:d4e2",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-nf-4-nocheck-qr",
+      "lessonId": "tac-fork-knight",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-025",
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "boardKey": "1k5r/ppp1qppp/8/8/4n3/3Q4/PPP3PP/1KB4R",
+      "nonPawnBoardKey": "1k5r/4q3/8/8/4n3/3Q4/8/1KB4R",
+      "moveSig": "sm:d4c2",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-nf-5-f7-royal",
+      "lessonId": "tac-fork-knight",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-025",
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "boardKey": "1k3r2/ppp2ppp/8/8/3n4/P7/1P3PPP/KR2Q3",
+      "nonPawnBoardKey": "1k3r2/8/8/8/3n4/8/8/KR2Q3",
+      "moveSig": "sm:d4c2",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-nf-6-black-royal",
+      "lessonId": "tac-fork-knight",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-044",
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "boardKey": "1kr4r/ppp2ppp/5q2/4N3/8/8/PPP2PPP/1KR4R",
+      "nonPawnBoardKey": "1kr4r/8/5q2/4N3/8/8/8/1KR4R",
+      "moveSig": "sm:d4e2",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-fm-att-1",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-044",
+      "canonicalQuestionId": "q-fm-att-1",
+      "boardKey": "1k1r4/ppp2ppp/8/8/4n3/5R2/PPP3PP/1KR5",
+      "nonPawnBoardKey": "1k1r4/8/8/8/4n3/5R2/8/1KR5",
+      "moveSig": "sm:d4e2",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-att-2",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-046",
+      "canonicalQuestionId": "q-fm-att-2",
+      "boardKey": "1kr1qb1r/ppp2ppp/2n1b3/8/3PP3/2N5/PPP2PPP/1KR1QB1R",
+      "nonPawnBoardKey": "1kr1qb1r/8/2n1b3/8/8/2N5/8/1KR1QB1R",
+      "moveSig": "sm:d4d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-att-3",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-047",
+      "canonicalQuestionId": "q-fm-att-3",
+      "boardKey": "1k6/ppp2ppp/5q2/2N5/8/8/PPP3PP/1K6",
+      "nonPawnBoardKey": "1k6/8/5q2/2N5/8/8/8/1K6",
+      "moveSig": "sm:c4d2",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-att-4",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-048",
+      "canonicalQuestionId": "q-fm-att-4",
+      "boardKey": "1k2r3/ppp3pp/8/8/1B5K/8/PP4PP/2R5",
+      "nonPawnBoardKey": "1k2r3/8/8/8/1B5K/8/8/2R5",
+      "moveSig": "sm:d1d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-seq-1",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-036",
+      "canonicalQuestionId": "q-decoy-4-rxe8-ne7",
+      "boardKey": "1kr5/pp2b1pp/6q1/3N4/8/8/PP2QPPP/K1R5",
+      "nonPawnBoardKey": "1kr5/4b3/6q1/3N4/8/8/4Q3/K1R5",
+      "moveSig": "seq:c1c8>b8c8>d5e7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-seq-2",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-033",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "boardKey": "1k2q3/ppp2ppp/8/8/3n4/8/PPP2PPP/R2KQ3",
+      "nonPawnBoardKey": "1k2q3/8/8/8/3n4/8/8/R2KQ3",
+      "moveSig": "seq:d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-seq-3",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-033",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "boardKey": "1k2q3/ppp3pp/8/8/3n4/5P2/PPP3PP/R2KQ3",
+      "nonPawnBoardKey": "1k2q3/8/8/8/3n4/8/8/R2KQ3",
+      "moveSig": "seq:d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-seq-4",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-033",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "boardKey": "1k2r2r/ppp3pp/8/8/3n4/8/PPP2PPP/R2KQ3",
+      "nonPawnBoardKey": "1k2r2r/8/8/8/3n4/8/8/R2KQ3",
+      "moveSig": "seq:d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-val-1",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-049",
+      "canonicalQuestionId": "q-fm-val-1",
+      "boardKey": "r2k3r/ppp2ppp/2n5/8/4n3/4BN2/PPP3PP/R2K3R",
+      "nonPawnBoardKey": "r2k3r/8/2n5/8/4n3/4BN2/8/R2K3R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-val-2",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-050",
+      "canonicalQuestionId": "q-def-6-prevent-e5-pawn",
+      "boardKey": "1kr1qb1r/ppp2ppp/2n1bn2/8/3P4/2N2N2/PPP2PPP/1KR1QB1R",
+      "nonPawnBoardKey": "1kr1qb1r/8/2n1bn2/8/8/2N2N2/8/1KR1QB1R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-def-1",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-051",
+      "canonicalQuestionId": "q-fm-def-1",
+      "boardKey": "1kr4r/ppp2ppp/3b1q2/2N5/1Q6/8/PPP2PPP/1KR4R",
+      "nonPawnBoardKey": "1kr4r/8/3b1q2/2N5/1Q6/8/8/1KR4R",
+      "moveSig": "sm:d3c4",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-def-2",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-052",
+      "canonicalQuestionId": "q-fm-def-2",
+      "boardKey": "r2k3r/ppp2ppp/5n2/6N1/8/8/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "r2k3r/8/5n2/6N1/8/8/8/R2K3R",
+      "moveSig": "sm:a1c1>e1c1>e1d2>e1d1>e1g1",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-def-3",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-053",
+      "canonicalQuestionId": "q-fm-def-3",
+      "boardKey": "1kr4r/ppp2ppp/5q2/2N5/8/8/PPP2PPP/1KR4R",
+      "nonPawnBoardKey": "1kr4r/8/5q2/2N5/8/8/8/1KR4R",
+      "moveSig": "pm:c4d2",
+      "purposeGroup": "predict",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-def-4",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-043",
+      "canonicalQuestionId": "q-def-6-prevent-e5-pawn",
+      "boardKey": "1kr1qb1r/ppp2ppp/2n1bn2/4p3/3PP3/2N2N2/PPPB1PPP/1KR1QB1R",
+      "nonPawnBoardKey": "1kr1qb1r/3b4/2n2n2/8/8/2N1BN2/8/1KR1QB1R",
+      "moveSig": "sm:d4e5",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-prac-1",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-054",
+      "canonicalQuestionId": "q-fm-prac-1",
+      "boardKey": "1kr4r/p1p1q1pp/1p3n2/8/3N4/8/PPPQ1PPP/1KR4R",
+      "nonPawnBoardKey": "1kr4r/3q4/8/3n4/8/5N2/4Q3/1KR4R",
+      "moveSig": "sm:d4c6",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-fm-prac-2",
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-055",
+      "canonicalQuestionId": "q-fm-prac-2",
+      "boardKey": "1k1r4/ppp2ppp/5q2/8/4N3/6Q1/PPP2PPP/1K1R4",
+      "nonPawnBoardKey": "1k1r4/8/5q2/8/4N3/6Q1/8/1K1R4",
+      "moveSig": "sm:d1d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-op-1-queen-qa4",
+      "lessonId": "tac-fork-other-pieces",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-056",
+      "canonicalQuestionId": "q-op-1-queen-qa4",
+      "boardKey": "r1bkqbnr/pppp1ppp/8/4P3/3n4/8/PPP1P1PP/RNBKQBNR",
+      "nonPawnBoardKey": "r1bkqbnr/8/8/8/3n4/8/8/RNBKQBNR",
+      "moveSig": "sm:d1a4",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-op-2-queen-d8",
+      "lessonId": "tac-fork-other-pieces",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-048",
+      "canonicalQuestionId": "q-op-2-queen-d8",
+      "boardKey": "1k2q3/ppp5/8/8/8/Q1P5/PP6/1K5R",
+      "nonPawnBoardKey": "1k2q3/8/8/8/8/Q7/8/1K5R",
+      "moveSig": "sm:d1d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-op-3-bishop-fork",
+      "lessonId": "tac-fork-other-pieces",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-057",
+      "canonicalQuestionId": "q-op-3-bishop-fork",
+      "boardKey": "1k5r/1p6/p7/8/8/6r1/PPP5/1KB1R3",
+      "nonPawnBoardKey": "1k5r/8/8/8/8/6r1/8/1KB1R3",
+      "moveSig": "sm:c1f4",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-op-4-rook-fork",
+      "lessonId": "tac-fork-other-pieces",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-048",
+      "canonicalQuestionId": "q-op-4-rook-fork",
+      "boardKey": "1k1r4/ppp5/8/8/K5N1/PP6/2P5/2R5",
+      "nonPawnBoardKey": "1k1r4/8/8/8/K5N1/8/8/2R5",
+      "moveSig": "sm:d1d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-op-5-king-fork",
+      "lessonId": "tac-fork-other-pieces",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-038",
+      "canonicalQuestionId": "q-op-5-king-fork",
+      "boardKey": "7k/8/8/2n5/4b3/2K5/P6P/8",
+      "nonPawnBoardKey": "7k/8/8/2n5/4b3/2K5/8/8",
+      "moveSig": "sm:c3d4",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-op-6-compare-choice",
+      "lessonId": "tac-fork-other-pieces",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-058",
+      "canonicalQuestionId": "q-op-4-rook-fork",
+      "boardKey": "1k1r4/ppp5/8/8/K5N1/PP6/2P5/2R5",
+      "nonPawnBoardKey": "1k1r4/8/8/8/K5N1/8/8/2R5",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pf-1-center-e5",
+      "lessonId": "tac-fork-pawn",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-046",
+      "canonicalQuestionId": "q-pf-1-center-e5",
+      "boardKey": "r1bqk2r/ppp2ppp/2n5/3pp3/8/3B1N2/PPP2PPP/R1BQK2R",
+      "nonPawnBoardKey": "r1bqk2r/8/2n5/8/8/3B1N2/8/R1BQK2R",
+      "moveSig": "sm:d4d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pf-2-support-check",
+      "lessonId": "tac-fork-pawn",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-059",
+      "canonicalQuestionId": "q-pf-4-wing-c5",
+      "boardKey": "1kr1qb1r/ppp3pp/2n5/4pp2/8/4B1N1/PPP3PP/1KR1QB1R",
+      "nonPawnBoardKey": "1kr1qb1r/8/2n5/8/8/4B1N1/8/1KR1QB1R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pf-3-d5-nb",
+      "lessonId": "tac-fork-pawn",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-046",
+      "canonicalQuestionId": "q-pf-1-center-e5",
+      "boardKey": "r1bqk2r/ppp2ppp/2n5/3pp3/8/2N1B3/PPP1BPPP/R2QK2R",
+      "nonPawnBoardKey": "r1bqk2r/8/2n5/8/8/2N1B3/4B3/R2QK2R",
+      "moveSig": "sm:d4d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pf-4-wing-c5",
+      "lessonId": "tac-fork-pawn",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-060",
+      "canonicalQuestionId": "q-pf-4-wing-c5",
+      "boardKey": "1kr1qb1r/ppp3pp/2n5/4pp2/8/4B1N1/PPP3PP/1KR1QB1R",
+      "nonPawnBoardKey": "1kr1qb1r/8/2n5/8/8/4B1N1/8/1KR1QB1R",
+      "moveSig": "sm:c4c5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pf-5-black-e4",
+      "lessonId": "tac-fork-pawn",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-046",
+      "canonicalQuestionId": "q-pf-1-center-e5",
+      "boardKey": "1kr1qb1r/ppp2ppp/2n2n2/3p4/8/2N1B3/PPP2PPP/1KR1QBNR",
+      "nonPawnBoardKey": "1kr1qb1r/8/2n2n2/8/8/2N1B3/8/1KR1QBNR",
+      "moveSig": "sm:d4d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-prac-1-white-decision",
+      "lessonId": "tac-fork-practical",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-044",
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "boardKey": "1kr4r/ppp2ppp/8/8/4n3/5Q2/PPP3PP/1KR4R",
+      "nonPawnBoardKey": "1kr4r/8/5q2/4N3/8/8/8/1KR4R",
+      "moveSig": "sm:d4e2",
+      "purposeGroup": "action",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ]
+    },
+    {
+      "questionId": "q-prac-2-black-decision",
+      "lessonId": "tac-fork-practical",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-048",
+      "canonicalQuestionId": "q-prac-2-black-decision",
+      "boardKey": "1k1r4/ppp2ppp/8/2n5/3Q4/8/PPP2PPP/KR6",
+      "nonPawnBoardKey": "1k1r4/8/8/2n5/3Q4/8/8/KR6",
+      "moveSig": "sm:d1d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-prac-3-mate-not-fork",
+      "lessonId": "tac-fork-practical",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-055",
+      "canonicalQuestionId": "q-prac-3-mate-not-fork",
+      "boardKey": "1k2q3/ppp4Q/8/8/8/8/PPP5/1K6",
+      "nonPawnBoardKey": "1k2q3/7Q/8/8/8/8/8/1K6",
+      "moveSig": "sm:d1d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-prac-4-defense-decision",
+      "lessonId": "tac-fork-practical",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-061",
+      "canonicalQuestionId": "q-prac-4-defense-decision",
+      "boardKey": "1kr4r/ppp2ppp/3q4/4N3/8/8/PPPQ1PPP/1KR4R",
+      "nonPawnBoardKey": "1kr4r/3q4/8/8/4n3/3Q4/8/1KR4R",
+      "moveSig": "sm:d3d7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-prac-5-seq-combo",
+      "lessonId": "tac-fork-practical",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-033",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "boardKey": "1k2q3/ppp2ppp/8/8/3n4/8/PPP3PP/R2KQ3",
+      "nonPawnBoardKey": "1k2q3/8/8/8/3n4/8/8/R2KQ3",
+      "moveSig": "seq:d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ]
+    },
+    {
+      "questionId": "q-prac-6-black-seq-trick",
+      "lessonId": "tac-fork-practical",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-062",
+      "canonicalQuestionId": "q-prac-6-black-seq-trick",
+      "boardKey": "1k1r1r2/p1p3pp/1p6/4N3/8/8/PPP3PP/1K3R2",
+      "nonPawnBoardKey": "1k1r1r2/8/8/4N3/8/8/8/1K3R2",
+      "moveSig": "seq:c1c8>e8c8>d5e7",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-prac-7-nonfork-develop",
+      "lessonId": "tac-fork-practical",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-063",
+      "canonicalQuestionId": "q-prac-7-nonfork-develop",
+      "boardKey": "r1bkqb1r/ppp1pppp/2n2n2/3p4/3P1B2/2N5/PPP1PPPP/R2KQBNR",
+      "nonPawnBoardKey": "r1bkqb1r/8/2n2n2/8/5B2/2N5/8/R2KQBNR",
+      "moveSig": "sm:b1c3>c2c3>d1e2>d2d3>d2d4>e1g1>f3g5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pred-1-ne2",
+      "lessonId": "tac-fork-predict",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-064",
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "boardKey": "1kr4r/ppp2ppp/5q2/4N3/8/8/PPP2PPP/1KR4R",
+      "nonPawnBoardKey": "1kr4r/8/5q2/4N3/8/8/8/1KR4R",
+      "moveSig": "pm:d4e2",
+      "purposeGroup": "predict",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pred-2-c7-white",
+      "lessonId": "tac-fork-predict",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-065",
+      "canonicalQuestionId": "q-pred-2-c7-white",
+      "boardKey": "r1b1k1nr/pppp1ppp/2n5/2bNp2q/2B1P3/5N2/PPPP1PPP/R1BQK2R",
+      "nonPawnBoardKey": "r1b1k1nr/8/2n5/2bN3q/2B5/5N2/8/R1BQK2R",
+      "moveSig": "pm:d4c2",
+      "purposeGroup": "predict",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pred-3-pawn-e5",
+      "lessonId": "tac-fork-predict",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-066",
+      "canonicalQuestionId": "q-pf-1-center-e5",
+      "boardKey": "r1bqk2r/ppp2ppp/2n5/3pp3/8/3B1N2/PPP2PPP/R1BQK2R",
+      "nonPawnBoardKey": "r1bqk2r/8/2n5/8/8/3B1N2/8/R1BQK2R",
+      "moveSig": "pm:d4d5",
+      "purposeGroup": "predict",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pred-4-blunder-check",
+      "lessonId": "tac-fork-predict",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-067",
+      "canonicalQuestionId": "q-op-1-queen-qa4",
+      "boardKey": "r1bkqbnr/pppp1ppp/8/4P3/3n4/8/PPP1P1PP/RNBKQBNR",
+      "nonPawnBoardKey": "r1bkqbnr/8/8/8/3n4/8/8/RNBKQBNR",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pred-5-rook-threat",
+      "lessonId": "tac-fork-predict",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-068",
+      "canonicalQuestionId": "q-pred-5-rook-threat",
+      "boardKey": "1kr5/pp4pp/8/K4N2/8/8/PP4PP/4R3",
+      "nonPawnBoardKey": "1kr5/8/8/K4N2/8/8/8/4R3",
+      "moveSig": "pm:c1c4",
+      "purposeGroup": "predict",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-prep-1-nb5-c7",
+      "lessonId": "tac-fork-preparation",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-069",
+      "canonicalQuestionId": "q-prep-1-nb5-c7",
+      "boardKey": "1kr1q2r/ppp2ppp/2n1pn2/3p4/3P4/4QN2/PPPB1PPP/R2K3R",
+      "nonPawnBoardKey": "1kr1q2r/8/2n2n2/8/8/4QN2/3B4/R2K3R",
+      "moveSig": "sm:c3d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-prep-2-why-reverse",
+      "lessonId": "tac-fork-preparation",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-070",
+      "canonicalQuestionId": "q-prep-1-nb5-c7",
+      "boardKey": "1kr1q2r/ppp2ppp/2n1pn2/3p4/3P4/4QN2/PPPB1PPP/R2K3R",
+      "nonPawnBoardKey": "1kr1q2r/8/2n2n2/8/8/4QN2/3B4/R2K3R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-prep-3-center-trick-seq",
+      "lessonId": "tac-fork-preparation",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-027",
+      "canonicalQuestionId": "q-prep-3-center-trick-seq",
+      "boardKey": "r1bkqb1r/ppp1pppp/2n2n2/3p4/3P1B2/2N2N2/PPP1PPPP/R2KQB1R",
+      "nonPawnBoardKey": "r1bkqb1r/8/2n2n2/8/5B2/2N2N2/8/R2KQB1R",
+      "moveSig": "seq:c3d5>f6d5>e2e4",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-prep-4-black-trick-seq",
+      "lessonId": "tac-fork-preparation",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-033",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "boardKey": "1k2r3/ppp3pp/8/8/3n4/8/PPP3PP/R2KR3",
+      "nonPawnBoardKey": "1k2r3/8/8/8/3n4/8/8/R2KR3",
+      "moveSig": "seq:d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-prep-5-knight-threat-e7",
+      "lessonId": "tac-fork-preparation",
+      "courseId": "course-tactics-fork",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-069",
+      "canonicalQuestionId": "q-prep-1-nb5-c7",
+      "boardKey": "1kr1q2r/ppp2ppp/2n2n2/3p4/8/2Q2N2/PPPB1PPP/R2K3R",
+      "nonPawnBoardKey": "1kr1q2r/8/2n2n2/8/8/2Q2N2/3B4/R2K3R",
+      "moveSig": "sm:c3d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-mixa-1-w3m",
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp3pp/8/1q2p3/4n3/P3PN2/1PP3PP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-mixa-2-b3m",
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-019",
+      "canonicalQuestionId": "q-fa3m-3-c8-decoy",
+      "boardKey": "3q2kr/pp1r1pp1/7p/8/4n3/1N6/PPQ2PPP/3RK2R",
+      "nonPawnBoardKey": "3q2kr/3r4/8/8/4n3/1N6/2Q5/3RK2R",
+      "moveSig": "seq:d2d8>c7d8>d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-mixa-3-branch",
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-020",
+      "canonicalQuestionId": "q-fab-1-overload-branch",
+      "boardKey": "1kr2r2/1pp1bqpp/p2p1n2/2N1p3/4P3/3P4/PPPB1QPP/1KR2R2",
+      "nonPawnBoardKey": "1kr2r2/3b1q2/8/8/2n5/5N2/4BQ2/1KR2R2",
+      "moveSig": "seq:c4d2>f3d2>f7f2",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-mixa-4-sk2m",
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-tacticsgeneral-071",
+      "canonicalQuestionId": "q-mixa-4-sk2m",
+      "boardKey": "1k6/ppp3r1/7p/8/R2K4/2P5/PP6/8",
+      "nonPawnBoardKey": "1k6/6r1/8/8/R2K4/8/8/8",
+      "moveSig": "seq:b2b5>e5e6>b5h5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-mixa-5-b-disc",
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-007",
+      "canonicalQuestionId": "q-dcc-2-black-att",
+      "boardKey": "1kr1q3/pppbrpp1/3p3p/8/3PnB2/5N2/PPP1QPPP/1KR4R",
+      "nonPawnBoardKey": "1kr1q3/3br3/8/8/4nB2/5N2/4Q3/1KR4R",
+      "moveSig": "sm:d4f3",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-mixa-6-notactic",
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-021",
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "boardKey": "1k1r3r/ppp1qppp/2n1bn2/4p1N1/4PB2/P1NP3P/1PP2PP1/1KR1Q2R",
+      "nonPawnBoardKey": "1k1r3r/4q3/2n1bn2/6N1/5B2/2N5/8/1KR1Q2R",
+      "moveSig": "sm:d4c5",
+      "purposeGroup": "action",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ]
+    },
+    {
+      "questionId": "q-mixi-1-w",
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-tacticsgeneral-072",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "boardKey": "1kr1q2r/ppp2ppp/5n2/8/3Q4/5N1P/PPP2PP1/R2K3R",
+      "nonPawnBoardKey": "1kr1q2r/8/5n2/8/3Q4/5N2/8/R2K3R",
+      "moveSig": "sm:c1d1",
+      "purposeGroup": "action",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ]
+    },
+    {
+      "questionId": "q-mixi-2-b",
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-tacticsgeneral-073",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "boardKey": "1k6/pp5r/2p5/8/R2K4/2P5/PP6/8",
+      "nonPawnBoardKey": "1k6/7r/8/8/R2K4/8/8/8",
+      "moveSig": "sm:a2a5",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-mixi-3-w",
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-discoveredattack-007",
+      "canonicalQuestionId": "q-dcb-1-check-r",
+      "boardKey": "1k1rq2r/ppp2pp1/7p/4p3/3nP3/5Q2/PPP1BPPP/R2K3R",
+      "nonPawnBoardKey": "1k1rq2r/8/8/8/3n4/5Q2/4B3/R2K3R",
+      "moveSig": "sm:d4f3",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-mixi-4-b-def",
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-defensivemove-074",
+      "canonicalQuestionId": "q-pindef-2-move-b",
+      "boardKey": "1k1rq2r/ppp2ppp/5n2/5b2/3B4/5N1P/PPP2PP1/1KR1Q2R",
+      "nonPawnBoardKey": "1k1rq2r/8/5n2/5b2/3B4/5N2/8/1KR1Q2R",
+      "moveSig": "sm:d1h5",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-mixi-5-w-notactic",
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-021",
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "boardKey": "1k1r3r/ppp1qppp/2n1bn2/4p1N1/4PB2/P1NP4/1PP2PPP/1KR1Q2R",
+      "nonPawnBoardKey": "1k1r3r/4q3/2n1bn2/6N1/5B2/2N5/8/1KR1Q2R",
+      "moveSig": "sm:d4c5",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-mixi-6-b-w",
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-046",
+      "canonicalQuestionId": "q-pinex-1-abs-diag",
+      "boardKey": "1k1r3r/ppp2ppp/5n2/4p3/8/3N3P/PPP2PP1/R2K3R",
+      "nonPawnBoardKey": "1k1r3r/8/5n2/8/8/3N4/8/R2K3R",
+      "moveSig": "sm:d4d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-mixm-1-3m-w",
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-019",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "boardKey": "1k2q3/ppp1r1pp/8/8/3n4/P7/1PP2QPP/R2KR3",
+      "nonPawnBoardKey": "1k2q3/4r3/8/8/3n4/8/5Q2/R2KR3",
+      "moveSig": "seq:d2d8>c7d8>d1d8>e8d8>e5f7",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-mixm-2-pin-b",
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-tacticsgeneral-072",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "boardKey": "1kr1q2r/ppp2pp1/5n1p/8/3Q4/5N2/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "1kr1q2r/8/5n2/8/3Q4/5N2/8/R2K3R",
+      "moveSig": "sm:c1d1",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-mixm-3-sk-w",
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-tacticsgeneral-073",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "boardKey": "1k6/1pp4r/8/8/R2K4/2P5/1P6/8",
+      "nonPawnBoardKey": "1k6/7r/8/8/R2K4/8/8/8",
+      "moveSig": "sm:a2a5",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-mixm-4-dc-w",
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-discoveredattack-014",
+      "canonicalQuestionId": "q-dcd-3-punish",
+      "boardKey": "1k1rq2r/ppp2pp1/7p/4p3/3nP3/PQ6/1PP2PPP/R2K3R",
+      "nonPawnBoardKey": "1k1rq2r/8/8/8/3n4/1Q6/8/R2K3R",
+      "moveSig": "sm:d4b3",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-mixm-5-combo-b",
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp2pp1/7p/1q6/4n3/4PN2/PPP2PPP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-mixm-6-notactic",
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-021",
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "boardKey": "1k1r3r/ppp1qpp1/2n1bn1p/4p1N1/4PB2/2NP4/PPP2PPP/1KR1Q2R",
+      "nonPawnBoardKey": "1k1r3r/4q3/2n1bn2/6N1/5B2/2N5/8/1KR1Q2R",
+      "moveSig": "sm:d4c5",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-combo-backrank-tree",
+      "lessonId": "tac-multi-move-combo",
+      "courseId": "course-tactics-combo",
+      "lessonKind": "standard",
+      "patternId": "pat-tacticsgeneral-075",
+      "canonicalQuestionId": "q-combo-backrank-tree",
+      "boardKey": "1k3r2/ppp5/8/8/8/7q/PPP1Q3/1K6",
+      "nonPawnBoardKey": "1k3r2/8/8/8/8/7q/4Q3/1K6",
+      "moveSig": "seq:c1c8>d7c8>a6c8",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-combo-queen-sac-mate",
+      "lessonId": "tac-multi-move-combo",
+      "courseId": "course-tactics-combo",
+      "lessonKind": "standard",
+      "patternId": "pat-sacrifice-076",
+      "canonicalQuestionId": "q-combo-queen-sac-mate",
+      "boardKey": "1k1r4/pppq4/8/8/8/8/PPP5/1K1RR3",
+      "nonPawnBoardKey": "1k1r4/3q4/8/8/8/8/8/1K1RR3",
+      "moveSig": "seq:d2d8>e8d8>d1d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-combo-practice-mate",
+      "lessonId": "tac-multi-move-combo",
+      "courseId": "course-tactics-combo",
+      "lessonKind": "standard",
+      "patternId": "pat-tacticsgeneral-077",
+      "canonicalQuestionId": "q-combo-practice-mate",
+      "boardKey": "7k/8/8/5QK1/8/8/8/8",
+      "nonPawnBoardKey": "7k/8/8/5QK1/8/8/8/8",
+      "moveSig": null,
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pin-ex1-rook",
+      "lessonId": "tac-pin-basics",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-pin-078",
+      "canonicalQuestionId": "q-pin-ex1-rook",
+      "boardKey": "3k4/3q4/8/8/8/8/6R1/3K4",
+      "nonPawnBoardKey": "3k4/3q4/8/8/8/8/6R1/3K4",
+      "moveSig": "sm:b2e2",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pin-ex2-pressure",
+      "lessonId": "tac-pin-basics",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-tacticsgeneral-072",
+      "canonicalQuestionId": "q-pin-ex2-pressure",
+      "boardKey": "1kr1qbnr/ppp2ppp/2n5/3NPb2/8/5N2/PPP1PPPP/R1BKQB1R",
+      "nonPawnBoardKey": "1kr1qbnr/8/2n5/3N1b2/8/5N2/8/R1BKQB1R",
+      "moveSig": "sm:c1d1",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pin-ex3-bishop",
+      "lessonId": "tac-pin-basics",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-pin-079",
+      "canonicalQuestionId": "q-pin-ex3-bishop",
+      "boardKey": "1k1r3r/ppp1qppp/8/8/3R4/2Q5/PPP2PPP/3K3R",
+      "nonPawnBoardKey": "1k1r3r/4q3/8/8/3R4/2Q5/8/3K3R",
+      "moveSig": "seq:d1d5>c6d5>h1d1",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pindef-1-choice",
+      "lessonId": "tac-pin-defense",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-pin-080",
+      "canonicalQuestionId": "q-pindef-1-choice",
+      "boardKey": "1kr1qbnr/ppp2ppp/2n5/3p1b2/3P4/2N2N2/PPP1PPPP/R1BKQB1R",
+      "nonPawnBoardKey": "1kr1qbnr/8/2n5/5b2/8/2N2N2/8/R1BKQB1R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pindef-2-move-b",
+      "lessonId": "tac-pin-defense",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-defensivemove-074",
+      "canonicalQuestionId": "q-pindef-2-move-b",
+      "boardKey": "1k1rq2r/ppp2ppp/5n2/5b2/3B4/5N2/PPP2PPP/1KR1Q2R",
+      "nonPawnBoardKey": "1k1rq2r/8/5n2/5b2/3B4/5N2/8/1KR1Q2R",
+      "moveSig": "sm:d1h5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pindef-3-predict",
+      "lessonId": "tac-pin-defense",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-pin-081",
+      "canonicalQuestionId": "q-pindef-3-predict",
+      "boardKey": "1kr1q2r/ppp2ppp/2n5/8/3P4/5N2/PPP2PPP/R2KQ2R",
+      "nonPawnBoardKey": "1kr1q2r/8/2n5/8/8/5N2/8/R2KQ2R",
+      "moveSig": null,
+      "purposeGroup": "predict",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pindef-4-escape",
+      "lessonId": "tac-pin-defense",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-pin-082",
+      "canonicalQuestionId": "q-pindef-4-escape",
+      "boardKey": "1k1r3r/ppp2ppp/5n2/4p3/8/3N4/PPPB1PPP/1KR1Q2R",
+      "nonPawnBoardKey": "1k1r3r/8/5n2/8/8/3N4/3B4/1KR1Q2R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pinex-4-choice-pp",
+      "lessonId": "tac-pin-exploit-combo",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-pin-083",
+      "canonicalQuestionId": "q-pinex-4-choice-pp",
+      "boardKey": "1kr1q2r/ppp2ppp/2n5/4N3/8/5N2/PPP2PPP/R2KQ2R",
+      "nonPawnBoardKey": "1kr1q2r/8/2n5/4N3/8/5N2/8/R2KQ2R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pinex-1-abs-diag",
+      "lessonId": "tac-pin-exploit-combo",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-046",
+      "canonicalQuestionId": "q-pinex-1-abs-diag",
+      "boardKey": "1k1r3r/ppp2ppp/5n2/4p3/8/3N4/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "1k1r3r/8/5n2/8/8/3N4/8/R2K3R",
+      "moveSig": "sm:d4d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pinex-2-seq-w",
+      "lessonId": "tac-pin-exploit-combo",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp3pp/8/1q2p3/4n3/4PN2/PPP3PP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ]
+    },
+    {
+      "questionId": "q-pinex-3-seq-b",
+      "lessonId": "tac-pin-exploit-combo",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp3pp/8/1q6/4n3/5N2/PPP3PP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-pm-att-1",
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-tacticsgeneral-072",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "boardKey": "1kr1q2r/ppp3pp/4pn2/8/3Q4/5N2/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "1kr1q2r/8/5n2/8/3Q4/5N2/8/R2K3R",
+      "moveSig": "sm:c1d1",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-pm-att-2",
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-tacticsgeneral-072",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "boardKey": "1kr1q2r/ppp2ppp/5n2/8/3Q4/5N1P/PPP2PP1/R2K3R",
+      "nonPawnBoardKey": "1kr1q2r/8/5n2/8/3Q4/5N2/8/R2K3R",
+      "moveSig": "sm:c1d1",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-pm-att-3",
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-046",
+      "canonicalQuestionId": "q-pinex-1-abs-diag",
+      "boardKey": "1k1r3r/1pp2ppp/p4n2/4p3/8/3N4/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "1k1r3r/8/5n2/8/8/3N4/8/R2K3R",
+      "moveSig": "sm:d4d5",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-pm-combo-1",
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/ppp2pp1/7p/1q6/4n3/5N2/PPP2PPP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-pm-combo-2",
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-fork-018",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "boardKey": "1k1r4/1pp2ppp/p7/1q6/4n3/5N2/PPP2PPP/1K2Q2R",
+      "nonPawnBoardKey": "1k1r4/8/8/1q6/4n3/5N2/8/1K2Q2R",
+      "moveSig": "seq:d1d8>e8d8>e5c6>b8c8>c6d8",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-pm-def-1",
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-pin-084",
+      "canonicalQuestionId": "q-pm-def-1",
+      "boardKey": "1k1r4/3R4/8/8/8/8/8/3K4",
+      "nonPawnBoardKey": "1k1r4/3R4/8/8/8/8/8/3K4",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-pm-def-2",
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-pin-085",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "boardKey": "1kr1q2r/ppp2ppp/4pn2/8/3Q4/5N2/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "1kr1q2r/8/5n2/8/3Q4/5N2/8/R2K3R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-pintc-1-abs-rook",
+      "lessonId": "tac-pin-types-conditions",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-tacticsgeneral-072",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "boardKey": "1kr1q2r/ppp2ppp/5n2/8/3Q4/5N2/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "1kr1q2r/8/5n2/8/3Q4/5N2/8/R2K3R",
+      "moveSig": "sm:c1d1",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pintc-2-abs-choice",
+      "lessonId": "tac-pin-types-conditions",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-pin-086",
+      "canonicalQuestionId": "q-pintc-2-abs-choice",
+      "boardKey": "1k1r4/3Q4/5n2/8/4B3/8/8/3K4",
+      "nonPawnBoardKey": "1k1r4/3Q4/5n2/8/4B3/8/8/3K4",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pintc-3-bishop-abs",
+      "lessonId": "tac-pin-types-conditions",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-tacticsgeneral-072",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "boardKey": "1kr1q2r/ppp2ppp/2n1p1b1/8/4N3/3Q4/PPPB1PPP/1KR4R",
+      "nonPawnBoardKey": "1kr1q2r/8/2n3b1/8/4N3/3Q4/3B4/1KR4R",
+      "moveSig": "sm:c1d1",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-pintc-4-black-pin",
+      "lessonId": "tac-pin-types-conditions",
+      "courseId": "course-tactics-pin",
+      "lessonKind": "standard",
+      "patternId": "pat-tacticsgeneral-072",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "boardKey": "1kr1q2r/ppp2ppp/5n2/8/3Q4/5N2/PPP2PPP/R2K3R",
+      "nonPawnBoardKey": "1kr1q2r/8/5n2/8/3Q4/5N2/8/R2K3R",
+      "moveSig": "sm:c1d1",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-skb-1-rook-abs",
+      "lessonId": "tac-skewer-basics",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-tacticsgeneral-073",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "boardKey": "1k6/ppp4r/8/8/R2K4/2P5/PP6/8",
+      "nonPawnBoardKey": "1k6/7r/8/8/R2K4/8/8/8",
+      "moveSig": "sm:a2a5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-skb-2-diff-choice",
+      "lessonId": "tac-skewer-basics",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-skewer-087",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "boardKey": "1k6/ppp4r/8/8/R2K4/2P5/PP6/8",
+      "nonPawnBoardKey": "1k6/7r/8/8/R2K4/8/8/8",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-skb-3-black-rook",
+      "lessonId": "tac-skewer-basics",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-tacticsgeneral-073",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "boardKey": "1k6/ppp4r/8/8/R2K4/2P5/PP6/8",
+      "nonPawnBoardKey": "1k6/7r/8/8/R2K4/8/8/8",
+      "moveSig": "sm:a2a5",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ]
+    },
+    {
+      "questionId": "q-skb-4-queen-end",
+      "lessonId": "tac-skewer-basics",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-defensivemove-074",
+      "canonicalQuestionId": "q-skb-4-queen-end",
+      "boardKey": "1k2q3/ppp5/8/8/Q2K4/8/PPP5/8",
+      "nonPawnBoardKey": "1k2q3/8/8/8/Q2K4/8/8/8",
+      "moveSig": "sm:d1h5",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-skd-1-predict",
+      "lessonId": "tac-skewer-defense",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-skewer-088",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "boardKey": "1k6/ppp4r/8/8/R2K4/2P5/PP6/8",
+      "nonPawnBoardKey": "1k6/7r/8/8/R2K4/8/8/8",
+      "moveSig": null,
+      "purposeGroup": "predict",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-skd-2-prevent-choice",
+      "lessonId": "tac-skewer-defense",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-skewer-089",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "boardKey": "1k6/ppp4r/8/8/R2K4/2P5/PP6/8",
+      "nonPawnBoardKey": "1k6/7r/8/8/R2K4/8/8/8",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-skd-3-punish-queen",
+      "lessonId": "tac-skewer-defense",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-skewer-090",
+      "canonicalQuestionId": "q-skd-3-punish-queen",
+      "boardKey": "1kr4r/ppp3pp/8/8/q5Q1/7R/PPP2PPP/1KR5",
+      "nonPawnBoardKey": "1kr4r/8/8/8/q5Q1/7R/8/1KR5",
+      "moveSig": "sm:a4g4",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-skd-4-mitigate",
+      "lessonId": "tac-skewer-defense",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-skewer-091",
+      "canonicalQuestionId": "q-skb-4-queen-end",
+      "boardKey": "1k2q3/ppp5/8/8/Q2K4/8/PPP5/8",
+      "nonPawnBoardKey": "1k2q3/8/8/8/Q2K4/8/8/8",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-skm-abs-1",
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-skewer-092",
+      "canonicalQuestionId": "q-sks-2-lure-seq",
+      "boardKey": "1k6/ppp4r/8/8/R2K4/P1P5/1P6/8",
+      "nonPawnBoardKey": "1k6/7r/8/8/R2K4/8/8/8",
+      "moveSig": "seq:a2a5>e5e6>a5h5",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-skm-abs-2",
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-tacticsgeneral-073",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "boardKey": "1k6/1pp4r/p7/8/R2K4/2P5/PP6/8",
+      "nonPawnBoardKey": "1k6/7r/8/8/R2K4/8/8/8",
+      "moveSig": "sm:a2a5",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-skm-abs-3",
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-skewer-093",
+      "canonicalQuestionId": "q-skm-abs-3",
+      "boardKey": "1k3r2/ppp1q1pp/8/5Q2/8/8/PPP2KPP/7R",
+      "nonPawnBoardKey": "1k3r2/4q3/8/5Q2/8/8/5K2/7R",
+      "moveSig": "sm:c1c4",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-skm-rel-1",
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-skewer-094",
+      "canonicalQuestionId": "q-sks-1-rel-qr",
+      "boardKey": "1kr1r3/1pp2ppp/p3q3/8/8/8/PPPQ1PPP/1KR1R3",
+      "nonPawnBoardKey": "1kr1r3/3q4/8/8/8/4Q3/8/1KR1R3",
+      "moveSig": "sm:d1d6",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-skm-rel-2",
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-skewer-095",
+      "canonicalQuestionId": "q-sks-3-black-r2",
+      "boardKey": "1k2q3/1pp4p/p7/8/8/8/QPPK1PrP/4R3",
+      "nonPawnBoardKey": "1k2q3/8/8/8/8/8/Q2K2r1/4R3",
+      "moveSig": "sm:b2c2",
+      "purposeGroup": "action",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-skm-def-1",
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-skewer-096",
+      "canonicalQuestionId": "q-skm-def-1",
+      "boardKey": "1k1r4/ppp5/8/8/3K4/8/PPP5/8",
+      "nonPawnBoardKey": "1k1r4/8/8/8/3K4/8/8/8",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-skm-def-2",
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "mastery_assessment",
+      "patternId": "pat-skewer-097",
+      "canonicalQuestionId": "q-skm-def-2",
+      "boardKey": "1k1r4/ppp5/8/8/R3K3/8/PP6/8",
+      "nonPawnBoardKey": "1k1r4/8/8/8/R3K3/8/8/8",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "assessment"
+      ]
+    },
+    {
+      "questionId": "q-sks-1-rel-qr",
+      "lessonId": "tac-skewer-setup",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-skewer-094",
+      "canonicalQuestionId": "q-sks-1-rel-qr",
+      "boardKey": "1kr1r3/ppp2ppp/4q3/8/8/8/PPPQ1PPP/1KR1R3",
+      "nonPawnBoardKey": "1kr1r3/3q4/8/8/8/4Q3/8/1KR1R3",
+      "moveSig": "sm:d1d6",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-sks-2-lure-seq",
+      "lessonId": "tac-skewer-setup",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-skewer-092",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "boardKey": "1k6/ppp4r/8/8/R2K4/2P5/PP6/8",
+      "nonPawnBoardKey": "1k6/7r/8/8/R2K4/8/8/8",
+      "moveSig": "seq:a2a5>e5e6>a5h5",
+      "purposeGroup": "action",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-sks-3-black-r2",
+      "lessonId": "tac-skewer-setup",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-skewer-095",
+      "canonicalQuestionId": "q-sks-3-black-r2",
+      "boardKey": "1k2q3/ppp4p/8/8/8/8/QPPK1PrP/4R3",
+      "nonPawnBoardKey": "1k2q3/8/8/8/8/8/Q2K2r1/4R3",
+      "moveSig": "sm:b2c2",
+      "purposeGroup": "action",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    },
+    {
+      "questionId": "q-sks-4-false-choice",
+      "lessonId": "tac-skewer-setup",
+      "courseId": "course-tactics-skewer",
+      "lessonKind": "standard",
+      "patternId": "pat-skewer-098",
+      "canonicalQuestionId": "q-sks-4-false-choice",
+      "boardKey": "1k1r4/ppp3pp/8/8/4K3/8/PPP5/7R",
+      "nonPawnBoardKey": "1k1r4/8/8/8/4K3/8/8/7R",
+      "moveSig": null,
+      "purposeGroup": "concept",
+      "duplicateClassification": "canonical",
+      "usageClassification": [
+        "primary"
+      ]
+    }
+  ]
+}

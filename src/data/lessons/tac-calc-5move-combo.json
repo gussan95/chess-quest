@@ -165,7 +165,13 @@
           "veryLong"
         ]
       },
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-calc-cmb-1",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "Lichess CC0 由来の完全独立した高度計算力問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-calc-cmb-2",
@@ -295,7 +301,13 @@
           "veryLong"
         ]
       },
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-calc-cmb-2",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "Lichess CC0 由来の完全独立した高度計算力問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-calc-cmb-3",
@@ -421,7 +433,13 @@
           "veryLong"
         ]
       },
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-calc-cmb-3",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "Lichess CC0 由来の完全独立した高度計算力問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-calc-cmb-4",
@@ -549,7 +567,13 @@
           "veryLong"
         ]
       },
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-calc-cmb-4",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "Lichess CC0 由来の完全独立した高度計算力問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-calc-cmb-5",
@@ -679,7 +703,13 @@
           "veryLong"
         ]
       },
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-calc-cmb-5",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "Lichess CC0 由来の完全独立した高度計算力問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-calc-cmb-6",
@@ -808,7 +838,13 @@
           "veryLong"
         ]
       },
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-calc-cmb-6",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "Lichess CC0 由来の完全独立した高度計算力問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

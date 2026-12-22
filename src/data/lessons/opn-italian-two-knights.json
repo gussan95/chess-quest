@@ -97,7 +97,13 @@
         "k-trap-def-fl"
       ],
       "calculationMode": "guided",
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-tn-1",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "フライドリバー回避 5...Na5! の黒番防御再現",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-it-tn-2",
@@ -164,7 +170,13 @@
         "k-trap-set-tkc"
       ],
       "calculationMode": "guided",
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-tn-2",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "4.d4 系統 5.O-O Nxe4 6.Re1! の白番攻撃再現",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

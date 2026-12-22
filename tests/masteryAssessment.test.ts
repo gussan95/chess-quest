@@ -75,11 +75,16 @@ describe('習得確認テストエンジン (masteryEvaluator + assessmentMode)'
     );
     expect(seenAfter1.size).toBe(8);
 
-    // 2回目: 残りの未見8問がすべて選ばれる（重複 0）
+    // 2回目 (v0.5.1): 同一テスト内の同型除外＋既出問題の白黒反転・同型も未見扱いしないため、
+    // q-fm-seq-2/3/4 の同型が残る場合は未見数が 8 未満となり review-check（復習確認）へ切り替わる
     const pick2 = selectAssessmentQuestions(lesson, seenAfter1, () => 0.1);
     expect(pick2.drawnQuestionIds).toHaveLength(8);
-    expect(pick2.unseenQuestionIds).toHaveLength(8);
-    expect(pick2.drawnQuestionIds.every((id) => !pick1.drawnQuestionIds.includes(id))).toBe(true);
+    expect(pick2.unseenQuestionIds.length).toBeLessThanOrEqual(8);
+    expect(pick2.unseenQuestionIds.every((id) => !pick1.drawnQuestionIds.includes(id))).toBe(true);
+    if (pick2.unseenQuestionIds.length < 8) {
+      expect(pick2.assessmentType).toBe('review-check');
+      expect(pick2.insufficientUnseen).toBe(true);
+    }
 
     // さらに2回目履歴保存後（計16問すべて既出）→ 3回目は既出補完として isUnseen=false 扱い
     await recordMasteryAssessment(

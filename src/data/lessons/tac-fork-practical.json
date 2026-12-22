@@ -132,7 +132,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "duplicateClassification": "exact-duplicate",
+      "duplicateReason": "d5e7 ナイトフォークと同一非ポーン配置・同一正解手（同一コース内完全重複）",
+      "usageClassification": [
+        "archived"
+      ]
     },
     {
       "questionId": "q-prac-2-black-decision",
@@ -182,7 +188,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-prac-2-black-decision",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-prac-3-mate-not-fork",
@@ -242,7 +254,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-prac-3-mate-not-fork",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-prac-4-defense-decision",
@@ -301,7 +319,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-prac-4-defense-decision",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-prac-5-seq-combo",
@@ -379,7 +403,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "exact-duplicate",
+      "duplicateReason": "Qxd8+ Kxd8 Nf7+ と同一局面・同一2手手順（同一コース内完全重複）",
+      "usageClassification": [
+        "archived"
+      ]
     },
     {
       "questionId": "q-prac-6-black-seq-trick",
@@ -465,7 +495,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-prac-6-black-seq-trick",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-prac-7-nonfork-develop",
@@ -525,7 +561,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-prac-7-nonfork-develop",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

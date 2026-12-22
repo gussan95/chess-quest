@@ -172,7 +172,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-fard-1-white-3m と同一手順の混合確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-mixm-2-pin-b",
@@ -221,7 +227,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-pintc-1-abs-rook の白黒反転同型混合確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-mixm-3-sk-w",
@@ -269,7 +281,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-skb-1-rook-abs と同一手順の混合確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-mixm-4-dc-w",
@@ -317,7 +335,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcd-3-punish",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-dcd-3-punish と同一手順の混合確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-mixm-5-combo-b",
@@ -402,7 +426,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-fa3m-1-pin-white の白黒反転同型混合確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-mixm-6-notactic",
@@ -456,7 +486,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-fab-4-no-fork-cap と同一手順の混合確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     }
   ],
   "flow": [

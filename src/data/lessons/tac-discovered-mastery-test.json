@@ -157,7 +157,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcb-1-check-r",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-dcb-1-check-r と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-dcm-chk-2",
@@ -207,7 +213,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcb-3-diag-check",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-dcb-3-diag-check と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-dcm-chk-3",
@@ -255,7 +267,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcd-3-punish",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-dcd-3-punish と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-dcm-att-1",
@@ -304,7 +322,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcc-2-black-att",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-dcc-2-black-att と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-dcm-att-2",
@@ -352,7 +376,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcb-4-noncheck",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "通常教材 q-dcb-4-noncheck と実質同型の確認テスト問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-dcm-def-1",
@@ -410,7 +440,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcc-1-dbl-rule",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "ダブルチェック防御ルールの確認テスト用概念問題",
+      "usageClassification": [
+        "assessment"
+      ]
     },
     {
       "questionId": "q-dcm-def-2",
@@ -468,7 +504,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcd-4-check-habit",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "開き攻撃予防習慣の確認テスト用概念問題",
+      "usageClassification": [
+        "assessment"
+      ]
     }
   ],
   "flow": [

@@ -123,7 +123,13 @@
         "k-opn-rsn-it-c3"
       ],
       "calculationMode": "guided",
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-gpw-1",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "白番ジオコ・ピアノ（4.c3 & 5.d4）の中央展開再現",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-it-gpw-2",
@@ -185,7 +191,13 @@
       "knowledgeIds": [
         "k-opn-rsn-it-c3"
       ],
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-gpw-1",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "4.c3 の戦略的理由を問う理解度確認",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

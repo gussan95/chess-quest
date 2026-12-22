@@ -21,6 +21,131 @@ const outputPath = path.join(rootDir, 'src', 'data', 'curriculum', 'lessonMetada
 const openingOutputPath = path.join(rootDir, 'src', 'data', 'curriculum', 'openingMetadata.json');
 const trapOutputPath = path.join(rootDir, 'src', 'data', 'curriculum', 'trapMetadata.json');
 const knowledgeOutputPath = path.join(rootDir, 'src', 'data', 'curriculum', 'knowledgeUnits.json');
+const catalogOutputPath = path.join(rootDir, 'src', 'data', 'curriculum', 'questionCatalog.json');
+
+function flipBoard(boardStr) {
+  return boardStr
+    .split('/')
+    .reverse()
+    .map((rank) =>
+      rank
+        .split('')
+        .map((c) =>
+          c >= 'a' && c <= 'z'
+            ? c.toUpperCase()
+            : c >= 'A' && c <= 'Z'
+              ? c.toLowerCase()
+              : c,
+        )
+        .join(''),
+    )
+    .join('/');
+}
+
+function mirrorHorizontal(boardStr) {
+  return boardStr
+    .split('/')
+    .map((rank) => rank.split('').reverse().join(''))
+    .join('/');
+}
+
+function canonicalBoardKey(fen) {
+  const board = fen.trim().split(/\s+/)[0] ?? '';
+  return [
+    board,
+    flipBoard(board),
+    mirrorHorizontal(board),
+    flipBoard(mirrorHorizontal(board)),
+  ].sort()[0];
+}
+
+function nonPawnCanonicalBoardKey(fen) {
+  const rawBoard = (fen.trim().split(/\s+/)[0] ?? '').replace(/[pP]/g, '1');
+  const collapsed = rawBoard
+    .split('/')
+    .map((rank) => {
+      let out = '';
+      let empties = 0;
+      for (const ch of rank) {
+        if (ch >= '1' && ch <= '8') empties += Number(ch);
+        else {
+          if (empties > 0) {
+            out += String(empties);
+            empties = 0;
+          }
+          out += ch;
+        }
+      }
+      if (empties > 0) out += String(empties);
+      return out;
+    })
+    .join('/');
+  return [
+    collapsed,
+    flipBoard(collapsed),
+    mirrorHorizontal(collapsed),
+    flipBoard(mirrorHorizontal(collapsed)),
+  ].sort()[0];
+}
+
+function flipMoveUci(uci) {
+  if (!uci || uci.length < 4) return uci;
+  return `${uci[0]}${9 - Number(uci[1])}${uci[2]}${9 - Number(uci[3])}${uci.slice(4)}`;
+}
+
+function mirrorMoveUci(uci) {
+  if (!uci || uci.length < 4) return uci;
+  const files = 'abcdefgh';
+  const mf = (ch) => files[7 - files.indexOf(ch)] ?? ch;
+  return `${mf(uci[0])}${uci[1]}${mf(uci[2])}${uci[3]}${uci.slice(4)}`;
+}
+
+function canonicalMoveSignature(q) {
+  let kind = q.type;
+  let moves = [];
+  if (q.type === 'sequence') {
+    kind = 'seq';
+    let cur = q.solutionLines;
+    while (cur && cur[0]) {
+      moves.push(cur[0].move);
+      const rep = cur[0].replies?.[0];
+      if (rep) {
+        moves.push(rep.move);
+        cur = rep.next;
+      } else break;
+    }
+  } else if (q.type === 'single-move') {
+    kind = 'sm';
+    moves = [...q.acceptedMoves].sort();
+  } else if (q.type === 'predict' && q.answerMode === 'move' && q.acceptedMoves?.length) {
+    kind = 'pm';
+    moves = [...q.acceptedMoves].sort();
+  }
+  if (moves.length === 0) return null;
+  const variants = [
+    moves.join('>'),
+    moves.map(flipMoveUci).join('>'),
+    moves.map(mirrorMoveUci).join('>'),
+    moves.map((m) => mirrorMoveUci(flipMoveUci(m))).join('>'),
+  ];
+  return `${kind}:${variants.sort()[0]}`;
+}
+
+function getEffectiveUsage(q, lessonKind) {
+  if (Array.isArray(q.usageClassification) && q.usageClassification.length > 0) {
+    return q.usageClassification;
+  }
+  return lessonKind === 'mastery_assessment' ? ['assessment'] : ['primary'];
+}
+
+function getPurposeGroup(q) {
+  if (q.type === 'free-study') return 'study';
+  if (q.type === 'multiple-choice' || q.type === 'select-square' || q.type === 'select-piece') {
+    return 'concept';
+  }
+  if (q.type === 'predict') return 'predict';
+  return 'action';
+}
 
 function deriveDifficultyLevel(lesson) {
   if (lesson.difficultyLevel) return lesson.difficultyLevel;
@@ -66,8 +191,38 @@ function toMetadataEntry(lesson, fileName) {
   const steps = Array.isArray(lesson.steps) ? lesson.steps : [];
   const questions = Array.isArray(lesson.questions) ? lesson.questions : [];
   const flow = Array.isArray(lesson.flow) ? lesson.flow : [];
-  const playlistCount = flow.length > 0 ? flow.length : steps.length + questions.length;
-  const questionTypes = Array.from(new Set(questions.map((q) => q.type)));
+  const lessonKind = lesson.lessonKind ?? 'standard';
+
+  let activeQuestionCount = 0;
+  let reviewOnlyQuestionCount = 0;
+  let archivedQuestionCount = 0;
+  const activeQuestionIdSet = new Set();
+
+  for (const q of questions) {
+    const usage = getEffectiveUsage(q, lessonKind);
+    if (usage.includes('archived')) {
+      archivedQuestionCount += 1;
+    } else if (lessonKind === 'mastery_assessment' && usage.includes('assessment')) {
+      activeQuestionCount += 1;
+      activeQuestionIdSet.add(q.questionId);
+    } else if (usage.includes('primary')) {
+      activeQuestionCount += 1;
+      activeQuestionIdSet.add(q.questionId);
+    } else if (usage.includes('review-only')) {
+      reviewOnlyQuestionCount += 1;
+    } else {
+      activeQuestionCount += 1;
+      activeQuestionIdSet.add(q.questionId);
+    }
+  }
+
+  const playlistCount =
+    flow.length > 0
+      ? flow.filter((e) => e.kind === 'step' || activeQuestionIdSet.has(e.id)).length
+      : steps.length + activeQuestionCount;
+  const questionTypes = Array.from(
+    new Set(questions.filter((q) => activeQuestionIdSet.has(q.questionId)).map((q) => q.type)),
+  );
 
   const invalidatedQuestions = [];
   for (const q of questions) {
@@ -99,7 +254,11 @@ function toMetadataEntry(lesson, fileName) {
     tags: lesson.tags ?? [],
     skillTags: lesson.skillTags ?? [],
     stepCount: steps.length,
-    questionCount: questions.length,
+    questionCount: activeQuestionCount,
+    totalQuestionCount: questions.length,
+    activeQuestionCount,
+    reviewOnlyQuestionCount,
+    archivedQuestionCount,
     playlistCount,
     questionTypes,
   };
@@ -198,9 +357,11 @@ function main() {
     pushUnique(unit.linkedQuestionIds, patch.questionId);
   };
 
-  // レッスン内問題の knowledgeIds 収集
+  // レッスン内問題の knowledgeIds & questionCatalog 収集
+  const questionCatalogEntries = [];
   for (const file of files) {
     const raw = JSON.parse(readFileSync(path.join(lessonsDir, file), 'utf-8'));
+    const lessonKind = raw.lessonKind ?? 'standard';
     for (const q of raw.questions ?? []) {
       for (const kid of q.knowledgeIds ?? []) {
         ensureKnowledge(kid, q.shortInstruction ?? q.instruction?.slice(0, 48), {
@@ -208,8 +369,28 @@ function main() {
           questionId: q.questionId,
         });
       }
+      questionCatalogEntries.push({
+        questionId: q.questionId,
+        lessonId: raw.lessonId,
+        courseId: raw.courseId ?? null,
+        lessonKind,
+        patternId: q.patternId ?? null,
+        canonicalQuestionId: q.canonicalQuestionId ?? q.questionId,
+        boardKey: canonicalBoardKey(q.fen),
+        nonPawnBoardKey: nonPawnCanonicalBoardKey(q.fen),
+        moveSig: canonicalMoveSignature(q),
+        purposeGroup: getPurposeGroup(q),
+        duplicateClassification: q.duplicateClassification ?? 'canonical',
+        usageClassification: getEffectiveUsage(q, lessonKind),
+      });
     }
   }
+  writeFileSync(
+    catalogOutputPath,
+    `${JSON.stringify({ schemaVersion: 1, questions: questionCatalogEntries }, null, 2)}\n`,
+    'utf-8',
+  );
+  console.log(`Generated ${catalogOutputPath} (${questionCatalogEntries.length} catalog entries)`);
 
   // Opening メタデータ生成
   const openingEntries = [];

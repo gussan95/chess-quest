@@ -116,7 +116,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "exact-duplicate",
+      "duplicateReason": "Re1 絶対ピンと同一非ポーン配置・同一正解手（コース横断完全重複）",
+      "usageClassification": [
+        "archived"
+      ]
     },
     {
       "questionId": "q-mixi-2-b",
@@ -171,7 +177,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-skb-1-rook-abs の白黒反転・混合コース再出題（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-mixi-3-w",
@@ -225,7 +237,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-dcb-1-check-r",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-dcb-1-check-r と同一手順の混合コース再出題（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-mixi-4-b-def",
@@ -281,7 +299,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pindef-2-move-b",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-pindef-2-move-b と同一手順の混合コース再出題（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-mixi-5-w-notactic",
@@ -341,7 +365,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-fab-4-no-fork-cap と同一手順の混合コース再出題（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-mixi-6-b-w",
@@ -395,7 +425,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-pinex-1-abs-diag",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-pinex-1-abs-diag と同一手順の混合コース再出題（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     }
   ],
   "flow": [

@@ -341,6 +341,11 @@ export const CoursePage: React.FC = () => {
                       ? `確認テスト（プール${metadata.questionCount}問中 ${metadata.assessmentDrawCount ?? 8}問）`
                       : `解説 ${metadata.stepCount}・問題 ${metadata.questionCount}`}
                   </span>
+                  {!isAssessment && (metadata.reviewOnlyQuestionCount ?? 0) > 0 && (
+                    <span className="text-text-muted/80">
+                      反復用 {metadata.reviewOnlyQuestionCount} 問
+                    </span>
+                  )}
                   {prereqLabels.length > 0 && (
                     <span>推奨前提: {prereqLabels.join('、')}</span>
                   )}

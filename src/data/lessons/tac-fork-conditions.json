@@ -213,7 +213,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-cond-1-protected-fork",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-cond-2-countercheck-trap",
@@ -284,7 +290,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-nf-4-nocheck-qr",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "逆チェック不成立の判定を問う条件確認",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-cond-3-avoid-fake-fork",
@@ -364,7 +376,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-cond-4-execute-safe-fork",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "フォーク実行前の安全性判定問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-cond-4-execute-safe-fork",
@@ -430,7 +448,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "duplicateClassification": "educational-variation",
+      "duplicateReason": "直前の安全判定を踏まえて実行する条件確認バリエーション",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-cond-5-find-safe-target",
@@ -493,7 +517,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-cond-5-find-safe-target",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-cond-6-black-false-check",
@@ -575,7 +605,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-cond-6-black-false-check",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

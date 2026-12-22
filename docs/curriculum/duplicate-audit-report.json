@@ -1,11 +1,13 @@
 {
-  "generatedAt": "2026-12-22T10:58:59.927Z",
+  "generatedAt": "2026-12-22T12:57:26.965Z",
   "totalLessons": 45,
   "totalQuestions": 221,
   "assignedPatternCount": 136,
   "unassignedPatternQuestions": 0,
   "symmetricBoardDuplicateClusterCount": 33,
   "symmetricBoardDuplicateExcessCount": 45,
+  "nonPawnDuplicateClusterCount": 32,
+  "nonPawnDuplicateExcessCount": 87,
   "moveSignatureDuplicateClusterCount": 24,
   "moveSignatureDuplicateExcessCount": 85,
   "byRequiredUserMoves": {
@@ -16,6 +18,1422 @@
     "5": 15,
     "6": 3
   },
+  "byDuplicateClassification": {
+    "opening-exception": 17,
+    "distinct-purpose": 31,
+    "canonical": 101,
+    "exact-duplicate": 10,
+    "substantial-isomorph": 50,
+    "educational-variation": 12
+  },
+  "byUsageClassification": {
+    "primary": 135,
+    "assessment": 56,
+    "archived": 10,
+    "review-only": 20
+  },
+  "byCourse": {
+    "course-opn-italian": {
+      "beforeTotal": 14,
+      "primaryActive": 14,
+      "reviewOnly": 0,
+      "archived": 0,
+      "assessment": 0
+    },
+    "course-opn-principles": {
+      "beforeTotal": 3,
+      "primaryActive": 3,
+      "reviewOnly": 0,
+      "archived": 0,
+      "assessment": 0
+    },
+    "course-str-evaluation": {
+      "beforeTotal": 3,
+      "primaryActive": 3,
+      "reviewOnly": 0,
+      "archived": 0,
+      "assessment": 0
+    },
+    "course-tactics-calculation": {
+      "beforeTotal": 24,
+      "primaryActive": 18,
+      "reviewOnly": 0,
+      "archived": 0,
+      "assessment": 6
+    },
+    "course-tactics-discovered": {
+      "beforeTotal": 19,
+      "primaryActive": 11,
+      "reviewOnly": 0,
+      "archived": 1,
+      "assessment": 7
+    },
+    "course-tactics-fork-advanced": {
+      "beforeTotal": 23,
+      "primaryActive": 8,
+      "reviewOnly": 4,
+      "archived": 4,
+      "assessment": 7
+    },
+    "course-tactics-fork": {
+      "beforeTotal": 73,
+      "primaryActive": 51,
+      "reviewOnly": 4,
+      "archived": 2,
+      "assessment": 16
+    },
+    "course-tactics-mixed": {
+      "beforeTotal": 18,
+      "primaryActive": 1,
+      "reviewOnly": 9,
+      "archived": 2,
+      "assessment": 6
+    },
+    "course-tactics-combo": {
+      "beforeTotal": 3,
+      "primaryActive": 3,
+      "reviewOnly": 0,
+      "archived": 0,
+      "assessment": 0
+    },
+    "course-tactics-pin": {
+      "beforeTotal": 22,
+      "primaryActive": 12,
+      "reviewOnly": 2,
+      "archived": 1,
+      "assessment": 7
+    },
+    "course-tactics-skewer": {
+      "beforeTotal": 19,
+      "primaryActive": 11,
+      "reviewOnly": 1,
+      "archived": 0,
+      "assessment": 7
+    }
+  },
+  "classificationChangesCount": 120,
+  "classificationChanges": [
+    {
+      "lessonId": "opn-italian-giuoco-piano-b",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-gpb-1",
+      "canonicalQuestionId": "q-it-gpb-1",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "黒番ジオコ・ピアノ（3...Bc5 & 4...Nf6）の独立した対応練習"
+    },
+    {
+      "lessonId": "opn-italian-giuoco-piano-b",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-gpb-2",
+      "canonicalQuestionId": "q-it-gpb-2",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "黒番 6...Bb4+ のカウンターチェック再現"
+    },
+    {
+      "lessonId": "opn-italian-giuoco-piano-w",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-gpw-1",
+      "canonicalQuestionId": "q-it-gpw-1",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "白番ジオコ・ピアノ（4.c3 & 5.d4）の中央展開再現"
+    },
+    {
+      "lessonId": "opn-italian-giuoco-piano-w",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-gpw-2",
+      "canonicalQuestionId": "q-it-gpw-1",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "4.c3 の戦略的理由を問う理解度確認"
+    },
+    {
+      "lessonId": "opn-italian-intro",
+      "courseId": "course-opn-principles",
+      "questionId": "q-italian-sequence",
+      "canonicalQuestionId": "q-it-prin-1",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "イタリアンゲーム導入サンプルと正式原則レッスンの意図的共存（知識ID共有）"
+    },
+    {
+      "lessonId": "opn-italian-intro",
+      "courseId": "course-opn-principles",
+      "questionId": "q-italian-predict-defense",
+      "canonicalQuestionId": "q-it-tn-1",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "ツーナイツ 5...Na5! 脅威予測サンプルと正式レッスンの意図的共存"
+    },
+    {
+      "lessonId": "opn-italian-intro",
+      "courseId": "course-opn-principles",
+      "questionId": "q-italian-free-study",
+      "canonicalQuestionId": "q-it-gpw-1",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "3...Bc5 局面の自由研究（学習目的が異なるオープニング体験）"
+    },
+    {
+      "lessonId": "opn-italian-pianissimo-w",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-ppw-1",
+      "canonicalQuestionId": "q-it-ppw-1",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "ジオコ・ピアニッシモ 4.d3 Nf6 5.c3 手順の学習（トランスポジション前段）"
+    },
+    {
+      "lessonId": "opn-italian-pianissimo-w",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-ppw-2",
+      "canonicalQuestionId": "q-it-ppw-2",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "4.c3 Nf6 5.d3 から同一局面へ合流するトランスポジション実践"
+    },
+    {
+      "lessonId": "opn-italian-principles",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-prin-1",
+      "canonicalQuestionId": "q-it-prin-1",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "イタリアンゲーム基本導入手順の代表問題"
+    },
+    {
+      "lessonId": "opn-italian-principles",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-prin-2",
+      "canonicalQuestionId": "q-it-prin-1",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "3.Bc4 の目的（f7 圧力と迅速な展開）を問う理解度確認"
+    },
+    {
+      "lessonId": "opn-italian-principles",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-prin-3",
+      "canonicalQuestionId": "q-it-prin-3",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "黒番 2...Nc6 の原則防御再現"
+    },
+    {
+      "lessonId": "opn-italian-traps-sidelines",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-sd-1",
+      "canonicalQuestionId": "q-it-sd-1",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "ブラックバーン・シリング（3...Nd4?!）に対する白番健全防御 4.Nxd4!"
+    },
+    {
+      "lessonId": "opn-italian-traps-sidelines",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-sd-2",
+      "canonicalQuestionId": "q-it-sd-2",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "トラクスラー（4...Bc5!?）に対する白番健全回避 5.Bxf7+!"
+    },
+    {
+      "lessonId": "opn-italian-traps-sidelines",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-sd-3",
+      "canonicalQuestionId": "q-it-prin-1",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "定跡外予防手 3...h6 に対する原則判断を問う選択問題"
+    },
+    {
+      "lessonId": "opn-italian-two-knights",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-tn-1",
+      "canonicalQuestionId": "q-it-tn-1",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "フライドリバー回避 5...Na5! の黒番防御再現"
+    },
+    {
+      "lessonId": "opn-italian-two-knights",
+      "courseId": "course-opn-italian",
+      "questionId": "q-it-tn-2",
+      "canonicalQuestionId": "q-it-tn-2",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "4.d4 系統 5.O-O Nxe4 6.Re1! の白番攻撃再現"
+    },
+    {
+      "lessonId": "str-multi-solution-choices",
+      "courseId": "course-str-evaluation",
+      "questionId": "q-multi-first-move",
+      "canonicalQuestionId": "q-multi-first-move",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "初手の複数合理的候補手を扱う戦略サンプル"
+    },
+    {
+      "lessonId": "str-multi-solution-choices",
+      "courseId": "course-str-evaluation",
+      "questionId": "q-multi-transposition",
+      "canonicalQuestionId": "q-multi-transposition",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "手順前後（トランスポジション）による同一局面合流サンプル"
+    },
+    {
+      "lessonId": "str-multi-solution-choices",
+      "courseId": "course-str-evaluation",
+      "questionId": "q-multi-develop-move",
+      "canonicalQuestionId": "q-multi-develop-move",
+      "duplicateClassification": "opening-exception",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "序盤の合理的展開候補比較サンプル"
+    },
+    {
+      "lessonId": "tac-discovered-basics",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcb-2-concept",
+      "canonicalQuestionId": "q-dcb-1-check-r",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "ディスカバードチェックが強力な理由を問う概念理解"
+    },
+    {
+      "lessonId": "tac-discovered-conditions-combo",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcc-3-noncheck-p",
+      "canonicalQuestionId": "q-dcb-4-noncheck",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ],
+      "reason": "d5xc6 の非チェック開き攻撃と同一非ポーン配置・同一正解手"
+    },
+    {
+      "lessonId": "tac-discovered-conditions-combo",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcc-4-false-pos",
+      "canonicalQuestionId": "q-dcb-4-noncheck",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "偽の開き攻撃を見抜く成立条件の概念確認"
+    },
+    {
+      "lessonId": "tac-discovered-defense",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcd-1-predict",
+      "canonicalQuestionId": "q-dcc-2-black-att",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "相手の開き攻撃の脅威を予測する防御目的問題"
+    },
+    {
+      "lessonId": "tac-discovered-defense",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcd-2-prevent-choice",
+      "canonicalQuestionId": "q-dcd-3-punish",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "開き攻撃の予防方針を問う防御選択問題"
+    },
+    {
+      "lessonId": "tac-discovered-defense",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcd-4-check-habit",
+      "canonicalQuestionId": "q-dcb-3-diag-check",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "開き攻撃を予防する思考習慣を問う防御判断"
+    },
+    {
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcm-chk-1",
+      "canonicalQuestionId": "q-dcb-1-check-r",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-dcb-1-check-r と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcm-chk-2",
+      "canonicalQuestionId": "q-dcb-3-diag-check",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-dcb-3-diag-check と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcm-chk-3",
+      "canonicalQuestionId": "q-dcd-3-punish",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-dcd-3-punish と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcm-att-1",
+      "canonicalQuestionId": "q-dcc-2-black-att",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-dcc-2-black-att と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcm-att-2",
+      "canonicalQuestionId": "q-dcb-4-noncheck",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-dcb-4-noncheck と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcm-def-1",
+      "canonicalQuestionId": "q-dcc-1-dbl-rule",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "ダブルチェック防御ルールの確認テスト用概念問題"
+    },
+    {
+      "lessonId": "tac-discovered-mastery-test",
+      "courseId": "course-tactics-discovered",
+      "questionId": "q-dcm-def-2",
+      "canonicalQuestionId": "q-dcd-4-check-habit",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "開き攻撃予防習慣の確認テスト用概念問題"
+    },
+    {
+      "lessonId": "tac-fork-adv-3move",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fa3m-2-pin-black",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-fa3m-1-pin-white の白黒反転同型（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-fork-adv-3move",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fa3m-3-c8-decoy",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "黒番の重駒 c8/d8 連動骨格による3手誘導バリエーション"
+    },
+    {
+      "lessonId": "tac-fork-adv-3move",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fa3m-4-left-pin",
+      "canonicalQuestionId": "q-fab-1-overload-branch",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ],
+      "reason": "Nxe7+ Nxe7 Qxc7 と同一手順（分岐解説のある q-fab-1 を代表に採用）"
+    },
+    {
+      "lessonId": "tac-fork-adv-branches",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fab-2-pin-branch",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "2分岐退避（Kf8 / Kh8）応手解説を持つ教育的バリエーション"
+    },
+    {
+      "lessonId": "tac-fork-adv-branches",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fab-3-black-branch",
+      "canonicalQuestionId": "q-fab-2-pin-branch",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-fab-2-pin-branch の白黒反転同型（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-fork-adv-combination",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fac-1-mid-white-3m",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ],
+      "reason": "Re8+ Qxe8 Nf6+ Kf8 Nxe8 と同一のピン＋フォーク3手手順（軽微な端ポーン差のみ）"
+    },
+    {
+      "lessonId": "tac-fork-adv-combination",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fac-2-mid-black-3m",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-fa3m-1-pin-white の白黒反転・微差配置同型（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-fork-adv-combination",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fac-3-black-c-file",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ],
+      "reason": "Re1+ Qxe1 Nf3+ Kf1 Nxe1 と同型の白黒反転・端ポーン差のみの完全重複"
+    },
+    {
+      "lessonId": "tac-fork-adv-combination",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fac-4-concept-combo",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "複合手順の成立理由を問う概念理解"
+    },
+    {
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fam-seq-1",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-fard-1-white-3m と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fam-seq-2",
+      "canonicalQuestionId": "q-fa3m-3-c8-decoy",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-fa3m-3-c8-decoy と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fam-seq-3",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-fard-1-white-3m と同一手順の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fam-combo-1",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-fa3m-1-pin-white と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fam-combo-2",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-fa3m-1-pin-white の白黒反転同型確認テスト問題"
+    },
+    {
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fam-judge-1",
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-fab-4-no-fork-cap と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-fork-adv-mastery",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fam-judge-2",
+      "canonicalQuestionId": "q-fard-3-why-wait",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "3手先計算の手順を問う確認テスト用概念問題"
+    },
+    {
+      "lessonId": "tac-fork-adv-remove-defender",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fard-2-black-3m",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-fard-1-white-3m の白黒反転同型（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-fork-adv-remove-defender",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fard-3-why-wait",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "手順順序（先に守備駒除去する理由）を問う理解確認"
+    },
+    {
+      "lessonId": "tac-fork-adv-remove-defender",
+      "courseId": "course-tactics-fork-advanced",
+      "questionId": "q-fard-4-mirror-e-file",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ],
+      "reason": "Rxd8+ Qxd8 Rxd8+ Kxd8 Nxf7+ と同一の3手手順（a3/b2配置差のみ）"
+    },
+    {
+      "lessonId": "tac-fork-basics",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-fork-ex2-royal",
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "必要駒のみの基礎形から全駒実戦ロイヤルフォークへ発展させた問題"
+    },
+    {
+      "lessonId": "tac-fork-basics",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-fork-basics-black-rook",
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-fork-ex1-rook の白黒反転同型（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-fork-conditions",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-cond-2-countercheck-trap",
+      "canonicalQuestionId": "q-nf-4-nocheck-qr",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "逆チェック不成立の判定を問う条件確認"
+    },
+    {
+      "lessonId": "tac-fork-conditions",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-cond-3-avoid-fake-fork",
+      "canonicalQuestionId": "q-cond-4-execute-safe-fork",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "フォーク実行前の安全性判定問題"
+    },
+    {
+      "lessonId": "tac-fork-conditions",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-cond-4-execute-safe-fork",
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "直前の安全判定を踏まえて実行する条件確認バリエーション"
+    },
+    {
+      "lessonId": "tac-fork-decoy",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-decoy-2-why-order",
+      "canonicalQuestionId": "q-decoy-3-deflect-queen",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "誘導手順の順序の必要性を問う理解確認"
+    },
+    {
+      "lessonId": "tac-fork-decoy",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-decoy-6-sac-check-f6",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-decoy-1-qxd8-nf7 と同一の2手誘導手順（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-fork-defense",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-def-3-break-alignment",
+      "canonicalQuestionId": "q-op-1-queen-qa4",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "クイーンフォークを事前に防ぐ防御側視点の問題"
+    },
+    {
+      "lessonId": "tac-fork-defense",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-def-5-counter-check-choice",
+      "canonicalQuestionId": "q-def-2-protect-c7",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "フォーク防御時の優先検討事項を問う選択問題"
+    },
+    {
+      "lessonId": "tac-fork-knight",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-nf-2-same-color-why",
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "ナイトフォークに気づくコツ（同色マス条件）の概念理解"
+    },
+    {
+      "lessonId": "tac-fork-knight",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-nf-4-nocheck-qr",
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "チェックを伴わないクイーン＋ルーク両取りの成立条件バリエーション"
+    },
+    {
+      "lessonId": "tac-fork-knight",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-nf-5-f7-royal",
+      "canonicalQuestionId": "q-fork-ex1-rook",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "f7 侵入型のロイヤルフォーク配置バリエーション"
+    },
+    {
+      "lessonId": "tac-fork-knight",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-nf-6-black-royal",
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-nf-3-practical-family の白黒反転同型（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-fm-seq-1",
+      "canonicalQuestionId": "q-decoy-4-rxe8-ne7",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-decoy-4-rxe8-ne7 と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-fm-seq-2",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-decoy-1-qxd8-nf7 と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-fm-seq-3",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-decoy-1-qxd8-nf7 の白黒反転同型確認テスト問題"
+    },
+    {
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-fm-seq-4",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-decoy-1-qxd8-nf7 の白黒反転同型確認テスト問題"
+    },
+    {
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-fm-val-2",
+      "canonicalQuestionId": "q-def-6-prevent-e5-pawn",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "ポーンフォーク成立評価を問う確認テスト問題（防御問題と学習目的が異なる）"
+    },
+    {
+      "lessonId": "tac-fork-mastery-test",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-fm-def-4",
+      "canonicalQuestionId": "q-def-6-prevent-e5-pawn",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "v0.5.0 で差し替え済みの健全な d5e4 回避問題"
+    },
+    {
+      "lessonId": "tac-fork-other-pieces",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-op-6-compare-choice",
+      "canonicalQuestionId": "q-op-4-rook-fork",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "ナイトと大駒フォークの違いを比較する概念理解"
+    },
+    {
+      "lessonId": "tac-fork-pawn",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-pf-2-support-check",
+      "canonicalQuestionId": "q-pf-4-wing-c5",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "ポーンフォークの支持条件を問う理解確認"
+    },
+    {
+      "lessonId": "tac-fork-pawn",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-pf-3-d5-nb",
+      "canonicalQuestionId": "q-pf-1-center-e5",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "d5 中央突きの対象駒配置が異なるポーンフォークバリエーション"
+    },
+    {
+      "lessonId": "tac-fork-pawn",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-pf-5-black-e4",
+      "canonicalQuestionId": "q-pf-1-center-e5",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "黒番での e4 ポーンフォーク実戦バリエーション"
+    },
+    {
+      "lessonId": "tac-fork-practical",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-prac-1-white-decision",
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ],
+      "reason": "d5e7 ナイトフォークと同一非ポーン配置・同一正解手（同一コース内完全重複）"
+    },
+    {
+      "lessonId": "tac-fork-practical",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-prac-5-seq-combo",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ],
+      "reason": "Qxd8+ Kxd8 Nf7+ と同一局面・同一2手手順（同一コース内完全重複）"
+    },
+    {
+      "lessonId": "tac-fork-predict",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-pred-1-ne2",
+      "canonicalQuestionId": "q-nf-3-practical-family",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "相手のロイヤルフォーク脅威を予測する防御視点問題"
+    },
+    {
+      "lessonId": "tac-fork-predict",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-pred-3-pawn-e5",
+      "canonicalQuestionId": "q-pf-1-center-e5",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "ポーンフォーク脅威を相手視点で予測する防御問題"
+    },
+    {
+      "lessonId": "tac-fork-predict",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-pred-4-blunder-check",
+      "canonicalQuestionId": "q-op-1-queen-qa4",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "浮き駒がフォークを許した原因を問う理解確認"
+    },
+    {
+      "lessonId": "tac-fork-preparation",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-prep-2-why-reverse",
+      "canonicalQuestionId": "q-prep-1-nb5-c7",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "逆算によるフォーク準備の考え方を問う理解確認"
+    },
+    {
+      "lessonId": "tac-fork-preparation",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-prep-4-black-trick-seq",
+      "canonicalQuestionId": "q-decoy-1-qxd8-nf7",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-decoy-1-qxd8-nf7 の白黒反転同型（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-fork-preparation",
+      "courseId": "course-tactics-fork",
+      "questionId": "q-prep-5-knight-threat-e7",
+      "canonicalQuestionId": "q-prep-1-nb5-c7",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "別標的（e7）へのフォーク準備バリエーション"
+    },
+    {
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixa-1-w3m",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-fa3m-1-pin-white と同一手順の混合コース再出題（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixa-2-b3m",
+      "canonicalQuestionId": "q-fa3m-3-c8-decoy",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-fa3m-3-c8-decoy と同一手順の混合コース再出題（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixa-3-branch",
+      "canonicalQuestionId": "q-fab-1-overload-branch",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-fab-1-overload-branch と同一手順の混合コース再出題（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixa-5-b-disc",
+      "canonicalQuestionId": "q-dcc-2-black-att",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-dcc-2-black-att と同一手順の混合コース再出題（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-mixed-advanced",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixa-6-notactic",
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ],
+      "reason": "d4xc5 の非戦術・単純駒得問題と完全同一局面・同一手順"
+    },
+    {
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixi-1-w",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ],
+      "reason": "Re1 絶対ピンと同一非ポーン配置・同一正解手（コース横断完全重複）"
+    },
+    {
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixi-2-b",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-skb-1-rook-abs の白黒反転・混合コース再出題（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixi-3-w",
+      "canonicalQuestionId": "q-dcb-1-check-r",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-dcb-1-check-r と同一手順の混合コース再出題（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixi-4-b-def",
+      "canonicalQuestionId": "q-pindef-2-move-b",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-pindef-2-move-b と同一手順の混合コース再出題（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixi-5-w-notactic",
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-fab-4-no-fork-cap と同一手順の混合コース再出題（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-mixed-intermediate",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixi-6-b-w",
+      "canonicalQuestionId": "q-pinex-1-abs-diag",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-pinex-1-abs-diag と同一手順の混合コース再出題（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixm-1-3m-w",
+      "canonicalQuestionId": "q-fard-1-white-3m",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-fard-1-white-3m と同一手順の混合確認テスト問題"
+    },
+    {
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixm-2-pin-b",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-pintc-1-abs-rook の白黒反転同型混合確認テスト問題"
+    },
+    {
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixm-3-sk-w",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-skb-1-rook-abs と同一手順の混合確認テスト問題"
+    },
+    {
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixm-4-dc-w",
+      "canonicalQuestionId": "q-dcd-3-punish",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-dcd-3-punish と同一手順の混合確認テスト問題"
+    },
+    {
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixm-5-combo-b",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-fa3m-1-pin-white の白黒反転同型混合確認テスト問題"
+    },
+    {
+      "lessonId": "tac-mixed-mastery-test",
+      "courseId": "course-tactics-mixed",
+      "questionId": "q-mixm-6-notactic",
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-fab-4-no-fork-cap と同一手順の混合確認テスト問題"
+    },
+    {
+      "lessonId": "tac-pin-exploit-combo",
+      "courseId": "course-tactics-pin",
+      "questionId": "q-pinex-2-seq-w",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "exact-duplicate",
+      "usageClassification": [
+        "archived"
+      ],
+      "reason": "Re8+ Qxe8 Nf6+ Kf8 Nxe8 と同一の3手手順（コース横断重複）"
+    },
+    {
+      "lessonId": "tac-pin-exploit-combo",
+      "courseId": "course-tactics-pin",
+      "questionId": "q-pinex-3-seq-b",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-fa3m-1-pin-white の白黒反転・コース横断同型（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "questionId": "q-pm-att-1",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-pintc-1-abs-rook と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "questionId": "q-pm-att-2",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-pintc-1-abs-rook の白黒反転同型確認テスト問題"
+    },
+    {
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "questionId": "q-pm-att-3",
+      "canonicalQuestionId": "q-pinex-1-abs-diag",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-pinex-1-abs-diag と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "questionId": "q-pm-combo-1",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-fa3m-1-pin-white と実質同型の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "questionId": "q-pm-combo-2",
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-fa3m-1-pin-white の白黒反転同型確認テスト問題"
+    },
+    {
+      "lessonId": "tac-pin-mastery-test",
+      "courseId": "course-tactics-pin",
+      "questionId": "q-pm-def-2",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "絶対ピン実行前の確認項目を問う確認テスト用概念問題"
+    },
+    {
+      "lessonId": "tac-pin-types-conditions",
+      "courseId": "course-tactics-pin",
+      "questionId": "q-pintc-3-bishop-abs",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "ルーク直線ピンとは異なるビショップ斜線絶対ピン"
+    },
+    {
+      "lessonId": "tac-pin-types-conditions",
+      "courseId": "course-tactics-pin",
+      "questionId": "q-pintc-4-black-pin",
+      "canonicalQuestionId": "q-pintc-1-abs-rook",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-pintc-1-abs-rook の白黒反転同型（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-skewer-basics",
+      "courseId": "course-tactics-skewer",
+      "questionId": "q-skb-2-diff-choice",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "ピンとスキュアの違いを問う概念理解"
+    },
+    {
+      "lessonId": "tac-skewer-basics",
+      "courseId": "course-tactics-skewer",
+      "questionId": "q-skb-3-black-rook",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "review-only"
+      ],
+      "reason": "q-skb-1-rook-abs の白黒反転同型（反復練習用に保持）"
+    },
+    {
+      "lessonId": "tac-skewer-defense",
+      "courseId": "course-tactics-skewer",
+      "questionId": "q-skd-1-predict",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "絶対スキュア脅威を予測する防御視点問題"
+    },
+    {
+      "lessonId": "tac-skewer-defense",
+      "courseId": "course-tactics-skewer",
+      "questionId": "q-skd-2-prevent-choice",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "スキュア予防方針を問う防御選択問題"
+    },
+    {
+      "lessonId": "tac-skewer-defense",
+      "courseId": "course-tactics-skewer",
+      "questionId": "q-skd-4-mitigate",
+      "canonicalQuestionId": "q-skb-4-queen-end",
+      "duplicateClassification": "distinct-purpose",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "スキュア被弾時の損失最小化を問う防御選択問題"
+    },
+    {
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "questionId": "q-skm-abs-1",
+      "canonicalQuestionId": "q-sks-2-lure-seq",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-sks-2-lure-seq と同一2手手順の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "questionId": "q-skm-abs-2",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-skb-1-rook-abs の白黒反転同型確認テスト問題"
+    },
+    {
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "questionId": "q-skm-rel-1",
+      "canonicalQuestionId": "q-sks-1-rel-qr",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-sks-1-rel-qr と同一手順の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-skewer-mastery-test",
+      "courseId": "course-tactics-skewer",
+      "questionId": "q-skm-rel-2",
+      "canonicalQuestionId": "q-sks-3-black-r2",
+      "duplicateClassification": "substantial-isomorph",
+      "usageClassification": [
+        "assessment"
+      ],
+      "reason": "通常教材 q-sks-3-black-r2 と同一手順の確認テスト問題"
+    },
+    {
+      "lessonId": "tac-skewer-setup",
+      "courseId": "course-tactics-skewer",
+      "questionId": "q-sks-2-lure-seq",
+      "canonicalQuestionId": "q-skb-1-rook-abs",
+      "duplicateClassification": "educational-variation",
+      "usageClassification": [
+        "primary"
+      ],
+      "reason": "1手スキュアをキング退避後の回収まで含めた2手連続手順バリエーション"
+    }
+  ],
   "symmetricBoardDuplicates": [
     {
       "canonicalBoard": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R",

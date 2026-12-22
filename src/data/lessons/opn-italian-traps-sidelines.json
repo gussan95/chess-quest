@@ -98,7 +98,13 @@
         "k-trap-def-bs"
       ],
       "calculationMode": "guided",
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-sd-1",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "ブラックバーン・シリング（3...Nd4?!）に対する白番健全防御 4.Nxd4!",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-it-sd-2",
@@ -154,7 +160,13 @@
         "k-trap-def-tx"
       ],
       "calculationMode": "guided",
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-sd-2",
+      "duplicateClassification": "opening-exception",
+      "duplicateReason": "トラクスラー（4...Bc5!?）に対する白番健全回避 5.Bxf7+!",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-it-sd-3",
@@ -216,7 +228,13 @@
       "knowledgeIds": [
         "k-opn-var-it-sidelines"
       ],
-      "questionVersion": 1
+      "questionVersion": 1,
+      "canonicalQuestionId": "q-it-prin-1",
+      "duplicateClassification": "distinct-purpose",
+      "duplicateReason": "定跡外予防手 3...h6 に対する原則判断を問う選択問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [

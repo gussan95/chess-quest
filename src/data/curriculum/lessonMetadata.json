@@ -30,8 +30,12 @@
         "fork.pawn.center"
       ],
       "stepCount": 3,
-      "questionCount": 5,
-      "playlistCount": 8,
+      "questionCount": 4,
+      "totalQuestionCount": 5,
+      "activeQuestionCount": 4,
+      "reviewOnlyQuestionCount": 1,
+      "archivedQuestionCount": 0,
+      "playlistCount": 7,
       "questionTypes": [
         "single-move",
         "multiple-choice",
@@ -78,8 +82,12 @@
         "fork.knight.no_check"
       ],
       "stepCount": 3,
-      "questionCount": 6,
-      "playlistCount": 9,
+      "questionCount": 5,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 5,
+      "reviewOnlyQuestionCount": 1,
+      "archivedQuestionCount": 0,
+      "playlistCount": 8,
       "questionTypes": [
         "single-move",
         "multiple-choice"
@@ -144,6 +152,10 @@
       ],
       "stepCount": 3,
       "questionCount": 5,
+      "totalQuestionCount": 5,
+      "activeQuestionCount": 5,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 8,
       "questionTypes": [
         "single-move",
@@ -205,6 +217,10 @@
       ],
       "stepCount": 4,
       "questionCount": 6,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 6,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 10,
       "questionTypes": [
         "single-move",
@@ -287,6 +303,10 @@
       ],
       "stepCount": 3,
       "questionCount": 6,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 6,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 9,
       "questionTypes": [
         "multiple-choice",
@@ -353,8 +373,12 @@
         "fork.pawn.center"
       ],
       "stepCount": 3,
-      "questionCount": 5,
-      "playlistCount": 8,
+      "questionCount": 4,
+      "totalQuestionCount": 5,
+      "activeQuestionCount": 4,
+      "reviewOnlyQuestionCount": 1,
+      "archivedQuestionCount": 0,
+      "playlistCount": 7,
       "questionTypes": [
         "single-move",
         "multiple-choice",
@@ -431,8 +455,12 @@
         "fork.setup.sacrifice"
       ],
       "stepCount": 3,
-      "questionCount": 6,
-      "playlistCount": 9,
+      "questionCount": 5,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 5,
+      "reviewOnlyQuestionCount": 1,
+      "archivedQuestionCount": 0,
+      "playlistCount": 8,
       "questionTypes": [
         "sequence",
         "multiple-choice"
@@ -511,6 +539,10 @@
       ],
       "stepCount": 2,
       "questionCount": 5,
+      "totalQuestionCount": 5,
+      "activeQuestionCount": 5,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 7,
       "questionTypes": [
         "predict",
@@ -577,6 +609,10 @@
       ],
       "stepCount": 2,
       "questionCount": 6,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 6,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 8,
       "questionTypes": [
         "single-move",
@@ -667,8 +703,12 @@
         "fork.defense.prevention"
       ],
       "stepCount": 2,
-      "questionCount": 7,
-      "playlistCount": 9,
+      "questionCount": 5,
+      "totalQuestionCount": 7,
+      "activeQuestionCount": 5,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 2,
+      "playlistCount": 7,
       "questionTypes": [
         "single-move",
         "sequence"
@@ -762,6 +802,10 @@
       ],
       "stepCount": 1,
       "questionCount": 16,
+      "totalQuestionCount": 16,
+      "activeQuestionCount": 16,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 17,
       "questionTypes": [
         "single-move",
@@ -920,8 +964,12 @@
         "fork.setup.decoy"
       ],
       "stepCount": 2,
-      "questionCount": 4,
-      "playlistCount": 6,
+      "questionCount": 2,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 2,
+      "reviewOnlyQuestionCount": 1,
+      "archivedQuestionCount": 1,
+      "playlistCount": 4,
       "questionTypes": [
         "sequence"
       ],
@@ -968,8 +1016,12 @@
         "fork.advanced.multimove"
       ],
       "stepCount": 2,
-      "questionCount": 4,
-      "playlistCount": 6,
+      "questionCount": 2,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 2,
+      "reviewOnlyQuestionCount": 1,
+      "archivedQuestionCount": 1,
+      "playlistCount": 4,
       "questionTypes": [
         "sequence",
         "multiple-choice"
@@ -1016,10 +1068,13 @@
         "fork.advanced.multimove"
       ],
       "stepCount": 2,
-      "questionCount": 4,
-      "playlistCount": 6,
+      "questionCount": 1,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 1,
+      "reviewOnlyQuestionCount": 1,
+      "archivedQuestionCount": 2,
+      "playlistCount": 3,
       "questionTypes": [
-        "sequence",
         "multiple-choice"
       ],
       "courseId": "course-tactics-fork-advanced",
@@ -1063,8 +1118,12 @@
         "fork.practical.choice"
       ],
       "stepCount": 2,
-      "questionCount": 4,
-      "playlistCount": 6,
+      "questionCount": 3,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 3,
+      "reviewOnlyQuestionCount": 1,
+      "archivedQuestionCount": 0,
+      "playlistCount": 5,
       "questionTypes": [
         "sequence",
         "single-move"
@@ -1111,6 +1170,10 @@
       ],
       "stepCount": 1,
       "questionCount": 7,
+      "totalQuestionCount": 7,
+      "activeQuestionCount": 7,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 8,
       "questionTypes": [
         "sequence",
@@ -1157,6 +1220,10 @@
       ],
       "stepCount": 1,
       "questionCount": 3,
+      "totalQuestionCount": 3,
+      "activeQuestionCount": 3,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 4,
       "questionTypes": [
         "single-move",
@@ -1212,8 +1279,12 @@
         "pin.condition.false_positive"
       ],
       "stepCount": 2,
-      "questionCount": 4,
-      "playlistCount": 6,
+      "questionCount": 3,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 3,
+      "reviewOnlyQuestionCount": 1,
+      "archivedQuestionCount": 0,
+      "playlistCount": 5,
       "questionTypes": [
         "single-move",
         "multiple-choice"
@@ -1258,12 +1329,15 @@
         "pin.setup.combination"
       ],
       "stepCount": 2,
-      "questionCount": 4,
-      "playlistCount": 6,
+      "questionCount": 2,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 2,
+      "reviewOnlyQuestionCount": 1,
+      "archivedQuestionCount": 1,
+      "playlistCount": 4,
       "questionTypes": [
         "multiple-choice",
-        "single-move",
-        "sequence"
+        "single-move"
       ],
       "courseId": "course-tactics-pin",
       "verification": {
@@ -1305,6 +1379,10 @@
       ],
       "stepCount": 2,
       "questionCount": 4,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 4,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 6,
       "questionTypes": [
         "multiple-choice",
@@ -1352,6 +1430,10 @@
       ],
       "stepCount": 1,
       "questionCount": 7,
+      "totalQuestionCount": 7,
+      "activeQuestionCount": 7,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 8,
       "questionTypes": [
         "single-move",
@@ -1402,6 +1484,10 @@
       ],
       "stepCount": 1,
       "questionCount": 3,
+      "totalQuestionCount": 3,
+      "activeQuestionCount": 3,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 4,
       "questionTypes": [
         "sequence",
@@ -1444,8 +1530,12 @@
         "skewer.relative.attack"
       ],
       "stepCount": 2,
-      "questionCount": 4,
-      "playlistCount": 6,
+      "questionCount": 3,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 3,
+      "reviewOnlyQuestionCount": 1,
+      "archivedQuestionCount": 0,
+      "playlistCount": 5,
       "questionTypes": [
         "single-move",
         "multiple-choice"
@@ -1493,6 +1583,10 @@
       ],
       "stepCount": 2,
       "questionCount": 4,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 4,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 6,
       "questionTypes": [
         "single-move",
@@ -1539,6 +1633,10 @@
       ],
       "stepCount": 2,
       "questionCount": 4,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 4,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 6,
       "questionTypes": [
         "predict",
@@ -1585,6 +1683,10 @@
       ],
       "stepCount": 1,
       "questionCount": 7,
+      "totalQuestionCount": 7,
+      "activeQuestionCount": 7,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 8,
       "questionTypes": [
         "sequence",
@@ -1634,6 +1736,10 @@
       ],
       "stepCount": 2,
       "questionCount": 4,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 4,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 6,
       "questionTypes": [
         "single-move",
@@ -1681,8 +1787,12 @@
         "discovered.setup.combination"
       ],
       "stepCount": 2,
-      "questionCount": 4,
-      "playlistCount": 6,
+      "questionCount": 3,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 3,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 1,
+      "playlistCount": 5,
       "questionTypes": [
         "multiple-choice",
         "single-move"
@@ -1727,6 +1837,10 @@
       ],
       "stepCount": 2,
       "questionCount": 4,
+      "totalQuestionCount": 4,
+      "activeQuestionCount": 4,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 6,
       "questionTypes": [
         "predict",
@@ -1774,6 +1888,10 @@
       ],
       "stepCount": 1,
       "questionCount": 7,
+      "totalQuestionCount": 7,
+      "activeQuestionCount": 7,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 8,
       "questionTypes": [
         "single-move",
@@ -1826,11 +1944,13 @@
         "mixed.tactics.no_tactic"
       ],
       "stepCount": 1,
-      "questionCount": 6,
-      "playlistCount": 7,
-      "questionTypes": [
-        "single-move"
-      ],
+      "questionCount": 0,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 0,
+      "reviewOnlyQuestionCount": 5,
+      "archivedQuestionCount": 1,
+      "playlistCount": 1,
+      "questionTypes": [],
       "courseId": "course-tactics-mixed",
       "hideThemeLabel": true,
       "verification": {
@@ -1874,11 +1994,14 @@
         "mixed.tactics.no_tactic"
       ],
       "stepCount": 1,
-      "questionCount": 6,
-      "playlistCount": 7,
+      "questionCount": 1,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 1,
+      "reviewOnlyQuestionCount": 4,
+      "archivedQuestionCount": 1,
+      "playlistCount": 2,
       "questionTypes": [
-        "sequence",
-        "single-move"
+        "sequence"
       ],
       "courseId": "course-tactics-mixed",
       "hideThemeLabel": true,
@@ -1921,6 +2044,10 @@
       ],
       "stepCount": 1,
       "questionCount": 6,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 6,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 7,
       "questionTypes": [
         "sequence",
@@ -1968,6 +2095,10 @@
       ],
       "stepCount": 1,
       "questionCount": 6,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 6,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 7,
       "questionTypes": [
         "sequence"
@@ -2014,6 +2145,10 @@
       ],
       "stepCount": 1,
       "questionCount": 6,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 6,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 7,
       "questionTypes": [
         "sequence"
@@ -2060,6 +2195,10 @@
       ],
       "stepCount": 1,
       "questionCount": 6,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 6,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 7,
       "questionTypes": [
         "sequence"
@@ -2106,6 +2245,10 @@
       ],
       "stepCount": 1,
       "questionCount": 6,
+      "totalQuestionCount": 6,
+      "activeQuestionCount": 6,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 7,
       "questionTypes": [
         "sequence"
@@ -2156,6 +2299,10 @@
       ],
       "stepCount": 3,
       "questionCount": 3,
+      "totalQuestionCount": 3,
+      "activeQuestionCount": 3,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 6,
       "questionTypes": [
         "sequence",
@@ -2198,6 +2345,10 @@
       ],
       "stepCount": 1,
       "questionCount": 3,
+      "totalQuestionCount": 3,
+      "activeQuestionCount": 3,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 4,
       "questionTypes": [
         "sequence",
@@ -2242,6 +2393,10 @@
       ],
       "stepCount": 1,
       "questionCount": 2,
+      "totalQuestionCount": 2,
+      "activeQuestionCount": 2,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 3,
       "questionTypes": [
         "sequence",
@@ -2286,6 +2441,10 @@
       ],
       "stepCount": 1,
       "questionCount": 2,
+      "totalQuestionCount": 2,
+      "activeQuestionCount": 2,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 3,
       "questionTypes": [
         "sequence"
@@ -2329,6 +2488,10 @@
       ],
       "stepCount": 1,
       "questionCount": 2,
+      "totalQuestionCount": 2,
+      "activeQuestionCount": 2,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 3,
       "questionTypes": [
         "sequence"
@@ -2372,6 +2535,10 @@
       ],
       "stepCount": 1,
       "questionCount": 2,
+      "totalQuestionCount": 2,
+      "activeQuestionCount": 2,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 3,
       "questionTypes": [
         "sequence"
@@ -2416,6 +2583,10 @@
       ],
       "stepCount": 1,
       "questionCount": 3,
+      "totalQuestionCount": 3,
+      "activeQuestionCount": 3,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 4,
       "questionTypes": [
         "sequence",
@@ -2461,6 +2632,10 @@
       ],
       "stepCount": 1,
       "questionCount": 3,
+      "totalQuestionCount": 3,
+      "activeQuestionCount": 3,
+      "reviewOnlyQuestionCount": 0,
+      "archivedQuestionCount": 0,
       "playlistCount": 4,
       "questionTypes": [
         "single-move",

@@ -91,6 +91,22 @@
   - PC (1280×800)・モバイル (360×800 / 390×844 / 430×932) 実ブラウザ確認合格（横スクロール 0・盤面正方形 96.7〜97.2%・ConsoleErrors 0 件）。
 - [x] 停止地点：**`v0.5.0` ユーザー実機確認待ち**。他オープニング大量制作・Phase 5 本格移行・Phase 6 以降へは未着手。
 
+### 教材重複整理・習得確認改善（2026-12-22 / `v0.5.1`）
+- [x] **全 45 レッスン・221 問の意味的重複整理**:
+  - スキーマ拡張（`canonicalQuestionId`, `duplicateClassification`, `duplicateReason`, `usageClassification`）および共通識別ユーティリティ `src/engine/lesson/questionIdentity.ts` を実装。
+  - 重複分類結果: `canonical: 101`, `exact-duplicate: 10`, `substantial-isomorph: 50`（通常教材 `review-only: 20` / 確認テスト側 `assessment: 30`）, `educational-variation: 12`, `distinct-purpose: 31`, `opening-exception: 17`。
+  - 出題区分結果（排他割り当て）: `primary: 135`, `review-only: 20`, `archived: 10`, `assessment: 56`。
+  - 高度計算力教材 24 問は全問独立・`canonical`、オープニング（トランスポジション・白黒独立）は `opening-exception` / `distinct-purpose` で完全保護。
+- [x] **通常学習出題ルール & 途中再開保護**:
+  - `buildLessonPlaylist` から `archived` と `review-only` を除外し、同一 `patternId` の連続出題を回避。
+  - 途中再開中の問題が整理対象になっても、先頭有効項目へ安全フォールバック（既存 `completedItemIds` / `itemResults` 有効分は保持）。
+  - `lessonMetadata.json` に `totalQuestionCount` / `activeQuestionCount` / `reviewOnlyQuestionCount` / `archivedQuestionCount` を追加し、軽量 `questionCatalog.json`（221 エントリ、FEN/解説非含有）を自動生成。
+- [x] **習得確認テストの厳格化（`criteriaVersion: 2`）**:
+  - 同一テスト内での同型（`patternId` / `canonicalQuestionId` / `boardKey` / `nonPawnBoardKey+moveSig`）重複選出を完全禁止。
+  - コース横断の全履歴を参照し、学習済み問題の白黒反転・対称同型を未見扱いしない。
+  - 未見問題不足時は既出で水増しせず `assessmentType: 'review-check'`（復習確認・正式認定対象外）へ自動切替。既存習得認定・学習履歴・SRS データは一切初期化せず保持。
+- [x] 停止地点：**`v0.5.1` ユーザー実機確認待ち**。新規教材大量制作・新規オープニング/トラップ・Phase 5 本格実装へは未着手。
+
 ## 今後のロードマップ
 - **Stage 3F**：ピン・スキュア・防御・戦略・エンドゲーム等への教材展開
 - **Phase 4**：オープニング・定跡・トラップ・分岐ツリー・レパートリー

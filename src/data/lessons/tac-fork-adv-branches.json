@@ -190,7 +190,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fab-1-overload-branch",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-fab-2-pin-branch",
@@ -293,7 +299,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fa3m-1-pin-white",
+      "duplicateClassification": "educational-variation",
+      "duplicateReason": "2分岐退避（Kf8 / Kh8）応手解説を持つ教育的バリエーション",
+      "usageClassification": [
+        "primary"
+      ]
     },
     {
       "questionId": "q-fab-3-black-branch",
@@ -397,7 +409,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fab-2-pin-branch",
+      "duplicateClassification": "substantial-isomorph",
+      "duplicateReason": "q-fab-2-pin-branch の白黒反転同型（反復練習用に保持）",
+      "usageClassification": [
+        "review-only"
+      ]
     },
     {
       "questionId": "q-fab-4-no-fork-cap",
@@ -463,7 +481,13 @@
         "sourceType": "original",
         "sourceName": "Chess Quest Curriculum",
         "license": "internal"
-      }
+      },
+      "canonicalQuestionId": "q-fab-4-no-fork-cap",
+      "duplicateClassification": "canonical",
+      "duplicateReason": "通常学習用の代表問題",
+      "usageClassification": [
+        "primary"
+      ]
     }
   ],
   "flow": [
